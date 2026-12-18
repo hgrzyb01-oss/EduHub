@@ -446,7 +446,7 @@
       </div>
     </div>
     <p style="color:var(--muted);font-size:0.9rem;margin-top:6px;">
-      Budujemy prawdziwego asystenta AI dopasowanego do konkretnego zawodu (MED.14, MED.22, MED.13, Opiekun dziecięcy), który wytłumaczy każdy temat, przepyta Cię głosowo i ułoży plan powtórek. Zapisz się, żeby dostać znać jako pierwszy!
+      Budujemy prawdziwego asystenta AI dopasowanego do konkretnego zawodu (MED.14, MED.22, MED.13, Opiekun dziecięcy, INF.02/03/04), który wytłumaczy każdy temat, przepyta Cię głosowo i ułoży plan powtórek. Zapisz się, żeby dostać znać jako pierwszy!
     </p>
     <form class="waitlist-form" onsubmit="joinWaitlist(event)">
       <input type="email" id="waitlistEmail" class="waitlist-input" placeholder="Twój adres e-mail..." required />
@@ -472,7 +472,7 @@
     <div class="step">
       <small>Etap 1 • Aktywny</small>
       <h4>Fundament</h4>
-      <p>Połączenie gotowych aplikacji medycznych i opiekuńczych pod jednym dachem z wspólnym wyglądem i systemem XP.</p>
+      <p>Połączenie gotowych aplikacji medycznych, opiekuńczych i IT pod jednym dachem z wspólnym wyglądem i systemem XP.</p>
     </div>
     <div class="step">
       <small>Etap 2</small>
@@ -535,22 +535,22 @@ const PROFESSIONS = [
     url: "https://hgrzyb01-oss.github.io/Opiekun-dzieciecy-/"
   },
   {
+    id: "it",
+    cat: "IT i Biznes",
+    code: "INF.02/03/04",
+    icon: "💻",
+    title: "Technik informatyk / programista",
+    desc: "Sprzęt, Linux, sieci, HTML/CSS/JS, SQL, OOP, Git, symulator awarii A–F, fiszki i egzamin próbny.",
+    status: "live",
+    url: "https://hgrzyb01-oss.github.io/programista-informatyk/"
+  },
+  {
     id: "kosmetyka",
     cat: "Uroda",
     code: "FRK.04",
     icon: "✨",
     title: "Technik usług kosmetycznych",
     desc: "Diagnoza skóry, higiena gabinetu, zabiegi pielęgnacyjne i przygotowanie do kwalifikacji.",
-    status: "soon",
-    url: "#"
-  },
-  {
-    id: "it",
-    cat: "IT i Biznes",
-    code: "INF.03",
-    icon: "💻",
-    title: "Technik informatyk / programista",
-    desc: "Podstawy HTML/CSS/JS, bazy danych, sieci komputerowe i praktyczne scenariusze awarii.",
     status: "soon",
     url: "#"
   }
@@ -597,4 +597,193 @@ const SIM_STEPS = [
     title: "10:00 – Kontrola parametrów i dokumentacja",
     desc: "Na koniec porannego bloku mierzysz ciśnienie panu Janowi. Wynik to 165/95 mmHg, a tętno wynosi 102/min. Co robisz z tą informacją?",
     opts: [
-      { text: "Zapisujesz pomiar w dokumentacji i czekasz do wiecz
+      { text: "Zapisujesz pomiar w dokumentacji i czekasz do wieczornego obchodu, żeby wszystko przekazać naraz.", ok: false, msg: "Konsekwencja: Podwyższone ciśnienie i tachykardia u pacjenta po porannej duszności wymagają szybkiej reakcji, a nie czekania do wieczora." },
+      { text: "Zapisujesz dokładną godzinę i wynik, sprawdzasz samopoczucie pacjenta i niezwłocznie informujesz pielęgniarkę dyżurną.", ok: true, msg: "Koniec dyżuru zaliczony na piątkę! Rzetelna dokumentacja i natychmiastowa informacja zwrotna to fundament bezpiecznej opieki. (+30 XP)" },
+      { text: "Podaję pacjentowi podwójną dawkę jego leku na nadciśnienie ze szafki przy łóżku.", ok: false, msg: "Błąd krytyczny! Opiekun medyczny NIE decyduje o dawkach leków – podanie ich bez zlecenia lekarskiego zagraża życiu pacjenta." }
+    ]
+  }
+];
+
+const HELPER_TOPICS = {
+  aseptyka: "🧼 Aseptyka vs Antyseptyka (prosto):\n• Aseptyka = zapobieganie, żeby bakterie w ogóle się NIE pojawiły (np. sterylne rękawiczki, jałowe opatrunki, czyste narzędzia).\n• Antyseptyka = niszczenie bakterii, które już są na skórze lub ranie (np. dezynfekcja rąk lub przemycie rany preparatem).\n\nZapamiętaj: Aseptyka = brak bakterii, Antyseptyka = walka z bakteriami.",
+  odlezyny: "🛏️ Odleżyny – złota trójka profilaktyki:\n1. Zmiana pozycji pacjenta leżącego co max. 2 godziny.\n2. Czysta, sucha skóra i gładka pościel (bez okruchów i fałd).\n3. Odciążenie (materac zmiennociśnieniowy, wałki, poduszki).\nWażne: Nigdy nie masuj zaczerwienionego miejsca, które nie blednie po ucisku (I stopień odleżyny)!",
+  masaz: "⛔ Najważniejsze bezwzględne przeciwwskazania do masażu:\n• Wysoka gorączka i ostre stany zapalne.\n• Choroby zakaźne i zmiany ropne/grzybicze na skórze.\n• Świeże urazy, złamania i krwotoki.\n• Zakrzepica i niewyrównane choroby serca.\nZasada: jeśli masz wątpliwość – najpierw wywiad i konsultacja lekarska.",
+  plan14: "📅 Szybki plan 14 dni do egzaminu:\n• Dni 1–4: Najważniejsze procedury i definicje (po 30 min dziennie).\n• Dni 5–8: Codziennie 1 arkusz próbny + zapisywanie błędów.\n• Dni 9–11: Powtórka tylko tego, co sprawiało największy problem.\n• Dni 12–13: Pełna symulacja egzaminu na czas.\n• Dzień 14: Lekka powtórka i odpoczynek!"
+};
+
+function safeGetXP() {
+  try { return parseInt(localStorage.getItem("eduhub_xp") || "0", 10) || 0; }
+  catch (e) { return 0; }
+}
+
+function safeSetXP(val) {
+  try { localStorage.setItem("eduhub_xp", String(val)); }
+  catch (e) {}
+}
+
+let xp = safeGetXP();
+let activeCat = "Wszystkie";
+let simIdx = 0;
+let simMistakes = 0;
+
+function addXP(val) {
+  xp += val;
+  safeSetXP(xp);
+  updateXP();
+}
+
+function updateXP() {
+  const lvl = Math.floor(xp / 100) + 1;
+  document.getElementById("xpBadge").textContent = `Poz. ${lvl} • ${xp} XP`;
+}
+
+function renderFilters() {
+  const cats = ["Wszystkie", ...new Set(PROFESSIONS.map(p => p.cat))];
+  document.getElementById("filterChips").innerHTML = cats.map(c =>
+    `<button class="chip ${c === activeCat ? "active" : ""}" onclick="setCat('${c}')">${c}</button>`
+  ).join("");
+}
+
+function setCat(cat) {
+  activeCat = cat;
+  renderFilters();
+  renderGrid();
+}
+
+function renderGrid() {
+  const list = PROFESSIONS.filter(p => activeCat === "Wszystkie" || p.cat === activeCat);
+  document.getElementById("countLabel").textContent = `${list.length} kierunków`;
+  document.getElementById("professionGrid").innerHTML = list.map(p => `
+    <div class="card">
+      <div class="card-top">
+        <div class="icon-box">${p.icon}</div>
+        <span class="badge ${p.status === "live" ? "badge-live" : "badge-soon"}">
+          ${p.status === "live" ? p.code + " • Aktywny" : "Wkrótce"}
+        </span>
+      </div>
+      <h4>${p.title}</h4>
+      <p>${p.desc}</p>
+      ${p.status === "live"
+        ? `<a href="${p.url}" class="btn btn-primary" target="_blank" rel="noopener">Otwórz kierunek →</a>`
+        : `<button class="btn" disabled style="opacity:0.6;cursor:not-allowed;">W przygotowaniu</button>`}
+    </div>
+  `).join("");
+}
+
+function renderSim() {
+  const s = SIM_STEPS[simIdx];
+  document.getElementById("simSummary").style.display = "none";
+  document.getElementById("simOptions").style.display = "block";
+  document.getElementById("simStepLabel").textContent = `Sytuacja ${simIdx + 1} / ${SIM_STEPS.length}`;
+  document.getElementById("simTitle").textContent = s.title;
+  document.getElementById("simDesc").style.whiteSpace = "pre-line";
+  document.getElementById("simDesc").textContent = s.desc;
+  document.getElementById("simFeedback").className = "sim-feedback";
+  document.getElementById("simFeedback").textContent = "";
+  document.getElementById("simNextBtn").style.display = "none";
+  document.getElementById("simOptions").innerHTML = s.opts.map((o, i) =>
+    `<button class="sim-opt" onclick="answerSim(${i})">${o.text}</button>`
+  ).join("");
+}
+
+function answerSim(i) {
+  const opt = SIM_STEPS[simIdx].opts[i];
+  const fb = document.getElementById("simFeedback");
+  fb.textContent = opt.msg;
+  fb.className = "sim-feedback " + (opt.ok ? "ok" : "err");
+  if (opt.ok) {
+    addXP(30);
+    const btn = document.getElementById("simNextBtn");
+    btn.textContent = (simIdx + 1 < SIM_STEPS.length) ? "Następna sytuacja →" : "Zobacz podsumowanie →";
+    btn.style.display = "inline-flex";
+  } else {
+    simMistakes++;
+  }
+}
+
+function nextSim() {
+  if (simIdx + 1 < SIM_STEPS.length) { simIdx++; renderSim(); }
+  else { showSimSummary(); }
+}
+
+function showSimSummary() {
+  document.getElementById("simOptions").style.display = "none";
+  document.getElementById("simNextBtn").style.display = "none";
+  document.getElementById("simFeedback").className = "sim-feedback";
+  document.getElementById("simStepLabel").textContent = "Podsumowanie";
+  document.getElementById("simTitle").textContent = "Poranny dyżur zakończony";
+  document.getElementById("simDesc").textContent = "Opiekun Medyczny (MED.14) – EduHub";
+  const status = simMistakes === 0
+    ? "Bezbłędny dyżur! Pełen profesjonalizm."
+    : `Ukończono z liczbą potknięć: ${simMistakes}.`;
+  document.getElementById("simSummaryText").textContent = `${status} Aktualnie masz ${xp} XP (Poz. ${Math.floor(xp / 100) + 1}).`;
+  document.getElementById("simSummary").style.display = "block";
+}
+
+function restartSim() {
+  simIdx = 0;
+  simMistakes = 0;
+  document.getElementById("shareStatus").textContent = "";
+  renderSim();
+}
+
+function shareSimResult() {
+  const lvl = Math.floor(xp / 100) + 1;
+  const text = `Ukończyłem symulator „Mój pierwszy dzień w pracy” (Opiekun Medyczny MED.14) w EduHub! 🩺\nWynik: ${simMistakes === 0 ? "Bezbłędnie!" : simMistakes + " błędów do poprawy"} | Poz. ${lvl} (${xp} XP)\nSprawdź się też: ${window.location.href}`;
+  const statusEl = document.getElementById("shareStatus");
+  if (navigator.share) {
+    navigator.share({ title: "EduHub – Wynik dyżuru", text })
+      .then(() => statusEl.textContent = "Udostępniono ✓").catch(() => {});
+  } else if (navigator.clipboard) {
+    navigator.clipboard.writeText(text).then(() => {
+      statusEl.textContent = "Skopiowano tekst do schowka!";
+    });
+  }
+}
+
+function downloadSimCard() {
+  const canvas = document.createElement("canvas");
+  canvas.width = 1080; canvas.height = 1080;
+  const ctx = canvas.getContext("2d");
+  const grad = ctx.createLinearGradient(0, 0, 1080, 1080);
+  grad.addColorStop(0, "#f4f7fb"); grad.addColorStop(1, "#e6f7f5");
+  ctx.fillStyle = grad; ctx.fillRect(0, 0, 1080, 1080);
+  ctx.strokeStyle = "#0d9488"; ctx.lineWidth = 12; ctx.strokeRect(50, 50, 980, 980);
+  ctx.textAlign = "center";
+  ctx.fillStyle = "#0d9488"; ctx.font = "bold 46px sans-serif"; ctx.fillText("EDUHUB • MED.14", 540, 210);
+  ctx.fillStyle = "#0f243d"; ctx.font = "bold 72px sans-serif";
+  ctx.fillText("Mój pierwszy dzień", 540, 350);
+  ctx.fillText("w pracy zaliczony!", 540, 440);
+  ctx.fillStyle = "#16a34a"; ctx.font = "bold 54px sans-serif";
+  ctx.fillText(simMistakes === 0 ? "BEZBŁĘDNY DYŻUR 🏆" : `Potknięcia: ${simMistakes}`, 540, 580);
+  const lvl = Math.floor(xp / 100) + 1;
+  ctx.fillStyle = "#475569"; ctx.font = "42px sans-serif"; ctx.fillText(`Poziom ${lvl}  •  ${xp} XP`, 540, 680);
+  ctx.fillStyle = "#0f243d"; ctx.font = "34px sans-serif"; ctx.fillText("Ucz się. Ćwicz. Zdobywaj zawód.", 540, 880);
+  ctx.fillStyle = "#0d9488"; ctx.font = "28px sans-serif"; ctx.fillText(window.location.host, 540, 940);
+  const link = document.createElement("a");
+  link.download = "eduhub-wynik.png"; link.href = canvas.toDataURL("image/png"); link.click();
+  document.getElementById("shareStatus").textContent = "Karta PNG pobrana! Gotowa na relację ✓";
+}
+
+function askHelper(key) {
+  const el = document.getElementById("aiAnswer");
+  el.textContent = HELPER_TOPICS[key];
+  el.style.display = "block";
+}
+
+function joinWaitlist(e) {
+  e.preventDefault();
+  const email = document.getElementById("waitlistEmail").value.trim();
+  if (!email) return;
+  try { localStorage.setItem("eduhub_waitlist_email", email); } catch (err) {}
+  document.getElementById("waitlistStatus").textContent = `Gotowe! Zapisałeś się (${email}) na listę oczekujących na Nauczyciela AI.`;
+  document.getElementById("waitlistEmail").value = "";
+}
+
+updateXP();
+renderFilters();
+renderGrid();
+renderSim();
+</script>
+</body>
+</html>
