@@ -417,7 +417,115 @@ const PROFESSIONS = [
   }
 ];
 
-const SIM_STEPS = [
+
+  const SIM_STEPS = [
+  {
+    title: "07:00 – Przekazanie dyżuru i priorytety",
+    desc: "Rozpoczynasz pierwszy dyżur na oddziale opiekuńczo-leczniczym. Dostajesz raport o 3 podopiecznych:\n• Pan Jan (78 l.) – zgłasza silną duszność i ma sine usta.\n• Pani Maria (82 l.) – prosi o pomoc w porannej toalecie i czesaniu.\n• Pan Marek (74 l.) – nie chce zjeść śniadania, bo „nie smakuje”.\n\nDo kogo idziesz w pierwszej kolejności?",
+    opts: [
+      {
+        text: "Do pana Jana – oceniasz sytuację, układasz go w pozycji półwysokiej i wzywasz pielęgniarkę/lekarza.",
+        ok: true,
+        msg: "Idealny priorytet! Zaburzenia oddychania to stan zagrożenia życia. Zawsze najpierw reagujesz na parametry życiowe (ABC). (+30 XP)"
+      },
+      {
+        text: "Do pani Marii – poranna toaleta jest w planie dnia na 7:00.",
+        ok: false,
+        msg: "Konsekwencja: Straciłeś cenne minuty. Stan pana Jana mógł się w tym czasie pogorszyć. Czynności higieniczne zawsze czekają, gdy ktoś ma duszność."
+      },
+      {
+        text: "Do pana Marka – trzeba dopilnować, żeby zjadł posiłek na ciepło.",
+        ok: false,
+        msg: "Konsekwencja: Odmowa posiłku jest ważna, ale nie zagraża życiu w ciągu minut. Najpierw musisz zabezpieczyć pacjenta z dusznością."
+      }
+    ]
+  },
+  {
+    title: "07:45 – Profilaktyka przeciwodleżynowa",
+    desc: "Pan Jan jest już pod opieką pielęgniarki. Przechodzisz do pani Zofii (85 l.), która od miesiąca leży. Podczas toalety zauważasz na jej kości krzyżowej płaskie zaczerwienienie, które NIE blednie po ucisku palcem (I stopień odleżyny). Co robisz?",
+    opts: [
+      {
+        text: "Intensywnie masujesz to miejsce oliwką, żeby „pobudzić krążenie”.",
+        ok: false,
+        msg: "Błąd krytyczny! Masowanie miejsca z odleżyną I stopnia powoduje mikrouszkodzenia naczyń i pogłębia ranę."
+      },
+      {
+        text: "Oszczędzasz to miejsce (zmiana pozycji na bok), delikatnie osuszasz skórę, stosujesz preparat ochronny i natychmiast zgłaszasz obserwację pielęgniarce.",
+        ok: true,
+        msg: "Świetna robota! Odciążenie, delikatna pielęgnacja i szybkie zgłoszenie pozwalają zatrzymać rozwój odleżyny. (+30 XP)"
+      },
+      {
+        text: "Zaklejasz zaczerwienienie zwykłym plastrem opatrunkowym i nic nie mówisz.",
+        ok: false,
+        msg: "Konsekwencja: Skóra nie oddycha, wilgoć gromadzi się pod plastrem, a zespół nie wie o problemie. Ryzyko szybkiego przejścia w II stopień odleżyny."
+      }
+    ]
+  },
+  {
+    title: "08:30 – Bezpieczny transfer z łóżka",
+    desc: "Czas przesadzić pana Marka (po udarze, niedowład prawostronny) z łóżka na wózek inwalidzki przed śniadaniem. Jak przygotowujesz sprzęt i pacjenta?",
+    opts: [
+      {
+        text: "Stawiasz wózek po jego chorej (prawej) stronie i podciągasz go za pachy.",
+        ok: false,
+        msg: "Błąd! Ciągnięcie za pachy grozi uszkodzeniem stawu barkowego (szczególnie przy niedowładzie), a ustawienie wózka po słabszej stronie utrudnia transfer."
+      },
+      {
+        text: "Blokujesz hamulce wózka, ustawiasz go po zdrowej (lewej) stronie pod kątem ok. 30–45°, opuszczasz łóżko i angażujesz pacjenta do pomocy.",
+        ok: true,
+        msg: "Wzorowo! Hamulce = bezpieczeństwo. Ustawienie po stronie sprawnej daje pacjentowi poczucie kontroli i chroni Twój kręgosłup. (+30 XP)"
+      },
+      {
+        text: "Podnosisz go w całości samodzielnie siłą swoich pleców, żeby było szybciej.",
+        ok: false,
+        msg: "Konsekwencja: Ryzyko kontuzji Twojego kręgosłupa oraz upadku pacjenta. Zawsze wykorzystuj sprawność podopiecznego i zasady ergonomii."
+      }
+    ]
+  },
+  {
+    title: "09:15 – Komunikacja i odmowa posiłku",
+    desc: "Pani Maria jest dzisiaj przygnębiona i mówi: „Zostaw to, nie będę jadła tej zupy, chcę tylko świętego spokoju”. Jak reagujesz?",
+    opts: [
+      {
+        text: "Mówisz stanowczo: „Proszę pani, w regulaminie jest napisane, że trzeba zjeść. Będzie pani słaba”.",
+        ok: false,
+        msg: "Konsekwencja: Autorytarny ton buduje opór i pogarsza nastrój pacjentki. Zamyka to szansę na rozmowę."
+      },
+      {
+        text: "Siadasz na wysokości jej wzroku, okazujesz empatię, pytasz spokojnie, co się dzieje i proponujesz mały kompromis (np. inny posiłek lub ciepłą herbatę).",
+        ok: true,
+        msg: "Brawo! Pozycja partnerska i empatia to podstawa pracy opiekuna medycznego. Pacjentka czuje się szanowana. (+30 XP)"
+      },
+      {
+        text: "Zabierasz tacę bez słowa i wpisujesz w kartę „pacjentka nie współpracuje”.",
+        ok: false,
+        msg: "Konsekwencja: Pomijasz ważny sygnał emocjonalny (możliwy ból, depresja lub dyskomfort). Zawsze warto zapytać o przyczynę odmowy."
+      }
+    ]
+  },
+  {
+    title: "10:00 – Kontrola parametrów i dokumentacja",
+    desc: "Na koniec porannego bloku mierzysz ciśnienie panu Janowi. Wynik to 165/95 mmHg, a tętno wynosi 102/min. Co robisz z tą informacją?",
+    opts: [
+      {
+        text: "Zapisujesz pomiar w dokumentacji i czekasz do wieczornego obchodu, żeby wszystko przekazać naraz.",
+        ok: false,
+        msg: "Konsekwencja: Podwyższone ciśnienie i tachykardia u pacjenta po porannej duszności wymagają szybkiej reakcji, a nie czekania do wieczora."
+      },
+      {
+        text: "Zapisujesz dokładną godzinę i wynik, sprawdzasz samopoczucie pacjenta i niezwłocznie informujesz pielęgniarkę dyżurną.",
+        ok: true,
+        msg: "Koniec dyżuru zaliczony na piątkę! Rzetelna dokumentacja i natychmiastowa informacja zwrotna to fundament bezpiecznej opieki. (+30 XP)"
+      },
+      {
+        text: "Podaję pacjentowi podwójną dawkę jego leku na nadciśnienie ze szafki przy łóżku.",
+        ok: false,
+        msg: "Błąd krytyczny! Opiekun medyczny NIE decyduje o dawkach leków – podanie ich bez zlecenia lekarskiego zagraża życiu pacjenta."
+      }
+    ]
+  }
+];
+
   {
     title: "Poranny dyżur – nagła duszność",
     desc: "Wchodzisz na salę, gdzie 78-letni pan Jan ma przyspieszony oddech, jest niespokojny i zgłasza duszność. Co robisz jako pierwsze?",
