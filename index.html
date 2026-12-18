@@ -58,11 +58,7 @@
       flex-wrap: wrap;
     }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
+    .brand { display: flex; align-items: center; gap: 10px; }
 
     .logo {
       width: 36px;
@@ -79,11 +75,7 @@
     .brand h1 { font-size: 1.08rem; font-weight: 800; color: var(--navy); letter-spacing: 0.2px; }
     .brand p { font-size: 0.72rem; color: var(--muted); }
 
-    .header-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
+    .header-actions { display: flex; align-items: center; gap: 8px; }
 
     .xp-badge {
       background: var(--accent-soft);
@@ -113,13 +105,8 @@
     }
     .coffee-top-btn:hover { background: #d97706; transform: translateY(-1px); }
 
-    main {
-      max-width: 1000px;
-      margin: 0 auto;
-      padding: 20px 14px;
-    }
+    main { max-width: 1000px; margin: 0 auto; padding: 20px 14px; }
 
-    /* Hero */
     .hero {
       background: linear-gradient(135deg, #0f243d 0%, #1a3a5f 100%);
       color: #fff;
@@ -156,6 +143,13 @@
       font-weight: 700;
     }
     .btn-primary:hover { background: var(--accent-hover); }
+    .btn-amber {
+      background: #f59e0b;
+      border-color: #f59e0b;
+      color: #fff;
+      font-weight: 700;
+    }
+    .btn-amber:hover { background: #d97706; }
     .btn-hero-sec {
       background: rgba(255, 255, 255, 0.12);
       border-color: rgba(255, 255, 255, 0.25);
@@ -163,7 +157,6 @@
     }
     .btn-hero-sec:hover { background: rgba(255, 255, 255, 0.2); border-color: #fff; }
 
-    /* Filters */
     .chips {
       display: flex;
       gap: 8px;
@@ -184,23 +177,17 @@
       white-space: nowrap;
       cursor: pointer;
     }
-    .chip.active {
-      background: var(--navy);
-      border-color: var(--navy);
-      color: #fff;
-    }
+    .chip.active { background: var(--navy); border-color: var(--navy); color: #fff; }
 
-    /* Section Header */
     .section-head {
       display: flex;
       justify-content: space-between;
       align-items: baseline;
-      margin: 24px 0 12px;
+      margin: 26px 0 12px;
     }
     .section-head h3 { font-size: 1.18rem; font-weight: 800; color: var(--navy); }
     .section-head span { font-size: 0.82rem; color: var(--muted); }
 
-    /* Grid */
     .grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
@@ -220,12 +207,7 @@
     }
     .card:hover { border-color: var(--accent); transform: translateY(-2px); }
 
-    .card-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 10px;
-    }
+    .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
 
     .icon-box {
       width: 44px;
@@ -247,6 +229,7 @@
     }
     .badge-live { background: var(--green-soft); color: var(--green); }
     .badge-soon { background: #f1f5f9; color: var(--muted); }
+    .badge-amber { background: var(--amber-soft); color: var(--amber); }
 
     .card h4 { font-size: 1.05rem; font-weight: 700; color: var(--navy); }
     .card p { font-size: 0.86rem; color: var(--muted); flex: 1; }
@@ -293,6 +276,66 @@
     .sim-feedback.ok { display: block; background: var(--green-soft); border-left: 4px solid var(--green); color: #166534; }
     .sim-feedback.err { display: block; background: var(--red-soft); border-left: 4px solid var(--red); color: #991b1b; }
 
+    /* Quick AI Helper (Offline) */
+    .ai-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      margin-top: 24px;
+      box-shadow: var(--shadow);
+    }
+    .ai-answer {
+      margin-top: 14px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: 12px;
+      padding: 14px 16px;
+      font-size: 0.9rem;
+      color: var(--text);
+      white-space: pre-line;
+      display: none;
+    }
+
+    /* AI Waitlist + Coffee Thank You */
+    .waitlist-box {
+      background: linear-gradient(135deg, #fffbeb 0%, #ffffff 100%);
+      border: 2px solid #f59e0b;
+      border-radius: var(--radius);
+      padding: 24px 20px;
+      margin-top: 24px;
+      box-shadow: var(--shadow);
+    }
+    .waitlist-form {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 14px;
+    }
+    .waitlist-input {
+      flex: 1;
+      min-width: 220px;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      font-size: 0.92rem;
+      outline: none;
+    }
+    .waitlist-input:focus { border-color: var(--accent); }
+    .coffee-perk {
+      margin-top: 16px;
+      padding: 14px;
+      background: var(--surface);
+      border: 1px solid #fde68a;
+      border-radius: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
     .roadmap {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -323,7 +366,7 @@
       </div>
     </div>
     <div class="header-actions">
-      <a class="coffee-top-btn" href="https://buycoffee.to/dashboard" target="_blank" rel="noopener">☕ Postaw kawę</a>
+      <a class="coffee-top-btn" href="https://buycoffee.to/dashboard" target="_blank" rel="noopener">☕ Wesprzyj</a>
       <div class="xp-badge" id="xpBadge">Poz. 1 • 0 XP</div>
     </div>
   </div>
@@ -333,10 +376,11 @@
   <!-- HERO -->
   <section class="hero">
     <h2>Twoja przyszłość zaczyna się tutaj</h2>
-    <p>Jeden ekosystem zamiast dziesięciu stron z testami. Wybierz kierunek, przećwicz realne sytuacje z pracy i przygotuj się do egzaminu zawodowego w trybie offline.</p>
+    <p>Cała podstawowa wiedza jest za darmo. Wybierz kierunek, przećwicz realne sytuacje z pracy i przygotuj się do egzaminu zawodowego w trybie offline.</p>
     <div style="display:flex;gap:10px;flex-wrap:wrap;">
       <a href="#catalog" class="btn btn-primary">Wybierz kierunek</a>
       <a href="#simulator" class="btn btn-hero-sec">🚑 Mój pierwszy dzień w pracy</a>
+      <a href="#ai-waitlist" class="btn btn-hero-sec">🤖 Nauczyciel AI (wkrótce)</a>
     </div>
   </section>
 
@@ -349,7 +393,7 @@
   <div class="chips" id="filterChips"></div>
   <div class="grid" id="professionGrid"></div>
 
-  <!-- SIMULATOR: MÓJ PIERWSZY DZIEŃ W PRACY -->
+  <!-- SIMULATOR -->
   <section class="sim-box" id="simulator">
     <div class="sim-meta">
       <span>SYMULATOR: MÓJ PIERWSZY DZIEŃ W PRACY</span>
@@ -375,6 +419,50 @@
     </div>
   </section>
 
+  <!-- FREE QUICK ASSISTANT (ZERO COST) -->
+  <section class="ai-box" id="assistant">
+    <div class="card-top" style="margin-bottom:8px;">
+      <div>
+        <h3 style="color:var(--navy);font-size:1.12rem;">🤖 Szybka pomoc do nauki (wersja darmowa)</h3>
+        <p style="color:var(--muted);font-size:0.86rem;">Kliknij temat, a wytłumaczę go prostym językiem – od razu i bez internetu.</p>
+      </div>
+      <span class="badge badge-live">0 zł • Bez limitu</span>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;">
+      <button class="btn" onclick="askHelper('aseptyka')">Aseptyka vs Antyseptyka</button>
+      <button class="btn" onclick="askHelper('odlezyny')">Odleżyny – jak zapobiegać?</button>
+      <button class="btn" onclick="askHelper('masaz')">Przeciwwskazania do masażu</button>
+      <button class="btn" onclick="askHelper('plan14')">Plan na 14 dni do egzaminu</button>
+    </div>
+    <div id="aiAnswer" class="ai-answer"></div>
+  </section>
+
+  <!-- AI TEACHER WAITLIST + COFFEE PERK -->
+  <section class="waitlist-box" id="ai-waitlist">
+    <div class="card-top">
+      <div>
+        <span class="badge badge-amber">W przygotowaniu</span>
+        <h3 style="color:var(--navy);margin-top:6px;font-size:1.2rem;">Osobisty Nauczyciel AI w EduHub</h3>
+      </div>
+    </div>
+    <p style="color:var(--muted);font-size:0.9rem;margin-top:6px;">
+      Budujemy prawdziwego asystenta AI dopasowanego do konkretnego zawodu (MED.14, MED.22, MED.13), który wytłumaczy każdy temat, przepyta Cię głosowo i ułoży plan powtórek. Zapisz się, żeby dostać znać jako pierwszy!
+    </p>
+    <form class="waitlist-form" onsubmit="joinWaitlist(event)">
+      <input type="email" id="waitlistEmail" class="waitlist-input" placeholder="Twój adres e-mail..." required />
+      <button type="submit" class="btn btn-primary">Zapisz się na listę oczekujących</button>
+    </form>
+    <p id="waitlistStatus" style="font-size:0.84rem;color:var(--green);font-weight:600;margin-top:8px;"></p>
+
+    <div class="coffee-perk">
+      <div style="max-width:560px;">
+        <h4 style="color:var(--navy);font-size:0.96rem;">☕ Postaw kawę = wcześniejszy dostęp do AI</h4>
+        <p style="color:var(--muted);font-size:0.84rem;">EduHub nie ma płatnych abonamentów na start. Jeśli chcesz pomóc utrzymać projekt i serwery, w ramach podziękowania za postawioną kawę otrzymasz <strong>wcześniejszy dostęp do modułu Nauczyciela AI</strong>, gdy tylko wystartuje.</p>
+      </div>
+      <a href="https://buycoffee.to/dashboard" target="_blank" rel="noopener" class="btn btn-amber">☕ Postaw kawę i wesprzyj</a>
+    </div>
+  </section>
+
   <!-- ROADMAP -->
   <div class="section-head">
     <h3>Plan rozwoju EduHub</h3>
@@ -393,8 +481,8 @@
     </div>
     <div class="step">
       <small>Etap 3</small>
-      <h4>Inteligentna nauka</h4>
-      <p>Osobisty nauczyciel AI, powtórki metodą Leitnera i analiza słabych stron ucznia.</p>
+      <h4>Nauczyciel AI</h4>
+      <p>Osobisty asystent dla każdego zawodu – wcześniejszy dostęp dla osób wspierających projekt kawą.</p>
     </div>
     <div class="step">
       <small>Etap 4</small>
@@ -463,108 +551,55 @@ const SIM_STEPS = [
     title: "07:00 – Przekazanie dyżuru i priorytety",
     desc: "Rozpoczynasz pierwszy dyżur na oddziale opiekuńczo-leczniczym. Dostajesz raport o 3 podopiecznych:\n• Pan Jan (78 l.) – zgłasza silną duszność i ma sine usta.\n• Pani Maria (82 l.) – prosi o pomoc w porannej toalecie i czesaniu.\n• Pan Marek (74 l.) – nie chce zjeść śniadania, bo „nie smakuje”.\n\nDo kogo idziesz w pierwszej kolejności?",
     opts: [
-      {
-        text: "Do pana Jana – oceniasz sytuację, układasz go w pozycji półwysokiej i wzywasz pielęgniarkę/lekarza.",
-        ok: true,
-        msg: "Idealny priorytet! Zaburzenia oddychania to stan zagrożenia życia. Zawsze najpierw reagujesz na parametry życiowe (ABC). (+30 XP)"
-      },
-      {
-        text: "Do pani Marii – poranna toaleta jest w planie dnia na 7:00.",
-        ok: false,
-        msg: "Konsekwencja: Straciłeś cenne minuty. Stan pana Jana mógł się w tym czasie pogorszyć. Czynności higieniczne zawsze czekają, gdy ktoś ma duszność."
-      },
-      {
-        text: "Do pana Marka – trzeba dopilnować, żeby zjadł posiłek na ciepło.",
-        ok: false,
-        msg: "Konsekwencja: Odmowa posiłku jest ważna, ale nie zagraża życiu w ciągu minut. Najpierw musisz zabezpieczyć pacjenta z dusznością."
-      }
+      { text: "Do pana Jana – oceniasz sytuację, układasz go w pozycji półwysokiej i wzywasz pielęgniarkę/lekarza.", ok: true, msg: "Idealny priorytet! Zaburzenia oddychania to stan zagrożenia życia. Zawsze najpierw reagujesz na parametry życiowe (ABC). (+30 XP)" },
+      { text: "Do pani Marii – poranna toaleta jest w planie dnia na 7:00.", ok: false, msg: "Konsekwencja: Straciłeś cenne minuty. Stan pana Jana mógł się w tym czasie pogorszyć. Czynności higieniczne zawsze czekają, gdy ktoś ma duszność." },
+      { text: "Do pana Marka – trzeba dopilnować, żeby zjadł posiłek na ciepło.", ok: false, msg: "Konsekwencja: Odmowa posiłku jest ważna, ale nie zagraża życiu w ciągu minut. Najpierw musisz zabezpieczyć pacjenta z dusznością." }
     ]
   },
   {
     title: "07:45 – Profilaktyka przeciwodleżynowa",
     desc: "Pan Jan jest już pod opieką pielęgniarki. Przechodzisz do pani Zofii (85 l.), która od miesiąca leży. Podczas toalety zauważasz na jej kości krzyżowej płaskie zaczerwienienie, które NIE blednie po ucisku palcem (I stopień odleżyny). Co robisz?",
     opts: [
-      {
-        text: "Intensywnie masujesz to miejsce oliwką, żeby „pobudzić krążenie”.",
-        ok: false,
-        msg: "Błąd krytyczny! Masowanie miejsca z odleżyną I stopnia powoduje mikrouszkodzenia naczyń i pogłębia ranę."
-      },
-      {
-        text: "Oszczędzasz to miejsce (zmiana pozycji na bok), delikatnie osuszasz skórę, stosujesz preparat ochronny i natychmiast zgłaszasz obserwację pielęgniarce.",
-        ok: true,
-        msg: "Świetna robota! Odciążenie, delikatna pielęgnacja i szybkie zgłoszenie pozwalają zatrzymać rozwój odleżyny. (+30 XP)"
-      },
-      {
-        text: "Zaklejasz zaczerwienienie zwykłym plastrem opatrunkowym i nic nie mówisz.",
-        ok: false,
-        msg: "Konsekwencja: Skóra nie oddycha, wilgoć gromadzi się pod plastrem, a zespół nie wie o problemie. Ryzyko szybkiego przejścia w II stopień odleżyny."
-      }
+      { text: "Intensywnie masujesz to miejsce oliwką, żeby „pobudzić krążenie”.", ok: false, msg: "Błąd krytyczny! Masowanie miejsca z odleżyną I stopnia powoduje mikrouszkodzenia naczyń i pogłębia ranę." },
+      { text: "Oszczędzasz to miejsce (zmiana pozycji na bok), delikatnie osuszasz skórę, stosujesz preparat ochronny i natychmiast zgłaszasz obserwację pielęgniarce.", ok: true, msg: "Świetna robota! Odciążenie, delikatna pielęgnacja i szybkie zgłoszenie pozwalają zatrzymać rozwój odleżyny. (+30 XP)" },
+      { text: "Zaklejasz zaczerwienienie zwykłym plastrem opatrunkowym i nic nie mówisz.", ok: false, msg: "Konsekwencja: Skóra nie oddycha, wilgoć gromadzi się pod plastrem, a zespół nie wie o problemie. Ryzyko szybkiego przejścia w II stopień odleżyny." }
     ]
   },
   {
     title: "08:30 – Bezpieczny transfer z łóżka",
     desc: "Czas przesadzić pana Marka (po udarze, niedowład prawostronny) z łóżka na wózek inwalidzki przed śniadaniem. Jak przygotowujesz sprzęt i pacjenta?",
     opts: [
-      {
-        text: "Stawiasz wózek po jego chorej (prawej) stronie i podciągasz go za pachy.",
-        ok: false,
-        msg: "Błąd! Ciągnięcie za pachy grozi uszkodzeniem stawu barkowego (szczególnie przy niedowładzie), a ustawienie wózka po słabszej stronie utrudnia transfer."
-      },
-      {
-        text: "Blokujesz hamulce wózka, ustawiasz go po zdrowej (lewej) stronie pod kątem ok. 30–45°, opuszczasz łóżko i angażujesz pacjenta do pomocy.",
-        ok: true,
-        msg: "Wzorowo! Hamulce = bezpieczeństwo. Ustawienie po stronie sprawnej daje pacjentowi poczucie kontroli i chroni Twój kręgosłup. (+30 XP)"
-      },
-      {
-        text: "Podnosisz go w całości samodzielnie siłą swoich pleców, żeby było szybciej.",
-        ok: false,
-        msg: "Konsekwencja: Ryzyko kontuzji Twojego kręgosłupa oraz upadku pacjenta. Zawsze wykorzystuj sprawność podopiecznego i zasady ergonomii."
-      }
+      { text: "Stawiasz wózek po jego chorej (prawej) stronie i podciągasz go za pachy.", ok: false, msg: "Błąd! Ciągnięcie za pachy grozi uszkodzeniem stawu barkowego (szczególnie przy niedowładzie), a ustawienie wózka po słabszej stronie utrudnia transfer." },
+      { text: "Blokujesz hamulce wózka, ustawiasz go po zdrowej (lewej) stronie pod kątem ok. 30–45°, opuszczasz łóżko i angażujesz pacjenta do pomocy.", ok: true, msg: "Wzorowo! Hamulce = bezpieczeństwo. Ustawienie po stronie sprawnej daje pacjentowi poczucie kontroli i chroni Twój kręgosłup. (+30 XP)" },
+      { text: "Podnosisz go w całości samodzielnie siłą swoich pleców, żeby było szybciej.", ok: false, msg: "Konsekwencja: Ryzyko kontuzji Twojego kręgosłupa oraz upadku pacjenta. Zawsze wykorzystuj sprawność podopiecznego i zasady ergonomii." }
     ]
   },
   {
     title: "09:15 – Komunikacja i odmowa posiłku",
     desc: "Pani Maria jest dzisiaj przygnębiona i mówi: „Zostaw to, nie będę jadła tej zupy, chcę tylko świętego spokoju”. Jak reagujesz?",
     opts: [
-      {
-        text: "Mówisz stanowczo: „Proszę pani, w regulaminie jest napisane, że trzeba zjeść. Będzie pani słaba”.",
-        ok: false,
-        msg: "Konsekwencja: Autorytarny ton buduje opór i pogarsza nastrój pacjentki. Zamyka to szansę na rozmowę."
-      },
-      {
-        text: "Siadasz na wysokości jej wzroku, okazujesz empatię, pytasz spokojnie, co się dzieje i proponujesz mały kompromis (np. inny posiłek lub ciepłą herbatę).",
-        ok: true,
-        msg: "Brawo! Pozycja partnerska i empatia to podstawa pracy opiekuna medycznego. Pacjentka czuje się szanowana. (+30 XP)"
-      },
-      {
-        text: "Zabierasz tacę bez słowa i wpisujesz w kartę „pacjentka nie współpracuje”.",
-        ok: false,
-        msg: "Konsekwencja: Pomijasz ważny sygnał emocjonalny (możliwy ból, depresja lub dyskomfort). Zawsze warto zapytać o przyczynę odmowy."
-      }
+      { text: "Mówisz stanowczo: „Proszę pani, w regulaminie jest napisane, że trzeba zjeść. Będzie pani słaba”.", ok: false, msg: "Konsekwencja: Autorytarny ton buduje opór i pogarsza nastrój pacjentki. Zamyka to szansę na rozmowę." },
+      { text: "Siadasz na wysokości jej wzroku, okazujesz empatię, pytasz spokojnie, co się dzieje i proponujesz mały kompromis (np. inny posiłek lub ciepłą herbatę).", ok: true, msg: "Brawo! Pozycja partnerska i empatia to podstawa pracy opiekuna medycznego. Pacjentka czuje się szanowana. (+30 XP)" },
+      { text: "Zabierasz tacę bez słowa i wpisujesz w kartę „pacjentka nie współpracuje”.", ok: false, msg: "Konsekwencja: Pomijasz ważny sygnał emocjonalny (możliwy ból, depresja lub dyskomfort). Zawsze warto zapytać o przyczynę odmowy." }
     ]
   },
   {
     title: "10:00 – Kontrola parametrów i dokumentacja",
     desc: "Na koniec porannego bloku mierzysz ciśnienie panu Janowi. Wynik to 165/95 mmHg, a tętno wynosi 102/min. Co robisz z tą informacją?",
     opts: [
-      {
-        text: "Zapisujesz pomiar w dokumentacji i czekasz do wieczornego obchodu, żeby wszystko przekazać naraz.",
-        ok: false,
-        msg: "Konsekwencja: Podwyższone ciśnienie i tachykardia u pacjenta po porannej duszności wymagają szybkiej reakcji, a nie czekania do wieczora."
-      },
-      {
-        text: "Zapisujesz dokładną godzinę i wynik, sprawdzasz samopoczucie pacjenta i niezwłocznie informujesz pielęgniarkę dyżurną.",
-        ok: true,
-        msg: "Koniec dyżuru zaliczony na piątkę! Rzetelna dokumentacja i natychmiastowa informacja zwrotna to fundament bezpiecznej opieki. (+30 XP)"
-      },
-      {
-        text: "Podaję pacjentowi podwójną dawkę jego leku na nadciśnienie ze szafki przy łóżku.",
-        ok: false,
-        msg: "Błąd krytyczny! Opiekun medyczny NIE decyduje o dawkach leków – podanie ich bez zlecenia lekarskiego zagraża życiu pacjenta."
-      }
+      { text: "Zapisujesz pomiar w dokumentacji i czekasz do wieczornego obchodu, żeby wszystko przekazać naraz.", ok: false, msg: "Konsekwencja: Podwyższone ciśnienie i tachykardia u pacjenta po porannej duszności wymagają szybkiej reakcji, a nie czekania do wieczora." },
+      { text: "Zapisujesz dokładną godzinę i wynik, sprawdzasz samopoczucie pacjenta i niezwłocznie informujesz pielęgniarkę dyżurną.", ok: true, msg: "Koniec dyżuru zaliczony na piątkę! Rzetelna dokumentacja i natychmiastowa informacja zwrotna to fundament bezpiecznej opieki. (+30 XP)" },
+      { text: "Podaję pacjentowi podwójną dawkę jego leku na nadciśnienie ze szafki przy łóżku.", ok: false, msg: "Błąd krytyczny! Opiekun medyczny NIE decyduje o dawkach leków – podanie ich bez zlecenia lekarskiego zagraża życiu pacjenta." }
     ]
   }
 ];
+
+const HELPER_TOPICS = {
+  aseptyka: "🧼 Aseptyka vs Antyseptyka (prosto):\n• Aseptyka = zapobieganie, żeby bakterie w ogóle się NIE pojawiły (np. sterylne rękawiczki, jałowe opatrunki, czyste narzędzia).\n• Antyseptyka = niszczenie bakterii, które już są na skórze lub ranie (np. dezynfekcja rąk lub przemycie rany preparatem).\n\nZapamiętaj: Aseptyka = brak bakterii, Antyseptyka = walka z bakteriami.",
+  odlezyny: "🛏️ Odleżyny – złota trójka profilaktyki:\n1. Zmiana pozycji pacjenta leżącego co max. 2 godziny.\n2. Czysta, sucha skóra i gładka pościel (bez okruchów i fałd).\n3. Odciążenie (materac zmiennociśnieniowy, wałki, poduszki).\nWażne: Nigdy nie masuj zaczerwienionego miejsca, które nie blednie po ucisku (I stopień odleżyny)!",
+  masaz: "⛔ Najważniejsze bezwzględne przeciwwskazania do masażu:\n• Wysoka gorączka i ostre stany zapalne.\n• Choroby zakaźne i zmiany ropne/grzybicze na skórze.\n• Świeże urazy, złamania i krwotoki.\n• Zakrzepica i niewyrównane choroby serca.\nZasada: jeśli masz wątpliwość – najpierw wywiad i konsultacja lekarska.",
+  plan14: "📅 Szybki plan 14 dni do egzaminu:\n• Dni 1–4: Najważniejsze procedury i definicje (po 30 min dziennie).\n• Dni 5–8: Codziennie 1 arkusz próbny + zapisywanie błędów.\n• Dni 9–11: Powtórka tylko tego, co sprawiało największy problem.\n• Dni 12–13: Pełna symulacja egzaminu na czas.\n• Dzień 14: Lekka powtórka i odpoczynek!"
+};
 
 let xp = parseInt(localStorage.getItem("eduhub_xp") || "0", 10);
 let activeCat = "Wszystkie";
@@ -647,12 +682,8 @@ function answerSim(i) {
 }
 
 function nextSim() {
-  if (simIdx + 1 < SIM_STEPS.length) {
-    simIdx++;
-    renderSim();
-  } else {
-    showSimSummary();
-  }
+  if (simIdx + 1 < SIM_STEPS.length) { simIdx++; renderSim(); }
+  else { showSimSummary(); }
 }
 
 function showSimSummary() {
@@ -662,7 +693,6 @@ function showSimSummary() {
   document.getElementById("simStepLabel").textContent = "Podsumowanie";
   document.getElementById("simTitle").textContent = "Poranny dyżur zakończony";
   document.getElementById("simDesc").textContent = "Opiekun Medyczny (MED.14) – EduHub";
-  
   const status = simMistakes === 0
     ? "Bezbłędny dyżur! Pełen profesjonalizm."
     : `Ukończono z liczbą potknięć: ${simMistakes}.`;
@@ -681,65 +711,53 @@ function shareSimResult() {
   const lvl = Math.floor(xp / 100) + 1;
   const text = `Ukończyłem symulator „Mój pierwszy dzień w pracy” (Opiekun Medyczny MED.14) w EduHub! 🩺\nWynik: ${simMistakes === 0 ? "Bezbłędnie!" : simMistakes + " błędów do poprawy"} | Poz. ${lvl} (${xp} XP)\nSprawdź się też: ${window.location.href}`;
   const statusEl = document.getElementById("shareStatus");
-
   if (navigator.share) {
     navigator.share({ title: "EduHub – Wynik dyżuru", text })
-      .then(() => statusEl.textContent = "Udostępniono ✓")
-      .catch(() => {});
+      .then(() => statusEl.textContent = "Udostępniono ✓").catch(() => {});
   } else if (navigator.clipboard) {
     navigator.clipboard.writeText(text).then(() => {
-      statusEl.textContent = "Skopiowano tekst do schowka! Możesz go wkleić w wiadomości lub na relacji.";
+      statusEl.textContent = "Skopiowano tekst do schowka!";
     });
   }
 }
 
 function downloadSimCard() {
   const canvas = document.createElement("canvas");
-  canvas.width = 1080;
-  canvas.height = 1080;
+  canvas.width = 1080; canvas.height = 1080;
   const ctx = canvas.getContext("2d");
-
   const grad = ctx.createLinearGradient(0, 0, 1080, 1080);
-  grad.addColorStop(0, "#f4f7fb");
-  grad.addColorStop(1, "#e6f7f5");
-  ctx.fillStyle = grad;
-  ctx.fillRect(0, 0, 1080, 1080);
-
-  ctx.strokeStyle = "#0d9488";
-  ctx.lineWidth = 12;
-  ctx.strokeRect(50, 50, 980, 980);
-
+  grad.addColorStop(0, "#f4f7fb"); grad.addColorStop(1, "#e6f7f5");
+  ctx.fillStyle = grad; ctx.fillRect(0, 0, 1080, 1080);
+  ctx.strokeStyle = "#0d9488"; ctx.lineWidth = 12; ctx.strokeRect(50, 50, 980, 980);
   ctx.textAlign = "center";
-  ctx.fillStyle = "#0d9488";
-  ctx.font = "bold 46px sans-serif";
-  ctx.fillText("EDUHUB • MED.14", 540, 210);
-
-  ctx.fillStyle = "#0f243d";
-  ctx.font = "bold 72px sans-serif";
+  ctx.fillStyle = "#0d9488"; ctx.font = "bold 46px sans-serif"; ctx.fillText("EDUHUB • MED.14", 540, 210);
+  ctx.fillStyle = "#0f243d"; ctx.font = "bold 72px sans-serif";
   ctx.fillText("Mój pierwszy dzień", 540, 350);
   ctx.fillText("w pracy zaliczony!", 540, 440);
-
-  ctx.fillStyle = "#16a34a";
-  ctx.font = "bold 54px sans-serif";
+  ctx.fillStyle = "#16a34a"; ctx.font = "bold 54px sans-serif";
   ctx.fillText(simMistakes === 0 ? "BEZBŁĘDNY DYŻUR 🏆" : `Potknięcia: ${simMistakes}`, 540, 580);
-
   const lvl = Math.floor(xp / 100) + 1;
-  ctx.fillStyle = "#475569";
-  ctx.font = "42px sans-serif";
-  ctx.fillText(`Poziom ${lvl}  •  ${xp} XP`, 540, 680);
-
-  ctx.fillStyle = "#0f243d";
-  ctx.font = "34px sans-serif";
-  ctx.fillText("Ucz się. Ćwicz. Zdobywaj zawód.", 540, 880);
-  ctx.fillStyle = "#0d9488";
-  ctx.font = "28px sans-serif";
-  ctx.fillText(window.location.host, 540, 940);
-
+  ctx.fillStyle = "#475569"; ctx.font = "42px sans-serif"; ctx.fillText(`Poziom ${lvl}  •  ${xp} XP`, 540, 680);
+  ctx.fillStyle = "#0f243d"; ctx.font = "34px sans-serif"; ctx.fillText("Ucz się. Ćwicz. Zdobywaj zawód.", 540, 880);
+  ctx.fillStyle = "#0d9488"; ctx.font = "28px sans-serif"; ctx.fillText(window.location.host, 540, 940);
   const link = document.createElement("a");
-  link.download = "eduhub-wynik.png";
-  link.href = canvas.toDataURL("image/png");
-  link.click();
+  link.download = "eduhub-wynik.png"; link.href = canvas.toDataURL("image/png"); link.click();
   document.getElementById("shareStatus").textContent = "Karta PNG pobrana! Gotowa na relację ✓";
+}
+
+function askHelper(key) {
+  const el = document.getElementById("aiAnswer");
+  el.textContent = HELPER_TOPICS[key];
+  el.style.display = "block";
+}
+
+function joinWaitlist(e) {
+  e.preventDefault();
+  const email = document.getElementById("waitlistEmail").value.trim();
+  if (!email) return;
+  localStorage.setItem("eduhub_waitlist_email", email);
+  document.getElementById("waitlistStatus").textContent = `Gotowe! Zapisałeś się (${email}) na listę oczekujących na Nauczyciela AI.`;
+  document.getElementById("waitlistEmail").value = "";
 }
 
 updateXP();
