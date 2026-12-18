@@ -3,23 +3,28 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#0b1120" />
+  <meta name="theme-color" content="#0f243d" />
   <title>EduHub – Ucz się. Ćwicz. Zdobywaj zawód.</title>
   <style>
     :root {
-      --bg: #0b1120;
-      --surface: #131c31;
-      --surface-hover: #1a2642;
-      --border: #223254;
-      --text: #f1f5f9;
-      --muted: #94a3b8;
-      --accent: #06b6d4;
-      --accent-soft: rgba(6, 182, 212, 0.14);
-      --green: #10b981;
-      --green-soft: rgba(16, 185, 129, 0.15);
-      --amber: #f59e0b;
-      --red: #ef4444;
+      --bg: #f4f7fb;
+      --surface: #ffffff;
+      --surface-hover: #f8fafc;
+      --border: #e2e8f0;
+      --text: #1e293b;
+      --navy: #0f243d;
+      --muted: #64748b;
+      --accent: #0d9488;
+      --accent-hover: #0f766e;
+      --accent-soft: #e6f7f5;
+      --green: #16a34a;
+      --green-soft: #dcfce7;
+      --amber: #d97706;
+      --amber-soft: #fef3c7;
+      --red: #dc2626;
+      --red-soft: #fee2e2;
       --radius: 16px;
+      --shadow: 0 4px 16px rgba(15, 36, 61, 0.06);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
@@ -29,17 +34,18 @@
       color: var(--text);
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       line-height: 1.5;
-      padding-bottom: 40px;
+      padding-bottom: 48px;
     }
 
     header {
-      background: rgba(11, 17, 32, 0.92);
+      background: rgba(255, 255, 255, 0.96);
       backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
-      padding: 14px 18px;
+      padding: 12px 16px;
       position: sticky;
       top: 0;
       z-index: 50;
+      box-shadow: 0 2px 10px rgba(15, 36, 61, 0.05);
     }
 
     .header-inner {
@@ -48,7 +54,8 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
+      flex-wrap: wrap;
     }
 
     .brand {
@@ -61,21 +68,26 @@
       width: 36px;
       height: 36px;
       border-radius: 10px;
-      background: linear-gradient(135deg, var(--accent), #3b82f6);
+      background: linear-gradient(135deg, var(--accent), #0284c7);
       display: grid;
       place-items: center;
       font-weight: 900;
       font-size: 1rem;
       color: #fff;
-      box-shadow: 0 0 16px rgba(6, 182, 212, 0.35);
     }
 
-    .brand h1 { font-size: 1.1rem; font-weight: 800; letter-spacing: 0.3px; }
+    .brand h1 { font-size: 1.08rem; font-weight: 800; color: var(--navy); letter-spacing: 0.2px; }
     .brand p { font-size: 0.72rem; color: var(--muted); }
 
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
     .xp-badge {
-      background: var(--surface);
-      border: 1px solid var(--border);
+      background: var(--accent-soft);
+      border: 1px solid #99f6e4;
       padding: 6px 12px;
       border-radius: 999px;
       font-size: 0.78rem;
@@ -83,6 +95,23 @@
       color: var(--accent);
       white-space: nowrap;
     }
+
+    .coffee-top-btn {
+      background: #f59e0b;
+      color: #fff;
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-decoration: none;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      box-shadow: 0 2px 8px rgba(245, 158, 11, 0.28);
+      transition: 0.16s;
+    }
+    .coffee-top-btn:hover { background: #d97706; transform: translateY(-1px); }
 
     main {
       max-width: 1000px;
@@ -92,28 +121,16 @@
 
     /* Hero */
     .hero {
-      background: linear-gradient(135deg, #131c31 0%, #0f2942 100%);
-      border: 1px solid var(--border);
+      background: linear-gradient(135deg, #0f243d 0%, #1a3a5f 100%);
+      color: #fff;
       border-radius: var(--radius);
-      padding: 26px 20px;
-      margin-bottom: 22px;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .hero::after {
-      content: "";
-      position: absolute;
-      right: -40px;
-      top: -40px;
-      width: 180px;
-      height: 180px;
-      background: radial-gradient(circle, rgba(6, 182, 212, 0.2), transparent 70%);
-      pointer-events: none;
+      padding: 28px 22px;
+      margin-bottom: 24px;
+      box-shadow: 0 8px 24px rgba(15, 36, 61, 0.12);
     }
 
     .hero h2 { font-size: 1.5rem; font-weight: 800; margin-bottom: 6px; }
-    .hero p { color: var(--muted); font-size: 0.92rem; max-width: 600px; margin-bottom: 16px; }
+    .hero p { color: #cbd5e1; font-size: 0.94rem; max-width: 620px; margin-bottom: 18px; }
 
     .btn {
       display: inline-flex;
@@ -124,7 +141,7 @@
       border-radius: 12px;
       border: 1px solid var(--border);
       background: var(--surface);
-      color: var(--text);
+      color: var(--navy);
       font-size: 0.88rem;
       font-weight: 600;
       cursor: pointer;
@@ -135,10 +152,16 @@
     .btn-primary {
       background: var(--accent);
       border-color: var(--accent);
-      color: #041016;
+      color: #fff;
       font-weight: 700;
     }
-    .btn-primary:hover { background: #22d3ee; }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-hero-sec {
+      background: rgba(255, 255, 255, 0.12);
+      border-color: rgba(255, 255, 255, 0.25);
+      color: #fff;
+    }
+    .btn-hero-sec:hover { background: rgba(255, 255, 255, 0.2); border-color: #fff; }
 
     /* Filters */
     .chips {
@@ -162,9 +185,9 @@
       cursor: pointer;
     }
     .chip.active {
-      background: var(--accent-soft);
-      border-color: var(--accent);
-      color: var(--accent);
+      background: var(--navy);
+      border-color: var(--navy);
+      color: #fff;
     }
 
     /* Section Header */
@@ -172,10 +195,10 @@
       display: flex;
       justify-content: space-between;
       align-items: baseline;
-      margin: 22px 0 12px;
+      margin: 24px 0 12px;
     }
-    .section-head h3 { font-size: 1.12rem; font-weight: 700; }
-    .section-head span { font-size: 0.8rem; color: var(--muted); }
+    .section-head h3 { font-size: 1.18rem; font-weight: 800; color: var(--navy); }
+    .section-head span { font-size: 0.82rem; color: var(--muted); }
 
     /* Grid */
     .grid {
@@ -192,6 +215,7 @@
       display: flex;
       flex-direction: column;
       gap: 10px;
+      box-shadow: var(--shadow);
       transition: 0.18s;
     }
     .card:hover { border-color: var(--accent); transform: translateY(-2px); }
@@ -222,18 +246,19 @@
       letter-spacing: 0.4px;
     }
     .badge-live { background: var(--green-soft); color: var(--green); }
-    .badge-soon { background: rgba(148, 163, 184, 0.15); color: var(--muted); }
+    .badge-soon { background: #f1f5f9; color: var(--muted); }
 
-    .card h4 { font-size: 1.05rem; font-weight: 700; }
-    .card p { font-size: 0.85rem; color: var(--muted); flex: 1; }
+    .card h4 { font-size: 1.05rem; font-weight: 700; color: var(--navy); }
+    .card p { font-size: 0.86rem; color: var(--muted); flex: 1; }
 
-    /* Shift Simulator Modal / Panel */
+    /* Shift Simulator */
     .sim-box {
       background: var(--surface);
-      border: 1px solid var(--accent);
+      border: 2px solid var(--accent);
       border-radius: var(--radius);
-      padding: 20px;
-      margin-top: 22px;
+      padding: 22px;
+      margin-top: 26px;
+      box-shadow: var(--shadow);
     }
     .sim-meta {
       display: flex;
@@ -246,26 +271,27 @@
     .sim-opt {
       width: 100%;
       text-align: left;
-      padding: 12px 14px;
+      padding: 13px 15px;
       margin-top: 8px;
       border-radius: 12px;
       border: 1px solid var(--border);
-      background: rgba(11, 17, 32, 0.6);
+      background: #f8fafc;
       color: var(--text);
-      font-size: 0.88rem;
+      font-size: 0.9rem;
+      font-weight: 500;
       cursor: pointer;
       transition: 0.15s;
     }
-    .sim-opt:hover { border-color: var(--accent); background: var(--surface-hover); }
+    .sim-opt:hover { border-color: var(--accent); background: var(--accent-soft); }
     .sim-feedback {
       margin-top: 12px;
-      padding: 12px;
+      padding: 12px 14px;
       border-radius: 10px;
-      font-size: 0.86rem;
+      font-size: 0.88rem;
       display: none;
     }
-    .sim-feedback.ok { display: block; background: var(--green-soft); border-left: 4px solid var(--green); color: #d1fae5; }
-    .sim-feedback.err { display: block; background: rgba(239, 68, 68, 0.15); border-left: 4px solid var(--red); color: #fecaca; }
+    .sim-feedback.ok { display: block; background: var(--green-soft); border-left: 4px solid var(--green); color: #166534; }
+    .sim-feedback.err { display: block; background: var(--red-soft); border-left: 4px solid var(--red); color: #991b1b; }
 
     .roadmap {
       display: grid;
@@ -277,11 +303,12 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 14px;
+      padding: 16px;
+      box-shadow: var(--shadow);
     }
     .step small { color: var(--accent); font-weight: 700; font-size: 0.72rem; text-transform: uppercase; }
-    .step h4 { font-size: 0.95rem; margin: 4px 0; }
-    .step p { font-size: 0.8rem; color: var(--muted); }
+    .step h4 { font-size: 0.96rem; margin: 4px 0; color: var(--navy); }
+    .step p { font-size: 0.82rem; color: var(--muted); }
   </style>
 </head>
 <body>
@@ -295,7 +322,10 @@
         <p>Ucz się. Ćwicz. Zdobywaj zawód.</p>
       </div>
     </div>
-    <div class="xp-badge" id="xpBadge">Poz. 1 • 0 XP</div>
+    <div class="header-actions">
+      <a class="coffee-top-btn" href="https://buycoffee.to/dashboard" target="_blank" rel="noopener">☕ Postaw kawę</a>
+      <div class="xp-badge" id="xpBadge">Poz. 1 • 0 XP</div>
+    </div>
   </div>
 </header>
 
@@ -306,7 +336,7 @@
     <p>Jeden ekosystem zamiast dziesięciu stron z testami. Wybierz kierunek, przećwicz realne sytuacje z pracy i przygotuj się do egzaminu zawodowego w trybie offline.</p>
     <div style="display:flex;gap:10px;flex-wrap:wrap;">
       <a href="#catalog" class="btn btn-primary">Wybierz kierunek</a>
-      <a href="#simulator" class="btn">🚑 Mój pierwszy dzień w pracy</a>
+      <a href="#simulator" class="btn btn-hero-sec">🚑 Mój pierwszy dzień w pracy</a>
     </div>
   </section>
 
@@ -325,8 +355,8 @@
       <span>SYMULATOR: MÓJ PIERWSZY DZIEŃ W PRACY</span>
       <span id="simStepLabel">Sytuacja 1 / 5</span>
     </div>
-    <h3 id="simTitle" style="margin-bottom:6px;"></h3>
-    <p id="simDesc" style="color:var(--muted);font-size:0.9rem;"></p>
+    <h3 id="simTitle" style="color:var(--navy);margin-bottom:6px;"></h3>
+    <p id="simDesc" style="color:var(--muted);font-size:0.92rem;"></p>
     <div id="simOptions"></div>
     <div id="simFeedback" class="sim-feedback"></div>
     <div id="simSummary" style="display:none;text-align:center;padding:18px 10px;border-top:1px solid var(--border);margin-top:14px;">
@@ -670,38 +700,38 @@ function downloadSimCard() {
   const ctx = canvas.getContext("2d");
 
   const grad = ctx.createLinearGradient(0, 0, 1080, 1080);
-  grad.addColorStop(0, "#0b1120");
-  grad.addColorStop(1, "#0f2942");
+  grad.addColorStop(0, "#f4f7fb");
+  grad.addColorStop(1, "#e6f7f5");
   ctx.fillStyle = grad;
   ctx.fillRect(0, 0, 1080, 1080);
 
-  ctx.strokeStyle = "#06b6d4";
-  ctx.lineWidth = 10;
+  ctx.strokeStyle = "#0d9488";
+  ctx.lineWidth = 12;
   ctx.strokeRect(50, 50, 980, 980);
 
   ctx.textAlign = "center";
-  ctx.fillStyle = "#06b6d4";
+  ctx.fillStyle = "#0d9488";
   ctx.font = "bold 46px sans-serif";
   ctx.fillText("EDUHUB • MED.14", 540, 210);
 
-  ctx.fillStyle = "#f1f5f9";
+  ctx.fillStyle = "#0f243d";
   ctx.font = "bold 72px sans-serif";
   ctx.fillText("Mój pierwszy dzień", 540, 350);
   ctx.fillText("w pracy zaliczony!", 540, 440);
 
-  ctx.fillStyle = "#10b981";
+  ctx.fillStyle = "#16a34a";
   ctx.font = "bold 54px sans-serif";
   ctx.fillText(simMistakes === 0 ? "BEZBŁĘDNY DYŻUR 🏆" : `Potknięcia: ${simMistakes}`, 540, 580);
 
   const lvl = Math.floor(xp / 100) + 1;
-  ctx.fillStyle = "#94a3b8";
+  ctx.fillStyle = "#475569";
   ctx.font = "42px sans-serif";
   ctx.fillText(`Poziom ${lvl}  •  ${xp} XP`, 540, 680);
 
-  ctx.fillStyle = "#f1f5f9";
+  ctx.fillStyle = "#0f243d";
   ctx.font = "34px sans-serif";
   ctx.fillText("Ucz się. Ćwicz. Zdobywaj zawód.", 540, 880);
-  ctx.fillStyle = "#06b6d4";
+  ctx.fillStyle = "#0d9488";
   ctx.font = "28px sans-serif";
   ctx.fillText(window.location.host, 540, 940);
 
