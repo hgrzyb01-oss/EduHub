@@ -323,12 +323,23 @@
   <section class="sim-box" id="simulator">
     <div class="sim-meta">
       <span>SYMULATOR: MÓJ PIERWSZY DZIEŃ W PRACY</span>
-      <span id="simStepLabel">Sytuacja 1 / 2</span>
+      <span id="simStepLabel">Sytuacja 1 / 5</span>
     </div>
     <h3 id="simTitle" style="margin-bottom:6px;"></h3>
     <p id="simDesc" style="color:var(--muted);font-size:0.9rem;"></p>
     <div id="simOptions"></div>
     <div id="simFeedback" class="sim-feedback"></div>
+    <div id="simSummary" style="display:none;text-align:center;padding:18px 10px;border-top:1px solid var(--border);margin-top:14px;">
+      <div style="font-size:2.2rem;margin-bottom:4px;">🏆</div>
+      <h3 style="color:var(--green);margin-bottom:4px;">Dyżur ukończony!</h3>
+      <p id="simSummaryText" style="color:var(--muted);font-size:0.9rem;margin-bottom:14px;"></p>
+      <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+        <button class="btn btn-primary" onclick="shareSimResult()">📲 Udostępnij wynik</button>
+        <button class="btn" onclick="downloadSimCard()">🖼️ Pobierz kartę (PNG)</button>
+        <button class="btn" onclick="restartSim()">🔄 Jeszcze raz</button>
+      </div>
+      <p id="shareStatus" style="font-size:0.8rem;color:var(--accent);margin-top:8px;"></p>
+    </div>
     <div style="margin-top:12px;">
       <button class="btn" id="simNextBtn" style="display:none;" onclick="nextSim()">Następna sytuacja →</button>
     </div>
@@ -417,8 +428,7 @@ const PROFESSIONS = [
   }
 ];
 
-
-  const SIM_STEPS = [
+const SIM_STEPS = [
   {
     title: "07:00 – Przekazanie dyżuru i priorytety",
     desc: "Rozpoczynasz pierwszy dyżur na oddziale opiekuńczo-leczniczym. Dostajesz raport o 3 podopiecznych:\n• Pan Jan (78 l.) – zgłasza silną duszność i ma sine usta.\n• Pani Maria (82 l.) – prosi o pomoc w porannej toalecie i czesaniu.\n• Pan Marek (74 l.) – nie chce zjeść śniadania, bo „nie smakuje”.\n\nDo kogo idziesz w pierwszej kolejności?",
@@ -526,29 +536,10 @@ const PROFESSIONS = [
   }
 ];
 
-  {
-    title: "Poranny dyżur – nagła duszność",
-    desc: "Wchodzisz na salę, gdzie 78-letni pan Jan ma przyspieszony oddech, jest niespokojny i zgłasza duszność. Co robisz jako pierwsze?",
-    opts: [
-      { text: "Podajesz mu szklankę wody, żeby się uspokoił.", ok: false, msg: "Błąd – przy duszności istnieje ryzyko zachłyśnięcia i nie rozwiązuje to problemu." },
-      { text: "Ustawiasz pacjenta w pozycji półwysokiej (Fowlera), oceniasz parametry i natychmiast wzywasz pielęgniarkę/lekarza.", ok: true, msg: "Brawo! Pozycja półwysoka ułatwia oddychanie, a szybka ocena i wezwanie zespołu to właściwy priorytet (+30 XP)." },
-      { text: "Wykonujesz szybki masaż karku, aby rozluźnić mięśnie.", ok: false, msg: "Błąd – duszność jest stanem wymagającym pilnej oceny medycznej, nie masażu." }
-    ]
-  },
-  {
-    title: "Gabinet masażu – nowy pacjent",
-    desc: "Pacjent przyszedł na masaż pleców z powodu napięcia karku, ale w trakcie wywiadu wspomina, że od wczoraj ma 38,5°C gorączki i stan zapalny.",
-    opts: [
-      { text: "Odraczasz zabieg i wyjaśniasz, że gorączka i ostry stan zapalny to bezwzględne przeciwwskazanie.", ok: true, msg: "Świetna decyzja! Masaż przy gorączce i infekcji może pogorszyć stan pacjenta (+30 XP)." },
-      { text: "Wykonujesz delikatniejszy masaż relaksacyjny, żeby mu pomóc.", ok: false, msg: "Błąd – nawet delikatny masaż w ostrym stanie zapalnym jest przeciwwskazany." },
-      { text: "Pomijasz odcinek szyjny i masujesz tylko lędźwie.", ok: false, msg: "Błąd – gorączka to przeciwwskazanie ogólne do całego zabiegu." }
-    ]
-  }
-];
-
 let xp = parseInt(localStorage.getItem("eduhub_xp") || "0", 10);
 let activeCat = "Wszystkie";
 let simIdx = 0;
+let simMistakes = 0;
 
 function addXP(val) {
   xp += val;
@@ -596,8 +587,11 @@ function renderGrid() {
 
 function renderSim() {
   const s = SIM_STEPS[simIdx];
+  document.getElementById("simSummary").style.display = "none";
+  document.getElementById("simOptions").style.display = "block";
   document.getElementById("simStepLabel").textContent = `Sytuacja ${simIdx + 1} / ${SIM_STEPS.length}`;
   document.getElementById("simTitle").textContent = s.title;
+  document.getElementById("simDesc").style.whiteSpace = "pre-line";
   document.getElementById("simDesc").textContent = s.desc;
   document.getElementById("simFeedback").className = "sim-feedback";
   document.getElementById("simFeedback").textContent = "";
@@ -614,13 +608,108 @@ function answerSim(i) {
   fb.className = "sim-feedback " + (opt.ok ? "ok" : "err");
   if (opt.ok) {
     addXP(30);
-    document.getElementById("simNextBtn").style.display = "inline-flex";
+    const btn = document.getElementById("simNextBtn");
+    btn.textContent = (simIdx + 1 < SIM_STEPS.length) ? "Następna sytuacja →" : "Zobacz podsumowanie →";
+    btn.style.display = "inline-flex";
+  } else {
+    simMistakes++;
   }
 }
 
 function nextSim() {
-  simIdx = (simIdx + 1) % SIM_STEPS.length;
+  if (simIdx + 1 < SIM_STEPS.length) {
+    simIdx++;
+    renderSim();
+  } else {
+    showSimSummary();
+  }
+}
+
+function showSimSummary() {
+  document.getElementById("simOptions").style.display = "none";
+  document.getElementById("simNextBtn").style.display = "none";
+  document.getElementById("simFeedback").className = "sim-feedback";
+  document.getElementById("simStepLabel").textContent = "Podsumowanie";
+  document.getElementById("simTitle").textContent = "Poranny dyżur zakończony";
+  document.getElementById("simDesc").textContent = "Opiekun Medyczny (MED.14) – EduHub";
+  
+  const status = simMistakes === 0
+    ? "Bezbłędny dyżur! Pełen profesjonalizm."
+    : `Ukończono z liczbą potknięć: ${simMistakes}.`;
+  document.getElementById("simSummaryText").textContent = `${status} Aktualnie masz ${xp} XP (Poz. ${Math.floor(xp / 100) + 1}).`;
+  document.getElementById("simSummary").style.display = "block";
+}
+
+function restartSim() {
+  simIdx = 0;
+  simMistakes = 0;
+  document.getElementById("shareStatus").textContent = "";
   renderSim();
+}
+
+function shareSimResult() {
+  const lvl = Math.floor(xp / 100) + 1;
+  const text = `Ukończyłem symulator „Mój pierwszy dzień w pracy” (Opiekun Medyczny MED.14) w EduHub! 🩺\nWynik: ${simMistakes === 0 ? "Bezbłędnie!" : simMistakes + " błędów do poprawy"} | Poz. ${lvl} (${xp} XP)\nSprawdź się też: ${window.location.href}`;
+  const statusEl = document.getElementById("shareStatus");
+
+  if (navigator.share) {
+    navigator.share({ title: "EduHub – Wynik dyżuru", text })
+      .then(() => statusEl.textContent = "Udostępniono ✓")
+      .catch(() => {});
+  } else if (navigator.clipboard) {
+    navigator.clipboard.writeText(text).then(() => {
+      statusEl.textContent = "Skopiowano tekst do schowka! Możesz go wkleić w wiadomości lub na relacji.";
+    });
+  }
+}
+
+function downloadSimCard() {
+  const canvas = document.createElement("canvas");
+  canvas.width = 1080;
+  canvas.height = 1080;
+  const ctx = canvas.getContext("2d");
+
+  const grad = ctx.createLinearGradient(0, 0, 1080, 1080);
+  grad.addColorStop(0, "#0b1120");
+  grad.addColorStop(1, "#0f2942");
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, 1080, 1080);
+
+  ctx.strokeStyle = "#06b6d4";
+  ctx.lineWidth = 10;
+  ctx.strokeRect(50, 50, 980, 980);
+
+  ctx.textAlign = "center";
+  ctx.fillStyle = "#06b6d4";
+  ctx.font = "bold 46px sans-serif";
+  ctx.fillText("EDUHUB • MED.14", 540, 210);
+
+  ctx.fillStyle = "#f1f5f9";
+  ctx.font = "bold 72px sans-serif";
+  ctx.fillText("Mój pierwszy dzień", 540, 350);
+  ctx.fillText("w pracy zaliczony!", 540, 440);
+
+  ctx.fillStyle = "#10b981";
+  ctx.font = "bold 54px sans-serif";
+  ctx.fillText(simMistakes === 0 ? "BEZBŁĘDNY DYŻUR 🏆" : `Potknięcia: ${simMistakes}`, 540, 580);
+
+  const lvl = Math.floor(xp / 100) + 1;
+  ctx.fillStyle = "#94a3b8";
+  ctx.font = "42px sans-serif";
+  ctx.fillText(`Poziom ${lvl}  •  ${xp} XP`, 540, 680);
+
+  ctx.fillStyle = "#f1f5f9";
+  ctx.font = "34px sans-serif";
+  ctx.fillText("Ucz się. Ćwicz. Zdobywaj zawód.", 540, 880);
+  ctx.fillStyle = "#06b6d4";
+  ctx.font = "28px sans-serif";
+  ctx.fillText(window.location.host, 540, 940);
+
+  const link = document.createElement("a");
+  link.download = "eduhub-wynik.png";
+  link.href = canvas.toDataURL("image/png");
+  link.click();
+  document.getElementById("shareStatus").textContent = "Karta PNG pobrana! Gotowa na relację ✓";
 }
 
 updateXP();
