@@ -2,9 +2,16 @@
 <html lang="pl">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#0f243d" />
   <title>EduHub – Ucz się. Ćwicz. Zdobywaj zawód.</title>
+  <meta name="description" content="EduHub – darmowe materiały i symulatory do egzaminów zawodowych: opiekun medyczny MED.14, technik masażysta MED.22, terapeuta zajęciowy, opiekun dziecięcy, informatyk INF.02/03/04." />
+  <link rel="canonical" href="https://hgrzyb01-oss.github.io/EduHub/" />
+  <meta property="og:title" content="EduHub – Ucz się. Ćwicz. Zdobywaj zawód." />
+  <meta property="og:description" content="Darmowe symulatory i materiały do egzaminów zawodowych. Bez rejestracji." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://hgrzyb01-oss.github.io/EduHub/" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d9488'/%3E%3Ctext x='32' y='43' font-size='30' font-family='Arial,sans-serif' font-weight='700' text-anchor='middle' fill='%23ffffff'%3EEH%3C/text%3E%3C/svg%3E" />
   <style>
     :root {
       --bg: #f4f7fb;
@@ -29,6 +36,8 @@
 
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
 
+    html { scroll-behavior: smooth; }
+
     body {
       background: var(--bg);
       color: var(--text);
@@ -37,8 +46,15 @@
       padding-bottom: 48px;
     }
 
+    :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+    @media (prefers-reduced-motion: reduce) {
+      * { transition: none !important; animation: none !important; }
+      html { scroll-behavior: auto; }
+    }
+
     header {
-      background: rgba(255, 255, 255, 0.96);
+      background: rgba(255, 255, 255, 0.97);
       backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
       padding: 12px 16px;
@@ -136,6 +152,7 @@
       transition: 0.18s;
     }
     .btn:hover { background: var(--surface-hover); border-color: var(--accent); }
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
     .btn-primary {
       background: var(--accent);
       border-color: var(--accent);
@@ -176,6 +193,7 @@
       font-weight: 600;
       white-space: nowrap;
       cursor: pointer;
+      transition: 0.15s;
     }
     .chip.active { background: var(--navy); border-color: var(--navy); color: #fff; }
 
@@ -187,6 +205,8 @@
     }
     .section-head h3 { font-size: 1.18rem; font-weight: 800; color: var(--navy); }
     .section-head span { font-size: 0.82rem; color: var(--muted); }
+
+    #catalog, #simulator, #assistant, #ai-waitlist { scroll-margin-top: 84px; }
 
     .grid {
       display: grid;
@@ -206,6 +226,7 @@
       transition: 0.18s;
     }
     .card:hover { border-color: var(--accent); transform: translateY(-2px); }
+    .card:active { transform: scale(0.99); }
 
     .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
 
@@ -243,6 +264,19 @@
       margin-top: 26px;
       box-shadow: var(--shadow);
     }
+    .sim-progress {
+      height: 6px;
+      background: #e2e8f0;
+      border-radius: 99px;
+      overflow: hidden;
+      margin-bottom: 12px;
+    }
+    .sim-progress > div {
+      height: 100%;
+      width: 0%;
+      background: var(--accent);
+      transition: width 0.3s ease;
+    }
     .sim-meta {
       display: flex;
       justify-content: space-between;
@@ -266,6 +300,9 @@
       transition: 0.15s;
     }
     .sim-opt:hover { border-color: var(--accent); background: var(--accent-soft); }
+    .sim-opt:disabled { cursor: default; }
+    .sim-opt.ok { border-color: var(--green); background: var(--green-soft); }
+    .sim-opt.bad { border-color: var(--red); background: var(--red-soft); }
     .sim-feedback {
       margin-top: 12px;
       padding: 12px 14px;
@@ -307,22 +344,6 @@
       margin-top: 24px;
       box-shadow: var(--shadow);
     }
-    .waitlist-form {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-top: 14px;
-    }
-    .waitlist-input {
-      flex: 1;
-      min-width: 220px;
-      padding: 11px 14px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      font-size: 0.92rem;
-      outline: none;
-    }
-    .waitlist-input:focus { border-color: var(--accent); }
     .coffee-perk {
       margin-top: 16px;
       padding: 14px;
@@ -352,6 +373,12 @@
     .step small { color: var(--accent); font-weight: 700; font-size: 0.72rem; text-transform: uppercase; }
     .step h4 { font-size: 0.96rem; margin: 4px 0; color: var(--navy); }
     .step p { font-size: 0.82rem; color: var(--muted); }
+
+    @media (max-width: 420px) {
+      .coffee-top-btn { padding: 7px 10px; }
+      .coffee-top-btn .coffee-label { display: none; }
+      .brand h1 { font-size: 1rem; }
+    }
   </style>
 </head>
 <body>
@@ -359,15 +386,15 @@
 <header>
   <div class="header-inner">
     <div class="brand">
-      <div class="logo">EH</div>
+      <div class="logo" aria-hidden="true">EH</div>
       <div>
         <h1>EduHub</h1>
         <p>Ucz się. Ćwicz. Zdobywaj zawód.</p>
       </div>
     </div>
     <div class="header-actions">
-      <a class="coffee-top-btn" href="https://buycoffee.to/dashboard" target="_blank" rel="noopener">☕ Wesprzyj</a>
-      <div class="xp-badge" id="xpBadge">Poz. 1 • 0 XP</div>
+      <a class="coffee-top-btn" href="https://buycoffee.to/grynakibelek" target="_blank" rel="noopener">☕ <span class="coffee-label">Wesprzyj</span></a>
+      <div class="xp-badge" id="xpBadge" aria-live="polite">Poz. 1 • 0 XP</div>
     </div>
   </div>
 </header>
@@ -395,6 +422,7 @@
 
   <!-- SIMULATOR -->
   <section class="sim-box" id="simulator">
+    <div class="sim-progress" aria-hidden="true"><div id="simBar"></div></div>
     <div class="sim-meta">
       <span>SYMULATOR: MÓJ PIERWSZY DZIEŃ W PRACY</span>
       <span id="simStepLabel">Sytuacja 1 / 5</span>
@@ -402,7 +430,7 @@
     <h3 id="simTitle" style="color:var(--navy);margin-bottom:6px;"></h3>
     <p id="simDesc" style="color:var(--muted);font-size:0.92rem;"></p>
     <div id="simOptions"></div>
-    <div id="simFeedback" class="sim-feedback"></div>
+    <div id="simFeedback" class="sim-feedback" aria-live="polite"></div>
     <div id="simSummary" style="display:none;text-align:center;padding:18px 10px;border-top:1px solid var(--border);margin-top:14px;">
       <div style="font-size:2.2rem;margin-bottom:4px;">🏆</div>
       <h3 style="color:var(--green);margin-bottom:4px;">Dyżur ukończony!</h3>
@@ -434,7 +462,7 @@
       <button class="btn" onclick="askHelper('masaz')">Przeciwwskazania do masażu</button>
       <button class="btn" onclick="askHelper('plan14')">Plan na 14 dni do egzaminu</button>
     </div>
-    <div id="aiAnswer" class="ai-answer"></div>
+    <div id="aiAnswer" class="ai-answer" aria-live="polite"></div>
   </section>
 
   <!-- AI TEACHER WAITLIST + COFFEE PERK -->
@@ -448,18 +476,20 @@
     <p style="color:var(--muted);font-size:0.9rem;margin-top:6px;">
       Budujemy prawdziwego asystenta AI dopasowanego do konkretnego zawodu (MED.14, MED.22, MED.13, Opiekun dziecięcy, INF.02/03/04), który wytłumaczy każdy temat, przepyta Cię głosowo i ułoży plan powtórek. Zapisz się, żeby dostać znać jako pierwszy!
     </p>
-    <form class="waitlist-form" onsubmit="joinWaitlist(event)">
-      <input type="email" id="waitlistEmail" class="waitlist-input" placeholder="Twój adres e-mail..." required />
-      <button type="submit" class="btn btn-primary">Zapisz się na listę oczekujących</button>
-    </form>
-    <p id="waitlistStatus" style="font-size:0.84rem;color:var(--green);font-weight:600;margin-top:8px;"></p>
+
+    <!-- ⬇️ PODMIEŃ LINK_DO_FORMULARZA na swój link z Google Forms ⬇️ -->
+    <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:14px;">
+      <a class="btn btn-primary" href="LINK_DO_FORMULARZA" target="_blank" rel="noopener">📝 Zapisz się na listę oczekujących</a>
+      <span style="font-size:0.82rem;color:var(--muted);">Otworzy się formularz Google – zajmie 20 sekund.</span>
+    </div>
+    <!-- Alternatywa: wklej tutaj kod osadzający z Google Forms, jeśli chcesz formularz bezpośrednio na stronie -->
 
     <div class="coffee-perk">
       <div style="max-width:560px;">
         <h4 style="color:var(--navy);font-size:0.96rem;">☕ Postaw kawę = wcześniejszy dostęp do AI</h4>
         <p style="color:var(--muted);font-size:0.84rem;">EduHub nie ma płatnych abonamentów na start. Jeśli chcesz pomóc utrzymać projekt i serwery, w ramach podziękowania za postawioną kawę otrzymasz <strong>wcześniejszy dostęp do modułu Nauczyciela AI</strong>, gdy tylko wystartuje.</p>
       </div>
-      <a href="https://buycoffee.to/dashboard" target="_blank" rel="noopener" class="btn btn-amber">☕ Postaw kawę i wesprzyj</a>
+      <a href="https://buycoffee.to/grynakibelek" target="_blank" rel="noopener" class="btn btn-amber">☕ Postaw kawę i wesprzyj</a>
     </div>
   </section>
 
@@ -599,7 +629,7 @@ const SIM_STEPS = [
     opts: [
       { text: "Zapisujesz pomiar w dokumentacji i czekasz do wieczornego obchodu, żeby wszystko przekazać naraz.", ok: false, msg: "Konsekwencja: Podwyższone ciśnienie i tachykardia u pacjenta po porannej duszności wymagają szybkiej reakcji, a nie czekania do wieczora." },
       { text: "Zapisujesz dokładną godzinę i wynik, sprawdzasz samopoczucie pacjenta i niezwłocznie informujesz pielęgniarkę dyżurną.", ok: true, msg: "Koniec dyżuru zaliczony na piątkę! Rzetelna dokumentacja i natychmiastowa informacja zwrotna to fundament bezpiecznej opieki. (+30 XP)" },
-      { text: "Podaję pacjentowi podwójną dawkę jego leku na nadciśnienie ze szafki przy łóżku.", ok: false, msg: "Błąd krytyczny! Opiekun medyczny NIE decyduje o dawkach leków – podanie ich bez zlecenia lekarskiego zagraża życiu pacjenta." }
+      { text: "Podajesz pacjentowi podwójną dawkę jego leku na nadciśnienie ze szafki przy łóżku.", ok: false, msg: "Błąd krytyczny! Opiekun medyczny NIE decyduje o dawkach leków – podanie ich bez zlecenia lekarskiego zagraża życiu pacjenta." }
     ]
   }
 ];
@@ -652,7 +682,10 @@ function setCat(cat) {
 
 function renderGrid() {
   const list = PROFESSIONS.filter(p => activeCat === "Wszystkie" || p.cat === activeCat);
-  document.getElementById("countLabel").textContent = `${list.length} kierunków`;
+  const n = list.length;
+  const slowo = n === 1 ? "kierunek"
+    : (n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? "kierunki" : "kierunków");
+  document.getElementById("countLabel").textContent = `${n} ${slowo}`;
   document.getElementById("professionGrid").innerHTML = list.map(p => `
     <div class="card">
       <div class="card-top">
@@ -665,16 +698,18 @@ function renderGrid() {
       <p>${p.desc}</p>
       ${p.status === "live"
         ? `<a href="${p.url}" class="btn btn-primary" target="_blank" rel="noopener">Otwórz kierunek →</a>`
-        : `<button class="btn" disabled style="opacity:0.6;cursor:not-allowed;">W przygotowaniu</button>`}
+        : `<a href="#ai-waitlist" class="btn">🔔 Powiadom mnie</a>`}
     </div>
   `).join("");
 }
 
 function renderSim() {
   const s = SIM_STEPS[simIdx];
+  s._answered = false;
   document.getElementById("simSummary").style.display = "none";
   document.getElementById("simOptions").style.display = "block";
   document.getElementById("simStepLabel").textContent = `Sytuacja ${simIdx + 1} / ${SIM_STEPS.length}`;
+  document.getElementById("simBar").style.width = (simIdx / SIM_STEPS.length * 100) + "%";
   document.getElementById("simTitle").textContent = s.title;
   document.getElementById("simDesc").style.whiteSpace = "pre-line";
   document.getElementById("simDesc").textContent = s.desc;
@@ -687,18 +722,32 @@ function renderSim() {
 }
 
 function answerSim(i) {
-  const opt = SIM_STEPS[simIdx].opts[i];
+  const step = SIM_STEPS[simIdx];
+  if (step._answered) return;
+  step._answered = true;
+
+  const opt = step.opts[i];
   const fb = document.getElementById("simFeedback");
   fb.textContent = opt.msg;
   fb.className = "sim-feedback " + (opt.ok ? "ok" : "err");
+
+  document.querySelectorAll("#simOptions .sim-opt").forEach((btn, idx) => {
+    btn.disabled = true;
+    if (step.opts[idx].ok) btn.classList.add("ok");
+    if (idx === i && !opt.ok) btn.classList.add("bad");
+  });
+
+  document.getElementById("simBar").style.width = ((simIdx + 1) / SIM_STEPS.length * 100) + "%";
+
   if (opt.ok) {
-    addXP(30);
-    const btn = document.getElementById("simNextBtn");
-    btn.textContent = (simIdx + 1 < SIM_STEPS.length) ? "Następna sytuacja →" : "Zobacz podsumowanie →";
-    btn.style.display = "inline-flex";
+    if (!step._done) { step._done = true; addXP(30); }
   } else {
     simMistakes++;
   }
+
+  const btn = document.getElementById("simNextBtn");
+  btn.textContent = (simIdx + 1 < SIM_STEPS.length) ? "Dalej →" : "Zobacz podsumowanie →";
+  btn.style.display = "inline-flex";
 }
 
 function nextSim() {
@@ -710,6 +759,7 @@ function showSimSummary() {
   document.getElementById("simOptions").style.display = "none";
   document.getElementById("simNextBtn").style.display = "none";
   document.getElementById("simFeedback").className = "sim-feedback";
+  document.getElementById("simBar").style.width = "100%";
   document.getElementById("simStepLabel").textContent = "Podsumowanie";
   document.getElementById("simTitle").textContent = "Poranny dyżur zakończony";
   document.getElementById("simDesc").textContent = "Opiekun Medyczny (MED.14) – EduHub";
@@ -733,11 +783,14 @@ function shareSimResult() {
   const statusEl = document.getElementById("shareStatus");
   if (navigator.share) {
     navigator.share({ title: "EduHub – Wynik dyżuru", text })
-      .then(() => statusEl.textContent = "Udostępniono ✓").catch(() => {});
+      .then(() => statusEl.textContent = "Udostępniono ✓")
+      .catch(() => {});
   } else if (navigator.clipboard) {
     navigator.clipboard.writeText(text).then(() => {
       statusEl.textContent = "Skopiowano tekst do schowka!";
-    });
+    }).catch(() => { statusEl.textContent = "Nie udało się skopiować."; });
+  } else {
+    statusEl.textContent = "Skopiuj wynik ręcznie: " + text;
   }
 }
 
@@ -767,17 +820,8 @@ function downloadSimCard() {
 
 function askHelper(key) {
   const el = document.getElementById("aiAnswer");
-  el.textContent = HELPER_TOPICS[key];
+  el.textContent = HELPER_TOPICS[key] || "";
   el.style.display = "block";
-}
-
-function joinWaitlist(e) {
-  e.preventDefault();
-  const email = document.getElementById("waitlistEmail").value.trim();
-  if (!email) return;
-  try { localStorage.setItem("eduhub_waitlist_email", email); } catch (err) {}
-  document.getElementById("waitlistStatus").textContent = `Gotowe! Zapisałeś się (${email}) na listę oczekujących na Nauczyciela AI.`;
-  document.getElementById("waitlistEmail").value = "";
 }
 
 updateXP();
