@@ -52,7 +52,6 @@
       padding-bottom: 84px;
     }
 
-    /* ====== STICKY HEADER ====== */
     .header {
       position: sticky;
       top: 0;
@@ -188,7 +187,6 @@
       .bottom-nav { display: none !important; }
     }
 
-    /* ====== CONTAINER & SECTIONS ====== */
     .container {
       max-width: 1280px;
       margin: 0 auto;
@@ -243,7 +241,6 @@
       max-width: 560px;
     }
 
-    /* ====== BUTTONS ====== */
     .btn {
       display: inline-flex;
       align-items: center;
@@ -292,7 +289,6 @@
       color: var(--text);
     }
 
-    /* ====== HERO ====== */
     .hero-wrap {
       padding: 40px 0 28px;
     }
@@ -363,7 +359,6 @@
       justify-content: center;
     }
 
-    /* ====== CARDS & GRIDS ====== */
     .grid-2 {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -473,7 +468,6 @@
       transition: width 0.8s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    /* ====== FILTER CHIPS ====== */
     .chips {
       display: flex;
       gap: 10px;
@@ -500,7 +494,6 @@
       color: #FFFFFF;
     }
 
-    /* ====== SIMULATOR ====== */
     .sim-card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -563,7 +556,6 @@
       color: #991B1B;
     }
 
-    /* ====== AI SECTION ====== */
     .ai-answer {
       margin-top: 16px;
       background: var(--surface-soft);
@@ -597,7 +589,6 @@
 
     .input:focus { border-color: var(--primary); }
 
-    /* ====== STATS & ACHIEVEMENTS ====== */
     .stat-num {
       font-size: 2rem;
       font-weight: 800;
@@ -610,7 +601,6 @@
       color: var(--muted);
     }
 
-    /* ====== BOTTOM NAV (MOBILE) ====== */
     .bottom-nav {
       position: fixed;
       bottom: 0;
@@ -652,7 +642,6 @@
 </head>
 <body>
 
-  <!-- STICKY HEADER -->
   <header class="header">
     <div class="header-inner">
       <a href="#home" class="brand">
@@ -685,7 +674,6 @@
 
   <main class="container">
 
-    <!-- HERO SECTION -->
     <section id="home" class="hero-wrap">
       <div class="hero">
         <div>
@@ -720,7 +708,6 @@
       </div>
     </section>
 
-    <!-- KONTYNUUJ NAUKĘ & WYZWANIE DNIA -->
     <section id="learning" class="section">
       <div class="section-header">
         <div>
@@ -767,21 +754,19 @@
       </div>
     </section>
 
-    <!-- KATALOG ZAWODÓW -->
     <section id="catalog" class="section">
       <div class="section-header">
         <div>
           <span class="section-eyebrow">Katalog zawodów</span>
           <h2>Wybierz swój kierunek</h2>
         </div>
-        <p id="catalogCount">5 aktywnych kierunków gotowych do nauki offline i na telefonie.</p>
+        <p id="catalogCount">6 aktywnych kierunków gotowych do nauki offline i na telefonie.</p>
       </div>
 
       <div class="chips" id="filterChips"></div>
       <div class="grid-3" id="professionGrid"></div>
     </section>
 
-    <!-- SYMULATOR PIERWSZEGO DNIA PRACY -->
     <section id="simulator" class="section">
       <div class="section-header">
         <div>
@@ -819,7 +804,6 @@
       </div>
     </section>
 
-    <!-- NAUCZYCIEL AI -->
     <section id="ai" class="section">
       <div class="section-header">
         <div>
@@ -865,7 +849,6 @@
       </div>
     </section>
 
-    <!-- MÓJ ROZWÓJ + OSIĄGNIĘCIA I XP -->
     <section id="progress" class="section">
       <div class="section-header">
         <div>
@@ -885,7 +868,7 @@
         </div>
         <div class="card">
           <span class="badge badge-live">Aktywne kierunki</span>
-          <div class="stat-num">5</div>
+          <div class="stat-num">6</div>
           <div class="stat-label">Gotowych modułów zawodowych</div>
         </div>
         <div class="card">
@@ -896,7 +879,6 @@
       </div>
     </section>
 
-    <!-- SPOŁECZNOŚĆ EDUHUB -->
     <section id="community" class="section">
       <div class="section-header">
         <div>
@@ -928,7 +910,6 @@
     </div>
   </footer>
 
-  <!-- DOLNA NAWIGACJA MOBILNA -->
   <nav class="bottom-nav" aria-label="Nawigacja mobilna">
     <a href="#home"><span>🏠</span>Start</a>
     <a href="#catalog"><span>📚</span>Kierunki</a>
@@ -973,6 +954,17 @@
         url: "https://hgrzyb01-oss.github.io/Terapeuta-Zaj-ciowy-/"
       },
       {
+        id: "med01",
+        cat: "Medyczne",
+        code: "MED.01",
+        icon: "🦷",
+        title: "Asystentka stomatologiczna",
+        desc: "Przygotowanie gabinetu, praca na cztery ręce, autoklaw, diagram FDI, symulator A–E i fiszki.",
+        materials: "6 modułów • Symulator • Fiszki",
+        status: "live",
+        url: "https://hgrzyb01-oss.github.io/Asystenrka-Stomatologiczna-/"
+      },
+      {
         id: "dzieciecy",
         cat: "Opiekuńcze",
         code: "OPIEKUN",
@@ -993,17 +985,6 @@
         materials: "10 modułów • Symulator A–F • 40 pytań",
         status: "live",
         url: "https://hgrzyb01-oss.github.io/programista-informatyk/"
-      },
-      {
-        id: "kosmetyka",
-        cat: "Uroda",
-        code: "FRK.04",
-        icon: "✨",
-        title: "Technik usług kosmetycznych",
-        desc: "Diagnoza skóry, higiena gabinetu, zabiegi pielęgnacyjne i przygotowanie do kwalifikacji.",
-        materials: "Wkrótce dostępne",
-        status: "soon",
-        url: "#"
       }
     ];
 
@@ -1263,7 +1244,6 @@
       document.getElementById("waitlistEmail").value = "";
     }
 
-    // Subtelne animacje pojawiania się sekcji
     const observer = new IntersectionObserver(entries => {
       entries.forEach(entry => {
         if (entry.isIntersecting) entry.target.classList.add("visible");
