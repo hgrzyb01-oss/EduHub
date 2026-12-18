@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0b1120" />
+  <title>EduHub – Ucz się. Ćwicz. Zdobywaj zawód.</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #131c31;
+      --surface-hover: #1a2642;
+      --border: #223254;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #06b6d4;
+      --accent-soft: rgba(6, 182, 212, 0.14);
+      --green: #10b981;
+      --green-soft: rgba(16, 185, 129, 0.15);
+      --amber: #f59e0b;
+      --red: #ef4444;
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.5;
+      padding-bottom: 40px;
+    }
+
+    header {
+      background: rgba(11, 17, 32, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 18px;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    .header-inner {
+      max-width: 1000px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--accent), #3b82f6);
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      font-size: 1rem;
+      color: #fff;
+      box-shadow: 0 0 16px rgba(6, 182, 212, 0.35);
+    }
+
+    .brand h1 { font-size: 1.1rem; font-weight: 800; letter-spacing: 0.3px; }
+    .brand p { font-size: 0.72rem; color: var(--muted); }
+
+    .xp-badge {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--accent);
+      white-space: nowrap;
+    }
+
+    main {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 20px 14px;
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, #131c31 0%, #0f2942 100%);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px 20px;
+      margin-bottom: 22px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      right: -40px;
+      top: -40px;
+      width: 180px;
+      height: 180px;
+      background: radial-gradient(circle, rgba(6, 182, 212, 0.2), transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero h2 { font-size: 1.5rem; font-weight: 800; margin-bottom: 6px; }
+    .hero p { color: var(--muted); font-size: 0.92rem; max-width: 600px; margin-bottom: 16px; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: 0.18s;
+    }
+    .btn:hover { background: var(--surface-hover); border-color: var(--accent); }
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #041016;
+      font-weight: 700;
+    }
+    .btn-primary:hover { background: #22d3ee; }
+
+    /* Filters */
+    .chips {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 16px;
+      scrollbar-width: none;
+    }
+    .chips::-webkit-scrollbar { display: none; }
+    .chip {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    .chip.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* Section Header */
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin: 22px 0 12px;
+    }
+    .section-head h3 { font-size: 1.12rem; font-weight: 700; }
+    .section-head span { font-size: 0.8rem; color: var(--muted); }
+
+    /* Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 14px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: 0.18s;
+    }
+    .card:hover { border-color: var(--accent); transform: translateY(-2px); }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .icon-box {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--accent-soft);
+      display: grid;
+      place-items: center;
+      font-size: 1.35rem;
+    }
+
+    .badge {
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+    .badge-live { background: var(--green-soft); color: var(--green); }
+    .badge-soon { background: rgba(148, 163, 184, 0.15); color: var(--muted); }
+
+    .card h4 { font-size: 1.05rem; font-weight: 700; }
+    .card p { font-size: 0.85rem; color: var(--muted); flex: 1; }
+
+    /* Shift Simulator Modal / Panel */
+    .sim-box {
+      background: var(--surface);
+      border: 1px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-top: 22px;
+    }
+    .sim-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+    .sim-opt {
+      width: 100%;
+      text-align: left;
+      padding: 12px 14px;
+      margin-top: 8px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: rgba(11, 17, 32, 0.6);
+      color: var(--text);
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .sim-opt:hover { border-color: var(--accent); background: var(--surface-hover); }
+    .sim-feedback {
+      margin-top: 12px;
+      padding: 12px;
+      border-radius: 10px;
+      font-size: 0.86rem;
+      display: none;
+    }
+    .sim-feedback.ok { display: block; background: var(--green-soft); border-left: 4px solid var(--green); color: #d1fae5; }
+    .sim-feedback.err { display: block; background: rgba(239, 68, 68, 0.15); border-left: 4px solid var(--red); color: #fecaca; }
+
+    .roadmap {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-top: 10px;
+    }
+    .step {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+    }
+    .step small { color: var(--accent); font-weight: 700; font-size: 0.72rem; text-transform: uppercase; }
+    .step h4 { font-size: 0.95rem; margin: 4px 0; }
+    .step p { font-size: 0.8rem; color: var(--muted); }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="brand">
+      <div class="logo">EH</div>
+      <div>
+        <h1>EduHub</h1>
+        <p>Ucz się. Ćwicz. Zdobywaj zawód.</p>
+      </div>
+    </div>
+    <div class="xp-badge" id="xpBadge">Poz. 1 • 0 XP</div>
+  </div>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="hero">
+    <h2>Twoja przyszłość zaczyna się tutaj</h2>
+    <p>Jeden ekosystem zamiast dziesięciu stron z testami. Wybierz kierunek, przećwicz realne sytuacje z pracy i przygotuj się do egzaminu zawodowego w trybie offline.</p>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;">
+      <a href="#catalog" class="btn btn-primary">Wybierz kierunek</a>
+      <a href="#simulator" class="btn">🚑 Mój pierwszy dzień w pracy</a>
+    </div>
+  </section>
+
+  <!-- CATALOG -->
+  <div class="section-head" id="catalog">
+    <h3>Katalog zawodów</h3>
+    <span id="countLabel"></span>
+  </div>
+
+  <div class="chips" id="filterChips"></div>
+  <div class="grid" id="professionGrid"></div>
+
+  <!-- SIMULATOR: MÓJ PIERWSZY DZIEŃ W PRACY -->
+  <section class="sim-box" id="simulator">
+    <div class="sim-meta">
+      <span>SYMULATOR: MÓJ PIERWSZY DZIEŃ W PRACY</span>
+      <span id="simStepLabel">Sytuacja 1 / 2</span>
+    </div>
+    <h3 id="simTitle" style="margin-bottom:6px;"></h3>
+    <p id="simDesc" style="color:var(--muted);font-size:0.9rem;"></p>
+    <div id="simOptions"></div>
+    <div id="simFeedback" class="sim-feedback"></div>
+    <div style="margin-top:12px;">
+      <button class="btn" id="simNextBtn" style="display:none;" onclick="nextSim()">Następna sytuacja →</button>
+    </div>
+  </section>
+
+  <!-- ROADMAP -->
+  <div class="section-head">
+    <h3>Plan rozwoju EduHub</h3>
+    <span>Budujemy etapami</span>
+  </div>
+  <div class="roadmap">
+    <div class="step">
+      <small>Etap 1 • Aktywny</small>
+      <h4>Fundament</h4>
+      <p>Połączenie gotowych aplikacji medycznych pod jednym dachem z wspólnym wyglądem i systemem XP.</p>
+    </div>
+    <div class="step">
+      <small>Etap 2</small>
+      <h4>Wyróżnienie</h4>
+      <p>Rozbudowa symulatora pierwszego dyżuru, wyzwania dnia i karty wyników do udostępniania.</p>
+    </div>
+    <div class="step">
+      <small>Etap 3</small>
+      <h4>Inteligentna nauka</h4>
+      <p>Osobisty nauczyciel AI, powtórki metodą Leitnera i analiza słabych stron ucznia.</p>
+    </div>
+    <div class="step">
+      <small>Etap 4</small>
+      <h4>Społeczność</h4>
+      <p>Biblioteka notatek od użytkowników, rankingi i ambasadorzy w szkołach policealnych.</p>
+    </div>
+  </div>
+</main>
+
+<script>
+// Tu podmień linki URL na adresy swoich repozytoriów GitHub Pages
+const PROFESSIONS = [
+  {
+    id: "med14",
+    cat: "Medyczne",
+    code: "MED.14",
+    icon: "🩺",
+    title: "Opiekun medyczny",
+    desc: "Pielęgnacja pacjenta, profilaktyka odleżyn, parametry życiowe, procedury i egzaminy próbne.",
+    status: "live",
+    url: "https://hgrzyb01-oss.github.io/"
+  },
+  {
+    id: "med22",
+    cat: "Medyczne",
+    code: "MED.22",
+    icon: "💆",
+    title: "Technik masażysta",
+    desc: "Anatomia palpacyjna, fizjonomia, kości czaszki, chwyty masażu klasycznego i drenaż limfatyczny.",
+    status: "live",
+    url: "https://hgrzyb01-oss.github.io/Technik-masazysta-you-/"
+  },
+  {
+    id: "med13",
+    cat: "Medyczne",
+    code: "MED.13",
+    icon: "🎨",
+    title: "Terapeuta zajęciowy",
+    desc: "Planowanie zajęć terapeutycznych, aktywizacja seniorów, diagnoza potrzeb i metodyka pracy.",
+    status: "live",
+    url: "https://hgrzyb01-oss.github.io/"
+  },
+  {
+    id: "kosmetyka",
+    cat: "Uroda",
+    code: "FRK.04",
+    icon: "✨",
+    title: "Technik usług kosmetycznych",
+    desc: "Diagnoza skóry, higiena gabinetu, zabiegi pielęgnacyjne i przygotowanie do kwalifikacji.",
+    status: "soon",
+    url: "#"
+  },
+  {
+    id: "it",
+    cat: "IT i Biznes",
+    code: "INF.03",
+    icon: "💻",
+    title: "Technik informatyk / programista",
+    desc: "Podstawy HTML/CSS/JS, bazy danych, sieci komputerowe i praktyczne scenariusze awarii.",
+    status: "soon",
+    url: "#"
+  }
+];
+
+const SIM_STEPS = [
+  {
+    title: "Poranny dyżur – nagła duszność",
+    desc: "Wchodzisz na salę, gdzie 78-letni pan Jan ma przyspieszony oddech, jest niespokojny i zgłasza duszność. Co robisz jako pierwsze?",
+    opts: [
+      { text: "Podajesz mu szklankę wody, żeby się uspokoił.", ok: false, msg: "Błąd – przy duszności istnieje ryzyko zachłyśnięcia i nie rozwiązuje to problemu." },
+      { text: "Ustawiasz pacjenta w pozycji półwysokiej (Fowlera), oceniasz parametry i natychmiast wzywasz pielęgniarkę/lekarza.", ok: true, msg: "Brawo! Pozycja półwysoka ułatwia oddychanie, a szybka ocena i wezwanie zespołu to właściwy priorytet (+30 XP)." },
+      { text: "Wykonujesz szybki masaż karku, aby rozluźnić mięśnie.", ok: false, msg: "Błąd – duszność jest stanem wymagającym pilnej oceny medycznej, nie masażu." }
+    ]
+  },
+  {
+    title: "Gabinet masażu – nowy pacjent",
+    desc: "Pacjent przyszedł na masaż pleców z powodu napięcia karku, ale w trakcie wywiadu wspomina, że od wczoraj ma 38,5°C gorączki i stan zapalny.",
+    opts: [
+      { text: "Odraczasz zabieg i wyjaśniasz, że gorączka i ostry stan zapalny to bezwzględne przeciwwskazanie.", ok: true, msg: "Świetna decyzja! Masaż przy gorączce i infekcji może pogorszyć stan pacjenta (+30 XP)." },
+      { text: "Wykonujesz delikatniejszy masaż relaksacyjny, żeby mu pomóc.", ok: false, msg: "Błąd – nawet delikatny masaż w ostrym stanie zapalnym jest przeciwwskazany." },
+      { text: "Pomijasz odcinek szyjny i masujesz tylko lędźwie.", ok: false, msg: "Błąd – gorączka to przeciwwskazanie ogólne do całego zabiegu." }
+    ]
+  }
+];
+
+let xp = parseInt(localStorage.getItem("eduhub_xp") || "0", 10);
+let activeCat = "Wszystkie";
+let simIdx = 0;
+
+function addXP(val) {
+  xp += val;
+  localStorage.setItem("eduhub_xp", xp);
+  updateXP();
+}
+
+function updateXP() {
+  const lvl = Math.floor(xp / 100) + 1;
+  document.getElementById("xpBadge").textContent = `Poz. ${lvl} • ${xp} XP`;
+}
+
+function renderFilters() {
+  const cats = ["Wszystkie", ...new Set(PROFESSIONS.map(p => p.cat))];
+  document.getElementById("filterChips").innerHTML = cats.map(c =>
+    `<button class="chip ${c === activeCat ? "active" : ""}" onclick="setCat('${c}')">${c}</button>`
+  ).join("");
+}
+
+function setCat(cat) {
+  activeCat = cat;
+  renderFilters();
+  renderGrid();
+}
+
+function renderGrid() {
+  const list = PROFESSIONS.filter(p => activeCat === "Wszystkie" || p.cat === activeCat);
+  document.getElementById("countLabel").textContent = `${list.length} kierunki`;
+  document.getElementById("professionGrid").innerHTML = list.map(p => `
+    <div class="card">
+      <div class="card-top">
+        <div class="icon-box">${p.icon}</div>
+        <span class="badge ${p.status === "live" ? "badge-live" : "badge-soon"}">
+          ${p.status === "live" ? p.code + " • Aktywny" : "Wkrótce"}
+        </span>
+      </div>
+      <h4>${p.title}</h4>
+      <p>${p.desc}</p>
+      ${p.status === "live"
+        ? `<a href="${p.url}" class="btn btn-primary" target="_blank" rel="noopener">Otwórz kierunek →</a>`
+        : `<button class="btn" disabled style="opacity:0.6;cursor:not-allowed;">W przygotowaniu</button>`}
+    </div>
+  `).join("");
+}
+
+function renderSim() {
+  const s = SIM_STEPS[simIdx];
+  document.getElementById("simStepLabel").textContent = `Sytuacja ${simIdx + 1} / ${SIM_STEPS.length}`;
+  document.getElementById("simTitle").textContent = s.title;
+  document.getElementById("simDesc").textContent = s.desc;
+  document.getElementById("simFeedback").className = "sim-feedback";
+  document.getElementById("simFeedback").textContent = "";
+  document.getElementById("simNextBtn").style.display = "none";
+  document.getElementById("simOptions").innerHTML = s.opts.map((o, i) =>
+    `<button class="sim-opt" onclick="answerSim(${i})">${o.text}</button>`
+  ).join("");
+}
+
+function answerSim(i) {
+  const opt = SIM_STEPS[simIdx].opts[i];
+  const fb = document.getElementById("simFeedback");
+  fb.textContent = opt.msg;
+  fb.className = "sim-feedback " + (opt.ok ? "ok" : "err");
+  if (opt.ok) {
+    addXP(30);
+    document.getElementById("simNextBtn").style.display = "inline-flex";
+  }
+}
+
+function nextSim() {
+  simIdx = (simIdx + 1) % SIM_STEPS.length;
+  renderSim();
+}
+
+updateXP();
+renderFilters();
+renderGrid();
+renderSim();
+</script>
+</body>
+</html>
