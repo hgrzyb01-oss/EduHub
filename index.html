@@ -2,8 +2,9 @@
 <html lang="pl">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#F4F8FC" />
+  <meta name="description" content="EduHub – darmowa platforma edukacyjna: symulator zawodu, katalog kierunków, fiszki i asystent nauki." />
   <title>EduHub – Twoja wiedza. Twój zawód. Twoja przyszłość.</title>
   <style>
     :root {
@@ -11,7 +12,7 @@
       --surface: #FFFFFF;
       --surface-soft: #F8FBFF;
       --text: #172D46;
-      --muted: #64748B;
+      --muted: #5A6B82;           /* poprawiony kontrast na --bg */
       --primary: #0D9488;
       --primary-hover: #0F766E;
       --primary-soft: #E6F7F5;
@@ -23,6 +24,7 @@
       --amber-soft: #FEF3C7;
       --red: #DC2626;
       --red-soft: #FEE2E2;
+      --focus: #0D9488;
       --radius-lg: 22px;
       --radius-md: 16px;
       --radius-sm: 12px;
@@ -31,17 +33,9 @@
       --shadow-hover: 0 16px 36px rgba(13, 148, 136, 0.12);
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      -webkit-tap-highlight-color: transparent;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
 
-    html {
-      scroll-behavior: smooth;
-      overflow-x: hidden;
-    }
+    html { scroll-behavior: smooth; overflow-x: hidden; }
 
     body {
       background: var(--bg);
@@ -52,134 +46,73 @@
       padding-bottom: 84px;
     }
 
+    /* Dostępność: widoczny focus */
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+      border-radius: 6px;
+    }
+
     .header {
-      position: sticky;
-      top: 0;
-      z-index: 100;
+      position: sticky; top: 0; z-index: 100;
       background: rgba(255, 255, 255, 0.92);
       backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--border);
     }
 
     .header-inner {
-      max-width: 1280px;
-      margin: 0 auto;
+      max-width: 1280px; margin: 0 auto;
       padding: 14px 24px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 20px;
+      display: flex; align-items: center; justify-content: space-between; gap: 20px;
     }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      text-decoration: none;
-      color: var(--text);
-      flex-shrink: 0;
-    }
+    .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--text); flex-shrink: 0; }
 
     .logo {
-      width: 40px;
-      height: 40px;
-      border-radius: 12px;
+      width: 40px; height: 40px; border-radius: 12px;
       background: linear-gradient(135deg, #0D9488 0%, #0284C7 100%);
-      color: #FFFFFF;
-      display: grid;
-      place-items: center;
-      font-weight: 800;
-      font-size: 1rem;
+      color: #FFFFFF; display: grid; place-items: center;
+      font-weight: 800; font-size: 1rem;
       box-shadow: 0 6px 16px rgba(13, 148, 136, 0.25);
     }
 
-    .brand-text strong {
-      display: block;
-      font-size: 1.1rem;
-      font-weight: 800;
-      letter-spacing: -0.2px;
-      line-height: 1.15;
-    }
+    .brand-text strong { display: block; font-size: 1.1rem; font-weight: 800; letter-spacing: -0.2px; line-height: 1.15; }
+    .brand-text span { font-size: 0.72rem; color: var(--muted); }
 
-    .brand-text span {
-      font-size: 0.72rem;
-      color: var(--muted);
-    }
-
-    .nav-links {
-      display: none;
-      align-items: center;
-      gap: 6px;
-    }
-
+    .nav-links { display: none; align-items: center; gap: 6px; }
     .nav-links a {
-      text-decoration: none;
-      color: var(--muted);
-      font-size: 0.92rem;
-      font-weight: 600;
-      padding: 8px 14px;
-      border-radius: 10px;
-      transition: 0.18s ease;
+      text-decoration: none; color: var(--muted);
+      font-size: 0.92rem; font-weight: 600;
+      padding: 8px 14px; border-radius: 10px;
+      transition: background 0.18s ease, color 0.18s ease;
     }
-
     .nav-links a:hover,
-    .nav-links a.active {
-      color: var(--primary);
-      background: var(--primary-soft);
-    }
+    .nav-links a.active { color: var(--primary); background: var(--primary-soft); }
 
-    .header-right {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
+    .header-right { display: flex; align-items: center; gap: 10px; }
 
     .xp-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: var(--blue-soft);
-      color: var(--text);
-      border: 1px solid #D6E4FF;
-      padding: 7px 14px;
-      border-radius: 999px;
-      font-size: 0.82rem;
-      font-weight: 700;
-      white-space: nowrap;
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--blue-soft); color: var(--text);
+      border: 1px solid #D6E4FF; padding: 7px 14px; border-radius: 999px;
+      font-size: 0.82rem; font-weight: 700; white-space: nowrap;
     }
-
     .avatar {
-      width: 24px;
-      height: 24px;
-      border-radius: 50%;
-      background: var(--primary);
-      color: #fff;
-      display: grid;
-      place-items: center;
-      font-size: 0.72rem;
-      font-weight: 800;
+      width: 24px; height: 24px; border-radius: 50%;
+      background: var(--primary); color: #fff;
+      display: grid; place-items: center; font-size: 0.72rem; font-weight: 800;
     }
 
     .coffee-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: var(--amber-soft);
-      color: #92400E;
+      display: inline-flex; align-items: center; gap: 6px;
+      background: var(--amber-soft); color: #92400E;
       border: 1px solid #FDE68A;
-      padding: 7px 14px;
-      border-radius: 999px;
-      font-size: 0.82rem;
-      font-weight: 700;
-      text-decoration: none;
-      transition: 0.18s ease;
+      padding: 7px 14px; border-radius: 999px;
+      font-size: 0.82rem; font-weight: 700;
+      text-decoration: none; transition: background 0.18s ease, transform 0.18s ease;
       white-space: nowrap;
     }
-
-    .coffee-btn:hover {
-      background: #FDE68A;
-      transform: translateY(-1px);
-    }
+    .coffee-btn:hover { background: #FDE68A; transform: translateY(-1px); }
 
     @media (min-width: 900px) {
       .nav-links { display: flex; }
@@ -187,456 +120,242 @@
       .bottom-nav { display: none !important; }
     }
 
-    .container {
-      max-width: 1280px;
-      margin: 0 auto;
-      padding: 0 24px;
-    }
+    .container { max-width: 1280px; margin: 0 auto; padding: 0 24px; }
 
     .section {
       padding: 48px 0;
-      opacity: 0;
-      transform: translateY(18px);
+      opacity: 0; transform: translateY(18px);
       transition: opacity 0.55s ease, transform 0.55s ease;
     }
+    .section.visible { opacity: 1; transform: translateY(0); }
 
-    .section.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
+    /* Fallback gdy IntersectionObserver niedostępne: pokaż od razu */
+    .no-io .section { opacity: 1; transform: none; }
 
     .section-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
-      gap: 16px;
-      margin-bottom: 28px;
-      flex-wrap: wrap;
+      display: flex; justify-content: space-between; align-items: flex-end;
+      gap: 16px; margin-bottom: 28px; flex-wrap: wrap;
     }
-
     .section-eyebrow {
-      display: inline-block;
-      font-size: 0.76rem;
-      font-weight: 700;
-      letter-spacing: 0.8px;
-      text-transform: uppercase;
-      color: var(--primary);
-      background: var(--primary-soft);
-      padding: 5px 12px;
-      border-radius: 999px;
-      margin-bottom: 10px;
+      display: inline-block; font-size: 0.76rem; font-weight: 700;
+      letter-spacing: 0.8px; text-transform: uppercase;
+      color: var(--primary); background: var(--primary-soft);
+      padding: 5px 12px; border-radius: 999px; margin-bottom: 10px;
     }
-
     .section-header h2 {
       font-size: clamp(1.5rem, 2.4vw, 2rem);
-      font-weight: 800;
-      letter-spacing: -0.4px;
-      color: var(--text);
-      line-height: 1.2;
+      font-weight: 800; letter-spacing: -0.4px;
+      color: var(--text); line-height: 1.2;
     }
-
-    .section-header p {
-      color: var(--muted);
-      font-size: 0.98rem;
-      max-width: 560px;
-    }
+    .section-header p { color: var(--muted); font-size: 0.98rem; max-width: 560px; }
 
     .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 12px 22px;
-      border-radius: var(--radius-sm);
-      font-size: 0.94rem;
-      font-weight: 700;
-      text-decoration: none;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
-      cursor: pointer;
-      transition: 0.2s ease;
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 12px 22px; border-radius: var(--radius-sm);
+      font-size: 0.94rem; font-weight: 700; text-decoration: none;
+      border: 1px solid var(--border); background: var(--surface); color: var(--text);
+      cursor: pointer; transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+      min-height: 44px;   /* wygodne dla dotyku */
     }
-
-    .btn:hover {
-      border-color: var(--primary);
-      color: var(--primary);
-      transform: translateY(-1px);
-    }
+    .btn:hover { border-color: var(--primary); color: var(--primary); transform: translateY(-1px); }
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
 
     .btn-primary {
-      background: var(--primary);
-      border-color: var(--primary);
-      color: #FFFFFF;
+      background: var(--primary); border-color: var(--primary); color: #FFFFFF;
       box-shadow: 0 6px 18px rgba(13, 148, 136, 0.22);
     }
+    .btn-primary:hover { background: var(--primary-hover); border-color: var(--primary-hover); color: #FFFFFF; }
 
-    .btn-primary:hover {
-      background: var(--primary-hover);
-      border-color: var(--primary-hover);
-      color: #FFFFFF;
-    }
+    .btn-soft { background: var(--blue-soft); border-color: #D6E4FF; color: var(--text); }
+    .btn-soft:hover { background: #DCE8FF; border-color: #B8D0FF; color: var(--text); }
 
-    .btn-soft {
-      background: var(--blue-soft);
-      border-color: #D6E4FF;
-      color: var(--text);
-    }
-
-    .btn-soft:hover {
-      background: #DCE8FF;
-      border-color: #B8D0FF;
-      color: var(--text);
-    }
-
-    .hero-wrap {
-      padding: 40px 0 28px;
-    }
-
+    .hero-wrap { padding: 40px 0 28px; }
     .hero {
       background: linear-gradient(135deg, #FFFFFF 0%, #EAF1FF 100%);
-      border: 1px solid var(--border);
-      border-radius: 28px;
+      border: 1px solid var(--border); border-radius: 28px;
       padding: clamp(28px, 4vw, 56px);
-      display: grid;
-      grid-template-columns: 1.25fr 0.75fr;
-      align-items: center;
-      gap: 40px;
+      display: grid; grid-template-columns: 1.25fr 0.75fr;
+      align-items: center; gap: 40px;
       box-shadow: var(--shadow-md);
     }
-
     @media (max-width: 860px) {
-      .hero {
-        grid-template-columns: 1fr;
-        text-align: left;
-        gap: 28px;
-      }
-      .hero-visual {
-        order: -1;
-        max-width: 300px;
-        margin: 0 auto;
-      }
+      .hero { grid-template-columns: 1fr; text-align: left; gap: 28px; }
+      .hero-visual { order: -1; max-width: 300px; margin: 0 auto; }
     }
 
     .free-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: var(--green-soft);
-      color: #166534;
-      padding: 6px 14px;
-      border-radius: 999px;
-      font-size: 0.82rem;
-      font-weight: 700;
-      margin-bottom: 18px;
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--green-soft); color: #166534;
+      padding: 6px 14px; border-radius: 999px;
+      font-size: 0.82rem; font-weight: 700; margin-bottom: 18px;
     }
-
     .hero h1 {
       font-size: clamp(2rem, 3.8vw, 3.2rem);
-      font-weight: 800;
-      letter-spacing: -0.9px;
-      line-height: 1.12;
-      color: var(--text);
-      margin-bottom: 16px;
+      font-weight: 800; letter-spacing: -0.9px; line-height: 1.12;
+      color: var(--text); margin-bottom: 16px;
     }
-
     .hero p {
       font-size: clamp(1rem, 1.3vw, 1.14rem);
-      color: var(--muted);
-      max-width: 540px;
-      margin-bottom: 28px;
+      color: var(--muted); max-width: 540px; margin-bottom: 28px;
     }
+    .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; }
+    .hero-visual { width: 100%; display: flex; justify-content: center; }
 
-    .hero-actions {
-      display: flex;
-      gap: 14px;
-      flex-wrap: wrap;
-    }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
 
-    .hero-visual {
-      width: 100%;
-      display: flex;
-      justify-content: center;
-    }
-
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 24px;
-    }
-
-    .grid-3 {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 24px;
-    }
-
-    @media (max-width: 1024px) {
-      .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    }
+    @media (max-width: 1024px) { .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
     @media (max-width: 680px) {
       .grid-2, .grid-3 { grid-template-columns: 1fr; }
       .container { padding: 0 16px; }
       .header-inner { padding: 12px 16px; }
       .coffee-btn span { display: none; }
+      .section { padding: 32px 0; }
     }
 
     .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 28px;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius-lg); padding: 28px;
       box-shadow: var(--shadow-sm);
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
+      display: flex; flex-direction: column; gap: 14px;
       transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
     }
-
-    .card:hover {
-      transform: translateY(-4px);
-      box-shadow: var(--shadow-hover);
-      border-color: rgba(13, 148, 136, 0.35);
+    @media (hover: hover) {
+      .card:hover {
+        transform: translateY(-4px);
+        box-shadow: var(--shadow-hover);
+        border-color: rgba(13, 148, 136, 0.35);
+      }
     }
 
-    .card-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-    }
+    .card-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
 
     .icon-box {
-      width: 54px;
-      height: 54px;
-      border-radius: 16px;
-      background: var(--blue-soft);
-      display: grid;
-      place-items: center;
+      width: 54px; height: 54px; border-radius: 16px;
+      background: var(--blue-soft); display: grid; place-items: center;
       font-size: 1.65rem;
     }
 
     .badge {
-      font-size: 0.72rem;
-      font-weight: 700;
-      padding: 5px 11px;
-      border-radius: 999px;
-      letter-spacing: 0.3px;
-      text-transform: uppercase;
+      font-size: 0.72rem; font-weight: 700;
+      padding: 5px 11px; border-radius: 999px;
+      letter-spacing: 0.3px; text-transform: uppercase;
     }
-
     .badge-live { background: var(--green-soft); color: #166534; }
     .badge-soon { background: #F1F5F9; color: var(--muted); }
     .badge-teal { background: var(--primary-soft); color: var(--primary); }
     .badge-amber { background: var(--amber-soft); color: #92400E; }
 
-    .card h3 {
-      font-size: 1.2rem;
-      font-weight: 800;
-      color: var(--text);
-      line-height: 1.3;
-    }
-
-    .card p {
-      font-size: 0.94rem;
-      color: var(--muted);
-      flex: 1;
-    }
+    .card h3 { font-size: 1.2rem; font-weight: 800; color: var(--text); line-height: 1.3; }
+    .card p { font-size: 0.94rem; color: var(--muted); flex: 1; }
 
     .meta-row {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.82rem;
-      color: var(--muted);
-      font-weight: 600;
+      display: flex; justify-content: space-between;
+      font-size: 0.82rem; color: var(--muted); font-weight: 600;
+      gap: 12px; flex-wrap: wrap;
     }
 
     .progress-track {
-      width: 100%;
-      height: 8px;
-      background: #EEF2F7;
-      border-radius: 999px;
-      overflow: hidden;
+      width: 100%; height: 8px; background: #EEF2F7;
+      border-radius: 999px; overflow: hidden;
     }
-
     .progress-fill {
-      height: 100%;
-      width: 0%;
+      height: 100%; width: 0%;
       background: linear-gradient(90deg, #0D9488, #0284C7);
       border-radius: 999px;
       transition: width 0.8s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .chips {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-bottom: 24px;
-    }
+    .chips { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 24px; }
 
     .chip {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      color: var(--muted);
-      padding: 9px 18px;
-      border-radius: 999px;
-      font-size: 0.88rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: 0.18s ease;
+      background: var(--surface); border: 1px solid var(--border);
+      color: var(--muted); padding: 9px 18px; border-radius: 999px;
+      font-size: 0.88rem; font-weight: 600; cursor: pointer;
+      transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+      min-height: 40px;
     }
-
     .chip:hover { border-color: var(--primary); color: var(--primary); }
-    .chip.active {
-      background: var(--primary);
-      border-color: var(--primary);
-      color: #FFFFFF;
-    }
+    .chip.active { background: var(--primary); border-color: var(--primary); color: #FFFFFF; }
 
     .sim-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 24px;
-      padding: clamp(24px, 3.5vw, 40px);
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 24px; padding: clamp(24px, 3.5vw, 40px);
       box-shadow: var(--shadow-md);
     }
-
     .sim-meta {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 14px;
-      font-size: 0.86rem;
-      font-weight: 700;
-      color: var(--primary);
-      flex-wrap: wrap;
-      gap: 8px;
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 14px; font-size: 0.86rem; font-weight: 700;
+      color: var(--primary); flex-wrap: wrap; gap: 8px;
     }
-
     .sim-opt {
-      width: 100%;
-      text-align: left;
-      padding: 16px 20px;
-      margin-top: 12px;
-      border-radius: var(--radius-md);
-      border: 1px solid var(--border);
-      background: var(--surface-soft);
-      color: var(--text);
-      font-size: 0.96rem;
-      font-weight: 500;
-      cursor: pointer;
-      transition: 0.18s ease;
+      width: 100%; text-align: left; padding: 16px 20px; margin-top: 12px;
+      border-radius: var(--radius-md); border: 1px solid var(--border);
+      background: var(--surface-soft); color: var(--text);
+      font-size: 0.96rem; font-weight: 500; cursor: pointer;
+      transition: background 0.18s ease, border-color 0.18s ease;
+      line-height: 1.45;
     }
-
-    .sim-opt:hover {
-      border-color: var(--primary);
-      background: var(--primary-soft);
-    }
+    .sim-opt:hover:not(:disabled) { border-color: var(--primary); background: var(--primary-soft); }
+    .sim-opt:disabled { cursor: default; }
+    .sim-opt.ok { border-color: var(--green); background: var(--green-soft); }
+    .sim-opt.err { border-color: var(--red); background: var(--red-soft); }
 
     .sim-feedback {
-      margin-top: 16px;
-      padding: 16px 18px;
-      border-radius: var(--radius-sm);
-      font-size: 0.94rem;
-      display: none;
+      margin-top: 16px; padding: 16px 18px; border-radius: var(--radius-sm);
+      font-size: 0.94rem; display: none;
     }
-
-    .sim-feedback.ok {
-      display: block;
-      background: var(--green-soft);
-      border-left: 4px solid var(--green);
-      color: #166534;
-    }
-
-    .sim-feedback.err {
-      display: block;
-      background: var(--red-soft);
-      border-left: 4px solid var(--red);
-      color: #991B1B;
-    }
+    .sim-feedback.ok { display: block; background: var(--green-soft); border-left: 4px solid var(--green); color: #166534; }
+    .sim-feedback.err { display: block; background: var(--red-soft); border-left: 4px solid var(--red); color: #991B1B; }
 
     .ai-answer {
-      margin-top: 16px;
-      background: var(--surface-soft);
-      border: 1px solid var(--border);
-      border-left: 4px solid var(--primary);
-      border-radius: var(--radius-sm);
-      padding: 16px 20px;
-      font-size: 0.94rem;
-      white-space: pre-line;
-      display: none;
+      margin-top: 16px; background: var(--surface-soft);
+      border: 1px solid var(--border); border-left: 4px solid var(--primary);
+      border-radius: var(--radius-sm); padding: 16px 20px;
+      font-size: 0.94rem; white-space: pre-line; display: none;
     }
 
-    .waitlist-form {
-      display: flex;
-      gap: 12px;
-      flex-wrap: wrap;
-      margin-top: 12px;
-    }
+    .waitlist-form { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 12px; }
 
     .input {
-      flex: 1;
-      min-width: 220px;
-      padding: 13px 16px;
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
-      font-size: 0.94rem;
-      outline: none;
+      flex: 1; min-width: 220px; padding: 13px 16px;
+      border-radius: var(--radius-sm); border: 1px solid var(--border);
+      background: var(--surface); color: var(--text);
+      font-size: 0.94rem; outline: none;
+      min-height: 44px;
     }
-
     .input:focus { border-color: var(--primary); }
+    .input[aria-invalid="true"] { border-color: var(--red); background: #FFF7F7; }
 
-    .stat-num {
-      font-size: 2rem;
-      font-weight: 800;
-      color: var(--text);
-      line-height: 1.1;
-    }
-
-    .stat-label {
-      font-size: 0.88rem;
-      color: var(--muted);
-    }
+    .stat-num { font-size: 2rem; font-weight: 800; color: var(--text); line-height: 1.1; }
+    .stat-label { font-size: 0.88rem; color: var(--muted); }
 
     .bottom-nav {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      height: 68px;
+      position: fixed; bottom: 0; left: 0; right: 0; height: 68px;
       background: rgba(255, 255, 255, 0.96);
       backdrop-filter: blur(12px);
       border-top: 1px solid var(--border);
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      z-index: 100;
+      display: grid; grid-template-columns: repeat(5, 1fr); z-index: 100;
     }
-
     .bottom-nav a {
-      text-decoration: none;
-      color: var(--muted);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      font-size: 0.68rem;
-      font-weight: 600;
-      gap: 2px;
+      text-decoration: none; color: var(--muted);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      font-size: 0.68rem; font-weight: 600; gap: 2px;
     }
-
     .bottom-nav a span { font-size: 1.25rem; }
-    .bottom-nav a:hover { color: var(--primary); }
+    .bottom-nav a:hover, .bottom-nav a.active { color: var(--primary); }
 
     footer {
-      border-top: 1px solid var(--border);
-      margin-top: 40px;
-      padding: 32px 0;
-      color: var(--muted);
-      font-size: 0.88rem;
-      text-align: center;
+      border-top: 1px solid var(--border); margin-top: 40px;
+      padding: 32px 0; color: var(--muted); font-size: 0.88rem; text-align: center;
+    }
+
+    /* Utility */
+    .sr-only {
+      position: absolute; width: 1px; height: 1px; padding: 0;
+      margin: -1px; overflow: hidden; clip: rect(0,0,0,0);
+      white-space: nowrap; border: 0;
     }
   </style>
 </head>
@@ -644,8 +363,8 @@
 
   <header class="header">
     <div class="header-inner">
-      <a href="#home" class="brand">
-        <div class="logo">EH</div>
+      <a href="#home" class="brand" aria-label="EduHub – strona główna">
+        <div class="logo" aria-hidden="true">EH</div>
         <div class="brand-text">
           <strong>EduHub</strong>
           <span>Light Education UI</span>
@@ -653,19 +372,19 @@
       </a>
 
       <nav class="nav-links" aria-label="Nawigacja główna">
-        <a href="#home" class="active">Strona główna</a>
-        <a href="#catalog">Kierunki</a>
-        <a href="#learning">Nauka</a>
-        <a href="#simulator">Symulator</a>
-        <a href="#ai">AI</a>
+        <a href="#home" class="active" data-section="home">Strona główna</a>
+        <a href="#catalog" data-section="catalog">Kierunki</a>
+        <a href="#learning" data-section="learning">Nauka</a>
+        <a href="#simulator" data-section="simulator">Symulator</a>
+        <a href="#ai" data-section="ai">AI</a>
       </nav>
 
       <div class="header-right">
-        <a class="coffee-btn" href="https://buycoffee.to/dashboard" target="_blank" rel="noopener">
+        <a class="coffee-btn" href="https://buycoffee.to/dashboard" target="_blank" rel="noopener noreferrer">
           ☕ <span>Wesprzyj</span>
         </a>
-        <div class="xp-pill" id="xpHeader">
-          <div class="avatar">U</div>
+        <div class="xp-pill" id="xpHeader" aria-live="polite" aria-atomic="true">
+          <div class="avatar" aria-hidden="true">U</div>
           <span id="xpText">Poz. 1 • 0 XP</span>
         </div>
       </div>
@@ -719,7 +438,7 @@
       <div class="grid-2">
         <div class="card">
           <div class="card-top">
-            <div class="icon-box">▶</div>
+            <div class="icon-box" aria-hidden="true">▶</div>
             <span class="badge badge-teal">Ostatnio otwierane</span>
           </div>
           <h3>Kontynuuj naukę</h3>
@@ -728,17 +447,17 @@
             <span>Postęp ogólny</span>
             <span id="overallPctLabel">0%</span>
           </div>
-          <div class="progress-track">
+          <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Postęp ogólny">
             <div class="progress-fill" id="overallProgressBar"></div>
           </div>
           <div>
-            <a id="continueLink" href="https://hgrzyb01-oss.github.io/Opiekun-med-14/" target="_blank" rel="noopener" class="btn btn-primary">Przejdź do nauki →</a>
+            <a id="continueLink" href="https://hgrzyb01-oss.github.io/Opiekun-med-14/" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Przejdź do nauki →</a>
           </div>
         </div>
 
         <div class="card">
           <div class="card-top">
-            <div class="icon-box" style="background: var(--amber-soft);">🔥</div>
+            <div class="icon-box" style="background: var(--amber-soft);" aria-hidden="true">🔥</div>
             <span class="badge badge-amber">Wyzwanie dnia</span>
           </div>
           <h3>Szybki scenariusz za +30 XP</h3>
@@ -763,7 +482,7 @@
         <p id="catalogCount">6 aktywnych kierunków gotowych do nauki offline i na telefonie.</p>
       </div>
 
-      <div class="chips" id="filterChips"></div>
+      <div class="chips" id="filterChips" role="tablist" aria-label="Filtruj kategorie"></div>
       <div class="grid-3" id="professionGrid"></div>
     </section>
 
@@ -779,15 +498,15 @@
       <div class="sim-card">
         <div class="sim-meta">
           <span>MED.14 • OPIEKUN MEDYCZNY</span>
-          <span id="simStepLabel">Sytuacja 1 / 5</span>
+          <span id="simStepLabel" aria-live="polite">Sytuacja 1 / 5</span>
         </div>
         <h3 id="simTitle" style="font-size:1.35rem;margin-bottom:8px;"></h3>
         <p id="simDesc" style="color:var(--muted);white-space:pre-line;margin-bottom:10px;"></p>
         <div id="simOptions"></div>
-        <div id="simFeedback" class="sim-feedback"></div>
+        <div id="simFeedback" class="sim-feedback" role="alert" aria-live="assertive"></div>
 
         <div id="simSummary" style="display:none;text-align:center;padding:24px 12px 8px;">
-          <div style="font-size:2.6rem;margin-bottom:8px;">🏆</div>
+          <div style="font-size:2.6rem;margin-bottom:8px;" aria-hidden="true">🏆</div>
           <h3 style="font-size:1.45rem;color:var(--green);margin-bottom:6px;">Dyżur ukończony!</h3>
           <p id="simSummaryText" style="color:var(--muted);margin-bottom:20px;"></p>
           <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
@@ -795,7 +514,7 @@
             <button class="btn btn-soft" onclick="downloadSimCard()">🖼️ Pobierz kartę PNG</button>
             <button class="btn" onclick="restartSim()">🔄 Jeszcze raz</button>
           </div>
-          <p id="shareStatus" style="font-size:0.84rem;color:var(--primary);margin-top:10px;"></p>
+          <p id="shareStatus" style="font-size:0.84rem;color:var(--primary);margin-top:10px;" aria-live="polite"></p>
         </div>
 
         <div style="margin-top:18px;">
@@ -816,7 +535,7 @@
       <div class="grid-2">
         <div class="card">
           <div class="card-top">
-            <div class="icon-box">🤖</div>
+            <div class="icon-box" aria-hidden="true">🤖</div>
             <span class="badge badge-live">Darmowe • Offline</span>
           </div>
           <h3>Szybka pomoc do nauki</h3>
@@ -827,23 +546,24 @@
             <button class="btn btn-soft" onclick="askHelper('masaz')">Przeciwwskazania do masażu</button>
             <button class="btn btn-soft" onclick="askHelper('plan14')">Plan 14 dni</button>
           </div>
-          <div id="aiAnswer" class="ai-answer"></div>
+          <div id="aiAnswer" class="ai-answer" aria-live="polite"></div>
         </div>
 
         <div class="card" style="background: linear-gradient(180deg, #FFFFFF 0%, #F8FBFF 100%);">
           <div class="card-top">
-            <div class="icon-box" style="background:var(--amber-soft);">✨</div>
+            <div class="icon-box" style="background:var(--amber-soft);" aria-hidden="true">✨</div>
             <span class="badge badge-amber">Wkrótce</span>
           </div>
           <h3>Lista oczekujących na Nauczyciela AI</h3>
           <p>Zapisz się, aby jako pierwszy otrzymać dostęp do asystenta AI dopasowanego do Twojego kierunku. Osoby wspierające projekt kawą otrzymają wcześniejszy dostęp.</p>
-          <form class="waitlist-form" onsubmit="joinWaitlist(event)">
-            <input type="email" id="waitlistEmail" class="input" placeholder="Twój adres e-mail..." required />
+          <form class="waitlist-form" onsubmit="joinWaitlist(event)" novalidate>
+            <label for="waitlistEmail" class="sr-only">Adres e-mail</label>
+            <input type="email" id="waitlistEmail" class="input" placeholder="Twój adres e-mail..." required autocomplete="email" aria-describedby="waitlistStatus" />
             <button type="submit" class="btn btn-primary">Zapisz się</button>
           </form>
-          <p id="waitlistStatus" style="font-size:0.86rem;color:var(--green);font-weight:600;"></p>
+          <p id="waitlistStatus" style="font-size:0.86rem;color:var(--green);font-weight:600;" aria-live="polite"></p>
           <div style="margin-top:4px;">
-            <a href="https://buycoffee.to/dashboard" target="_blank" rel="noopener" class="coffee-btn">☕ Postaw kawę i wesprzyj projekt</a>
+            <a href="https://buycoffee.to/dashboard" target="_blank" rel="noopener noreferrer" class="coffee-btn">☕ Postaw kawę i wesprzyj projekt</a>
           </div>
         </div>
       </div>
@@ -862,7 +582,7 @@
           <span class="badge badge-teal">Poziom</span>
           <div class="stat-num" id="statLevel">Poz. 1</div>
           <div class="stat-label" id="statXP">0 XP zebranych</div>
-          <div class="progress-track">
+          <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Postęp poziomu">
             <div class="progress-fill" id="levelProgressBar"></div>
           </div>
         </div>
@@ -896,9 +616,9 @@
         </div>
         <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:8px;">
           <button class="btn btn-primary" onclick="sharePlatform()">📲 Udostępnij EduHub</button>
-          <a href="https://buycoffee.to/dashboard" target="_blank" rel="noopener" class="btn btn-soft">☕ Wesprzyj na BuyCoffee</a>
+          <a href="https://buycoffee.to/dashboard" target="_blank" rel="noopener noreferrer" class="btn btn-soft">☕ Wesprzyj na BuyCoffee</a>
         </div>
-        <p id="communityMsg" style="font-size:0.86rem;color:var(--primary);font-weight:600;"></p>
+        <p id="communityMsg" style="font-size:0.86rem;color:var(--primary);font-weight:600;" aria-live="polite"></p>
       </div>
     </section>
 
@@ -911,211 +631,201 @@
   </footer>
 
   <nav class="bottom-nav" aria-label="Nawigacja mobilna">
-    <a href="#home"><span>🏠</span>Start</a>
-    <a href="#catalog"><span>📚</span>Kierunki</a>
-    <a href="#learning"><span>▶</span>Nauka</a>
-    <a href="#simulator"><span>🚑</span>Symulator</a>
-    <a href="#ai"><span>🤖</span>AI</a>
+    <a href="#home" data-section="home"><span aria-hidden="true">🏠</span>Start</a>
+    <a href="#catalog" data-section="catalog"><span aria-hidden="true">📚</span>Kierunki</a>
+    <a href="#learning" data-section="learning"><span aria-hidden="true">▶</span>Nauka</a>
+    <a href="#simulator" data-section="simulator"><span aria-hidden="true">🚑</span>Symulator</a>
+    <a href="#ai" data-section="ai"><span aria-hidden="true">🤖</span>AI</a>
   </nav>
 
   <script>
+    'use strict';
+
+    // ============== DANE ==============
     const PROFESSIONS = [
-      {
-        id: "med14",
-        cat: "Medyczne",
-        code: "MED.14",
-        icon: "🩺",
-        title: "Opiekun medyczny",
-        desc: "Pielęgnacja pacjenta, profilaktyka odleżyn, parametry życiowe, procedury i egzaminy próbne.",
-        materials: "Moduły • Fiszki • Symulator",
-        status: "live",
-        url: "https://hgrzyb01-oss.github.io/Opiekun-med-14/"
-      },
-      {
-        id: "med22",
-        cat: "Medyczne",
-        code: "MED.22",
-        icon: "💆",
-        title: "Technik masażysta",
-        desc: "Anatomia palpacyjna, kości czaszki, chwyty masażu klasycznego i drenaż limfatyczny.",
-        materials: "Lekcje • Słownik • Testy",
-        status: "live",
-        url: "https://hgrzyb01-oss.github.io/Technik-masazysta-you-/"
-      },
-      {
-        id: "med13",
-        cat: "Medyczne",
-        code: "MED.13",
-        icon: "🎨",
-        title: "Terapeuta zajęciowy",
-        desc: "Planowanie zajęć terapeutycznych, aktywizacja seniorów, diagnoza potrzeb i metodyka pracy.",
-        materials: "Scenariusze • Notatki • Quiz",
-        status: "live",
-        url: "https://hgrzyb01-oss.github.io/Terapeuta-Zaj-ciowy-/"
-      },
-      {
-        id: "med01",
-        cat: "Medyczne",
-        code: "MED.01",
-        icon: "🦷",
-        title: "Asystentka stomatologiczna",
-        desc: "Przygotowanie gabinetu, praca na cztery ręce, autoklaw, diagram FDI, symulator A–E i fiszki.",
-        materials: "6 modułów • Symulator • Fiszki",
-        status: "live",
-        url: "https://hgrzyb01-oss.github.io/Asystenrka-Stomatologiczna-/"
-      },
-      {
-        id: "dzieciecy",
-        cat: "Opiekuńcze",
-        code: "OPIEKUN",
-        icon: "🧸",
-        title: "Opiekun dziecięcy",
-        desc: "Rozwój dziecka, higiena, żywienie, pierwsza pomoc (ERC), symulator A–G, fiszki i egzamin.",
-        materials: "Symulator A–G • Fiszki • Egzamin",
-        status: "live",
-        url: "https://hgrzyb01-oss.github.io/Opiekun-dzieciecy-/"
-      },
-      {
-        id: "it",
-        cat: "IT i Biznes",
-        code: "INF.02/03/04",
-        icon: "💻",
-        title: "Technik informatyk / programista",
-        desc: "Sprzęt, Linux, sieci, HTML/CSS/JS, SQL, OOP, Git, symulator awarii A–F i egzamin próbny.",
-        materials: "10 modułów • Symulator A–F • 40 pytań",
-        status: "live",
-        url: "https://hgrzyb01-oss.github.io/programista-informatyk/"
-      }
+      { id:"med14", cat:"Medyczne", code:"MED.14", icon:"🩺", title:"Opiekun medyczny",
+        desc:"Pielęgnacja pacjenta, profilaktyka odleżyn, parametry życiowe, procedury i egzaminy próbne.",
+        materials:"Moduły • Fiszki • Symulator", status:"live",
+        url:"https://hgrzyb01-oss.github.io/Opiekun-med-14/" },
+      { id:"med22", cat:"Medyczne", code:"MED.22", icon:"💆", title:"Technik masażysta",
+        desc:"Anatomia palpacyjna, kości czaszki, chwyty masażu klasycznego i drenaż limfatyczny.",
+        materials:"Lekcje • Słownik • Testy", status:"live",
+        url:"https://hgrzyb01-oss.github.io/Technik-masazysta-you-/" },
+      { id:"med13", cat:"Medyczne", code:"MED.13", icon:"🎨", title:"Terapeuta zajęciowy",
+        desc:"Planowanie zajęć terapeutycznych, aktywizacja seniorów, diagnoza potrzeb i metodyka pracy.",
+        materials:"Scenariusze • Notatki • Quiz", status:"live",
+        url:"https://hgrzyb01-oss.github.io/Terapeuta-Zaj-ciowy-/" },
+      { id:"med01", cat:"Medyczne", code:"MED.01", icon:"🦷", title:"Asystentka stomatologiczna",
+        desc:"Przygotowanie gabinetu, praca na cztery ręce, autoklaw, diagram FDI, symulator A–E i fiszki.",
+        materials:"6 modułów • Symulator • Fiszki", status:"live",
+        url:"https://hgrzyb01-oss.github.io/Asystenrka-Stomatologiczna-/" },
+      { id:"dzieciecy", cat:"Opiekuńcze", code:"OPIEKUN", icon:"🧸", title:"Opiekun dziecięcy",
+        desc:"Rozwój dziecka, higiena, żywienie, pierwsza pomoc (ERC), symulator A–G, fiszki i egzamin.",
+        materials:"Symulator A–G • Fiszki • Egzamin", status:"live",
+        url:"https://hgrzyb01-oss.github.io/Opiekun-dzieciecy-/" },
+      { id:"it", cat:"IT i Biznes", code:"INF.02/03/04", icon:"💻", title:"Technik informatyk / programista",
+        desc:"Sprzęt, Linux, sieci, HTML/CSS/JS, SQL, OOP, Git, symulator awarii A–F i egzamin próbny.",
+        materials:"10 modułów • Symulator A–F • 40 pytań", status:"live",
+        url:"https://hgrzyb01-oss.github.io/programista-informatyk/" }
     ];
 
     const SIM_STEPS = [
-      {
-        title: "07:00 – Przekazanie dyżuru i priorytety",
-        desc: "Rozpoczynasz pierwszy dyżur na oddziale opiekuńczo-leczniczym. Dostajesz raport o 3 podopiecznych:\n• Pan Jan (78 l.) – zgłasza silną duszność i ma sine usta.\n• Pani Maria (82 l.) – prosi o pomoc w porannej toalecie i czesaniu.\n• Pan Marek (74 l.) – nie chce zjeść śniadania.\n\nDo kogo idziesz w pierwszej kolejności?",
-        opts: [
-          { text: "Do pana Jana – oceniasz sytuację, układasz go w pozycji półwysokiej i wzywasz pielęgniarkę/lekarza.", ok: true, msg: "Idealny priorytet! Zaburzenia oddychania to stan zagrożenia życia (ABC). (+30 XP)" },
-          { text: "Do pani Marii – poranna toaleta jest w planie dnia na 7:00.", ok: false, msg: "Konsekwencja: Straciłeś cenne minuty. Czynności higieniczne zawsze czekają, gdy ktoś ma duszność." },
-          { text: "Do pana Marka – trzeba dopilnować, żeby zjadł posiłek na ciepło.", ok: false, msg: "Konsekwencja: Odmowa posiłku jest ważna, ale nie zagraża życiu w ciągu minut." }
-        ]
-      },
-      {
-        title: "07:45 – Profilaktyka przeciwodleżynowa",
-        desc: "Podczas toalety zauważasz na kości krzyżowej pani Zofii płaskie zaczerwienienie, które NIE blednie po ucisku palcem (I stopień odleżyny). Co robisz?",
-        opts: [
-          { text: "Intensywnie masujesz to miejsce oliwką.", ok: false, msg: "Błąd krytyczny! Masowanie odleżyny I stopnia pogłębia uszkodzenie tkanek." },
-          { text: "Odciążasz to miejsce (zmiana pozycji), delikatnie osuszasz skórę, zabezpieczasz ją i zgłaszasz pielęgniarce.", ok: true, msg: "Świetna robota! Odciążenie i szybkie zgłoszenie zatrzymują rozwój odleżyny. (+30 XP)" },
-          { text: "Zaklejasz zaczerwienienie zwykłym plastrem i nic nie mówisz.", ok: false, msg: "Konsekwencja: Skóra nie oddycha, a zespół nie wie o problemie." }
-        ]
-      },
-      {
-        title: "08:30 – Bezpieczny transfer z łóżka",
-        desc: "Czas przesadzić pana Marka (po udarze, niedowład prawostronny) z łóżka na wózek inwalidzki. Jak się przygotowujesz?",
-        opts: [
-          { text: "Stawiasz wózek po jego chorej stronie i podciągasz go za pachy.", ok: false, msg: "Błąd! Ciągnięcie za pachy grozi uszkodzeniem stawu barkowego." },
-          { text: "Blokujesz hamulce wózka, ustawiasz go po zdrowej (lewej) stronie pod kątem 30–45°, opuszczasz łóżko i angażujesz pacjenta.", ok: true, msg: "Wzorowo! Bezpieczeństwo i ergonomia to podstawa. (+30 XP)" },
-          { text: "Podnosisz go w całości samodzielnie siłą swoich pleców.", ok: false, msg: "Konsekwencja: Ryzyko kontuzji Twojego kręgosłupa i upadku pacjenta." }
-        ]
-      },
-      {
-        title: "09:15 – Komunikacja i odmowa posiłku",
-        desc: "Pani Maria jest przygnębiona i mówi: „Zostaw to, nie będę jadła tej zupy”. Jak reagujesz?",
-        opts: [
-          { text: "Mówisz stanowczo, że regulamin wymaga zjedzenia posiłku.", ok: false, msg: "Konsekwencja: Autorytarny ton buduje opór i pogarsza nastrój." },
-          { text: "Siadasz na wysokości jej wzroku, okazujesz empatię, pytasz spokojnie co się dzieje i proponujesz mały kompromis.", ok: true, msg: "Brawo! Empatia i szacunek budują zaufanie podopiecznego. (+30 XP)" },
-          { text: "Zabierasz tacę bez słowa.", ok: false, msg: "Konsekwencja: Pomijasz ważny sygnał emocjonalny lub zdrowotny." }
-        ]
-      },
-      {
-        title: "10:00 – Kontrola parametrów i dokumentacja",
-        desc: "Mierzysz ciśnienie panu Janowi. Wynik: 165/95 mmHg, tętno: 102/min. Co robisz?",
-        opts: [
-          { text: "Zapisujesz pomiar i czekasz do wieczornego obchodu.", ok: false, msg: "Konsekwencja: Podwyższone ciśnienie i tachykardia wymagają szybkiej reakcji." },
-          { text: "Zapisujesz godzinę i wynik, sprawdzasz samopoczucie i niezwłocznie informujesz pielęgniarkę dyżurną.", ok: true, msg: "Koniec dyżuru zaliczony na piątkę! (+30 XP)" },
-          { text: "Podaję pacjentowi podwójną dawkę jego leku na nadciśnienie.", ok: false, msg: "Błąd krytyczny! Opiekun medyczny NIE decyduje o dawkach leków." }
-        ]
-      }
+      { title:"07:00 – Przekazanie dyżuru i priorytety",
+        desc:"Rozpoczynasz pierwszy dyżur na oddziale opiekuńczo-leczniczym. Dostajesz raport o 3 podopiecznych:\n• Pan Jan (78 l.) – zgłasza silną duszność i ma sine usta.\n• Pani Maria (82 l.) – prosi o pomoc w porannej toalecie i czesaniu.\n• Pan Marek (74 l.) – nie chce zjeść śniadania.\n\nDo kogo idziesz w pierwszej kolejności?",
+        opts:[
+          { text:"Do pana Jana – oceniasz sytuację, układasz go w pozycji półwysokiej i wzywasz pielęgniarkę/lekarza.", ok:true, msg:"Idealny priorytet! Zaburzenia oddychania to stan zagrożenia życia (ABC). (+30 XP)" },
+          { text:"Do pani Marii – poranna toaleta jest w planie dnia na 7:00.", ok:false, msg:"Konsekwencja: Straciłeś cenne minuty. Czynności higieniczne zawsze czekają, gdy ktoś ma duszność." },
+          { text:"Do pana Marka – trzeba dopilnować, żeby zjadł posiłek na ciepło.", ok:false, msg:"Konsekwencja: Odmowa posiłku jest ważna, ale nie zagraża życiu w ciągu minut." }
+        ] },
+      { title:"07:45 – Profilaktyka przeciwodleżynowa",
+        desc:"Podczas toalety zauważasz na kości krzyżowej pani Zofii płaskie zaczerwienienie, które NIE blednie po ucisku palcem (I stopień odleżyny). Co robisz?",
+        opts:[
+          { text:"Intensywnie masujesz to miejsce oliwką.", ok:false, msg:"Błąd krytyczny! Masowanie odleżyny I stopnia pogłębia uszkodzenie tkanek." },
+          { text:"Odciążasz to miejsce (zmiana pozycji), delikatnie osuszasz skórę, zabezpieczasz ją i zgłaszasz pielęgniarce.", ok:true, msg:"Świetna robota! Odciążenie i szybkie zgłoszenie zatrzymują rozwój odleżyny. (+30 XP)" },
+          { text:"Zaklejasz zaczerwienienie zwykłym plastrem i nic nie mówisz.", ok:false, msg:"Konsekwencja: Skóra nie oddycha, a zespół nie wie o problemie." }
+        ] },
+      { title:"08:30 – Bezpieczny transfer z łóżka",
+        desc:"Czas przesadzić pana Marka (po udarze, niedowład prawostronny) z łóżka na wózek inwalidzki. Jak się przygotowujesz?",
+        opts:[
+          { text:"Stawiasz wózek po jego chorej stronie i podciągasz go za pachy.", ok:false, msg:"Błąd! Ciągnięcie za pachy grozi uszkodzeniem stawu barkowego." },
+          { text:"Blokujesz hamulce wózka, ustawiasz go po zdrowej (lewej) stronie pod kątem 30–45°, opuszczasz łóżko i angażujesz pacjenta.", ok:true, msg:"Wzorowo! Bezpieczeństwo i ergonomia to podstawa. (+30 XP)" },
+          { text:"Podnosisz go w całości samodzielnie siłą swoich pleców.", ok:false, msg:"Konsekwencja: Ryzyko kontuzji Twojego kręgosłupa i upadku pacjenta." }
+        ] },
+      { title:"09:15 – Komunikacja i odmowa posiłku",
+        desc:"Pani Maria jest przygnębiona i mówi: „Zostaw to, nie będę jadła tej zupy”. Jak reagujesz?",
+        opts:[
+          { text:"Mówisz stanowczo, że regulamin wymaga zjedzenia posiłku.", ok:false, msg:"Konsekwencja: Autorytarny ton buduje opór i pogarsza nastrój." },
+          { text:"Siadasz na wysokości jej wzroku, okazujesz empatię, pytasz spokojnie co się dzieje i proponujesz mały kompromis.", ok:true, msg:"Brawo! Empatia i szacunek budują zaufanie podopiecznego. (+30 XP)" },
+          { text:"Zabierasz tacę bez słowa.", ok:false, msg:"Konsekwencja: Pomijasz ważny sygnał emocjonalny lub zdrowotny." }
+        ] },
+      { title:"10:00 – Kontrola parametrów i dokumentacja",
+        desc:"Mierzysz ciśnienie panu Janowi. Wynik: 165/95 mmHg, tętno: 102/min. Co robisz?",
+        opts:[
+          { text:"Zapisujesz pomiar i czekasz do wieczornego obchodu.", ok:false, msg:"Konsekwencja: Podwyższone ciśnienie i tachykardia wymagają szybkiej reakcji." },
+          { text:"Zapisujesz godzinę i wynik, sprawdzasz samopoczucie i niezwłocznie informujesz pielęgniarkę dyżurną.", ok:true, msg:"Koniec dyżuru zaliczony na piątkę! (+30 XP)" },
+          { text:"Podaję pacjentowi podwójną dawkę jego leku na nadciśnienie.", ok:false, msg:"Błąd krytyczny! Opiekun medyczny NIE decyduje o dawkach leków." }
+        ] }
     ];
 
     const HELPER_TOPICS = {
-      aseptyka: "🧼 Aseptyka vs Antyseptyka:\n• Aseptyka = zapobieganie, żeby bakterie w ogóle się NIE pojawiły (sterylne rękawiczki, jałowe opatrunki).\n• Antyseptyka = niszczenie bakterii, które już są (dezynfekcja rąk, przemycie rany).",
-      odlezyny: "🛏️ Złota trójka profilaktyki odleżyn:\n1. Zmiana pozycji co max. 2 godziny.\n2. Czysta, sucha skóra i gładka pościel.\n3. Odciążenie (materac zmiennociśnieniowy, wałki).",
-      masaz: "⛔ Główne przeciwwskazania do masażu:\n• Wysoka gorączka i ostre stany zapalne.\n• Choroby zakaźne i zmiany skórne.\n• Świeże urazy, złamania i zakrzepica.",
-      plan14: "📅 Plan 14 dni do egzaminu:\n• Dni 1–4: Najważniejsze definicje i procedury.\n• Dni 5–8: 1 arkusz dziennie + analiza błędów.\n• Dni 9–11: Powtórka trudnych tematów.\n• Dni 12–13: Symulacja na czas.\n• Dzień 14: Odpoczynek!"
+      aseptyka:"🧼 Aseptyka vs Antyseptyka:\n• Aseptyka = zapobieganie, żeby bakterie w ogóle się NIE pojawiły (sterylne rękawiczki, jałowe opatrunki).\n• Antyseptyka = niszczenie bakterii, które już są (dezynfekcja rąk, przemycie rany).",
+      odlezyny:"🛏️ Złota trójka profilaktyki odleżyn:\n1. Zmiana pozycji co max. 2 godziny.\n2. Czysta, sucha skóra i gładka pościel.\n3. Odciążenie (materac zmiennociśnieniowy, wałki).",
+      masaz:"⛔ Główne przeciwwskazania do masażu:\n• Wysoka gorączka i ostre stany zapalne.\n• Choroby zakaźne i zmiany skórne.\n• Świeże urazy, złamania i zakrzepica.",
+      plan14:"📅 Plan 14 dni do egzaminu:\n• Dni 1–4: Najważniejsze definicje i procedury.\n• Dni 5–8: 1 arkusz dziennie + analiza błędów.\n• Dni 9–11: Powtórka trudnych tematów.\n• Dni 12–13: Symulacja na czas.\n• Dzień 14: Odpoczynek!"
     };
 
-    function safeGet(key, fallback) {
-      try { return localStorage.getItem(key) || fallback; }
-      catch (e) { return fallback; }
-    }
+    // ============== STORAGE ==============
+    const LS = {
+      get(key, fallback) {
+        try { const v = localStorage.getItem(key); return v === null ? fallback : v; }
+        catch { return fallback; }
+      },
+      set(key, val) {
+        try { localStorage.setItem(key, String(val)); } catch {}
+      }
+    };
 
-    function safeSet(key, val) {
-      try { localStorage.setItem(key, String(val)); } catch (e) {}
-    }
-
-    let xp = parseInt(safeGet("eduhub_xp", "0"), 10) || 0;
+    // ============== STAN ==============
+    let xp = Math.max(0, parseInt(LS.get("eduhub_xp", "0"), 10) || 0);
     let activeCat = "Wszystkie";
     let simIdx = 0;
     let simMistakes = 0;
+    let simAnswered = false;   // blokada wielokrotnego kliknięcia
 
+    // ============== CACHE DOM ==============
+    const $ = id => document.getElementById(id);
+    const el = {};
+    function cacheDom() {
+      el.xpText = $("xpText");
+      el.statLevel = $("statLevel");
+      el.statXP = $("statXP");
+      el.levelBar = $("levelProgressBar");
+      el.levelBarWrap = el.levelBar.parentElement;
+      el.overallLabel = $("overallPctLabel");
+      el.overallBar = $("overallProgressBar");
+      el.overallBarWrap = el.overallBar.parentElement;
+      el.statBadges = $("statBadges");
+      el.statBadgesDesc = $("statBadgesDesc");
+      el.filterChips = $("filterChips");
+      el.professionGrid = $("professionGrid");
+      el.continueDesc = $("continueDesc");
+      el.continueLink = $("continueLink");
+      el.simTitle = $("simTitle");
+      el.simDesc = $("simDesc");
+      el.simOptions = $("simOptions");
+      el.simFeedback = $("simFeedback");
+      el.simStepLabel = $("simStepLabel");
+      el.simNextBtn = $("simNextBtn");
+      el.simSummary = $("simSummary");
+      el.simSummaryText = $("simSummaryText");
+      el.shareStatus = $("shareStatus");
+      el.aiAnswer = $("aiAnswer");
+      el.waitlistEmail = $("waitlistEmail");
+      el.waitlistStatus = $("waitlistStatus");
+      el.communityMsg = $("communityMsg");
+    }
+
+    // ============== XP / POZIOMY ==============
     function addXP(val) {
-      xp += val;
-      safeSet("eduhub_xp", xp);
+      if (typeof val !== "number" || !isFinite(val)) return;
+      xp = Math.max(0, xp + val);
+      LS.set("eduhub_xp", xp);
       updateXPUI();
     }
 
     function updateXPUI() {
       const lvl = Math.floor(xp / 100) + 1;
       const inLvl = xp % 100;
-      document.getElementById("xpText").textContent = `Poz. ${lvl} • ${xp} XP`;
-      document.getElementById("statLevel").textContent = `Poz. ${lvl}`;
-      document.getElementById("statXP").textContent = `${xp} XP zebranych`;
-      document.getElementById("levelProgressBar").style.width = `${inLvl}%`;
-      document.getElementById("overallPctLabel").textContent = `${Math.min(100, Math.round(xp / 3))}%`;
-      document.getElementById("overallProgressBar").style.width = `${Math.min(100, Math.round(xp / 3))}%`;
+      const overallPct = Math.min(100, Math.round(xp / 3)); // 300 XP = 100% (3 poziomy * 100)
+
+      el.xpText.textContent = `Poz. ${lvl} • ${xp} XP`;
+      el.statLevel.textContent = `Poz. ${lvl}`;
+      el.statXP.textContent = `${xp} XP zebranych`;
+      el.levelBar.style.width = `${inLvl}%`;
+      el.levelBarWrap.setAttribute("aria-valuenow", String(inLvl));
+
+      el.overallLabel.textContent = `${overallPct}%`;
+      el.overallBar.style.width = `${overallPct}%`;
+      el.overallBarWrap.setAttribute("aria-valuenow", String(overallPct));
 
       const badges = [xp >= 30, xp >= 90, xp >= 150].filter(Boolean).length;
-      document.getElementById("statBadges").textContent = `${badges} / 3`;
-      document.getElementById("statBadgesDesc").textContent = badges === 3
+      el.statBadges.textContent = `${badges} / 3`;
+      el.statBadgesDesc.textContent = badges === 3
         ? "Świetna robota! Masz wszystkie odznaki."
         : "Zdobywaj XP w symulatorze, aby odblokować kolejne odznaki.";
     }
 
+    // ============== FILTRY / KATALOG ==============
     function renderFilters() {
       const cats = ["Wszystkie", ...new Set(PROFESSIONS.map(p => p.cat))];
-      document.getElementById("filterChips").innerHTML = cats.map(c =>
-        `<button class="chip ${c === activeCat ? "active" : ""}" onclick="setCat('${c}')">${c}</button>`
+      el.filterChips.innerHTML = cats.map(c =>
+        `<button type="button" class="chip ${c === activeCat ? "active" : ""}" role="tab" aria-selected="${c === activeCat}" onclick="setCat('${c}')">${c}</button>`
       ).join("");
     }
 
     function setCat(cat) {
+      if (cat === activeCat) return;
       activeCat = cat;
       renderFilters();
       renderGrid();
     }
 
-    function trackOpen(title, url) {
-      safeSet("eduhub_last_title", title);
-      safeSet("eduhub_last_url", url);
-      updateContinueCard();
-    }
-
-    function updateContinueCard() {
-      const lastTitle = safeGet("eduhub_last_title", "");
-      const lastUrl = safeGet("eduhub_last_url", "https://hgrzyb01-oss.github.io/Opiekun-med-14/");
-      if (lastTitle) {
-        document.getElementById("continueDesc").textContent = `Ostatnio otwierany kierunek: ${lastTitle}. Kontynuuj naukę w miejscu, w którym skończyłeś.`;
-      }
-      document.getElementById("continueLink").href = lastUrl;
+    function escapeAttr(str) {
+      return String(str).replace(/[&<>"']/g, m => ({
+        '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+      }[m]));
     }
 
     function renderGrid() {
       const list = PROFESSIONS.filter(p => activeCat === "Wszystkie" || p.cat === activeCat);
-      document.getElementById("professionGrid").innerHTML = list.map(p => {
+      el.professionGrid.innerHTML = list.map(p => {
         const pct = p.status === "live" ? Math.min(100, Math.round((xp / 200) * 100)) : 0;
+        const titleEsc = escapeAttr(p.title);
+        const urlEsc = escapeAttr(p.url);
         return `
           <article class="card">
             <div class="card-top">
-              <div class="icon-box">${p.icon}</div>
+              <div class="icon-box" aria-hidden="true">${p.icon}</div>
               <span class="badge ${p.status === "live" ? "badge-live" : "badge-soon"}">
                 ${p.status === "live" ? p.code : "Wkrótce"}
               </span>
@@ -1126,136 +836,251 @@
               <span>${p.materials}</span>
               <span>${p.status === "live" ? pct + "%" : "—"}</span>
             </div>
-            <div class="progress-track">
+            <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}" aria-label="Postęp: ${titleEsc}">
               <div class="progress-fill" style="width:${pct}%"></div>
             </div>
             ${p.status === "live"
-              ? `<a href="${p.url}" target="_blank" rel="noopener" class="btn btn-primary" onclick="trackOpen('${p.title}','${p.url}')">Przejdź do nauki →</a>`
-              : `<button class="btn" disabled style="opacity:0.6;cursor:not-allowed;">W przygotowaniu</button>`}
-          </article>
-        `;
+              ? `<a href="${urlEsc}" target="_blank" rel="noopener noreferrer" class="btn btn-primary" data-track-title="${titleEsc}" data-track-url="${urlEsc}">Przejdź do nauki →</a>`
+              : `<button class="btn" disabled>W przygotowaniu</button>`}
+          </article>`;
       }).join("");
+
+      // Delegacja zdarzeń dla trackOpen
+      el.professionGrid.querySelectorAll('a[data-track-title]').forEach(a => {
+        a.addEventListener("click", () => {
+          LS.set("eduhub_last_title", a.dataset.trackTitle);
+          LS.set("eduhub_last_url", a.dataset.trackUrl);
+          updateContinueCard();
+        });
+      });
     }
 
+    function updateContinueCard() {
+      const lastTitle = LS.get("eduhub_last_title", "");
+      const lastUrl = LS.get("eduhub_last_url", "https://hgrzyb01-oss.github.io/Opiekun-med-14/");
+      if (lastTitle) {
+        el.continueDesc.textContent = `Ostatnio otwierany kierunek: ${lastTitle}. Kontynuuj naukę w miejscu, w którym skończyłeś.`;
+      }
+      el.continueLink.href = lastUrl;
+    }
+
+    // ============== SYMULATOR ==============
     function renderSim() {
       const s = SIM_STEPS[simIdx];
-      document.getElementById("simSummary").style.display = "none";
-      document.getElementById("simOptions").style.display = "block";
-      document.getElementById("simStepLabel").textContent = `Sytuacja ${simIdx + 1} / ${SIM_STEPS.length}`;
-      document.getElementById("simTitle").textContent = s.title;
-      document.getElementById("simDesc").textContent = s.desc;
-      document.getElementById("simFeedback").className = "sim-feedback";
-      document.getElementById("simFeedback").textContent = "";
-      document.getElementById("simNextBtn").style.display = "none";
-      document.getElementById("simOptions").innerHTML = s.opts.map((o, i) =>
-        `<button class="sim-opt" onclick="answerSim(${i})">${o.text}</button>`
+      simAnswered = false;
+      el.simSummary.style.display = "none";
+      el.simOptions.style.display = "block";
+      el.simStepLabel.textContent = `Sytuacja ${simIdx + 1} / ${SIM_STEPS.length}`;
+      el.simTitle.textContent = s.title;
+      el.simDesc.textContent = s.desc;
+      el.simFeedback.className = "sim-feedback";
+      el.simFeedback.textContent = "";
+      el.simNextBtn.style.display = "none";
+      el.simOptions.innerHTML = s.opts.map((o, i) =>
+        `<button type="button" class="sim-opt" data-idx="${i}" onclick="answerSim(${i})">${o.text}</button>`
       ).join("");
     }
 
     function answerSim(i) {
-      const opt = SIM_STEPS[simIdx].opts[i];
-      const fb = document.getElementById("simFeedback");
-      fb.textContent = opt.msg;
-      fb.className = "sim-feedback " + (opt.ok ? "ok" : "err");
+      if (simAnswered) return;         // blokada wielokrotnego kliknięcia
+      const s = SIM_STEPS[simIdx];
+      const opt = s.opts[i];
+      if (!opt) return;
+      simAnswered = true;
+
+      // Zablokuj wszystkie opcje i podświetl wybraną
+      el.simOptions.querySelectorAll(".sim-opt").forEach((btn, idx) => {
+        btn.disabled = true;
+        if (idx === i) btn.classList.add(opt.ok ? "ok" : "err");
+      });
+
+      el.simFeedback.textContent = opt.msg;
+      el.simFeedback.className = "sim-feedback " + (opt.ok ? "ok" : "err");
+
       if (opt.ok) {
         addXP(30);
-        renderGrid();
-        const btn = document.getElementById("simNextBtn");
-        btn.textContent = simIdx + 1 < SIM_STEPS.length ? "Następna sytuacja →" : "Zobacz podsumowanie →";
-        btn.style.display = "inline-flex";
+        el.simNextBtn.textContent = simIdx + 1 < SIM_STEPS.length ? "Następna sytuacja →" : "Zobacz podsumowanie →";
+        el.simNextBtn.style.display = "inline-flex";
+        el.simNextBtn.focus();
       } else {
         simMistakes++;
+        // Po błędzie użytkownik może spróbować ponownie – odblokuj pozostałe opcje
+        el.simOptions.querySelectorAll(".sim-opt").forEach((btn, idx) => {
+          if (idx !== i) btn.disabled = false;
+        });
+        simAnswered = false;
       }
     }
 
     function nextSim() {
       if (simIdx + 1 < SIM_STEPS.length) { simIdx++; renderSim(); }
-      else {
-        document.getElementById("simOptions").style.display = "none";
-        document.getElementById("simNextBtn").style.display = "none";
-        document.getElementById("simFeedback").className = "sim-feedback";
-        document.getElementById("simStepLabel").textContent = "Podsumowanie";
-        document.getElementById("simTitle").textContent = "Dyżur ukończony!";
-        document.getElementById("simDesc").textContent = "Opiekun Medyczny (MED.14) – EduHub";
-        document.getElementById("simSummaryText").textContent = simMistakes === 0
-          ? `Bezbłędny dyżur! Aktualnie masz ${xp} XP.`
-          : `Ukończono z liczbą potknięć: ${simMistakes}. Aktualnie masz ${xp} XP.`;
-        document.getElementById("simSummary").style.display = "block";
-      }
+      else showSimSummary();
+    }
+
+    function showSimSummary() {
+      el.simOptions.style.display = "none";
+      el.simNextBtn.style.display = "none";
+      el.simFeedback.className = "sim-feedback";
+      el.simFeedback.textContent = "";
+      el.simStepLabel.textContent = "Podsumowanie";
+      el.simTitle.textContent = "Dyżur ukończony!";
+      el.simDesc.textContent = "Opiekun Medyczny (MED.14) – EduHub";
+      el.simSummaryText.textContent = simMistakes === 0
+        ? `Bezbłędny dyżur! Aktualnie masz ${xp} XP.`
+        : `Ukończono z liczbą potknięć: ${simMistakes}. Aktualnie masz ${xp} XP.`;
+      el.simSummary.style.display = "block";
     }
 
     function restartSim() {
       simIdx = 0;
       simMistakes = 0;
-      document.getElementById("shareStatus").textContent = "";
+      el.shareStatus.textContent = "";
       renderSim();
+    }
+
+    // ============== UDOSTĘPNIANIE ==============
+    function copyOrShare(text, statusEl) {
+      if (navigator.share) {
+        navigator.share({ title: "EduHub", text }).catch(() => {
+          // Użytkownik anulował – nie pokazujemy błędu
+        });
+        return;
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(
+          () => { statusEl.textContent = "Skopiowano do schowka ✓"; },
+          () => { statusEl.textContent = "Nie udało się skopiować – skopiuj ręcznie: " + text; }
+        );
+        return;
+      }
+      statusEl.textContent = "Udostępnianie niedostępne. Skopiuj ręcznie: " + text;
     }
 
     function shareSimResult() {
       const text = `Ukończyłem symulator pierwszego dnia pracy w EduHub! 🏆 Wynik: ${xp} XP. Sprawdź: ${window.location.href}`;
-      if (navigator.share) {
-        navigator.share({ title: "EduHub – Wynik", text }).catch(() => {});
-      } else if (navigator.clipboard) {
-        navigator.clipboard.writeText(text).then(() => {
-          document.getElementById("shareStatus").textContent = "Skopiowano tekst do schowka ✓";
-        });
-      }
+      copyOrShare(text, el.shareStatus);
     }
 
     function sharePlatform() {
       const text = `Darmowa platforma edukacyjna EduHub: ${window.location.href}`;
-      if (navigator.share) {
-        navigator.share({ title: "EduHub", text }).catch(() => {});
-      } else if (navigator.clipboard) {
-        navigator.clipboard.writeText(text).then(() => {
-          document.getElementById("communityMsg").textContent = "Link do EduHub skopiowany do schowka ✓";
-        });
-      }
+      copyOrShare(text, el.communityMsg);
     }
 
     function downloadSimCard() {
-      const canvas = document.createElement("canvas");
-      canvas.width = 1080; canvas.height = 1080;
-      const ctx = canvas.getContext("2d");
-      ctx.fillStyle = "#F4F8FC"; ctx.fillRect(0, 0, 1080, 1080);
-      ctx.strokeStyle = "#0D9488"; ctx.lineWidth = 14; ctx.strokeRect(48, 48, 984, 984);
-      ctx.textAlign = "center";
-      ctx.fillStyle = "#0D9488"; ctx.font = "bold 46px sans-serif"; ctx.fillText("EDUHUB", 540, 220);
-      ctx.fillStyle = "#172D46"; ctx.font = "bold 68px sans-serif"; ctx.fillText("Dyżur ukończony!", 540, 380);
-      ctx.fillStyle = "#16A34A"; ctx.font = "bold 54px sans-serif"; ctx.fillText(`${xp} XP • Poz. ${Math.floor(xp / 100) + 1}`, 540, 540);
-      ctx.fillStyle = "#64748B"; ctx.font = "36px sans-serif"; ctx.fillText("Twoja wiedza. Twój zawód. Twoja przyszłość.", 540, 820);
-      const a = document.createElement("a");
-      a.download = "eduhub-wynik.png"; a.href = canvas.toDataURL("image/png"); a.click();
-      document.getElementById("shareStatus").textContent = "Karta PNG została pobrana ✓";
+      try {
+        const canvas = document.createElement("canvas");
+        canvas.width = 1080; canvas.height = 1080;
+        const ctx = canvas.getContext("2d");
+        if (!ctx) throw new Error("Canvas niedostępny");
+        ctx.fillStyle = "#F4F8FC"; ctx.fillRect(0, 0, 1080, 1080);
+        ctx.strokeStyle = "#0D9488"; ctx.lineWidth = 14; ctx.strokeRect(48, 48, 984, 984);
+        ctx.textAlign = "center";
+        ctx.fillStyle = "#0D9488"; ctx.font = "bold 46px sans-serif"; ctx.fillText("EDUHUB", 540, 220);
+        ctx.fillStyle = "#172D46"; ctx.font = "bold 68px sans-serif"; ctx.fillText("Dyżur ukończony!", 540, 380);
+        ctx.fillStyle = "#16A34A"; ctx.font = "bold 54px sans-serif"; ctx.fillText(`${xp} XP • Poz. ${Math.floor(xp / 100) + 1}`, 540, 540);
+        ctx.fillStyle = "#64748B"; ctx.font = "36px sans-serif"; ctx.fillText("Twoja wiedza. Twój zawód. Twoja przyszłość.", 540, 820);
+
+        canvas.toBlob(blob => {
+          if (!blob) {
+            el.shareStatus.textContent = "Nie udało się wygenerować obrazu.";
+            return;
+          }
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement("a");
+          a.download = "eduhub-wynik.png";
+          a.href = url;
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          setTimeout(() => URL.revokeObjectURL(url), 1000);
+          el.shareStatus.textContent = "Karta PNG została pobrana ✓";
+        }, "image/png");
+      } catch (e) {
+        el.shareStatus.textContent = "Nie udało się pobrać karty – spróbuj na innym urządzeniu.";
+      }
     }
 
+    // ============== AI HELPER ==============
     function askHelper(key) {
-      const el = document.getElementById("aiAnswer");
-      el.textContent = HELPER_TOPICS[key];
-      el.style.display = "block";
+      const answer = HELPER_TOPICS[key];
+      if (!answer) return;
+      el.aiAnswer.textContent = answer;
+      el.aiAnswer.style.display = "block";
+    }
+
+    // ============== WAITLIST ==============
+    function isValidEmail(email) {
+      // Rozsądna walidacja – nie wymyślna, ale wyklucza oczywiste śmieci
+      return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email);
     }
 
     function joinWaitlist(e) {
       e.preventDefault();
-      const email = document.getElementById("waitlistEmail").value.trim();
-      if (!email) return;
-      safeSet("eduhub_waitlist_email", email);
-      document.getElementById("waitlistStatus").textContent = `Gotowe! Zapisano (${email}) na listę oczekujących.`;
-      document.getElementById("waitlistEmail").value = "";
+      const email = el.waitlistEmail.value.trim();
+      if (!email || !isValidEmail(email)) {
+        el.waitlistEmail.setAttribute("aria-invalid", "true");
+        el.waitlistStatus.style.color = "var(--red)";
+        el.waitlistStatus.textContent = "Podaj poprawny adres e-mail (np. jan@example.com).";
+        el.waitlistEmail.focus();
+        return;
+      }
+      el.waitlistEmail.removeAttribute("aria-invalid");
+      LS.set("eduhub_waitlist_email", email);
+      el.waitlistStatus.style.color = "var(--green)";
+      el.waitlistStatus.textContent = `Gotowe! Zapisano (${email}) na listę oczekujących.`;
+      el.waitlistEmail.value = "";
     }
 
-    const observer = new IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) entry.target.classList.add("visible");
-      });
-    }, { threshold: 0.08 });
-    document.querySelectorAll(".section").forEach(sec => observer.observe(sec));
+    // ============== SCROLL / NAV ==============
+    function setupScrollObserver() {
+      // Podświetlanie aktywnej sekcji w nawigacji
+      const sections = document.querySelectorAll("main section[id]");
+      const navLinks = document.querySelectorAll('.nav-links a[data-section], .bottom-nav a[data-section]');
 
-    updateXPUI();
-    updateContinueCard();
-    renderFilters();
-    renderGrid();
-    renderSim();
+      if (!("IntersectionObserver" in window)) {
+        // Fallback: pokaż wszystkie sekcje od razu
+        document.body.classList.add("no-io");
+        return;
+      }
+
+      // Animacja pojawiania się sekcji
+      const revealObserver = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) entry.target.classList.add("visible");
+        });
+      }, { threshold: 0.08 });
+      document.querySelectorAll(".section").forEach(sec => revealObserver.observe(sec));
+
+      // Aktywna sekcja w nawigacji
+      const activeObserver = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            const id = entry.target.id;
+            navLinks.forEach(a => {
+              a.classList.toggle("active", a.dataset.section === id);
+            });
+          }
+        });
+      }, { rootMargin: "-40% 0px -50% 0px", threshold: 0 });
+      sections.forEach(sec => activeObserver.observe(sec));
+    }
+
+    // ============== INIT ==============
+    function init() {
+      cacheDom();
+      updateXPUI();
+      updateContinueCard();
+      renderFilters();
+      renderGrid();
+      renderSim();
+      setupScrollObserver();
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", init);
+    } else {
+      init();
+    }
   </script>
 </body>
-</html>
+          </html>
