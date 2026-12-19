@@ -4,33 +4,31 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#FFFFFF" id="themeColorMeta" />
-  <meta name="description" content="EduHub 2.2 – nowoczesna, przejrzysta platforma do nauki zawodowej: postępy, katalog kierunków, inteligentne powtórki, symulator i wsparcie AI." />
-  <title>EduHub 2.2 – Twoja wiedza. Twój zawód. Twoja przyszłość.</title>
+  <title>EduHub 2.2 – Akademia zawodowa</title>
   <style>
     :root {
-      --bg: #FFFFFF;
+      --bg: #F8FAFC;
       --surface: #FFFFFF;
-      --surface-soft: #F9FAFB;
-      --text: #111827;
-      --muted: #6B7280;
-      --primary: #0D9488;
-      --primary-hover: #0F766E;
-      --primary-soft: #F0FDFA;
-      --blue: #0284C7;
-      --blue-soft: #F0F9FF;
-      --border: #E5E7EB;
+      --surface-soft: #F1F5F9;
+      --text: #0F172A;
+      --muted: #64748B;
+      --primary: #2563EB;
+      --primary-hover: #1D4ED8;
+      --primary-soft: #EFF6FF;
+      --teal: #0D9488;
+      --teal-soft: #F0FDFA;
+      --border: #E2E8F0;
       --green: #16A34A;
       --green-soft: #F0FDF4;
       --amber: #D97706;
       --amber-soft: #FFFBEB;
       --red: #DC2626;
       --red-soft: #FEF2F2;
-      --header-bg: rgba(255, 255, 255, 0.96);
-      --focus: #0D9488;
-      --radius-lg: 18px;
-      --radius-md: 14px;
-      --radius-sm: 10px;
-      --shadow-hover: 0 8px 24px rgba(17, 24, 39, 0.06);
+      --radius-lg: 14px;
+      --radius-md: 10px;
+      --radius-pill: 999px;
+      --shadow-card: 0 2px 10px rgba(15, 23, 42, 0.04);
+      --shadow-hover: 0 10px 26px rgba(15, 23, 42, 0.08);
     }
 
     [data-theme="dark"] {
@@ -39,11 +37,11 @@
       --surface-soft: #1E293B;
       --text: #F1F5F9;
       --muted: #94A3B8;
-      --primary: #14B8A6;
-      --primary-hover: #2DD4BF;
-      --primary-soft: rgba(20, 184, 166, 0.14);
-      --blue: #38BDF8;
-      --blue-soft: rgba(56, 189, 248, 0.14);
+      --primary: #3B82F6;
+      --primary-hover: #60A5FA;
+      --primary-soft: rgba(59, 130, 246, 0.16);
+      --teal: #14B8A6;
+      --teal-soft: rgba(20, 184, 166, 0.15);
       --border: #1E293B;
       --green: #22C55E;
       --green-soft: rgba(34, 197, 94, 0.15);
@@ -51,623 +49,536 @@
       --amber-soft: rgba(245, 158, 11, 0.15);
       --red: #EF4444;
       --red-soft: rgba(239, 68, 68, 0.15);
-      --header-bg: rgba(11, 17, 32, 0.94);
+      --shadow-card: 0 4px 16px rgba(0, 0, 0, 0.3);
       --shadow-hover: 0 10px 28px rgba(0, 0, 0, 0.45);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
-    html { scroll-behavior: smooth; overflow-x: hidden; }
-
+    html { scroll-behavior: smooth; }
     body {
       background: var(--bg);
       color: var(--text);
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
-      line-height: 1.6;
+      line-height: 1.5;
       overflow-x: hidden;
-      padding-bottom: 92px;
-      transition: background 0.25s ease, color 0.25s ease;
+      transition: background 0.2s ease, color 0.2s ease;
     }
 
-    :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; border-radius: 6px; }
-
-    /* ===== HEADER ===== */
-    .header {
-      position: sticky; top: 0; z-index: 100;
-      background: var(--header-bg);
-      backdrop-filter: blur(14px);
+    /* ===== GÓRNY PASEK (TOP HEADER) ===== */
+    .topbar {
+      background: var(--surface);
       border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 120;
     }
-    .header-inner {
-      max-width: 1200px; margin: 0 auto;
+    .topbar-inner {
+      max-width: 1400px;
+      margin: 0 auto;
       padding: 12px 24px;
-      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
     }
-    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text); flex-shrink: 0; }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 800;
+      font-size: 1.08rem;
+      flex-shrink: 0;
+    }
     .logo {
-      width: 38px; height: 38px; border-radius: 12px;
-      background: linear-gradient(135deg, #0D9488 0%, #0284C7 100%);
-      color: #FFFFFF; display: grid; place-items: center;
-      font-weight: 800; font-size: 0.95rem;
+      width: 34px; height: 34px; border-radius: 10px;
+      background: linear-gradient(135deg, #2563EB, #0D9488);
+      color: #fff; display: grid; place-items: center;
+      font-size: 0.9rem; font-weight: 800;
     }
-    .brand-text strong { display: block; font-size: 1.05rem; font-weight: 800; line-height: 1.15; }
-    .brand-text span { font-size: 0.7rem; color: var(--muted); font-weight: 600; }
 
-    .nav-links { display: none; align-items: center; gap: 4px; }
-    .nav-links a {
-      text-decoration: none; color: var(--muted);
-      font-size: 0.9rem; font-weight: 600;
-      padding: 8px 13px; border-radius: 10px;
-      transition: background 0.18s ease, color 0.18s ease;
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: nowrap;
     }
-    .nav-links a:hover, .nav-links a.active { color: var(--primary); background: var(--primary-soft); }
-
-    .header-right { display: flex; align-items: center; gap: 8px; }
     .icon-btn {
-      width: 38px; height: 38px; border-radius: 10px;
-      border: 1px solid var(--border); background: var(--surface); color: var(--text);
-      display: grid; place-items: center; cursor: pointer; font-size: 1rem;
-      transition: all 0.18s ease; flex-shrink: 0;
+      width: 36px; height: 36px; border-radius: 10px;
+      border: 1px solid var(--border); background: var(--surface);
+      color: var(--text); cursor: pointer; display: grid; place-items: center;
+      font-size: 1rem; transition: all 0.15s ease;
     }
     .icon-btn:hover { border-color: var(--primary); background: var(--primary-soft); }
 
-    /* ===== BUYCOFFEE (WYRAŹNY PRZYCISK) ===== */
     .coffee-btn {
-      display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+      display: inline-flex; align-items: center; gap: 6px;
       background: #00A884; color: #FFFFFF; border: none;
-      padding: 10px 18px; border-radius: 999px;
-      font-size: 0.88rem; font-weight: 800; text-decoration: none;
-      white-space: nowrap; transition: transform 0.16s ease, opacity 0.16s ease;
-      min-height: 42px;
+      padding: 7px 14px; border-radius: var(--radius-pill);
+      font-size: 0.8rem; font-weight: 700; text-decoration: none;
+      white-space: nowrap; transition: opacity 0.15s ease;
     }
-    .coffee-btn:hover { opacity: 0.92; transform: translateY(-1px); color: #FFFFFF; }
-    .coffee-btn-sm { padding: 7px 14px; font-size: 0.8rem; min-height: 38px; }
+    .coffee-btn:hover { opacity: 0.9; }
 
-    @media (min-width: 960px) {
-      .nav-links { display: flex; }
-      body { padding-bottom: 40px; }
-      .bottom-nav { display: none !important; }
+    .auth-btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: var(--primary-soft); color: var(--primary);
+      border: 1px solid rgba(37, 99, 235, 0.25);
+      padding: 6px 12px; border-radius: var(--radius-pill);
+      font-size: 0.8rem; font-weight: 700; cursor: pointer; white-space: nowrap;
     }
 
-    /* ===== LAYOUT ===== */
-    .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
-    .section {
-      padding: 56px 0;
-      opacity: 0; transform: translateY(12px);
-      transition: opacity 0.4s ease, transform 0.4s ease;
+    /* ===== TYTUŁ I ZAKŁADKI (JAK NA SZABLONIE) ===== */
+    .hero-tabs-bar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      text-align: center;
+      padding: 22px 16px 0;
     }
-    .section.visible { opacity: 1; transform: translateY(0); }
-    .no-io .section { opacity: 1; transform: none; }
+    .hero-tabs-bar h1 {
+      font-size: clamp(1.35rem, 2.5vw, 1.9rem);
+      font-weight: 800;
+      letter-spacing: -0.4px;
+      margin-bottom: 14px;
+    }
+    .main-tabs {
+      display: inline-flex;
+      gap: 24px;
+      overflow-x: auto;
+      max-width: 100%;
+      padding: 0 8px;
+    }
+    .main-tab {
+      background: none;
+      border: none;
+      border-bottom: 2px solid transparent;
+      padding: 10px 4px 12px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: color 0.15s ease, border-color 0.15s ease;
+    }
+    .main-tab:hover { color: var(--text); }
+    .main-tab.active {
+      color: var(--text);
+      font-weight: 700;
+      border-bottom-color: var(--primary);
+    }
 
-    .section-header {
-      display: flex; justify-content: space-between; align-items: flex-end;
-      gap: 16px; margin-bottom: 24px; flex-wrap: wrap;
+    /* ===== GŁÓWNY UKŁAD: LEWY PASEK + PRAWA TREŚĆ ===== */
+    .layout {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 24px;
+      display: grid;
+      grid-template-columns: 230px minmax(0, 1fr);
+      gap: 28px;
+      align-items: start;
     }
-    .section-eyebrow {
-      display: inline-block; font-size: 0.72rem; font-weight: 700;
-      letter-spacing: 0.7px; text-transform: uppercase;
-      color: var(--primary); background: var(--primary-soft);
-      padding: 4px 12px; border-radius: 999px; margin-bottom: 8px;
+
+    /* ===== LEWY PASEK BOCZNY (SIDEBAR) ===== */
+    .sidebar {
+      position: sticky;
+      top: 76px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
     }
-    .section-header h2 { font-size: clamp(1.45rem, 2.3vw, 1.85rem); font-weight: 800; letter-spacing: -0.4px; line-height: 1.2; }
-    .section-header p { color: var(--muted); font-size: 0.95rem; max-width: 560px; }
+    .sidebar-label {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--muted);
+      padding: 10px 12px 6px;
+    }
+    .side-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      text-align: left;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 0.92rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .side-item .ico { font-size: 1.05rem; width: 22px; text-align: center; }
+    .side-item:hover { background: var(--surface-soft); color: var(--text); }
+    .side-item.active {
+      background: var(--surface);
+      color: var(--text);
+      font-weight: 700;
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.06);
+    }
+
+    /* ===== PASEK PIGUŁEK (FILTRY U GÓRY TREŚCI) ===== */
+    .pill-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      padding-bottom: 16px;
+      margin-bottom: 8px;
+      scrollbar-width: none;
+    }
+    .pill-bar::-webkit-scrollbar { display: none; }
+    .pill {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 7px 16px;
+      border-radius: var(--radius-pill);
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+    .pill:hover { border-color: var(--primary); color: var(--primary); }
+    .pill.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #FFFFFF;
+    }
+
+    /* ===== WIDOKI ===== */
+    .view { display: none; }
+    .view.active { display: block; animation: fadeIn 0.2s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* ===== SIATKA KART (3 KOLUMNY JAK NA SZABLONIE) ===== */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 22px;
+    }
+    .tpl-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-card);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+    .tpl-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-hover);
+      border-color: rgba(37, 99, 235, 0.35);
+    }
+    .tpl-preview {
+      height: 120px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      color: #FFFFFF;
+    }
+    .tpl-preview .code-tag {
+      align-self: flex-start;
+      background: rgba(255, 255, 255, 0.22);
+      backdrop-filter: blur(6px);
+      padding: 3px 10px;
+      border-radius: var(--radius-pill);
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+    }
+    .tpl-preview .big-icon {
+      font-size: 2.3rem;
+      align-self: flex-end;
+      line-height: 1;
+    }
+    .tpl-body {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+      text-align: center;
+    }
+    .tpl-body h3 { font-size: 1.05rem; font-weight: 800; color: var(--text); }
+    .tpl-body p { font-size: 0.85rem; color: var(--muted); flex: 1; }
+    .tpl-meta { font-size: 0.76rem; color: var(--muted); font-weight: 600; }
+    .tpl-actions { display: flex; gap: 8px; margin-top: 8px; }
 
     /* ===== BUTTONS ===== */
     .btn {
-      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-      padding: 11px 20px; border-radius: var(--radius-sm);
-      font-size: 0.92rem; font-weight: 700; text-decoration: none;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 9px 16px; border-radius: var(--radius-md);
+      font-size: 0.86rem; font-weight: 700; text-decoration: none;
       border: 1px solid var(--border); background: var(--surface); color: var(--text);
-      cursor: pointer; transition: all 0.18s ease; min-height: 44px;
+      cursor: pointer; transition: all 0.15s ease; flex: 1;
     }
-    .btn:hover { border-color: var(--primary); color: var(--primary); transform: translateY(-1px); }
-    .btn:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+    .btn:hover { border-color: var(--primary); color: var(--primary); }
     .btn-primary { background: var(--primary); border-color: var(--primary); color: #FFFFFF; }
     .btn-primary:hover { background: var(--primary-hover); border-color: var(--primary-hover); color: #FFFFFF; }
-    .btn-soft { background: var(--blue-soft); border-color: rgba(2, 132, 199, 0.25); color: var(--text); }
-    .btn-soft:hover { border-color: var(--blue); color: var(--text); }
-    .btn-amber { background: var(--amber-soft); border-color: rgba(217, 119, 6, 0.25); color: #B45309; }
-    [data-theme="dark"] .btn-amber { color: #FCD34D; }
-    .btn-sm { padding: 8px 14px; font-size: 0.84rem; min-height: 38px; border-radius: 10px; }
+    .btn-soft { background: var(--primary-soft); border-color: transparent; color: var(--primary); }
+    .btn-amber { background: var(--amber-soft); border-color: transparent; color: var(--amber); }
 
-    /* ===== 1. POWITANIE I SZYBKI START ===== */
-    .hero-wrap { padding: 36px 0 24px; }
-    .hero-card {
+    /* ===== PANELE WEWNĘTRZNE (NAUKA, SYMULATOR, POSTĘPY) ===== */
+    .panel {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 22px;
-      padding: clamp(24px, 4vw, 40px);
-      display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap;
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-card);
+      margin-bottom: 20px;
     }
-    .hero-card h1 { font-size: clamp(1.7rem, 3vw, 2.4rem); font-weight: 800; letter-spacing: -0.5px; line-height: 1.15; margin-bottom: 10px; }
-    .hero-card p { color: var(--muted); font-size: 1rem; max-width: 560px; margin-bottom: 20px; }
-    .hero-actions { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+    .panel h2 { font-size: 1.25rem; font-weight: 800; margin-bottom: 6px; }
+    .panel .sub { color: var(--muted); font-size: 0.9rem; margin-bottom: 16px; }
 
-    /* ===== GRIDS & CARDS ===== */
-    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
-    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+    .stat-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      box-shadow: var(--shadow-card);
+    }
+    .stat-box .val { font-size: 1.45rem; font-weight: 800; }
+    .stat-box .lbl { font-size: 0.78rem; color: var(--muted); font-weight: 600; margin-top: 2px; }
 
-    @media (max-width: 980px) { .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-    @media (max-width: 680px) {
-      .grid-2, .grid-3 { grid-template-columns: 1fr; }
-      .container { padding: 0 16px; }
-      .header-inner { padding: 10px 14px; }
-      .section { padding: 40px 0; }
-      .hero-wrap { padding: 24px 0 16px; }
-    }
+    .progress-track { width: 100%; height: 8px; background: var(--surface-soft); border-radius: 999px; overflow: hidden; margin-top: 8px; }
+    .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #2563EB, #0D9488); transition: width 0.4s ease; }
 
-    .card {
-      background: var(--surface); border: 1px solid var(--border);
-      border-radius: var(--radius-lg); padding: 24px;
-      display: flex; flex-direction: column; gap: 12px;
-      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
-    }
-    @media (hover: hover) {
-      .card:hover { transform: translateY(-2px); box-shadow: var(--shadow-hover); border-color: rgba(13, 148, 136, 0.4); }
-    }
-    .card-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
-    .icon-box {
-      width: 46px; height: 46px; border-radius: 14px;
-      background: var(--blue-soft); display: grid; place-items: center; font-size: 1.35rem; flex-shrink: 0;
-    }
-    .badge {
-      font-size: 0.7rem; font-weight: 700; padding: 4px 10px;
-      border-radius: 999px; letter-spacing: 0.3px; text-transform: uppercase;
-    }
-    .badge-live { background: var(--green-soft); color: var(--green); }
-    .badge-teal { background: var(--primary-soft); color: var(--primary); }
-    .badge-amber { background: var(--amber-soft); color: var(--amber); }
-    .badge-blue { background: var(--blue-soft); color: var(--blue); }
-    .badge-red { background: var(--red-soft); color: var(--red); }
-
-    .card h3 { font-size: 1.12rem; font-weight: 800; color: var(--text); line-height: 1.3; }
-    .card p { font-size: 0.92rem; color: var(--muted); flex: 1; }
-    .meta-row { display: flex; justify-content: space-between; font-size: 0.82rem; color: var(--muted); font-weight: 600; gap: 8px; flex-wrap: wrap; }
-    .card-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 4px; }
-
-    .progress-track { width: 100%; height: 8px; background: var(--surface-soft); border-radius: 999px; overflow: hidden; border: 1px solid var(--border); }
-    .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #0D9488, #0284C7); border-radius: 999px; transition: width 0.5s ease; }
-
-    /* ===== STATYSTYKI W JEDNEJ KARCIE ===== */
-    .stats-row {
-      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 12px;
-    }
-    @media (max-width: 680px) { .stats-row { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-    .mini-stat {
-      background: var(--surface-soft); border: 1px solid var(--border);
-      border-radius: var(--radius-md); padding: 14px 16px;
-    }
-    .mini-stat .val { font-size: 1.35rem; font-weight: 800; color: var(--text); line-height: 1.15; }
-    .mini-stat .lbl { font-size: 0.74rem; color: var(--muted); font-weight: 600; margin-top: 3px; }
-
-    /* ===== OSOBISTY PLAN NAUKI ===== */
-    .plan-list { list-style: none; display: flex; flex-direction: column; gap: 8px; }
-    .plan-item {
-      display: flex; align-items: center; gap: 10px;
-      padding: 10px 12px; background: var(--surface-soft);
-      border: 1px solid var(--border); border-radius: var(--radius-sm);
-      font-size: 0.9rem; cursor: pointer;
-    }
-    .plan-item input { width: 18px; height: 18px; accent-color: var(--primary); cursor: pointer; }
-    .plan-item.done span { text-decoration: line-through; color: var(--muted); }
-
-    /* ===== CATALOG CONTROLS ===== */
-    .catalog-controls { display: flex; flex-direction: column; gap: 12px; margin-bottom: 22px; }
-    .search-wrap { position: relative; max-width: 440px; }
-    .search-wrap input {
-      width: 100%; padding: 12px 16px 12px 42px;
-      border-radius: var(--radius-sm); border: 1px solid var(--border);
-      background: var(--surface); color: var(--text); font-size: 0.94rem; outline: none; min-height: 44px;
-    }
-    .search-wrap input:focus { border-color: var(--primary); }
-    .search-icon { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--muted); pointer-events: none; }
-
-    .chips { display: flex; gap: 8px; flex-wrap: wrap; }
-    .chip {
-      background: var(--surface); border: 1px solid var(--border);
-      color: var(--muted); padding: 8px 15px; border-radius: 999px;
-      font-size: 0.85rem; font-weight: 600; cursor: pointer;
-      transition: all 0.16s ease; min-height: 40px;
-    }
-    .chip:hover { border-color: var(--primary); color: var(--primary); }
-    .chip.active { background: var(--primary); border-color: var(--primary); color: #FFFFFF; }
-
-    /* ===== STUDY ZONE & SIMULATOR ===== */
-    .study-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
-    .notice-bar {
-      padding: 12px 16px; border-radius: var(--radius-sm);
-      background: var(--blue-soft); border: 1px solid rgba(2, 132, 199, 0.2);
-      font-size: 0.86rem; color: var(--text); margin-bottom: 16px;
-    }
     .flashcard {
-      background: var(--surface); border: 2px solid var(--border);
-      border-radius: 20px; padding: 30px 22px; min-height: 190px;
+      background: var(--surface-soft);
+      border: 2px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 36px 24px;
+      min-height: 190px;
       display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center;
-      cursor: pointer; transition: border-color 0.2s ease, background 0.2s ease;
+      cursor: pointer; transition: all 0.2s ease;
     }
     .flashcard.flipped { border-color: var(--primary); background: var(--primary-soft); }
-    .timer-pill {
-      display: inline-flex; align-items: center; gap: 6px;
-      background: var(--red-soft); color: var(--red);
-      padding: 6px 12px; border-radius: 999px; font-weight: 800; font-size: 0.84rem;
-    }
 
-    .sim-card {
-      background: var(--surface); border: 1px solid var(--border);
-      border-radius: 22px; padding: clamp(20px, 3vw, 34px);
-    }
-    .sim-meta {
-      display: flex; justify-content: space-between; align-items: center;
-      margin-bottom: 14px; font-size: 0.84rem; font-weight: 700;
-      color: var(--primary); flex-wrap: wrap; gap: 10px;
-    }
-    .diff-switch { display: flex; gap: 6px; flex-wrap: wrap; }
-    .sim-opt {
-      width: 100%; text-align: left; padding: 14px 18px; margin-top: 10px;
+    .opt-btn {
+      width: 100%; text-align: left; padding: 13px 16px; margin-top: 10px;
       border-radius: var(--radius-md); border: 1px solid var(--border);
       background: var(--surface-soft); color: var(--text);
-      font-size: 0.94rem; font-weight: 500; cursor: pointer;
-      transition: all 0.16s ease; line-height: 1.45; min-height: 48px;
+      font-size: 0.92rem; cursor: pointer; transition: all 0.15s ease;
     }
-    .sim-opt:hover:not(:disabled) { border-color: var(--primary); background: var(--primary-soft); }
-    .sim-opt:disabled { cursor: default; }
-    .sim-opt.ok { border-color: var(--green); background: var(--green-soft); }
-    .sim-opt.err { border-color: var(--red); background: var(--red-soft); }
-    .sim-feedback { margin-top: 14px; padding: 14px 18px; border-radius: var(--radius-sm); font-size: 0.92rem; display: none; }
-    .sim-feedback.ok { display: block; background: var(--green-soft); border-left: 4px solid var(--green); color: var(--green); }
-    .sim-feedback.err { display: block; background: var(--red-soft); border-left: 4px solid var(--red); color: var(--red); }
+    .opt-btn:hover:not(:disabled) { border-color: var(--primary); background: var(--primary-soft); }
+    .opt-btn.ok { border-color: var(--green); background: var(--green-soft); color: var(--green); font-weight: 700; }
+    .opt-btn.err { border-color: var(--red); background: var(--red-soft); color: var(--red); font-weight: 700; }
 
-    .challenge-banner {
-      background: var(--amber-soft); border: 1px solid rgba(217, 119, 6, 0.25);
-      border-radius: var(--radius-lg); padding: 18px 22px; margin-bottom: 20px;
-      display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap;
-    }
+    .feedback { margin-top: 14px; padding: 12px 16px; border-radius: var(--radius-md); font-size: 0.9rem; display: none; }
+    .feedback.ok { display: block; background: var(--green-soft); color: var(--green); border-left: 4px solid var(--green); }
+    .feedback.err { display: block; background: var(--red-soft); color: var(--red); border-left: 4px solid var(--red); }
 
-    /* ===== HISTORY ===== */
-    .history-list { list-style: none; display: flex; flex-direction: column; gap: 8px; }
-    .history-item {
+    .list { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+    .list-item {
       display: flex; justify-content: space-between; align-items: center; gap: 10px;
       padding: 10px 14px; background: var(--surface-soft); border: 1px solid var(--border);
-      border-radius: var(--radius-sm); font-size: 0.85rem;
+      border-radius: var(--radius-md); font-size: 0.88rem;
     }
-    .history-item time { color: var(--muted); font-size: 0.76rem; white-space: nowrap; }
+    .list-item input[type="checkbox"] { width: 17px; height: 17px; accent-color: var(--primary); }
+    .list-item.done span { text-decoration: line-through; color: var(--muted); }
 
-    /* ===== TOAST ===== */
+    /* ===== RESPONSYWNOŚĆ (TELEFONY) ===== */
+    .mobile-menu-btn { display: none; }
+    @media (max-width: 1024px) {
+      .cards-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 820px) {
+      .layout { grid-template-columns: 1fr; padding: 16px; gap: 16px; }
+      .sidebar {
+        display: none;
+        position: static;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-lg);
+        padding: 10px;
+      }
+      .sidebar.open { display: flex; }
+      .mobile-menu-btn { display: grid; }
+      .cards-grid { grid-template-columns: 1fr; }
+      .coffee-btn span { display: none; }
+    }
+
     .toast-wrap {
-      position: fixed; bottom: 82px; left: 50%; transform: translateX(-50%);
-      z-index: 300; display: flex; flex-direction: column; gap: 8px; pointer-events: none; width: min(92vw, 380px);
+      position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%);
+      z-index: 300; display: flex; flex-direction: column; gap: 8px; pointer-events: none;
     }
     .toast {
-      background: #111827; color: #FFFFFF; padding: 12px 18px;
-      border-radius: 14px; font-size: 0.88rem; font-weight: 600;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.2); text-align: center;
-      animation: fadeUp 0.25s ease;
+      background: #0F172A; color: #fff; padding: 10px 18px;
+      border-radius: 999px; font-size: 0.85rem; font-weight: 600;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.2);
     }
     .toast.ok { background: #16A34A; }
     .toast.err { background: #DC2626; }
-    @keyframes fadeUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
-    @media (min-width: 960px) { .toast-wrap { bottom: 24px; } }
-
-    /* ===== MODAL ===== */
-    .modal-backdrop {
-      position: fixed; inset: 0; background: rgba(0, 0, 0, 0.55);
-      backdrop-filter: blur(4px); z-index: 200;
-      display: none; align-items: center; justify-content: center; padding: 16px;
-    }
-    .modal-backdrop.open { display: flex; }
-    .modal {
-      background: var(--surface); border-radius: 22px; max-width: 720px; width: 100%;
-      max-height: 90vh; overflow-y: auto; padding: 26px; border: 1px solid var(--border); position: relative;
-    }
-    .modal-close {
-      position: absolute; top: 16px; right: 16px; width: 38px; height: 38px;
-      border-radius: 50%; border: 1px solid var(--border); background: var(--surface-soft);
-      color: var(--text); cursor: pointer; font-size: 1.1rem; display: grid; place-items: center;
-    }
-    .modal-tabs { display: flex; gap: 6px; flex-wrap: wrap; margin: 16px 0; border-bottom: 1px solid var(--border); padding-bottom: 10px; }
-    .modal-tab-body { background: var(--surface-soft); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 16px; font-size: 0.92rem; }
-
-    /* ===== BOTTOM NAV ===== */
-    .bottom-nav {
-      position: fixed; bottom: 0; left: 0; right: 0; height: 68px;
-      background: var(--header-bg); backdrop-filter: blur(12px);
-      border-top: 1px solid var(--border);
-      display: grid; grid-template-columns: repeat(5, 1fr); z-index: 100;
-    }
-    .bottom-nav a {
-      text-decoration: none; color: var(--muted);
-      display: flex; flex-direction: column; align-items: center; justify-content: center;
-      font-size: 0.68rem; font-weight: 600; gap: 2px;
-    }
-    .bottom-nav a span { font-size: 1.25rem; }
-    .bottom-nav a:hover, .bottom-nav a.active { color: var(--primary); }
-
-    footer {
-      border-top: 1px solid var(--border); margin-top: 40px; padding: 32px 0;
-      color: var(--muted); font-size: 0.85rem; text-align: center;
-    }
-    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
   </style>
 </head>
 <body>
 
-  <header class="header">
-    <div class="header-inner">
-      <a href="#start" class="brand" aria-label="EduHub 2.2 – Start">
-        <div class="logo" aria-hidden="true">EH</div>
-        <div class="brand-text">
-          <strong>EduHub 2.2</strong>
-          <span>Akademia zawodowa</span>
-        </div>
-      </a>
+  <!-- PASEK U GÓRY -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div style="display:flex;align-items:center;gap:10px;">
+        <button type="button" class="icon-btn mobile-menu-btn" onclick="toggleMobileSidebar()" aria-label="Menu">☰</button>
+        <a href="#katalog" class="brand" onclick="switchView('catalog');return false;">
+          <div class="logo">EH</div>
+          <span>EduHub 2.2</span>
+        </a>
+      </div>
 
-      <nav class="nav-links" aria-label="Nawigacja główna">
-        <a href="#start" class="active" data-section="start">Start</a>
-        <a href="#progress" data-section="progress">Postępy</a>
-        <a href="#catalog" data-section="catalog">Kierunki</a>
-        <a href="#simulator" data-section="simulator">Symulator</a>
-        <a href="#ai-help" data-section="ai-help">Pomoc i AI</a>
-      </nav>
-
-      <div class="header-right">
-        <button type="button" id="themeToggle" class="icon-btn" onclick="toggleTheme()" title="Zmień motyw (jasny / ciemny)" aria-label="Zmień motyw">🌙</button>
-        <a href="https://buycoffee.to/grynakibelek" target="_blank" rel="noopener noreferrer" class="coffee-btn coffee-btn-sm" title="Wesprzyj projekt">☕ BuyCoffee</a>
-        <button type="button" id="authBtn" class="btn btn-soft btn-sm" onclick="handleAuthClick()" style="min-height:38px;padding:4px 12px;font-size:0.78rem;">🔐 Zaloguj</button>
+      <div class="topbar-actions">
+        <button type="button" id="themeToggle" class="icon-btn" onclick="toggleTheme()" title="Zmień motyw">🌙</button>
+        <a href="https://buycoffee.to/grynakibelek" target="_blank" rel="noopener noreferrer" class="coffee-btn">☕ <span>BuyCoffee</span></a>
+        <button type="button" id="authBtn" class="auth-btn" onclick="handleAuthClick()">🔐 Zaloguj</button>
       </div>
     </div>
   </header>
 
-  <main class="container">
-
-    <!-- 1. POWITANIE I SZYBKI START -->
-    <section id="start" class="hero-wrap">
-      <div class="hero-card">
-        <div>
-          <span class="section-eyebrow" id="syncBadge">Tryb lokalny (offline)</span>
-          <h1 id="welcomeHeading">Dzień dobry! Gotowy na naukę?</h1>
-          <p>Prosta przestrzeń do przygotowania się do egzaminów zawodowych — fiszki z inteligentną powtórką, testy na czas i symulator dyżuru.</p>
-          <div class="hero-actions">
-            <a href="#catalog" class="btn btn-primary">Wybierz kierunek →</a>
-            <a href="#simulator" class="btn btn-soft">Symulator MED.14</a>
-            <a href="https://buycoffee.to/grynakibelek" target="_blank" rel="noopener noreferrer" class="coffee-btn">☕ Postaw kawę</a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 2. KONTYNUOWANIE NAUKI -->
-    <section id="continue" class="section" style="padding-top:20px;">
-      <div class="grid-2">
-        <div class="card">
-          <div class="card-top">
-            <div class="icon-box" aria-hidden="true">▶</div>
-            <span class="badge badge-teal">Kontynuuj naukę</span>
-          </div>
-          <h3>Wróć do ostatniego kierunku</h3>
-          <p id="continueDesc">Zacznij od Opiekuna Medycznego (MED.14) lub wybierz swój kierunek w katalogu poniżej.</p>
-          <div class="card-actions">
-            <a id="continueLink" href="https://hgrzyb01-oss.github.io/Opiekun-med-14/" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Otwórz kierunek →</a>
-          </div>
-        </div>
-
-        <div class="card">
-          <div class="card-top">
-            <div class="icon-box" style="background:var(--amber-soft);" aria-hidden="true">🔁</div>
-            <span class="badge badge-amber">Moje błędy: <span id="wrongCountBadge">0</span></span>
-          </div>
-          <h3>Strefa Nauki i powtórek</h3>
-          <p>Inteligentne fiszki (najpierw te do powtórki), egzamin próbny z limitem czasu oraz lista Twoich błędów.</p>
-          <div class="card-actions">
-            <button type="button" class="btn btn-soft" onclick="openStudyDirect('flashcards')">Fiszki</button>
-            <button type="button" class="btn btn-soft" onclick="openStudyDirect('exam')">Egzamin na czas</button>
-            <button type="button" class="btn btn-amber" onclick="openStudyDirect('mistakes')">Moje błędy</button>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 3. POSTĘPY UŻYTKOWNIKA (XP, POZIOM, SERIA, PLAN NAUKI) -->
-    <section id="progress" class="section">
-      <div class="section-header">
-        <div>
-          <span class="section-eyebrow">Postępy użytkownika</span>
-          <h2>Twoje wyniki i osobisty plan nauki</h2>
-        </div>
-        <p id="statBadgesDesc">Wszystkie punkty XP, seria i postępy w jednym miejscu.</p>
-      </div>
-
-      <div class="stats-row">
-        <div class="mini-stat"><div class="val" id="statLevel">Poz. 1</div><div class="lbl" id="statXP">0 XP zebranych</div></div>
-        <div class="mini-stat"><div class="val" id="statStreak">0 dni</div><div class="lbl">Seria nauki 🔥</div></div>
-        <div class="mini-stat"><div class="val" id="dashTodayXP">0 / 60</div><div class="lbl">Cel dzienny XP</div></div>
-        <div class="mini-stat"><div class="val" id="statBadges">0 / 4</div><div class="lbl">Odznaki • <span id="statSimsDone">0</span> dyżurów</div></div>
-      </div>
-
-      <div class="card" style="margin-bottom:20px;">
-        <div class="meta-row"><span>Postęp do kolejnego poziomu</span><span id="overallPctLabel">0%</span></div>
-        <div class="progress-track"><div class="progress-fill" id="levelProgressBar"></div></div>
-      </div>
-
-      <div class="grid-2">
-        <div class="card">
-          <h3>Osobisty plan nauki na dziś</h3>
-          <p style="font-size:0.86rem;flex:0;">Odhaczaj wykonane kroki. Plan resetuje się automatycznie każdego dnia.</p>
-          <ul class="plan-list" id="dailyPlanList"></ul>
-        </div>
-        <div class="card">
-          <h3>Ostatnia aktywność</h3>
-          <ul class="history-list" id="recentHistoryList"></ul>
-        </div>
-      </div>
-    </section>
-
-    <!-- 4. KATALOG KIERUNKÓW -->
-    <section id="catalog" class="section">
-      <div class="section-header">
-        <div>
-          <span class="section-eyebrow">Katalog kierunków</span>
-          <h2>Wybierz kierunek zawodowy</h2>
-        </div>
-        <p id="catalogCount">6 aktywnych kierunków gotowych do nauki.</p>
-      </div>
-
-      <div class="catalog-controls">
-        <div class="search-wrap">
-          <span class="search-icon" aria-hidden="true">🔍</span>
-          <label for="catalogSearch" class="sr-only">Szukaj kierunku</label>
-          <input id="catalogSearch" type="search" placeholder="Szukaj po nazwie lub kodzie (np. MED.14, INF.03)..." oninput="setSearch(this.value)" />
-        </div>
-        <div class="chips" id="filterChips" role="tablist" aria-label="Filtruj kategorie"></div>
-      </div>
-
-      <div class="grid-3" id="professionGrid"></div>
-    </section>
-
-    <!-- STREFA NAUKI (FISZKI, TEST, EGZAMIN, MOJE BŁĘDY) -->
-    <section id="study" class="section">
-      <div class="section-header">
-        <div>
-          <span class="section-eyebrow">Strefa Nauki</span>
-          <h2 id="studyHeading">Fiszki, egzamin i Moje błędy</h2>
-        </div>
-        <p id="studySubtext">Inteligentne powtórki automatycznie wyświetlają najpierw trudniejsze fiszki.</p>
-      </div>
-
-      <div class="notice-bar">
-        ℹ️ <strong>Informacja o materiałach:</strong> wbudowany zestaw fiszek, testów i egzaminu próbnego dotyczy kwalifikacji <strong>Opiekun medyczny (MED.14)</strong>. Pełne materiały dla pozostałych 5 kierunków otworzysz bezpośrednio w ich aplikacjach z katalogu powyżej.
-      </div>
-
-      <div class="study-tabs" id="studyTabsBar" role="tablist">
-        <button type="button" class="chip active" id="stab-flashcards" onclick="switchStudyTab('flashcards')">🗂️ Inteligentne fiszki</button>
-        <button type="button" class="chip" id="stab-quiz" onclick="switchStudyTab('quiz')">📝 Test tematyczny</button>
-        <button type="button" class="chip" id="stab-exam" onclick="switchStudyTab('exam')">⏱️ Egzamin próbny</button>
-        <button type="button" class="chip" id="stab-mistakes" onclick="switchStudyTab('mistakes')">🔁 Moje błędy (<span id="mistakesTabCount">0</span>)</button>
-      </div>
-
-      <div class="sim-card" id="studyPanel"></div>
-    </section>
-
-    <!-- 5. SYMULATOR I WYZWANIE DNIA -->
-    <section id="simulator" class="section">
-      <div class="section-header">
-        <div>
-          <span class="section-eyebrow">Praktyka zawodowa</span>
-          <h2>Symulator i wyzwanie dnia</h2>
-        </div>
-        <p>8 scenariuszy pierwszego dnia pracy (MED.14). XP za dany scenariusz i poziom przyznawane jest raz.</p>
-      </div>
-
-      <div class="challenge-banner">
-        <div>
-          <strong>⚡ Wyzwanie dnia:</strong>
-          <span id="dailyChallengeText">Ukończ 1 sytuację w symulatorze bez błędu lub rozwiąż egzamin próbny.</span>
-        </div>
-        <span class="badge badge-amber" id="dailyChallengeBadge">Do zrobienia</span>
-      </div>
-
-      <div class="sim-card">
-        <div class="sim-meta">
-          <span>MED.14 • OPIEKUN MEDYCZNY</span>
-          <div class="diff-switch" role="group" aria-label="Poziom trudności">
-            <button type="button" class="chip" id="diff-easy" onclick="setDifficulty('easy')">Łatwy (+20 XP)</button>
-            <button type="button" class="chip active" id="diff-standard" onclick="setDifficulty('standard')">Standard (+30 XP)</button>
-            <button type="button" class="chip" id="diff-hard" onclick="setDifficulty('hard')">Trudny (+45 XP)</button>
-          </div>
-          <span id="simStepLabel" aria-live="polite">Sytuacja 1 / 8</span>
-        </div>
-
-        <div id="simAlreadyDone" class="badge badge-live" style="display:none;margin-bottom:10px;width:fit-content;">✓ Już zaliczone na tym poziomie (powtórka)</div>
-        <h3 id="simTitle" style="font-size:1.25rem;margin-bottom:8px;"></h3>
-        <p id="simDesc" style="color:var(--muted);white-space:pre-line;margin-bottom:10px;"></p>
-        <div id="simOptions"></div>
-        <div id="simFeedback" class="sim-feedback" role="alert" aria-live="assertive"></div>
-
-        <div id="simSummary" style="display:none;text-align:center;padding:20px 10px 6px;">
-          <div style="font-size:2.4rem;margin-bottom:6px;">🏆</div>
-          <h3 style="font-size:1.35rem;color:var(--green);margin-bottom:6px;">Dyżur ukończony!</h3>
-          <p id="simSummaryText" style="color:var(--muted);margin-bottom:14px;"></p>
-          <div id="simCompetencies" class="stats-row" style="text-align:left;margin-bottom:18px;"></div>
-          <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
-            <button class="btn btn-primary" onclick="shareSimResult()">📲 Udostępnij</button>
-            <button class="btn btn-soft" onclick="downloadSimCard()">🖼️ Karta PNG</button>
-            <button class="btn" onclick="restartSim()">🔄 Jeszcze raz</button>
-          </div>
-        </div>
-
-        <div style="margin-top:16px;">
-          <button class="btn btn-primary" id="simNextBtn" style="display:none;" onclick="nextSim()">Następna sytuacja →</button>
-        </div>
-      </div>
-    </section>
-
-    <!-- 6. POMOC EDUKACYJNA I NAUCZYCIEL AI -->
-    <section id="ai-help" class="section">
-      <div class="section-header">
-        <div>
-          <span class="section-eyebrow">Wsparcie</span>
-          <h2>Pomoc edukacyjna i Nauczyciel AI</h2>
-        </div>
-        <p>Krótkie podpowiedzi, jak uczyć się szybciej i skuteczniej przed egzaminem zawodowym.</p>
-      </div>
-
-      <div class="grid-2">
-        <div class="card">
-          <div class="icon-box" style="background:var(--primary-soft);" aria-hidden="true">🤖</div>
-          <h3>Jak korzystać z Nauczyciela AI?</h3>
-          <p>Jeśli czegoś nie rozumiesz z pytań testowych lub procedur, wklej treść pytania do czatu AI z prośbą: <em>„Wyjaśnij mi to prostym językiem i podaj przykład z pracy”</em>.</p>
-        </div>
-        <div class="card">
-          <div class="icon-box" style="background:var(--amber-soft);" aria-hidden="true">💡</div>
-          <h3>Metoda 15 minut dziennie</h3>
-          <p>Przejdź najpierw fiszki z zakładki <strong>Do powtórki</strong>, sprawdź <strong>Moje błędy</strong>, a na koniec zrób 1 sytuację w symulatorze. Regularność daje lepsze efekty niż nauka na ostatnią chwilę.</p>
-        </div>
-      </div>
-    </section>
-
-  </main>
-
-  <!-- MODAL AKADEMII -->
-  <div class="modal-backdrop" id="academyModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-    <div class="modal">
-      <button type="button" class="modal-close" onclick="closeAcademy()" aria-label="Zamknij">✕</button>
-      <div style="display:flex;align-items:center;gap:12px;">
-        <div class="icon-box" id="modalIcon"></div>
-        <div>
-          <span class="badge badge-teal" id="modalCode"></span>
-          <h2 id="modalTitle" style="font-size:1.35rem;margin-top:4px;"></h2>
-        </div>
-      </div>
-      <p id="modalDesc" style="color:var(--muted);margin-top:10px;"></p>
-      <div class="modal-tabs" id="modalTabs"></div>
-      <div class="modal-tab-body" id="modalTabBody"></div>
-      <div style="margin-top:18px;display:flex;gap:10px;flex-wrap:wrap;">
-        <a id="modalLaunchLink" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Otwórz aplikację kierunku →</a>
-        <button type="button" class="btn" onclick="closeAcademy()">Zamknij</button>
-      </div>
+  <!-- TYTUŁ + GŁÓWNE ZAKŁADKI (WZÓR ZE SZABLONU) -->
+  <div class="hero-tabs-bar">
+    <h1>Wybierz swój kierunek</h1>
+    <div class="main-tabs" role="tablist">
+      <button type="button" class="main-tab active" data-view="catalog" onclick="switchView('catalog')">Katalog kierunków</button>
+      <button type="button" class="main-tab" data-view="study" onclick="switchView('study')">Strefa Nauki</button>
+      <button type="button" class="main-tab" data-view="simulator" onclick="switchView('simulator')">Symulator MED.14</button>
+      <button type="button" class="main-tab" data-view="progress" onclick="switchView('progress')">Postępy i plan</button>
     </div>
   </div>
 
-  <!-- TOAST -->
-  <div class="toast-wrap" id="toastWrap" aria-live="polite"></div>
+  <!-- UKŁAD DWUKOLUMNOWY: LEWY PASEK + TREŚĆ -->
+  <div class="layout">
 
-  <footer>
-    <div class="container" style="display:flex;flex-direction:column;align-items:center;gap:12px;">
-      <a href="https://buycoffee.to/grynakibelek" target="_blank" rel="noopener noreferrer" class="coffee-btn">☕ Postaw mi kawę na BuyCoffee</a>
-      <div><strong>EduHub 2.2</strong> – Twoja wiedza. Twój zawód. Twoja przyszłość. • Darmowa platforma edukacyjna.</div>
-    </div>
-  </footer>
+    <!-- LEWY PASEK BOCZNY -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-label">Kategorie</div>
+      <button type="button" class="side-item active" data-cat="Wszystkie" onclick="selectSideCategory('Wszystkie')"><span class="ico">🗂️</span> Wszystkie</button>
+      <button type="button" class="side-item" data-cat="Medyczne" onclick="selectSideCategory('Medyczne')"><span class="ico">🩺</span> Medyczne</button>
+      <button type="button" class="side-item" data-cat="Opiekuńcze" onclick="selectSideCategory('Opiekuńcze')"><span class="ico">🧸</span> Opiekuńcze</button>
+      <button type="button" class="side-item" data-cat="IT i Biznes" onclick="selectSideCategory('IT i Biznes')"><span class="ico">💻</span> IT i Biznes</button>
 
-  <nav class="bottom-nav" aria-label="Nawigacja mobilna">
-    <a href="#start" data-section="start"><span aria-hidden="true">🏠</span>Start</a>
-    <a href="#progress" data-section="progress"><span aria-hidden="true">🏆</span>Postępy</a>
-    <a href="#catalog" data-section="catalog"><span aria-hidden="true">📚</span>Kierunki</a>
-    <a href="#simulator" data-section="simulator"><span aria-hidden="true">🚑</span>Symulator</a>
-    <a href="#ai-help" data-section="ai-help"><span aria-hidden="true">🤖</span>Pomoc</a>
-  </nav>
+      <div class="sidebar-label" style="margin-top:12px;">Narzędzia</div>
+      <button type="button" class="side-item" onclick="switchView('study');switchStudyTab('flashcards')"><span class="ico">🃏</span> Fiszki (powtórki)</button>
+      <button type="button" class="side-item" onclick="switchView('study');switchStudyTab('exam')"><span class="ico">⏱️</span> Egzamin próbny</button>
+      <button type="button" class="side-item" onclick="switchView('study');switchStudyTab('mistakes')"><span class="ico">🔁</span> Moje błędy (<span id="sideWrongCount">0</span>)</button>
+      <button type="button" class="side-item" onclick="switchView('simulator')"><span class="ico">🚑</span> Symulator dyżuru</button>
+      <button type="button" class="side-item" onclick="switchView('progress')"><span class="ico">🏆</span> Postępy i plan</button>
+      <button type="button" class="side-item" onclick="switchView('ai')"><span class="ico">🤖</span> Nauczyciel AI</button>
+    </aside>
+
+    <!-- PRAWA KOLUMNA -->
+    <main>
+
+      <!-- WIDOK 1: KATALOG KIERUNKÓW -->
+      <section id="view-catalog" class="view active">
+        <div class="pill-bar" id="pillBar"></div>
+        <div class="cards-grid" id="professionGrid"></div>
+      </section>
+
+      <!-- WIDOK 2: STREFA NAUKI -->
+      <section id="view-study" class="view">
+        <div class="pill-bar">
+          <button type="button" class="pill active" id="stab-flashcards" onclick="switchStudyTab('flashcards')">🗂️ Inteligentne fiszki</button>
+          <button type="button" class="pill" id="stab-quiz" onclick="switchStudyTab('quiz')">📝 Test tematyczny</button>
+          <button type="button" class="pill" id="stab-exam" onclick="switchStudyTab('exam')">⏱️ Egzamin próbny</button>
+          <button type="button" class="pill" id="stab-mistakes" onclick="switchStudyTab('mistakes')">🔁 Moje błędy (<span id="mistakesTabCount">0</span>)</button>
+        </div>
+        <div class="panel" id="studyPanel"></div>
+      </section>
+
+      <!-- WIDOK 3: SYMULATOR MED.14 -->
+      <section id="view-simulator" class="view">
+        <div class="pill-bar">
+          <button type="button" class="pill" id="diff-easy" onclick="setDifficulty('easy')">Łatwy (+20 XP)</button>
+          <button type="button" class="pill active" id="diff-standard" onclick="setDifficulty('standard')">Standard (+30 XP)</button>
+          <button type="button" class="pill" id="diff-hard" onclick="setDifficulty('hard')">Trudny (+45 XP)</button>
+        </div>
+        <div class="panel">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:8px;flex-wrap:wrap;">
+            <span style="font-size:0.78rem;font-weight:800;color:var(--primary);">SYMULATOR • MED.14</span>
+            <span id="simStepLabel" style="font-size:0.84rem;font-weight:700;color:var(--muted);">Sytuacja 1 / 8</span>
+          </div>
+          <h2 id="simTitle"></h2>
+          <p class="sub" id="simDesc" style="white-space:pre-line;"></p>
+          <div id="simOptions"></div>
+          <div id="simFeedback" class="feedback"></div>
+          <div id="simSummary" style="display:none;text-align:center;padding:16px 0;">
+            <div style="font-size:2.4rem;">🏆</div>
+            <h2 style="color:var(--green);margin:6px 0;">Dyżur ukończony!</h2>
+            <p class="sub" id="simSummaryText"></p>
+            <button type="button" class="btn btn-primary" style="flex:0;" onclick="restartSim()">🔄 Jeszcze raz</button>
+          </div>
+          <div style="margin-top:16px;">
+            <button type="button" class="btn btn-primary" id="simNextBtn" style="display:none;flex:0;" onclick="nextSim()">Następna sytuacja →</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- WIDOK 4: POSTĘPY I PLAN -->
+      <section id="view-progress" class="view">
+        <div class="stats-grid">
+          <div class="stat-box"><div class="val" id="statLevel">Poz. 1</div><div class="lbl" id="statXP">0 XP</div></div>
+          <div class="stat-box"><div class="val" id="statStreak">0 dni</div><div class="lbl">Seria nauki 🔥</div></div>
+          <div class="stat-box"><div class="val" id="dashTodayXP">0 / 60</div><div class="lbl">Cel dzienny XP</div></div>
+          <div class="stat-box"><div class="val" id="statSync">Offline</div><div class="lbl" id="syncBadge">Tryb lokalny</div></div>
+        </div>
+
+        <div class="panel">
+          <div style="display:flex;justify-content:space-between;font-size:0.86rem;font-weight:700;">
+            <span>Postęp do kolejnego poziomu</span>
+            <span id="overallPctLabel">0%</span>
+          </div>
+          <div class="progress-track"><div class="progress-fill" id="levelProgressBar"></div></div>
+        </div>
+
+        <div class="panel">
+          <h2>Osobisty plan nauki na dziś</h2>
+          <p class="sub">Odhaczaj wykonane kroki. Plan resetuje się automatycznie każdego dnia.</p>
+          <ul class="list" id="dailyPlanList"></ul>
+        </div>
+
+        <div class="panel">
+          <h2>Ostatnia aktywność</h2>
+          <ul class="list" id="recentHistoryList"></ul>
+        </div>
+      </section>
+
+      <!-- WIDOK 5: POMOC I NAUCZYCIEL AI -->
+      <section id="view-ai" class="view">
+        <div class="panel">
+          <h2>🤖 Nauczyciel AI i wskazówki</h2>
+          <p class="sub">Jak szybciej zapamiętywać materiał przed egzaminami zawodowymi:</p>
+          <ul class="list">
+            <li class="list-item"><span><strong>1. Fiszki codziennie:</strong> używaj inteligentnej kolejki — najpierw powtarzaj trudne hasła.</span></li>
+            <li class="list-item"><span><strong>2. Sekcja Moje błędy:</strong> wracaj do błędnych odpowiedzi do momentu, aż lista będzie pusta.</span></li>
+            <li class="list-item"><span><strong>3. Pytaj AI prosto:</strong> wklej trudne pytanie i poproś o wyjaśnienie na przykładzie z codziennej pracy.</span></li>
+          </ul>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <div class="toast-wrap" id="toastWrap"></div>
 
   <script>
     'use strict';
 
-    // ============== MOTYW JASNY / CIEMNY ==============
+    // ============== MOTYW ==============
     function applyTheme(theme) {
       document.documentElement.setAttribute('data-theme', theme);
       const btn = document.getElementById('themeToggle');
@@ -675,100 +586,95 @@
       if (btn) btn.textContent = theme === 'dark' ? '☀️' : '🌙';
       if (meta) meta.setAttribute('content', theme === 'dark' ? '#0B1120' : '#FFFFFF');
     }
-
     function toggleTheme() {
-      const current = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
-      const next = current === 'dark' ? 'light' : 'dark';
+      const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
       localStorage.setItem('eduhub_theme', next);
       applyTheme(next);
     }
-
-    (function initTheme() {
-      applyTheme(localStorage.getItem('eduhub_theme') || 'light');
-    })();
+    applyTheme(localStorage.getItem('eduhub_theme') || 'light');
 
     // ============== DANE ==============
     const PROFESSIONS = [
-      { id:"med14", cat:"Medyczne", code:"MED.14", icon:"🩺", title:"Opiekun medyczny", modules:8, lessons:32, desc:"Pielęgnacja pacjenta, profilaktyka odleżyn, parametry życiowe, procedury i egzaminy próbne.", url:"https://hgrzyb01-oss.github.io/Opiekun-med-14/" },
-      { id:"med22", cat:"Medyczne", code:"MED.22", icon:"💆", title:"Technik masażysta", modules:7, lessons:28, desc:"Anatomia palpacyjna, kości czaszki, chwyty masażu klasycznego i drenaż limfatyczny.", url:"https://hgrzyb01-oss.github.io/Technik-masazysta-you-/" },
-      { id:"med13", cat:"Medyczne", code:"MED.13", icon:"🎨", title:"Terapeuta zajęciowy", modules:6, lessons:24, desc:"Planowanie zajęć terapeutycznych, aktywizacja seniorów, diagnoza potrzeb i metodyka pracy.", url:"https://hgrzyb01-oss.github.io/Terapeuta-Zaj-ciowy-/" },
-      { id:"med01", cat:"Medyczne", code:"MED.01", icon:"🦷", title:"Asystentka stomatologiczna", modules:6, lessons:22, desc:"Przygotowanie gabinetu, praca na cztery ręce, autoklaw, diagram FDI, symulator A–E i fiszki.", url:"https://hgrzyb01-oss.github.io/Asystenrka-Stomatologiczna-/" },
-      { id:"dzieciecy", cat:"Opiekuńcze", code:"OPIEKUN", icon:"🧸", title:"Opiekun dziecięcy", modules:7, lessons:26, desc:"Rozwój dziecka, higiena, żywienie, pierwsza pomoc (ERC), symulator A–G, fiszki i egzamin.", url:"https://hgrzyb01-oss.github.io/Opiekun-dzieciecy-/" },
-      { id:"it", cat:"IT i Biznes", code:"INF.02/03/04", icon:"💻", title:"Technik informatyk / programista", modules:10, lessons:40, desc:"Sprzęt, Linux, sieci, HTML/CSS/JS, SQL, OOP, Git, symulator awarii A–F i egzamin próbny.", url:"https://hgrzyb01-oss.github.io/programista-informatyk/" }
+      { id:"med14", cat:"Medyczne", code:"MED.14", icon:"🩺", title:"Opiekun medyczny", grad:"linear-gradient(135deg,#0D9488,#0284C7)", modules:8, lessons:32, desc:"Pielęgnacja pacjenta, profilaktyka odleżyn, parametry życiowe i egzaminy.", url:"https://hgrzyb01-oss.github.io/Opiekun-med-14/" },
+      { id:"med22", cat:"Medyczne", code:"MED.22", icon:"💆", title:"Technik masażysta", grad:"linear-gradient(135deg,#2563EB,#4F46E5)", modules:7, lessons:28, desc:"Anatomia palpacyjna, kości czaszki, chwyty masażu klasycznego i drenaż.", url:"https://hgrzyb01-oss.github.io/Technik-masazysta-you-/" },
+      { id:"med13", cat:"Medyczne", code:"MED.13", icon:"🎨", title:"Terapeuta zajęciowy", grad:"linear-gradient(135deg,#D97706,#EA580C)", modules:6, lessons:24, desc:"Planowanie zajęć terapeutycznych, aktywizacja seniorów i metodyka pracy.", url:"https://hgrzyb01-oss.github.io/Terapeuta-Zaj-ciowy-/" },
+      { id:"med01", cat:"Medyczne", code:"MED.01", icon:"🦷", title:"Asystentka stomatologiczna", grad:"linear-gradient(135deg,#0891B2,#0D9488)", modules:6, lessons:22, desc:"Gabinet, praca na cztery ręce, autoklaw, diagram FDI i symulator.", url:"https://hgrzyb01-oss.github.io/Asystenrka-Stomatologiczna-/" },
+      { id:"dzieciecy", cat:"Opiekuńcze", code:"OPIEKUN", icon:"🧸", title:"Opiekun dziecięcy", grad:"linear-gradient(135deg,#EC4899,#F43F5E)", modules:7, lessons:26, desc:"Rozwój dziecka, higiena, żywienie, pierwsza pomoc (ERC) i egzamin.", url:"https://hgrzyb01-oss.github.io/Opiekun-dzieciecy-/" },
+      { id:"it", cat:"IT i Biznes", code:"INF.02/03/04", icon:"💻", title:"Technik informatyk / programista", grad:"linear-gradient(135deg,#1E293B,#334155)", modules:10, lessons:40, desc:"Sprzęt, Linux, sieci, HTML/CSS/JS, SQL, OOP, Git i symulator awarii.", url:"https://hgrzyb01-oss.github.io/programista-informatyk/" }
     ];
 
     const FLASHCARDS = [
-      { id:"fc1", q:"Co to jest aseptyka?", a:"Postępowanie zapobiegające przedostaniu się drobnoustrojów do organizmu (np. jałowe rękawiczki, sterylne opatrunki)." },
-      { id:"fc2", q:"Co to jest antyseptyka?", a:"Niszczenie drobnoustrojów znajdujących się już na skórze, błonach śluzowych lub w ranie (np. dezynfekcja rąk)." },
-      { id:"fc3", q:"Co ile maksymalnie zmieniamy pozycję u chorego zagrożonego odleżynami?", a:"Co maksymalnie 2 godziny (w zależności od stanu pacjenta i użytego materaca)." },
+      { id:"fc1", q:"Co to jest aseptyka?", a:"Postępowanie zapobiegające przedostaniu się drobnoustrojów do organizmu (np. jałowe rękawiczki)." },
+      { id:"fc2", q:"Co to jest antyseptyka?", a:"Niszczenie drobnoustrojów znajdujących się już na skórze, błonach śluzowych lub w ranie." },
+      { id:"fc3", q:"Co ile maksymalnie zmieniamy pozycję u chorego zagrożonego odleżynami?", a:"Co maksymalnie 2 godziny." },
       { id:"fc4", q:"Co to jest syndrom poszpitalny?", a:"Nabyta słabość po pobycie w szpitalu utrzymująca się do 7 tygodni po wypisie." },
-      { id:"fc5", q:"Jakie są 3 wymiary wypalenia zawodowego wg WHO?", a:"1. Wyczerpanie energii, 2. Dystans psychiczny / cynizm, 3. Spadek poczucia skuteczności zawodowej." }
+      { id:"fc5", q:"Jakie są 3 wymiary wypalenia zawodowego wg WHO?", a:"1. Wyczerpanie energii, 2. Dystans psychiczny / cynizm, 3. Spadek poczucia skuteczności." }
     ];
 
     const QUIZ_QUESTIONS = [
-      { id:"q1", text:"Które działanie należy do profilaktyki wtórnej?", opts:["Szczepienia ochronne","Badania przesiewowe (screening)","Rehabilitacja po udarze"], ans:1, exp:"Profilaktyka wtórna polega na wczesnym wykrywaniu choroby zanim da objawy (np. mammografia, cytologia)." },
+      { id:"q1", text:"Które działanie należy do profilaktyki wtórnej?", opts:["Szczepienia ochronne","Badania przesiewowe (screening)","Rehabilitacja po udarze"], ans:1, exp:"Profilaktyka wtórna to wczesne wykrywanie choroby zanim da objawy." },
       { id:"q2", text:"Jaki jest pierwszy etap procesu pielęgnowania?", opts:["Planowanie opieki","Ocena stanu pacjenta","Ocena wyników"], ans:1, exp:"Proces pielęgnowania zawsze zaczynamy od zebrania danych i oceny stanu pacjenta." },
-      { id:"q3", text:"Jaką barwę mają znaki ewakuacyjne w BHP?", opts:["Czerwoną z białym symbolem","Zieloną z białym symbolem","Żółtą z czarnym symbolem"], ans:1, exp:"Znaki ewakuacyjne są zielone z białym symbolem; czerwone dotyczą ochrony przeciwpożarowej." },
+      { id:"q3", text:"Jaką barwę mają znaki ewakuacyjne w BHP?", opts:["Czerwoną z białym symbolem","Zieloną z białym symbolem","Żółtą z czarnym symbolem"], ans:1, exp:"Znaki ewakuacyjne są zielone z białym symbolem." },
       { id:"q4", text:"Co oznacza skrót FAKT – DZIAŁANIE – DALEJ?", opts:["Schemat resuscytacji","Schemat przekazania informacji w zespole","Zasadę zmiany opatrunku"], ans:1, exp:"To schemat bezpiecznego raportowania w zespole bez stawiania etykiet." }
     ];
 
     const SIM_STEPS = [
-      { id:"s1", comp:"Priorytety (ABC)", title:"07:00 – Przekazanie dyżuru", desc:"• Pan Jan (78 l.) – silna duszność i sine usta.\n• Pani Maria (82 l.) – prosi o poranną toaletę.\n• Pan Marek (74 l.) – nie chce śniadania.\n\nDo kogo idziesz najpierw?", opts:[
-        { text:"Do pana Jana – pozycja półwysoka i wezwanie pielęgniarki/lekarza.", ok:true, msg:"Idealny priorytet! Zaburzenia oddychania zagrażają życiu (ABC)." },
-        { text:"Do pani Marii – toaleta jest w planie na 7:00.", ok:false, msg:"Błąd: higiena zawsze czeka, gdy ktoś ma duszność." },
-        { text:"Do pana Marka – śniadanie nie może wystygnąć.", ok:false, msg:"Błąd: odmowa posiłku nie zagraża życiu w ciągu minut." }
+      { id:"s1", title:"07:00 – Przekazanie dyżuru", desc:"• Pan Jan – silna duszność.\n• Pani Maria – poranna toaleta.\n• Pan Marek – nie chce śniadania.\n\nDo kogo idziesz najpierw?", opts:[
+        { text:"Do pana Jana – pozycja półwysoka i wezwanie pielęgniarki/lekarza.", ok:true, msg:"Idealny priorytet (ABC)!" },
+        { text:"Do pani Marii – toaleta jest w planie.", ok:false, msg:"Higiena czeka, gdy ktoś ma duszność." },
+        { text:"Do pana Marka – śniadanie nie może wystygnąć.", ok:false, msg:"Odmowa posiłku nie zagraża życiu w ciągu minut." }
       ]},
-      { id:"s2", comp:"Profilaktyka", title:"07:45 – Profilaktyka odleżyn", desc:"Na kości krzyżowej pani Zofii widzisz zaczerwienienie, które NIE blednie po ucisku (I stopień). Co robisz?", opts:[
-        { text:"Masujesz to miejsce oliwką.", ok:false, msg:"Błąd krytyczny! Masowanie odleżyny I stopnia pogłębia uszkodzenie tkanek." },
-        { text:"Odciążasz miejsce, osuszasz skórę i zgłaszasz pielęgniarce.", ok:true, msg:"Świetna robota! Odciążenie i szybkie zgłoszenie zatrzymują rozwój odleżyny." },
-        { text:"Zaklejasz zwykłym plastrem.", ok:false, msg:"Błąd: plaster odcina dopływ powietrza i ukrywa problem." }
+      { id:"s2", title:"07:45 – Profilaktyka odleżyn", desc:"Zaczerwienienie nieblednące po ucisku (I stopień). Co robisz?", opts:[
+        { text:"Masuję oliwką.", ok:false, msg:"Błąd! Masowanie odleżyny I stopnia pogłębia uszkodzenie." },
+        { text:"Odciążam miejsce, osuszam skórę i zgłaszam pielęgniarce.", ok:true, msg:"Świetnie! Odciążenie i zgłoszenie zatrzymują odleżynę." },
+        { text:"Zaklejam zwykłym plastrem.", ok:false, msg:"Plaster odcina dostęp powietrza." }
       ]},
-      { id:"s3", comp:"Bezpieczeństwo", title:"08:30 – Bezpieczny transfer", desc:"Przesadzasz pana Marka (niedowład prawostronny) z łóżka na wózek.", opts:[
-        { text:"Stawiasz wózek po chorej stronie i ciągniesz za pachy.", ok:false, msg:"Błąd: ciągnięcie za pachy grozi uszkodzeniem stawu barkowego." },
-        { text:"Blokujesz hamulce, ustawiasz wózek po zdrowej (lewej) stronie pod kątem 30–45° i angażujesz pacjenta.", ok:true, msg:"Wzorowo! Bezpieczeństwo i ergonomia to podstawa." },
-        { text:"Podnosisz go samodzielnie siłą pleców.", ok:false, msg:"Błąd: ryzyko urazu Twojego kręgosłupa i upadku pacjenta." }
+      { id:"s3", title:"08:30 – Bezpieczny transfer", desc:"Pacjent z niedowładem prawostronnym. Jak ustawiasz wózek?", opts:[
+        { text:"Po chorej stronie i ciągnę za pachy.", ok:false, msg:"Grozi uszkodzeniem stawu barkowego." },
+        { text:"Hamulce zablokowane, wózek po zdrowej (lewej) stronie pod kątem 30–45°.", ok:true, msg:"Wzorowo! Bezpieczna ergonomia." },
+        { text:"Podnoszę samodzielnie siłą pleców.", ok:false, msg:"Ryzyko urazu kręgosłupa." }
       ]},
-      { id:"s4", comp:"Komunikacja", title:"09:15 – Odmowa posiłku", desc:"Pani Maria mówi przygnębiona: „Zostaw to, nie będę jadła tej zupy”.", opts:[
-        { text:"Mówisz, że regulamin wymaga zjedzenia.", ok:false, msg:"Błąd: autorytarny ton buduje opór." },
-        { text:"Siadasz na wysokości wzroku, okazujesz empatię i pytasz spokojnie, co się dzieje.", ok:true, msg:"Brawo! Empatia i szacunek budują zaufanie." },
-        { text:"Zabierasz tacę bez słowa.", ok:false, msg:"Błąd: pomijasz ważny sygnał emocjonalny lub zdrowotny." }
+      { id:"s4", title:"09:15 – Odmowa posiłku", desc:"Pani Maria mówi: „Nie będę jadła tej zupy”.", opts:[
+        { text:"Przypominam, że regulamin wymaga jedzenia.", ok:false, msg:"Autorytarny ton buduje opór." },
+        { text:"Siadam na wysokości wzroku i spokojnie pytam, co się dzieje.", ok:true, msg:"Brawo! Empatia buduje zaufanie." },
+        { text:"Zabieram tacę bez słowa.", ok:false, msg:"Pomijasz ważny sygnał." }
       ]},
-      { id:"s5", comp:"Procedury", title:"10:00 – Kontrola parametrów", desc:"Ciśnienie pana Jana: 165/95 mmHg, tętno: 102/min. Co robisz?", opts:[
-        { text:"Zapisujesz i czekasz do wieczornego obchodu.", ok:false, msg:"Błąd: to wyniki wymagające szybkiej reakcji." },
-        { text:"Zapisujesz wynik i godzinę, sprawdzasz samopoczucie i od razu informujesz pielęgniarkę.", ok:true, msg:"Wzorowe działanie zgodne z kompetencjami!" },
-        { text:"Podaję podwójną dawkę leku na nadciśnienie.", ok:false, msg:"Błąd krytyczny! Opiekun nie decyduje o dawkach leków." }
+      { id:"s5", title:"10:00 – Kontrola parametrów", desc:"Ciśnienie 165/95 mmHg, tętno 102/min. Co robisz?", opts:[
+        { text:"Czekam do wieczora.", ok:false, msg:"Wynik wymaga szybkiej reakcji." },
+        { text:"Zapisuję wynik i godzinę, od razu informuję pielęgniarkę.", ok:true, msg:"Działanie zgodne z kompetencjami!" },
+        { text:"Podaję podwójną dawkę leku.", ok:false, msg:"Opiekun nie decyduje o dawkach leków." }
       ]},
-      { id:"s6", comp:"Bezpieczeństwo", title:"10:30 – Ryzyko upadku", desc:"Pan Marek chce sam wstać do toalety, choć ma zawroty głowy i mokrą podłogę przy łóżku.", opts:[
-        { text:"Pozwalasz mu iść samemu, żeby trenował samodzielność.", ok:false, msg:"Błąd: zawroty głowy + mokra podłoga = bardzo wysokie ryzyko upadku." },
-        { text:"Prosisz, by poczekał, wycierasz podłogę, zabezpieczasz otoczenie i asekurujesz pacjenta.", ok:true, msg:"Świetnie! Usunąłeś zagrożenie i zapewniłeś bezpieczną asekurację." },
-        { text:"Dajesz mu krzesło na kółkach zamiast wózka.", ok:false, msg:"Błąd: niestabilny sprzęt zwiększa ryzyko urazu." }
+      { id:"s6", title:"10:30 – Ryzyko upadku", desc:"Pacjent z zawrotami głowy chce sam wstać po mokrej podłodze.", opts:[
+        { text:"Pozwalam iść samemu.", ok:false, msg:"Bardzo wysokie ryzyko upadku." },
+        { text:"Wycieram podłogę, zabezpieczam otoczenie i asekuruję.", ok:true, msg:"Świetnie! Usunąłeś zagrożenie." },
+        { text:"Daję krzesło na kółkach.", ok:false, msg:"Niestabilny sprzęt grozi urazem." }
       ]},
-      { id:"s7", comp:"Higiena", title:"11:00 – Higiena jamy ustnej", desc:"Wykonujesz toaletę jamy ustnej u pacjenta nieprzytomnego.", opts:[
-        { text:"Układasz głowę na boku, aby zabezpieczyć przed zachłyśnięciem.", ok:true, msg:"Dobrze! Pozycja boczna chroni drogi oddechowe." },
-        { text:"Układasz pacjenta płasko na wznak i wlewasz wodę do ust.", ok:false, msg:"Błąd krytyczny! Ryzyko zachłyśnięcia i zachłystowego zapalenia płuc." },
-        { text:"Pomijasz higienę, skoro pacjent śpi.", ok:false, msg:"Błąd: higiena jamy ustnej zapobiega infekcjom." }
+      { id:"s7", title:"11:00 – Higiena jamy ustnej", desc:"Pacjent nieprzytomny. Jaka pozycja głowy?", opts:[
+        { text:"Na boku, aby zabezpieczyć przed zachłyśnięciem.", ok:true, msg:"Pozycja boczna chroni drogi oddechowe." },
+        { text:"Płasko na wznak.", ok:false, msg:"Ryzyko zachłyśnięcia." },
+        { text:"Pomijam higienę.", ok:false, msg:"Higiena jamy ustnej zapobiega infekcjom." }
       ]},
-      { id:"s8", comp:"Procedury", title:"11:45 – Raportowanie", desc:"Przekazujesz informację zmianowej o tym, że pani Zofia mniej piła od rana.", opts:[
-        { text:"Mówisz: „Pani Zofia dziś marudzi i jest trudna”.", ok:false, msg:"Błąd: to etykieta, a nie fakt." },
-        { text:"Podajesz fakty: ile wypiła, kiedy ostatnio i że poproszono o kontrolę płynów.", ok:true, msg:"Brawo! Raport oparty na faktach ułatwia opiekę." },
-        { text:"Nic nie mówisz, żeby nie robić kłopotu.", ok:false, msg:"Błąd: to odpowiedzialność za zaniechanie." }
+      { id:"s8", title:"11:45 – Raportowanie", desc:"Przekazujesz informację o mniejszej ilości płynów.", opts:[
+        { text:"„Pani Zofia dziś marudzi”.", ok:false, msg:"To etykieta, nie fakt." },
+        { text:"Podaję fakty: ile wypiła i kiedy ostatnio.", ok:true, msg:"Raport oparty na faktach!" },
+        { text:"Nic nie mówię.", ok:false, msg:"Błąd zaniechania." }
       ]}
     ];
 
     const DIFF_XP = { easy: 20, standard: 30, hard: 45 };
     const DEFAULT_PLAN = [
-      { id: "p1", text: "Powtórz 3 fiszki z inteligentnej kolejki", done: false },
-      { id: "p2", text: "Sprawdź zakładkę Moje błędy", done: false },
-      { id: "p3", text: "Zalicz 1 sytuację w symulatorze", done: false }
+      { id:"p1", text:"Powtórz 3 fiszki z inteligentnej kolejki", done:false },
+      { id:"p2", text:"Sprawdź zakładkę Moje błędy", done:false },
+      { id:"p3", text:"Zalicz 1 sytuację w symulatorze", done:false }
     ];
 
-    // ============== CENTRALNY DATASTORE ==============
+    // ============== STAN ==============
     const DataStore = {
       cloudEnabled: false,
       get(k, fb) { try { const v = localStorage.getItem(k); return v === null ? fb : v; } catch { return fb; } },
-      set(k, v) { try { localStorage.setItem(k, String(v)); } catch {} this.syncToCloud(k, v); },
+      set(k, v) { try { localStorage.setItem(k, String(v)); } catch {} this.syncToCloud(); },
       getJSON(k, fb) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : fb; } catch { return fb; } },
-      setJSON(k, obj) { try { localStorage.setItem(k, JSON.stringify(obj)); } catch {} this.syncToCloud(k, obj); },
+      setJSON(k, obj) { try { localStorage.setItem(k, JSON.stringify(obj)); } catch {} this.syncToCloud(); },
       syncToCloud() {}
     };
 
@@ -777,537 +683,320 @@
     let streakData = DataStore.getJSON("eduhub_streak", { count: 0, lastDate: "" });
     let dailyXP = DataStore.getJSON("eduhub_daily_xp", { date: todayStr(), amount: 0 });
     let historyLog = DataStore.getJSON("eduhub_history", []);
-    let courseProgress = DataStore.getJSON("eduhub_course_progress", {});
     let completedSims = DataStore.getJSON("eduhub_completed_sims", {});
-    let simHistory = DataStore.getJSON("eduhub_sim_history", []);
     let wrongAnswers = DataStore.getJSON("eduhub_wrong_answers", []);
     let cardMastery = DataStore.getJSON("eduhub_flashcard_mastery", {});
     let dailyPlan = DataStore.getJSON("eduhub_daily_plan", { date: todayStr(), tasks: DEFAULT_PLAN });
 
-    if (dailyXP.date !== todayStr()) {
-      dailyXP = { date: todayStr(), amount: 0 };
-      DataStore.setJSON("eduhub_daily_xp", dailyXP);
-    }
-    if (dailyPlan.date !== todayStr()) {
-      dailyPlan = { date: todayStr(), tasks: DEFAULT_PLAN.map(t => ({ ...t, done: false })) };
-      DataStore.setJSON("eduhub_daily_plan", dailyPlan);
-    }
+    if (dailyXP.date !== todayStr()) { dailyXP = { date: todayStr(), amount: 0 }; DataStore.setJSON("eduhub_daily_xp", dailyXP); }
+    if (dailyPlan.date !== todayStr()) { dailyPlan = { date: todayStr(), tasks: DEFAULT_PLAN.map(t => ({ ...t, done:false })) }; DataStore.setJSON("eduhub_daily_plan", dailyPlan); }
 
-    let activeCat = "Wszystkie", searchQuery = "", difficulty = "standard";
-    let simIdx = 0, simMistakes = 0, simAnswered = false, simCompStats = {};
-    let studyTab = "flashcards", fcIdx = 0, fcFlipped = false;
-    let quizIdx = 0, examTimer = null, examSeconds = 120, examScore = 0;
+    let activeCat = "Wszystkie", studyTab = "flashcards", fcIdx = 0, fcFlipped = false, quizIdx = 0, examTimer = null, examSeconds = 120, examScore = 0;
+    let difficulty = "standard", simIdx = 0, simMistakes = 0, simAnswered = false;
 
     const $ = id => document.getElementById(id);
 
-    function showToast(msg, type = "info") {
+    function showToast(msg, type = "") {
       const el = document.createElement("div");
-      el.className = `toast ${type}`;
+      el.className = "toast " + type;
       el.textContent = msg;
       $("toastWrap").appendChild(el);
-      setTimeout(() => el.remove(), 3000);
+      setTimeout(() => el.remove(), 2600);
     }
 
-    function recordActivity(label) {
-      const now = new Date();
-      const time = now.toLocaleDateString("pl-PL", { day:"2-digit", month:"2-digit" }) + " " + now.toLocaleTimeString("pl-PL", { hour:"2-digit", minute:"2-digit" });
-      historyLog.unshift({ label, time });
-      if (historyLog.length > 20) historyLog = historyLog.slice(0, 20);
-      DataStore.setJSON("eduhub_history", historyLog);
+    function toggleMobileSidebar() { $("sidebar").classList.toggle("open"); }
 
-      const t = todayStr();
-      if (streakData.lastDate !== t) {
-        const y = new Date(Date.now() - 86400000).toISOString().slice(0, 10);
-        streakData.count = (streakData.lastDate === y) ? streakData.count + 1 : 1;
-        streakData.lastDate = t;
-        DataStore.setJSON("eduhub_streak", streakData);
-      }
+    function switchView(view) {
+      document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+      $("view-" + view).classList.add("active");
+      document.querySelectorAll(".main-tab").forEach(t => t.classList.toggle("active", t.dataset.view === view));
+      $("sidebar").classList.remove("open");
+      if (view === "study") renderStudyPanel();
+      if (view === "progress") { updateUI(); renderDailyPlan(); }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function selectSideCategory(cat) {
+      activeCat = cat;
+      document.querySelectorAll(".side-item[data-cat]").forEach(b => b.classList.toggle("active", b.dataset.cat === cat));
+      switchView("catalog");
+      renderPills();
+      renderGrid();
+    }
+
+    function renderPills() {
+      const cats = ["Wszystkie", "Medyczne", "Opiekuńcze", "IT i Biznes"];
+      $("pillBar").innerHTML = cats.map(c => `<button type="button" class="pill ${c === activeCat ? "active" : ""}" onclick="selectSideCategory('${c}')">${c}</button>`).join("");
+    }
+
+    function renderGrid() {
+      const list = PROFESSIONS.filter(p => activeCat === "Wszystkie" || p.cat === activeCat);
+      $("professionGrid").innerHTML = list.map(p => `
+        <article class="tpl-card">
+          <div class="tpl-preview" style="background:${p.grad};">
+            <span class="code-tag">${p.code}</span>
+            <span class="big-icon">${p.icon}</span>
+          </div>
+          <div class="tpl-body">
+            <h3>${p.title}</h3>
+            <p>${p.desc}</p>
+            <div class="tpl-meta">${p.modules} modułów • ${p.lessons} lekcji</div>
+            <div class="tpl-actions">
+              <a href="${p.url}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Otwórz →</a>
+              <button type="button" class="btn btn-soft" onclick="switchView('study')">Ćwicz</button>
+            </div>
+          </div>
+        </article>
+      `).join("");
     }
 
     function addXP(val, reason) {
-      if (typeof val !== "number" || val <= 0) return;
       xp += val;
       dailyXP.amount += val;
       DataStore.set("eduhub_xp", xp);
       DataStore.setJSON("eduhub_daily_xp", dailyXP);
-      if (reason) recordActivity(`${reason} (+${val} XP)`);
-      updateXPUI();
-      showToast(`+${val} XP! ${reason || ""}`, "ok");
+      const t = todayStr();
+      if (streakData.lastDate !== t) {
+        const y = new Date(Date.now() - 86400000).toISOString().slice(0, 10);
+        streakData.count = streakData.lastDate === y ? streakData.count + 1 : 1;
+        streakData.lastDate = t;
+        DataStore.setJSON("eduhub_streak", streakData);
+      }
+      historyLog.unshift({ label: `${reason} (+${val} XP)`, time: new Date().toLocaleTimeString("pl-PL", { hour:"2-digit", minute:"2-digit" }) });
+      if (historyLog.length > 15) historyLog = historyLog.slice(0, 15);
+      DataStore.setJSON("eduhub_history", historyLog);
+      updateUI();
+      showToast(`+${val} XP • ${reason}`, "ok");
     }
 
-    function updateXPUI() {
+    function updateUI() {
       const lvl = Math.floor(xp / 100) + 1;
-      const inLvl = xp % 100;
+      const pct = xp % 100;
       $("statLevel").textContent = `Poz. ${lvl}`;
       $("statXP").textContent = `${xp} XP zebranych`;
       $("statStreak").textContent = `${streakData.count} dni`;
       $("dashTodayXP").textContent = `${dailyXP.amount} / 60`;
-      $("statSimsDone").textContent = simHistory.length;
-      $("levelProgressBar").style.width = `${inLvl}%`;
-      $("overallPctLabel").textContent = `${inLvl}%`;
-      $("wrongCountBadge").textContent = wrongAnswers.length;
-      const mc = $("mistakesTabCount");
-      if (mc) mc.textContent = wrongAnswers.length;
-
-      const badges = [xp >= 30, xp >= 90, xp >= 180, streakData.count >= 3].filter(Boolean).length;
-      $("statBadges").textContent = `${badges} / 4`;
-
-      const chBadge = $("dailyChallengeBadge");
-      if (chBadge) {
-        const done = dailyXP.amount >= 20;
-        chBadge.textContent = done ? "Ukończone ✓" : "Do zrobienia";
-        chBadge.className = "badge " + (done ? "badge-live" : "badge-amber");
-      }
-
-      const empty = `<li class="history-item"><span>Brak wpisów — rozpocznij naukę!</span></li>`;
-      $("recentHistoryList").innerHTML = historyLog.slice(0, 4).map(h => `<li class="history-item"><span>${h.label}</span><time>${h.time}</time></li>`).join("") || empty;
+      $("overallPctLabel").textContent = `${pct}%`;
+      $("levelProgressBar").style.width = `${pct}%`;
+      $("mistakesTabCount").textContent = wrongAnswers.length;
+      $("sideWrongCount").textContent = wrongAnswers.length;
+      $("recentHistoryList").innerHTML = historyLog.length
+        ? historyLog.slice(0, 5).map(h => `<li class="list-item"><span>${h.label}</span><small style="color:var(--muted);">${h.time}</small></li>`).join("")
+        : `<li class="list-item"><span>Brak aktywności — zacznij naukę!</span></li>`;
     }
 
     function renderDailyPlan() {
       $("dailyPlanList").innerHTML = dailyPlan.tasks.map((t, i) => `
-        <li class="plan-item ${t.done ? "done" : ""}" onclick="togglePlanTask(${i})">
-          <input type="checkbox" ${t.done ? "checked" : ""} aria-label="${t.text}" onclick="event.stopPropagation();togglePlanTask(${i})" />
+        <li class="list-item ${t.done ? "done" : ""}" style="justify-content:flex-start;cursor:pointer;" onclick="togglePlanTask(${i})">
+          <input type="checkbox" ${t.done ? "checked" : ""} onclick="event.stopPropagation();togglePlanTask(${i})" />
           <span>${t.text}</span>
         </li>
       `).join("");
     }
-
     function togglePlanTask(i) {
       dailyPlan.tasks[i].done = !dailyPlan.tasks[i].done;
       DataStore.setJSON("eduhub_daily_plan", dailyPlan);
       renderDailyPlan();
     }
 
-    function renderFilters() {
-      const cats = ["Wszystkie", ...new Set(PROFESSIONS.map(p => p.cat))];
-      $("filterChips").innerHTML = cats.map(c => `<button type="button" class="chip ${c === activeCat ? "active" : ""}" onclick="setCat('${c}')">${c}</button>`).join("");
+    // ============== STREFA NAUKI ==============
+    function switchStudyTab(tab) {
+      studyTab = tab;
+      if (examTimer) { clearInterval(examTimer); examTimer = null; }
+      ["flashcards","quiz","exam","mistakes"].forEach(k => $("stab-" + k).classList.toggle("active", k === tab));
+      renderStudyPanel();
     }
-    function setCat(c) { activeCat = c; renderFilters(); renderGrid(); }
-    function setSearch(v) { searchQuery = v.trim().toLowerCase(); renderGrid(); }
-
-    function renderGrid() {
-      const list = PROFESSIONS.filter(p => (activeCat === "Wszystkie" || p.cat === activeCat) && (!searchQuery || `${p.title} ${p.code} ${p.desc}`.toLowerCase().includes(searchQuery)));
-      $("catalogCount").textContent = `Widoczne kierunki: ${list.length} z ${PROFESSIONS.length}.`;
-      if (!list.length) { $("professionGrid").innerHTML = `<div class="card"><p>Nie znaleziono kierunku pasującego do wyszukiwania.</p></div>`; return; }
-      $("professionGrid").innerHTML = list.map(p => {
-        const pct = Math.min(100, courseProgress[p.id] || (p.id === "med14" ? Math.round((xp / 240) * 100) : 0));
-        return `<article class="card">
-          <div class="card-top"><div class="icon-box">${p.icon}</div><span class="badge badge-live">${p.code}</span></div>
-          <h3>${p.title}</h3><p>${p.desc}</p>
-          <div class="meta-row"><span>📦 ${p.modules} modułów</span><span>📘 ${p.lessons} lekcji</span></div>
-          <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
-          <div class="card-actions">
-            <a href="${p.url}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm" onclick="trackOpen('${p.id}','${p.title}','${p.url}')">Otwórz →</a>
-            <button type="button" class="btn btn-sm" onclick="openAcademy('${p.id}')">Szczegóły</button>
-          </div>
-        </article>`;
-      }).join("");
-    }
-
-    function trackOpen(id, title, url) {
-      DataStore.set("eduhub_last_title", title);
-      DataStore.set("eduhub_last_url", url);
-      if (!courseProgress[id]) { courseProgress[id] = 10; DataStore.setJSON("eduhub_course_progress", courseProgress); }
-      recordActivity(`Otwarto kierunek: ${title}`);
-      updateContinueCard(); updateXPUI(); renderGrid();
-    }
-
-    function updateContinueCard() {
-      const t = DataStore.get("eduhub_last_title", ""), u = DataStore.get("eduhub_last_url", "https://hgrzyb01-oss.github.io/Opiekun-med-14/");
-      if (t) $("continueDesc").textContent = `Ostatnio otwierany kierunek: ${t}. Kontynuuj naukę od miejsca, w którym skończyłeś.`;
-      $("continueLink").href = u;
-    }
-
-    function openAcademy(id) {
-      const p = PROFESSIONS.find(x => x.id === id);
-      if (!p) return;
-      $("modalIcon").textContent = p.icon; $("modalCode").textContent = p.code;
-      $("modalTitle").textContent = p.title; $("modalDesc").textContent = p.desc;
-      $("modalLaunchLink").href = p.url;
-      const tabs = {
-        Moduły: `Kierunek zawiera ${p.modules} modułów i ${p.lessons} lekcji tematycznych.`,
-        Materiały: "Pełny zestaw quizów, fiszek i symulatorów znajdziesz w dedykowanej aplikacji kierunku."
-      };
-      const keys = Object.keys(tabs);
-      $("modalTabs").innerHTML = keys.map((k, i) => `<button type="button" class="chip ${i===0?"active":""}" onclick="selectModalTab(this,'${encodeURIComponent(tabs[k])}')">${k}</button>`).join("");
-      $("modalTabBody").textContent = tabs[keys[0]];
-      $("academyModal").classList.add("open");
-    }
-    function selectModalTab(btn, enc) {
-      $("modalTabs").querySelectorAll(".chip").forEach(c => c.classList.remove("active"));
-      btn.classList.add("active"); $("modalTabBody").textContent = decodeURIComponent(enc);
-    }
-    function closeAcademy() { $("academyModal").classList.remove("open"); }
-    $("academyModal").addEventListener("click", e => { if (e.target.id === "academyModal") closeAcademy(); });
-
-    // ============== INTELIGENTNE FISZKI I STREFA NAUKI ==============
     function getSmartFlashcards() {
       const rank = id => cardMastery[id] === "repeat" ? 0 : !cardMastery[id] ? 1 : 2;
       return [...FLASHCARDS].sort((a, b) => rank(a.id) - rank(b.id));
     }
-
-    function openStudyDirect(tab) {
-      switchStudyTab(tab);
-      $("study").scrollIntoView({ behavior: "smooth" });
-    }
-
-    function switchStudyTab(tab) {
-      studyTab = tab;
-      if (examTimer) { clearInterval(examTimer); examTimer = null; }
-      ["flashcards","quiz","exam","mistakes"].forEach(k => $("stab-"+k).classList.toggle("active", k === tab));
-      renderStudyPanel();
-    }
-
     function renderStudyPanel() {
-      const panel = $("studyPanel");
+      const p = $("studyPanel");
       if (studyTab === "flashcards") {
-        const smart = getSmartFlashcards();
-        const c = smart[fcIdx % smart.length];
-        const status = cardMastery[c.id] === "known" ? "Umiem ✓" : cardMastery[c.id] === "repeat" ? "Do powtórki (priorytet)" : "Nowa";
-        panel.innerHTML = `
-          <div class="meta-row" style="margin-bottom:10px;"><span>Fiszka ${(fcIdx % smart.length)+1} / ${smart.length}</span><span class="badge ${cardMastery[c.id]==="repeat"?"badge-amber":"badge-teal"}">${status}</span></div>
-          <div class="flashcard ${fcFlipped?"flipped":""}" onclick="toggleFc()">
-            <p style="font-size:1.15rem;font-weight:700;">${fcFlipped ? c.a : c.q}</p>
-            <span style="font-size:0.78rem;color:var(--muted);margin-top:12px;">Dotknij, aby obrócić</span>
+        const list = getSmartFlashcards();
+        const c = list[fcIdx % list.length];
+        p.innerHTML = `
+          <div style="display:flex;justify-content:space-between;margin-bottom:12px;font-size:0.84rem;color:var(--muted);font-weight:700;">
+            <span>Fiszka ${(fcIdx % list.length)+1} / ${list.length}</span>
+            <span>${cardMastery[c.id] === "repeat" ? "🔁 Do powtórki" : cardMastery[c.id] === "known" ? "✓ Opanowane" : "Nowa"}</span>
           </div>
-          <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px;">
-            <button type="button" class="btn btn-amber btn-sm" onclick="rateFc('${c.id}','repeat')">🔁 Powtórz</button>
-            <button type="button" class="btn btn-primary btn-sm" onclick="rateFc('${c.id}','known')">✓ Umiem</button>
+          <div class="flashcard ${fcFlipped ? "flipped" : ""}" onclick="fcFlipped=!fcFlipped;renderStudyPanel()">
+            <p style="font-size:1.15rem;font-weight:700;">${fcFlipped ? c.a : c.q}</p>
+            <small style="color:var(--muted);margin-top:10px;">Dotknij, aby obrócić</small>
+          </div>
+          <div style="display:flex;gap:10px;margin-top:16px;">
+            <button type="button" class="btn btn-amber" onclick="rateFc('${c.id}','repeat')">🔁 Powtórz</button>
+            <button type="button" class="btn btn-primary" onclick="rateFc('${c.id}','known')">✓ Umiem</button>
           </div>`;
       } else if (studyTab === "quiz") {
         const q = QUIZ_QUESTIONS[quizIdx % QUIZ_QUESTIONS.length];
-        panel.innerHTML = `
-          <div class="meta-row" style="margin-bottom:10px;"><span>Test tematyczny</span><span>Pytanie ${(quizIdx%QUIZ_QUESTIONS.length)+1} / ${QUIZ_QUESTIONS.length}</span></div>
-          <h3>${q.text}</h3>
-          <div id="quizOpts">${q.opts.map((o,i) => `<button type="button" class="sim-opt" onclick="answerQuiz(${i},'${q.id}')">${o}</button>`).join("")}</div>
-          <div id="quizFb" class="sim-feedback"></div>
-          <button type="button" class="btn btn-primary btn-sm" id="quizNext" style="display:none;margin-top:12px;" onclick="quizIdx++;renderStudyPanel()">Następne pytanie →</button>`;
+        p.innerHTML = `
+          <h2 style="margin-bottom:10px;">${q.text}</h2>
+          <div id="quizOpts">${q.opts.map((o,i) => `<button type="button" class="opt-btn" onclick="answerQuiz(${i},'${q.id}')">${o}</button>`).join("")}</div>
+          <div id="quizFb" class="feedback"></div>
+          <button type="button" class="btn btn-primary" id="quizNext" style="display:none;margin-top:14px;flex:0;" onclick="quizIdx++;renderStudyPanel()">Następne pytanie →</button>`;
       } else if (studyTab === "exam") {
-        panel.innerHTML = `
-          <div class="meta-row" style="margin-bottom:12px;"><span>Egzamin próbny (4 pytania)</span><span class="timer-pill" id="examTimerEl">⏱️ 02:00</span></div>
-          <p style="color:var(--muted);margin-bottom:14px;">Sprawdź się pod presją czasu. Wynik zapisuje się w historii i dodaje XP.</p>
-          <button type="button" class="btn btn-primary" onclick="startExam()">Rozpocznij egzamin na czas</button>`;
-      } else if (studyTab === "mistakes") {
-        if (!wrongAnswers.length) {
-          panel.innerHTML = `<div style="text-align:center;padding:24px;"><p style="font-weight:700;">Sekcja Moje błędy jest pusta 🎉</p><p style="color:var(--muted);font-size:0.9rem;">Świetna robota! Wszystkie dotychczasowe odpowiedzi były poprawne.</p></div>`;
-          return;
-        }
-        panel.innerHTML = `
-          <h3 style="margin-bottom:10px;">Pytania do powtórki (${wrongAnswers.length})</h3>
-          <ul class="history-list">${wrongAnswers.map((w,i)=>`<li class="history-item"><div><strong>${w.q}</strong><div style="font-size:0.8rem;color:var(--muted);">${w.exp}</div></div><button class="btn btn-sm btn-soft" onclick="removeMistake(${i})">Umiem ✓</button></li>`).join("")}</ul>`;
+        p.innerHTML = `
+          <h2>⏱️ Egzamin próbny (MED.14)</h2>
+          <p class="sub">4 pytania z limitem 2 minut. Zdobywaj XP za poprawne odpowiedzi.</p>
+          <button type="button" class="btn btn-primary" style="flex:0;" onclick="startExam()">Rozpocznij egzamin</button>`;
+      } else {
+        p.innerHTML = wrongAnswers.length
+          ? `<h2 style="margin-bottom:12px;">Moje błędy (${wrongAnswers.length})</h2><ul class="list">${wrongAnswers.map((w,i) => `<li class="list-item"><div><strong>${w.q}</strong><div style="font-size:0.8rem;color:var(--muted);">${w.exp}</div></div><button type="button" class="btn btn-soft" style="flex:0;" onclick="wrongAnswers.splice(${i},1);DataStore.setJSON('eduhub_wrong_answers',wrongAnswers);updateUI();renderStudyPanel()">Umiem ✓</button></li>`).join("")}</ul>`
+          : `<h2>Moje błędy</h2><p class="sub">Świetna robota! Lista błędów jest pusta 🎉</p>`;
       }
     }
-
-    function toggleFc() { fcFlipped = !fcFlipped; renderStudyPanel(); }
     function rateFc(id, r) {
       cardMastery[id] = r;
       DataStore.setJSON("eduhub_flashcard_mastery", cardMastery);
-      fcIdx = (fcIdx + 1) % FLASHCARDS.length; fcFlipped = false;
-      showToast(r === "known" ? "Oznaczono jako opanowane ✓" : "Dodano na początek powtórek", r === "known" ? "ok" : "info");
+      fcIdx++; fcFlipped = false;
       renderStudyPanel();
     }
-
     function answerQuiz(i, qid) {
       const q = QUIZ_QUESTIONS.find(x => x.id === qid);
       const ok = i === q.ans;
-      document.querySelectorAll("#quizOpts .sim-opt").forEach((b, idx) => { b.disabled = true; if (idx === i) b.classList.add(ok ? "ok" : "err"); });
+      document.querySelectorAll("#quizOpts .opt-btn").forEach((b, idx) => { b.disabled = true; if (idx === i) b.classList.add(ok ? "ok" : "err"); });
       const fb = $("quizFb");
-      fb.className = "sim-feedback " + (ok ? "ok" : "err");
+      fb.className = "feedback " + (ok ? "ok" : "err");
       fb.textContent = (ok ? "Dobrze! " : "Błąd! ") + q.exp;
       if (!ok && !wrongAnswers.some(w => w.q === q.text)) {
         wrongAnswers.unshift({ q: q.text, exp: q.exp });
         DataStore.setJSON("eduhub_wrong_answers", wrongAnswers);
-        updateXPUI();
+        updateUI();
       }
       $("quizNext").style.display = "inline-flex";
     }
-
-    function removeMistake(i) {
-      wrongAnswers.splice(i, 1);
-      DataStore.setJSON("eduhub_wrong_answers", wrongAnswers);
-      updateXPUI(); renderStudyPanel();
-    }
-
     function startExam() {
       examSeconds = 120; quizIdx = 0; examScore = 0;
-      const runStep = () => {
+      const step = () => {
         const q = QUIZ_QUESTIONS[quizIdx];
         if (!q) {
           clearInterval(examTimer); examTimer = null;
-          addXP(examScore * 10, `Egzamin próbny (${examScore}/${QUIZ_QUESTIONS.length})`);
-          $("studyPanel").innerHTML = `<div style="text-align:center;padding:24px;"><h3>Egzamin zakończony!</h3><p style="margin:8px 0;color:var(--muted);">Wynik: <strong>${examScore} / ${QUIZ_QUESTIONS.length}</strong></p><button class="btn btn-primary btn-sm" onclick="startExam()">Spróbuj ponownie</button></div>`;
+          addXP(examScore * 10, `Egzamin (${examScore}/${QUIZ_QUESTIONS.length})`);
+          $("studyPanel").innerHTML = `<h2>Egzamin zakończony!</h2><p class="sub">Wynik: <strong>${examScore} / ${QUIZ_QUESTIONS.length}</strong></p><button type="button" class="btn btn-primary" style="flex:0;" onclick="startExam()">Spróbuj ponownie</button>`;
           return;
         }
         $("studyPanel").innerHTML = `
-          <div class="meta-row" style="margin-bottom:10px;"><span>Pytanie ${quizIdx+1} / ${QUIZ_QUESTIONS.length}</span><span class="timer-pill" id="examTimerEl">⏱️ ${String(Math.floor(examSeconds/60)).padStart(2,"0")}:${String(examSeconds%60).padStart(2,"0")}</span></div>
-          <h3>${q.text}</h3>
-          <div>${q.opts.map((o,i) => `<button type="button" class="sim-opt" onclick="if(${i}===${q.ans})examScore++;quizIdx++;(${runStep.toString()})()">${o}</button>`).join("")}</div>`;
+          <div style="display:flex;justify-content:space-between;margin-bottom:10px;font-weight:700;">
+            <span>Pytanie ${quizIdx+1} / ${QUIZ_QUESTIONS.length}</span>
+            <span id="examTimerEl" style="color:var(--red);">⏱️ ${String(Math.floor(examSeconds/60)).padStart(2,"0")}:${String(examSeconds%60).padStart(2,"0")}</span>
+          </div>
+          <h2>${q.text}</h2>
+          <div>${q.opts.map((o,i) => `<button type="button" class="opt-btn" onclick="if(${i}===${q.ans})examScore++;quizIdx++;(${step.toString()})()">${o}</button>`).join("")}</div>`;
       };
-      runStep();
+      step();
       examTimer = setInterval(() => {
         examSeconds--;
         const t = $("examTimerEl");
         if (t) t.textContent = `⏱️ ${String(Math.floor(examSeconds/60)).padStart(2,"0")}:${String(examSeconds%60).padStart(2,"0")}`;
-        if (examSeconds <= 0) { clearInterval(examTimer); examTimer = null; quizIdx = QUIZ_QUESTIONS.length; runStep(); }
+        if (examSeconds <= 0) { clearInterval(examTimer); examTimer = null; quizIdx = QUIZ_QUESTIONS.length; step(); }
       }, 1000);
     }
 
     // ============== SYMULATOR ==============
     function setDifficulty(d) {
       difficulty = d;
-      ["easy","standard","hard"].forEach(k => $("diff-"+k).classList.toggle("active", k === d));
+      ["easy","standard","hard"].forEach(k => $("diff-" + k).classList.toggle("active", k === d));
       restartSim();
     }
-
     function renderSim() {
       const s = SIM_STEPS[simIdx];
       simAnswered = false;
-      const key = `${difficulty}_${s.id}`;
-      $("simAlreadyDone").style.display = completedSims[key] ? "inline-flex" : "none";
       $("simSummary").style.display = "none";
       $("simOptions").style.display = "block";
-      $("simStepLabel").textContent = `Sytuacja ${simIdx + 1} / ${SIM_STEPS.length}`;
+      $("simStepLabel").textContent = `Sytuacja ${simIdx+1} / ${SIM_STEPS.length}`;
       $("simTitle").textContent = s.title;
       $("simDesc").textContent = s.desc;
-      $("simFeedback").className = "sim-feedback";
-      $("simFeedback").textContent = "";
+      $("simFeedback").className = "feedback";
       $("simNextBtn").style.display = "none";
-      $("simOptions").innerHTML = s.opts.map((o, i) => `<button type="button" class="sim-opt" onclick="answerSim(${i})">${o.text}</button>`).join("");
+      $("simOptions").innerHTML = s.opts.map((o,i) => `<button type="button" class="opt-btn" onclick="answerSim(${i})">${o.text}</button>`).join("");
     }
-
     function answerSim(i) {
       if (simAnswered) return;
-      const s = SIM_STEPS[simIdx];
-      const opt = s.opts[i];
+      const s = SIM_STEPS[simIdx], opt = s.opts[i];
       simAnswered = true;
-      $("simOptions").querySelectorAll(".sim-opt").forEach((b, idx) => { b.disabled = true; if (idx === i) b.classList.add(opt.ok ? "ok" : "err"); });
-      const key = `${difficulty}_${s.id}`;
-      const reward = DIFF_XP[difficulty] || 30;
-
-      if (!simCompStats[s.comp]) simCompStats[s.comp] = { ok: 0, total: 0 };
-      simCompStats[s.comp].total++;
-
+      document.querySelectorAll("#simOptions .opt-btn").forEach((b, idx) => { b.disabled = true; if (idx === i) b.classList.add(opt.ok ? "ok" : "err"); });
+      const fb = $("simFeedback");
       if (opt.ok) {
-        simCompStats[s.comp].ok++;
-        if (!completedSims[key]) {
-          completedSims[key] = true;
-          DataStore.setJSON("eduhub_completed_sims", completedSims);
-          addXP(reward, `Symulator: ${s.comp} (${difficulty})`);
-          $("simFeedback").textContent = `${opt.msg} (+${reward} XP)`;
-        } else {
-          $("simFeedback").textContent = `${opt.msg} (Powtórka – XP już przyznane wcześniej)`;
-          showToast("Poprawna odpowiedź (powtórka)", "info");
-        }
-        $("simFeedback").className = "sim-feedback ok";
-        $("simNextBtn").textContent = simIdx + 1 < SIM_STEPS.length ? "Następna sytuacja →" : "Zobacz podsumowanie →";
+        const key = `${difficulty}_${s.id}`;
+        if (!completedSims[key]) { completedSims[key] = true; DataStore.setJSON("eduhub_completed_sims", completedSims); addXP(DIFF_XP[difficulty], "Symulator MED.14"); }
+        fb.className = "feedback ok"; fb.textContent = opt.msg;
         $("simNextBtn").style.display = "inline-flex";
       } else {
-        simMistakes++;
-        $("simFeedback").textContent = opt.msg;
-        $("simFeedback").className = "sim-feedback err";
-        $("simOptions").querySelectorAll(".sim-opt").forEach((b, idx) => { if (idx !== i) b.disabled = false; });
+        simMistakes++; fb.className = "feedback err"; fb.textContent = opt.msg;
+        document.querySelectorAll("#simOptions .opt-btn").forEach((b, idx) => { if (idx !== i) b.disabled = false; });
         simAnswered = false;
       }
     }
-
     function nextSim() {
       if (simIdx + 1 < SIM_STEPS.length) { simIdx++; renderSim(); }
       else {
-        const t = new Date().toLocaleDateString("pl-PL", { day:"2-digit", month:"2-digit" });
-        simHistory.unshift({ label: `Dyżur (${difficulty}) – błędy: ${simMistakes}`, time: t });
-        if (simHistory.length > 10) simHistory = simHistory.slice(0, 10);
-        DataStore.setJSON("eduhub_sim_history", simHistory);
-        updateXPUI();
-
-        $("simOptions").style.display = "none"; $("simNextBtn").style.display = "none"; $("simFeedback").className = "sim-feedback";
-        $("simStepLabel").textContent = "Podsumowanie"; $("simTitle").textContent = "Dyżur ukończony!";
-        $("simDesc").textContent = `Poziom: ${difficulty.toUpperCase()} • MED.14`;
-        $("simSummaryText").textContent = simMistakes === 0 ? `Bezbłędny dyżur! Łącznie masz ${xp} XP.` : `Liczba potknięć: ${simMistakes}. Łącznie masz ${xp} XP.`;
-        $("simCompetencies").innerHTML = Object.entries(simCompStats).map(([k,v]) =>
-          `<div class="mini-stat"><div class="val">${v.ok}/${v.total}</div><div class="lbl">${k}</div></div>`
-        ).join("");
+        $("simOptions").style.display = "none"; $("simNextBtn").style.display = "none"; $("simFeedback").className = "feedback";
+        $("simSummaryText").textContent = `Liczba błędów: ${simMistakes}. Łącznie masz ${xp} XP.`;
         $("simSummary").style.display = "block";
       }
     }
+    function restartSim() { simIdx = 0; simMistakes = 0; renderSim(); }
 
-    function restartSim() { simIdx = 0; simMistakes = 0; simCompStats = {}; renderSim(); }
-
-    function shareSimResult() {
-      const text = `Ukończyłem symulator EduHub 2.2! Wynik: ${xp} XP. ${window.location.href}`;
-      if (navigator.share) navigator.share({ title:"EduHub 2.2", text }).catch(()=>{});
-      else if (navigator.clipboard) navigator.clipboard.writeText(text).then(()=>showToast("Skopiowano wynik ✓","ok"));
-    }
-
-    function downloadSimCard() {
-      const c = document.createElement("canvas"); c.width = 1080; c.height = 1080;
-      const ctx = c.getContext("2d");
-      ctx.fillStyle="#FFFFFF"; ctx.fillRect(0,0,1080,1080);
-      ctx.strokeStyle="#0D9488"; ctx.lineWidth=14; ctx.strokeRect(48,48,984,984);
-      ctx.textAlign="center";
-      ctx.fillStyle="#0D9488"; ctx.font="bold 46px sans-serif"; ctx.fillText("EDUHUB 2.2",540,220);
-      ctx.fillStyle="#111827"; ctx.font="bold 68px sans-serif"; ctx.fillText("Dyżur ukończony!",540,380);
-      ctx.fillStyle="#16A34A"; ctx.font="bold 54px sans-serif"; ctx.fillText(`${xp} XP • Poz. ${Math.floor(xp/100)+1}`,540,540);
-      c.toBlob(b => { const a = document.createElement("a"); a.download="eduhub-wynik.png"; a.href=URL.createObjectURL(b); a.click(); showToast("Karta PNG pobrana ✓","ok"); });
-    }
-
-    function setupScrollObserver() {
-      if (!("IntersectionObserver" in window)) { document.body.classList.add("no-io"); return; }
-      const ro = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) e.target.classList.add("visible"); }), { threshold: 0.06 });
-      document.querySelectorAll(".section").forEach(s => ro.observe(s));
-      const links = document.querySelectorAll('.nav-links a[data-section], .bottom-nav a[data-section]');
-      const ao = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) links.forEach(a => a.classList.toggle("active", a.dataset.section === e.target.id)); }), { rootMargin: "-35% 0px -55% 0px" });
-      document.querySelectorAll("main section[id]").forEach(s => ao.observe(s));
-    }
-
-    function init() {
-      const h = new Date().getHours();
-      $("welcomeHeading").textContent = `${h < 12 ? "Dzień dobry!" : h < 18 ? "Miłego popołudnia!" : "Dobry wieczór!"} Gotowy na naukę?`;
-      updateXPUI(); updateContinueCard(); renderDailyPlan(); renderFilters(); renderGrid(); renderStudyPanel(); renderSim(); setupScrollObserver();
-    }
-    document.readyState === "loading" ? document.addEventListener("DOMContentLoaded", init) : init();
+    // ============== INIT ==============
+    renderPills();
+    renderGrid();
+    renderDailyPlan();
+    renderSim();
+    updateUI();
   </script>
 
-  <!-- FIREBASE AUTH + FIRESTORE SYNC (BEZ ZMIAN) -->
+  <!-- FIREBASE AUTH + FIRESTORE -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
-    import { getAnalytics } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-analytics.js";
-    import {
-      getAuth,
-      GoogleAuthProvider,
-      signInWithPopup,
-      signOut,
-      onAuthStateChanged
-    } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
-    import {
-      getFirestore,
-      doc,
-      getDoc,
-      setDoc
-    } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+    import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+    import { getFirestore, doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 
-    const firebaseConfig = {
+    const app = initializeApp({
       apiKey: "AIzaSyCV2VOxaNeoCd4tzA8GBGReiUGLbz58Aso",
       authDomain: "edu-hub-d5c3c.firebaseapp.com",
       projectId: "edu-hub-d5c3c",
       storageBucket: "edu-hub-d5c3c.firebasestorage.app",
       messagingSenderId: "611031886983",
-      appId: "1:611031886983:web:9e3298ed930c2766d79c22",
-      measurementId: "G-4K61SE2HE9"
-    };
-
-    const app = initializeApp(firebaseConfig);
-    getAnalytics(app);
-    const auth = getAuth(app);
-    const db = getFirestore(app);
-    const provider = new GoogleAuthProvider();
-
-    let currentUser = null;
-    let syncTimeout = null;
+      appId: "1:611031886983:web:9e3298ed930c2766d79c22"
+    });
+    const auth = getAuth(app), db = getFirestore(app), provider = new GoogleAuthProvider();
+    let currentUser = null, syncTimeout = null;
 
     DataStore.cloudEnabled = true;
-    DataStore.syncToCloud = function () {
+    DataStore.syncToCloud = () => {
       if (!currentUser) return;
       clearTimeout(syncTimeout);
-      syncTimeout = setTimeout(async () => {
-        try {
-          await setDoc(doc(db, "users", currentUser.uid), {
-            xp,
-            streakData,
-            dailyXP,
-            historyLog,
-            courseProgress,
-            completedSims,
-            simHistory,
-            wrongAnswers,
-            cardMastery,
-            lastTitle: DataStore.get("eduhub_last_title", ""),
-            lastUrl: DataStore.get("eduhub_last_url", ""),
-            updatedAt: Date.now()
-          }, { merge: true });
-        } catch (err) {
-          console.warn("Błąd zapisu do Firebase:", err);
-        }
+      syncTimeout = setTimeout(() => {
+        setDoc(doc(db, "users", currentUser.uid), { xp, streakData, dailyXP, historyLog, completedSims, wrongAnswers, cardMastery, updatedAt: Date.now() }, { merge: true }).catch(() => {});
       }, 600);
     };
 
-    async function pullFromCloud(user) {
-      try {
-        const ref = doc(db, "users", user.uid);
-        const snap = await getDoc(ref);
-        if (!snap.exists()) {
-          DataStore.syncToCloud();
-          return;
-        }
-        const data = snap.data();
-
-        if (typeof data.xp === "number" && data.xp > xp) {
-          xp = data.xp;
-          localStorage.setItem("eduhub_xp", String(xp));
-        }
-        if (data.streakData && data.streakData.count > streakData.count) {
-          streakData = data.streakData;
-          localStorage.setItem("eduhub_streak", JSON.stringify(streakData));
-        }
-        if (Array.isArray(data.historyLog) && data.historyLog.length > historyLog.length) {
-          historyLog = data.historyLog;
-          localStorage.setItem("eduhub_history", JSON.stringify(historyLog));
-        }
-        if (data.completedSims) {
-          completedSims = { ...data.completedSims, ...completedSims };
-          localStorage.setItem("eduhub_completed_sims", JSON.stringify(completedSims));
-        }
-        if (data.cardMastery) {
-          cardMastery = { ...data.cardMastery, ...cardMastery };
-          localStorage.setItem("eduhub_flashcard_mastery", JSON.stringify(cardMastery));
-        }
-        if (data.courseProgress) {
-          courseProgress = { ...data.courseProgress, ...courseProgress };
-          localStorage.setItem("eduhub_course_progress", JSON.stringify(courseProgress));
-        }
-        if (Array.isArray(data.simHistory) && data.simHistory.length > simHistory.length) {
-          simHistory = data.simHistory;
-          localStorage.setItem("eduhub_sim_history", JSON.stringify(simHistory));
-        }
-        if (Array.isArray(data.wrongAnswers) && data.wrongAnswers.length > wrongAnswers.length) {
-          wrongAnswers = data.wrongAnswers;
-          localStorage.setItem("eduhub_wrong_answers", JSON.stringify(wrongAnswers));
-        }
-
-        updateXPUI();
-        renderGrid();
-        showToast("Postępy zsynchronizowane z chmurą ✓", "ok");
-      } catch (err) {
-        console.warn("Błąd odczytu z Firebase:", err);
-        showToast("Brak połączenia z chmurą – działasz lokalnie", "info");
-      }
-    }
-
     onAuthStateChanged(auth, async (user) => {
       currentUser = user;
-      const btn = document.getElementById("authBtn");
-      const badge = document.getElementById("syncBadge");
+      const btn = document.getElementById("authBtn"), st = document.getElementById("statSync"), badge = document.getElementById("syncBadge");
       if (user) {
         if (btn) btn.textContent = "👤 Wyloguj";
-        if (badge) badge.textContent = `Zsynchronizowano: ${user.displayName || user.email}`;
-        await pullFromCloud(user);
+        if (st) st.textContent = "Online";
+        if (badge) badge.textContent = user.displayName || user.email;
+        const snap = await getDoc(doc(db, "users", user.uid));
+        if (snap.exists()) {
+          const d = snap.data();
+          if (typeof d.xp === "number" && d.xp > xp) { xp = d.xp; localStorage.setItem("eduhub_xp", String(xp)); }
+          updateUI();
+        }
       } else {
         if (btn) btn.textContent = "🔐 Zaloguj";
-        if (badge) badge.textContent = "Tryb lokalny (offline)";
+        if (st) st.textContent = "Offline";
+        if (badge) badge.textContent = "Tryb lokalny";
       }
     });
 
     window.handleAuthClick = async () => {
       try {
-        if (currentUser) {
-          await signOut(auth);
-          showToast("Wylogowano. Postępy zostają lokalnie.", "info");
-        } else {
-          await signInWithPopup(auth, provider);
-        }
-      } catch (err) {
-        console.error(err);
-        showToast("Logowanie anulowane lub zablokowane", "err");
-      }
+        if (currentUser) { await signOut(auth); showToast("Wylogowano"); }
+        else { await signInWithPopup(auth, provider); }
+      } catch { showToast("Logowanie anulowane", "err"); }
     };
   </script>
 </body>
