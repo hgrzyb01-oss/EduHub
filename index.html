@@ -533,4 +533,638 @@
         <div class="pill-bar">
           <button type="button" class="pill" id="diff-easy" onclick="setDifficulty('easy')">Łatwy (+20 XP)</button>
           <button type="button" class="pill active" id="diff-standard" onclick="setDifficulty('standard')">Standard (+30 XP)</button>
-          <button
+          <button type="button" class="pill" id="diff-hard" onclick="setDifficulty('hard')">Trudny (+45 XP)</button>
+        </div>
+        <div class="panel">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:8px;flex-wrap:wrap;">
+            <span style="font-size:0.78rem;font-weight:800;color:var(--primary);">SYMULATOR • MED.14</span>
+            <span id="simStepLabel" style="font-size:0.84rem;font-weight:700;color:var(--muted);">Sytuacja 1 / 8</span>
+          </div>
+          <h2 id="simTitle"></h2>
+          <p class="sub" id="simDesc" style="white-space:pre-line;"></p>
+          <div id="simOptions"></div>
+          <div id="simFeedback" class="feedback"></div>
+          <div id="simSummary">
+            <div style="font-size:2.4rem;">🏆</div>
+            <h2 style="color:var(--green);margin:6px 0;">Dyżur ukończony!</h2>
+            <p class="sub" id="simSummaryText"></p>
+            <button type="button" class="btn btn-primary" style="flex:0;" onclick="restartSim()">🔄 Jeszcze raz</button>
+          </div>
+          <div style="margin-top:16px;">
+            <button type="button" class="btn btn-primary" id="simNextBtn" style="display:none;flex:0;" onclick="nextSim()">Następna sytuacja →</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- WIDOK 4: POSTĘPY I PLAN -->
+      <section id="view-progress" class="view">
+        <div class="stats-grid">
+          <div class="stat-box"><div class="val" id="statLevel">Poz. 1</div><div class="lbl" id="statXP">0 XP</div></div>
+          <div class="stat-box"><div class="val" id="statStreak">0 dni</div><div class="lbl">Seria nauki 🔥</div></div>
+          <div class="stat-box"><div class="val" id="dashTodayXP">0 / 60</div><div class="lbl">Cel dzienny XP</div></div>
+          <div class="stat-box"><div class="val" id="statSync">Offline</div><div class="lbl" id="syncBadge">Tryb lokalny</div></div>
+        </div>
+
+        <div class="panel">
+          <div style="display:flex;justify-content:space-between;font-size:0.86rem;font-weight:700;">
+            <span>Postęp do kolejnego poziomu</span>
+            <span id="overallPctLabel">0%</span>
+          </div>
+          <div class="progress-track"><div class="progress-fill" id="levelProgressBar"></div></div>
+        </div>
+
+        <div class="panel">
+          <h2>Osobisty plan nauki na dziś</h2>
+          <p class="sub">Odhaczaj wykonane kroki. Plan resetuje się automatycznie każdego dnia.</p>
+          <ul class="list" id="dailyPlanList"></ul>
+        </div>
+
+        <div class="panel">
+          <h2>Ostatnia aktywność</h2>
+          <ul class="list" id="recentHistoryList"></ul>
+        </div>
+      </section>
+
+      <!-- WIDOK 5: NAUCZYCIEL AI -->
+      <section id="view-ai" class="view">
+        <div class="panel">
+          <h2>🤖 Nauczyciel AI i wskazówki</h2>
+          <p class="sub">Jak szybciej zapamiętywać materiał przed egzaminami zawodowymi:</p>
+          <ul class="list">
+            <li class="list-item"><span><strong>1. Fiszki codziennie:</strong> używaj inteligentnej kolejki — najpierw powtarzaj trudne hasła.</span></li>
+            <li class="list-item"><span><strong>2. Sekcja Moje błędy:</strong> wracaj do błędnych odpowiedzi do momentu, aż lista będzie pusta.</span></li>
+            <li class="list-item"><span><strong>3. Nauczyciel AI – pytaj prosto:</strong> wklej trudne pytanie i poproś o wyjaśnienie na przykładzie z codziennej pracy.</span></li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- WIDOK 6: PROFIL UŻYTKOWNIKA -->
+      <section id="view-profile" class="view">
+        <div class="panel">
+          <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:20px;">
+            <div id="profileAvatar" style="width:64px;height:64px;border-radius:999px;background:linear-gradient(135deg,#2563EB,#0D9488);color:#fff;display:grid;place-items:center;font-size:1.5rem;font-weight:800;overflow:hidden;flex-shrink:0;">G</div>
+            <div style="flex:1;min-width:180px;">
+              <h2 id="profileName" style="margin-bottom:2px;">Gość</h2>
+              <p class="sub" id="profileEmail" style="margin-bottom:6px;">Tryb lokalny (zaloguj się, aby synchronizować postępy)</p>
+              <span id="profilePlanBadge" style="display:inline-block;padding:3px 10px;border-radius:999px;background:var(--primary-soft);color:var(--primary);font-size:0.75rem;font-weight:800;">EDUHUB FREE</span>
+            </div>
+            <button type="button" class="btn btn-primary" style="flex:0;" id="profileAuthBtn" onclick="handleAuthClick()">🔐 Zaloguj się</button>
+          </div>
+
+          <div class="stats-grid" style="margin-bottom:0;">
+            <div class="stat-box"><div class="val" id="profLevel">Poz. 1</div><div class="lbl" id="profXP">0 XP</div></div>
+            <div class="stat-box"><div class="val" id="profStreak">0 dni</div><div class="lbl">Seria nauki</div></div>
+            <div class="stat-box"><div class="val" id="profSims">0</div><div class="lbl">Zaliczone symulacje</div></div>
+            <div class="stat-box"><div class="val" id="profWrong">0</div><div class="lbl">Błędy do powtórki</div></div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h2>Zarządzanie danymi</h2>
+          <p class="sub">Twoje postępy zapisują się automatycznie w przeglądarce oraz w chmurze po zalogowaniu.</p>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <button type="button" class="btn btn-soft" style="flex:0;" onclick="switchView('progress')">Zobacz pełne postępy</button>
+            <button type="button" class="btn btn-amber" style="flex:0;" onclick="resetLocalProgress()">🗑️ Wyzeruj lokalne dane</button>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <div class="toast-wrap" id="toastWrap"></div>
+
+  <script>
+    'use strict';
+
+    // ============== MOTYW ==============
+    function applyTheme(theme) {
+      document.documentElement.setAttribute('data-theme', theme);
+      const btn = document.getElementById('themeToggle');
+      const meta = document.getElementById('themeColorMeta');
+      if (btn) {
+        btn.textContent = theme === 'dark' ? '☀️' : '🌙';
+        btn.setAttribute('aria-label', theme === 'dark' ? 'Przełącz na tryb jasny' : 'Przełącz na tryb ciemny');
+      }
+      if (meta) meta.setAttribute('content', theme === 'dark' ? '#0B1120' : '#FFFFFF');
+    }
+    function toggleTheme() {
+      const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      localStorage.setItem('eduhub_theme', next);
+      applyTheme(next);
+    }
+    applyTheme(localStorage.getItem('eduhub_theme') || 'light');
+
+    // ============== DANE ==============
+    const PROFESSIONS = [
+      { id:"med14", cat:"Medyczne", code:"MED.14", icon:"🩺", title:"Opiekun medyczny", grad:"linear-gradient(135deg,#0D9488,#0284C7)", modules:8, lessons:32, desc:"Pielęgnacja pacjenta, profilaktyka odleżyn, parametry życiowe i egzaminy.", url:"https://hgrzyb01-oss.github.io/Opiekun-med-14/" },
+      { id:"med22", cat:"Medyczne", code:"MED.22", icon:"💆", title:"Technik masażysta", grad:"linear-gradient(135deg,#2563EB,#4F46E5)", modules:7, lessons:28, desc:"Anatomia palpacyjna, kości czaszki, chwyty masażu klasycznego i drenaż.", url:"https://hgrzyb01-oss.github.io/Technik-masazysta-you-/" },
+      { id:"med13", cat:"Medyczne", code:"MED.13", icon:"🎨", title:"Terapeuta zajęciowy", grad:"linear-gradient(135deg,#D97706,#EA580C)", modules:6, lessons:24, desc:"Planowanie zajęć terapeutycznych, aktywizacja seniorów i metodyka pracy.", url:"https://hgrzyb01-oss.github.io/Terapeuta-Zaj-ciowy-/" },
+      { id:"med01", cat:"Medyczne", code:"MED.01", icon:"🦷", title:"Asystentka stomatologiczna", grad:"linear-gradient(135deg,#0891B2,#0D9488)", modules:6, lessons:22, desc:"Gabinet, praca na cztery ręce, autoklaw, diagram FDI i symulator.", url:"https://hgrzyb01-oss.github.io/Asystenrka-Stomatologiczna-/" },
+      { id:"dzieciecy", cat:"Opiekuńcze", code:"OPIEKUN", icon:"🧸", title:"Opiekun dziecięcy", grad:"linear-gradient(135deg,#EC4899,#F43F5E)", modules:7, lessons:26, desc:"Rozwój dziecka, higiena, żywienie, pierwsza pomoc (ERC) i egzamin.", url:"https://hgrzyb01-oss.github.io/Opiekun-dzieciecy-/" },
+      { id:"it", cat:"IT i Biznes", code:"INF.02/03/04", icon:"💻", title:"Technik informatyk / programista", grad:"linear-gradient(135deg,#1E293B,#334155)", modules:10, lessons:40, desc:"Sprzęt, Linux, sieci, HTML/CSS/JS, SQL, OOP, Git i symulator awarii.", url:"https://hgrzyb01-oss.github.io/programista-informatyk/" }
+    ];
+
+    const FLASHCARDS = [
+      { id:"fc1", q:"Co to jest aseptyka?", a:"Postępowanie zapobiegające przedostaniu się drobnoustrojów do organizmu (np. jałowe rękawiczki)." },
+      { id:"fc2", q:"Co to jest antyseptyka?", a:"Niszczenie drobnoustrojów znajdujących się już na skórze, błonach śluzowych lub w ranie." },
+      { id:"fc3", q:"Co ile maksymalnie zmieniamy pozycję u chorego zagrożonego odleżynami?", a:"Co maksymalnie 2 godziny." },
+      { id:"fc4", q:"Co to jest syndrom poszpitalny?", a:"Nabyta słabość po pobycie w szpitalu utrzymująca się do 7 tygodni po wypisie." },
+      { id:"fc5", q:"Jakie są 3 wymiary wypalenia zawodowego wg WHO?", a:"1. Wyczerpanie energii, 2. Dystans psychiczny / cynizm, 3. Spadek poczucia skuteczności." }
+    ];
+
+    const QUIZ_QUESTIONS = [
+      { id:"q1", text:"Które działanie należy do profilaktyki wtórnej?", opts:["Szczepienia ochronne","Badania przesiewowe (screening)","Rehabilitacja po udarze"], ans:1, exp:"Profilaktyka wtórna to wczesne wykrywanie choroby zanim da objawy." },
+      { id:"q2", text:"Jaki jest pierwszy etap procesu pielęgnowania?", opts:["Planowanie opieki","Ocena stanu pacjenta","Ocena wyników"], ans:1, exp:"Proces pielęgnowania zawsze zaczynamy od zebrania danych i oceny stanu pacjenta." },
+      { id:"q3", text:"Jaką barwę mają znaki ewakuacyjne w BHP?", opts:["Czerwoną z białym symbolem","Zieloną z białym symbolem","Żółtą z czarnym symbolem"], ans:1, exp:"Znaki ewakuacyjne są zielone z białym symbolem." },
+      { id:"q4", text:"Co oznacza skrót FAKT – DZIAŁANIE – DALEJ?", opts:["Schemat resuscytacji","Schemat przekazania informacji w zespole","Zasadę zmiany opatrunku"], ans:1, exp:"To schemat bezpiecznego raportowania w zespole bez stawiania etykiet." }
+    ];
+
+    const SIM_STEPS = [
+      { id:"s1", title:"07:00 – Przekazanie dyżuru", desc:"• Pan Jan – silna duszność.\n• Pani Maria – poranna toaleta.\n• Pan Marek – nie chce śniadania.\n\nDo kogo idziesz najpierw?", opts:[
+        { text:"Do pana Jana – pozycja półwysoka i wezwanie pielęgniarki/lekarza.", ok:true, msg:"Idealny priorytet (ABC)!" },
+        { text:"Do pani Marii – toaleta jest w planie.", ok:false, msg:"Higiena czeka, gdy ktoś ma duszność." },
+        { text:"Do pana Marka – śniadanie nie może wystygnąć.", ok:false, msg:"Odmowa posiłku nie zagraża życiu w ciągu minut." }
+      ]},
+      { id:"s2", title:"07:45 – Profilaktyka odleżyn", desc:"Zaczerwienienie nieblednące po ucisku (I stopień). Co robisz?", opts:[
+        { text:"Masuję oliwką.", ok:false, msg:"Błąd! Masowanie odleżyny I stopnia pogłębia uszkodzenie." },
+        { text:"Odciążam miejsce, osuszam skórę i zgłaszam pielęgniarce.", ok:true, msg:"Świetnie! Odciążenie i zgłoszenie zatrzymują odleżynę." },
+        { text:"Zaklejam zwykłym plastrem.", ok:false, msg:"Plaster odcina dostęp powietrza." }
+      ]},
+      { id:"s3", title:"08:30 – Bezpieczny transfer", desc:"Pacjent z niedowładem prawostronnym. Jak ustawiasz wózek?", opts:[
+        { text:"Po chorej stronie i ciągnę za pachy.", ok:false, msg:"Grozi uszkodzeniem stawu barkowego." },
+        { text:"Hamulce zablokowane, wózek po zdrowej (lewej) stronie pod kątem 30–45°.", ok:true, msg:"Wzorowo! Bezpieczna ergonomia." },
+        { text:"Podnoszę samodzielnie siłą pleców.", ok:false, msg:"Ryzyko urazu kręgosłupa." }
+      ]},
+      { id:"s4", title:"09:15 – Odmowa posiłku", desc:"Pani Maria mówi: „Nie będę jadła tej zupy”.", opts:[
+        { text:"Przypominam, że regulamin wymaga jedzenia.", ok:false, msg:"Autorytarny ton buduje opór." },
+        { text:"Siadam na wysokości wzroku i spokojnie pytam, co się dzieje.", ok:true, msg:"Brawo! Empatia buduje zaufanie." },
+        { text:"Zabieram tacę bez słowa.", ok:false, msg:"Pomijasz ważny sygnał." }
+      ]},
+      { id:"s5", title:"10:00 – Kontrola parametrów", desc:"Ciśnienie 165/95 mmHg, tętno 102/min. Co robisz?", opts:[
+        { text:"Czekam do wieczora.", ok:false, msg:"Wynik wymaga szybkiej reakcji." },
+        { text:"Zapisuję wynik i godzinę, od razu informuję pielęgniarkę.", ok:true, msg:"Działanie zgodne z kompetencjami!" },
+        { text:"Podaję podwójną dawkę leku.", ok:false, msg:"Opiekun nie decyduje o dawkach leków." }
+      ]},
+      { id:"s6", title:"10:30 – Ryzyko upadku", desc:"Pacjent z zawrotami głowy chce sam wstać po mokrej podłodze.", opts:[
+        { text:"Pozwalam iść samemu.", ok:false, msg:"Bardzo wysokie ryzyko upadku." },
+        { text:"Wycieram podłogę, zabezpieczam otoczenie i asekuruję.", ok:true, msg:"Świetnie! Usunąłeś zagrożenie." },
+        { text:"Daję krzesło na kółkach.", ok:false, msg:"Niestabilny sprzęt grozi urazem." }
+      ]},
+      { id:"s7", title:"11:00 – Higiena jamy ustnej", desc:"Pacjent nieprzytomny. Jaka pozycja głowy?", opts:[
+        { text:"Na boku, aby zabezpieczyć przed zachłyśnięciem.", ok:true, msg:"Pozycja boczna chroni drogi oddechowe." },
+        { text:"Płasko na wznak.", ok:false, msg:"Ryzyko zachłyśnięcia." },
+        { text:"Pomijam higienę.", ok:false, msg:"Higiena jamy ustnej zapobiega infekcjom." }
+      ]},
+      { id:"s8", title:"11:45 – Raportowanie", desc:"Przekazujesz informację o mniejszej ilości płynów.", opts:[
+        { text:"„Pani Zofia dziś marudzi”.", ok:false, msg:"To etykieta, nie fakt." },
+        { text:"Podaję fakty: ile wypiła i kiedy ostatnio.", ok:true, msg:"Raport oparty na faktach!" },
+        { text:"Nic nie mówię.", ok:false, msg:"Błąd zaniechania." }
+      ]}
+    ];
+
+    const DIFF_XP = { easy: 20, standard: 30, hard: 45 };
+    const DEFAULT_PLAN = [
+      { id:"p1", text:"Powtórz 3 fiszki z inteligentnej kolejki", done:false },
+      { id:"p2", text:"Sprawdź zakładkę Moje błędy", done:false },
+      { id:"p3", text:"Zalicz 1 sytuację w symulatorze", done:false }
+    ];
+
+    // ============== STAN ==============
+    const DataStore = {
+      cloudEnabled: false,
+      get(k, fb) { try { const v = localStorage.getItem(k); return v === null ? fb : v; } catch { return fb; } },
+      set(k, v) { try { localStorage.setItem(k, String(v)); } catch {} this.syncToCloud(); },
+      getJSON(k, fb) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : fb; } catch { return fb; } },
+      setJSON(k, obj) { try { localStorage.setItem(k, JSON.stringify(obj)); } catch {} this.syncToCloud(); },
+      syncToCloud() {}
+    };
+
+    const todayStr = () => new Date().toISOString().slice(0, 10);
+    let xp = Math.max(0, parseInt(DataStore.get("eduhub_xp", "0"), 10) || 0);
+    let streakData = DataStore.getJSON("eduhub_streak", { count: 0, lastDate: "" });
+    let dailyXP = DataStore.getJSON("eduhub_daily_xp", { date: todayStr(), amount: 0 });
+    let historyLog = DataStore.getJSON("eduhub_history", []);
+    let completedSims = DataStore.getJSON("eduhub_completed_sims", {});
+    let wrongAnswers = DataStore.getJSON("eduhub_wrong_answers", []);
+    let cardMastery = DataStore.getJSON("eduhub_flashcard_mastery", {});
+    let dailyPlan = DataStore.getJSON("eduhub_daily_plan", { date: todayStr(), tasks: DEFAULT_PLAN });
+
+    if (dailyXP.date !== todayStr()) { dailyXP = { date: todayStr(), amount: 0 }; DataStore.setJSON("eduhub_daily_xp", dailyXP); }
+    if (dailyPlan.date !== todayStr()) { dailyPlan = { date: todayStr(), tasks: DEFAULT_PLAN.map(t => ({ ...t, done:false })) }; DataStore.setJSON("eduhub_daily_plan", dailyPlan); }
+
+    let activeCat = "Wszystkie", studyTab = "flashcards", fcIdx = 0, fcFlipped = false, quizIdx = 0, examTimer = null, examSeconds = 120, examScore = 0;
+    let difficulty = "standard", simIdx = 0, simMistakes = 0, simAnswered = false;
+
+    const $ = id => document.getElementById(id);
+
+    function showToast(msg, type = "") {
+      const el = document.createElement("div");
+      el.className = "toast " + type;
+      el.textContent = msg;
+      $("toastWrap").appendChild(el);
+      setTimeout(() => el.remove(), 2600);
+    }
+
+    function toggleMobileSidebar() { $("sidebar").classList.toggle("open"); }
+
+    function switchView(view) {
+      document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+      $("view-" + view).classList.add("active");
+      document.querySelectorAll(".main-tab").forEach(t => t.classList.toggle("active", t.dataset.view === view));
+      $("sidebar").classList.remove("open");
+      if (view === "study") renderStudyPanel();
+      if (view === "progress") { updateUI(); renderDailyPlan(); }
+      if (view === "profile") updateProfileUI();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function selectSideCategory(cat) {
+      activeCat = cat;
+      document.querySelectorAll(".side-item[data-cat]").forEach(b => b.classList.toggle("active", b.dataset.cat === cat));
+      switchView("catalog");
+      renderPills();
+      renderGrid();
+    }
+
+    function renderPills() {
+      const cats = ["Wszystkie", "Medyczne", "Opiekuńcze", "IT i Biznes"];
+      $("pillBar").innerHTML = cats.map(c => `<button type="button" class="pill ${c === activeCat ? "active" : ""}" onclick="selectSideCategory('${c}')">${c}</button>`).join("");
+    }
+
+    function renderGrid() {
+      const list = PROFESSIONS.filter(p => activeCat === "Wszystkie" || p.cat === activeCat);
+      $("professionGrid").innerHTML = list.map(p => `
+        <article class="tpl-card">
+          <div class="tpl-preview" style="background:${p.grad};">
+            <span class="code-tag">${p.code}</span>
+            <span class="big-icon" aria-hidden="true">${p.icon}</span>
+          </div>
+          <div class="tpl-body">
+            <h3>${p.title}</h3>
+            <p>${p.desc}</p>
+            <div class="tpl-meta">${p.modules} modułów • ${p.lessons} lekcji</div>
+            <div class="tpl-actions">
+              <a href="${p.url}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Otwórz →</a>
+              <button type="button" class="btn btn-soft" onclick="switchView('study')">Ćwicz</button>
+            </div>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function addXP(val, reason) {
+      xp += val;
+      dailyXP.amount += val;
+      DataStore.set("eduhub_xp", xp);
+      DataStore.setJSON("eduhub_daily_xp", dailyXP);
+      const t = todayStr();
+      if (streakData.lastDate !== t) {
+        const y = new Date(Date.now() - 86400000).toISOString().slice(0, 10);
+        streakData.count = streakData.lastDate === y ? streakData.count + 1 : 1;
+        streakData.lastDate = t;
+        DataStore.setJSON("eduhub_streak", streakData);
+      }
+      historyLog.unshift({ label: `${reason} (+${val} XP)`, time: new Date().toLocaleTimeString("pl-PL", { hour:"2-digit", minute:"2-digit" }) });
+      if (historyLog.length > 15) historyLog = historyLog.slice(0, 15);
+      DataStore.setJSON("eduhub_history", historyLog);
+      updateUI();
+      showToast(`+${val} XP • ${reason}`, "ok");
+    }
+
+    function updateUI() {
+      const lvl = Math.floor(xp / 100) + 1;
+      const pct = xp % 100;
+      $("statLevel").textContent = `Poz. ${lvl}`;
+      $("statXP").textContent = `${xp} XP zebranych`;
+      $("statStreak").textContent = `${streakData.count} dni`;
+      $("dashTodayXP").textContent = `${dailyXP.amount} / 60`;
+      $("overallPctLabel").textContent = `${pct}%`;
+      $("levelProgressBar").style.width = `${pct}%`;
+      $("mistakesTabCount").textContent = wrongAnswers.length;
+      $("recentHistoryList").innerHTML = historyLog.length
+        ? historyLog.slice(0, 5).map(h => `<li class="list-item"><span>${h.label}</span><small style="color:var(--muted);">${h.time}</small></li>`).join("")
+        : `<li class="empty-state"><span>Brak aktywności — zacznij od fiszek!</span><button type="button" class="btn btn-soft" style="flex:0;" onclick="switchView('study');switchStudyTab('flashcards')">Przejdź do fiszek</button></li>`;
+      updateProfileUI();
+    }
+
+    function updateProfileUI() {
+      const lvl = Math.floor(xp / 100) + 1;
+      $("profLevel").textContent = `Poz. ${lvl}`;
+      $("profXP").textContent = `${xp} XP`;
+      $("profStreak").textContent = `${streakData.count} dni`;
+      $("profSims").textContent = Object.keys(completedSims).length;
+      $("profWrong").textContent = wrongAnswers.length;
+    }
+
+    function resetLocalProgress() {
+      if (!confirm("Czy na pewno chcesz wyzerować wszystkie lokalne postępy (XP, fiszki, błędy, symulator)?")) return;
+      ["eduhub_xp","eduhub_streak","eduhub_daily_xp","eduhub_history","eduhub_completed_sims","eduhub_wrong_answers","eduhub_flashcard_mastery","eduhub_daily_plan"].forEach(k => localStorage.removeItem(k));
+      location.reload();
+    }
+
+    function renderDailyPlan() {
+      const tasks = Array.isArray(dailyPlan.tasks) ? dailyPlan.tasks : [];
+      if (!tasks.length) {
+        $("dailyPlanList").innerHTML = `<li class="empty-state"><span>Brak zaplanowanych zadań na dziś — zacznij od fiszek!</span><button type="button" class="btn btn-soft" style="flex:0;" onclick="switchView('study');switchStudyTab('flashcards')">Rozpocznij naukę</button></li>`;
+        return;
+      }
+      $("dailyPlanList").innerHTML = tasks.map((t, i) => `
+        <li class="list-item ${t.done ? "done" : ""}" style="justify-content:flex-start;cursor:pointer;" onclick="togglePlanTask(${i})">
+          <input type="checkbox" ${t.done ? "checked" : ""} onclick="event.stopPropagation();togglePlanTask(${i})" aria-label="${t.text}" />
+          <span>${t.text}</span>
+        </li>
+      `).join("");
+    }
+    function togglePlanTask(i) {
+      dailyPlan.tasks[i].done = !dailyPlan.tasks[i].done;
+      DataStore.setJSON("eduhub_daily_plan", dailyPlan);
+      renderDailyPlan();
+    }
+
+    // ============== STREFA NAUKI ==============
+    function switchStudyTab(tab) {
+      studyTab = tab;
+      if (examTimer) { clearInterval(examTimer); examTimer = null; }
+      ["flashcards","quiz","exam","mistakes"].forEach(k => $("stab-" + k).classList.toggle("active", k === tab));
+      renderStudyPanel();
+    }
+    function getSmartFlashcards() {
+      const rank = id => cardMastery[id] === "repeat" ? 0 : !cardMastery[id] ? 1 : 2;
+      return [...FLASHCARDS].sort((a, b) => rank(a.id) - rank(b.id));
+    }
+    function renderStudyPanel() {
+      const p = $("studyPanel");
+      if (studyTab === "flashcards") {
+        const list = getSmartFlashcards();
+        const c = list[fcIdx % list.length];
+        p.innerHTML = `
+          <div style="display:flex;justify-content:space-between;margin-bottom:12px;font-size:0.84rem;color:var(--muted);font-weight:700;">
+            <span>Fiszka ${(fcIdx % list.length)+1} / ${list.length}</span>
+            <span>${cardMastery[c.id] === "repeat" ? "🔁 Do powtórki" : cardMastery[c.id] === "known" ? "✓ Opanowane" : "Nowa"}</span>
+          </div>
+          <div class="flashcard ${fcFlipped ? "flipped" : ""}" onclick="fcFlipped=!fcFlipped;renderStudyPanel()">
+            <p style="font-size:1.15rem;font-weight:700;">${fcFlipped ? c.a : c.q}</p>
+            <small style="color:var(--muted);margin-top:10px;">Dotknij, aby obrócić</small>
+          </div>
+          <div style="display:flex;gap:10px;margin-top:16px;">
+            <button type="button" class="btn btn-amber" onclick="rateFc('${c.id}','repeat')">🔁 Powtórz</button>
+            <button type="button" class="btn btn-primary" onclick="rateFc('${c.id}','known')">✓ Umiem</button>
+          </div>`;
+      } else if (studyTab === "quiz") {
+        const q = QUIZ_QUESTIONS[quizIdx % QUIZ_QUESTIONS.length];
+        p.innerHTML = `
+          <h2 style="margin-bottom:10px;">${q.text}</h2>
+          <div id="quizOpts">${q.opts.map((o,i) => `<button type="button" class="opt-btn" onclick="answerQuiz(${i},'${q.id}')">${o}</button>`).join("")}</div>
+          <div id="quizFb" class="feedback"></div>
+          <button type="button" class="btn btn-primary" id="quizNext" style="display:none;margin-top:14px;flex:0;" onclick="quizIdx++;renderStudyPanel()">Następne pytanie →</button>`;
+      } else if (studyTab === "exam") {
+        p.innerHTML = `
+          <h2>⏱️ Egzamin próbny (MED.14)</h2>
+          <p class="sub">4 pytania z limitem 2 minut. Zdobywaj XP za poprawne odpowiedzi.</p>
+          <button type="button" class="btn btn-primary" style="flex:0;" onclick="startExam()">Rozpocznij egzamin</button>`;
+      } else {
+        p.innerHTML = wrongAnswers.length
+          ? `<h2 style="margin-bottom:12px;">Moje błędy (${wrongAnswers.length})</h2><ul class="list">${wrongAnswers.map((w,i) => `<li class="list-item"><div><strong>${w.q}</strong><div style="font-size:0.8rem;color:var(--muted);">${w.exp}</div></div><button type="button" class="btn btn-soft" style="flex:0;" onclick="wrongAnswers.splice(${i},1);DataStore.setJSON('eduhub_wrong_answers',wrongAnswers);updateUI();renderStudyPanel()">Umiem ✓</button></li>`).join("")}</ul>`
+          : `<h2>Moje błędy</h2><p class="sub">Świetna robota! Lista błędów jest pusta 🎉</p>`;
+      }
+    }
+    function rateFc(id, r) {
+      cardMastery[id] = r;
+      DataStore.setJSON("eduhub_flashcard_mastery", cardMastery);
+      fcIdx++; fcFlipped = false;
+      renderStudyPanel();
+    }
+    function answerQuiz(i, qid) {
+      const q = QUIZ_QUESTIONS.find(x => x.id === qid);
+      const ok = i === q.ans;
+      document.querySelectorAll("#quizOpts .opt-btn").forEach((b, idx) => { b.disabled = true; if (idx === i) b.classList.add(ok ? "ok" : "err"); });
+      const fb = $("quizFb");
+      fb.className = "feedback " + (ok ? "ok" : "err");
+      fb.textContent = (ok ? "Dobrze! " : "Błąd! ") + q.exp;
+      if (!ok && !wrongAnswers.some(w => w.q === q.text)) {
+        wrongAnswers.unshift({ q: q.text, exp: q.exp });
+        DataStore.setJSON("eduhub_wrong_answers", wrongAnswers);
+        updateUI();
+      }
+      $("quizNext").style.display = "inline-flex";
+    }
+    function startExam() {
+      examSeconds = 120; quizIdx = 0; examScore = 0;
+      const step = () => {
+        const q = QUIZ_QUESTIONS[quizIdx];
+        if (!q) {
+          clearInterval(examTimer); examTimer = null;
+          addXP(examScore * 10, `Egzamin (${examScore}/${QUIZ_QUESTIONS.length})`);
+          $("studyPanel").innerHTML = `<h2>Egzamin zakończony!</h2><p class="sub">Wynik: <strong>${examScore} / ${QUIZ_QUESTIONS.length}</strong></p><button type="button" class="btn btn-primary" style="flex:0;" onclick="startExam()">Spróbuj ponownie</button>`;
+          return;
+        }
+        $("studyPanel").innerHTML = `
+          <div style="display:flex;justify-content:space-between;margin-bottom:10px;font-weight:700;">
+            <span>Pytanie ${quizIdx+1} / ${QUIZ_QUESTIONS.length}</span>
+            <span id="examTimerEl" style="color:var(--red);">⏱️ ${String(Math.floor(examSeconds/60)).padStart(2,"0")}:${String(examSeconds%60).padStart(2,"0")}</span>
+          </div>
+          <h2>${q.text}</h2>
+          <div>${q.opts.map((o,i) => `<button type="button" class="opt-btn" onclick="if(${i}===${q.ans})examScore++;quizIdx++;(${step.toString()})()">${o}</button>`).join("")}</div>`;
+      };
+      step();
+      examTimer = setInterval(() => {
+        examSeconds--;
+        const t = $("examTimerEl");
+        if (t) t.textContent = `⏱️ ${String(Math.floor(examSeconds/60)).padStart(2,"0")}:${String(examSeconds%60).padStart(2,"0")}`;
+        if (examSeconds <= 0) { clearInterval(examTimer); examTimer = null; quizIdx = QUIZ_QUESTIONS.length; step(); }
+      }, 1000);
+    }
+
+    // ============== SYMULATOR ==============
+    function setDifficulty(d) {
+      difficulty = d;
+      ["easy","standard","hard"].forEach(k => $("diff-" + k).classList.toggle("active", k === d));
+      restartSim();
+    }
+    function renderSim() {
+      if (!SIM_STEPS.length || simIdx >= SIM_STEPS.length) return;
+      const s = SIM_STEPS[simIdx];
+      simAnswered = false;
+      $("simSummary").style.display = "none";
+      $("simOptions").style.display = "block";
+      $("simTitle").style.display = "block";
+      $("simDesc").style.display = "block";
+      $("simStepLabel").textContent = `Sytuacja ${simIdx+1} / ${SIM_STEPS.length}`;
+      $("simTitle").textContent = s.title;
+      $("simDesc").textContent = s.desc;
+      $("simFeedback").className = "feedback";
+      $("simNextBtn").style.display = "none";
+      $("simOptions").innerHTML = s.opts.map((o,i) => `<button type="button" class="opt-btn" onclick="answerSim(${i})">${o.text}</button>`).join("");
+    }
+    function answerSim(i) {
+      if (simAnswered) return;
+      const s = SIM_STEPS[simIdx], opt = s.opts[i];
+      simAnswered = true;
+      document.querySelectorAll("#simOptions .opt-btn").forEach((b, idx) => { b.disabled = true; if (idx === i) b.classList.add(opt.ok ? "ok" : "err"); });
+      const fb = $("simFeedback");
+      if (opt.ok) {
+        const key = `${difficulty}_${s.id}`;
+        if (!completedSims[key]) { completedSims[key] = true; DataStore.setJSON("eduhub_completed_sims", completedSims); addXP(DIFF_XP[difficulty], "Symulator MED.14"); }
+        fb.className = "feedback ok"; fb.textContent = opt.msg;
+        $("simNextBtn").style.display = "inline-flex";
+      } else {
+        simMistakes++; fb.className = "feedback err"; fb.textContent = opt.msg;
+        document.querySelectorAll("#simOptions .opt-btn").forEach((b, idx) => { if (idx !== i) b.disabled = false; });
+        simAnswered = false;
+      }
+    }
+    function nextSim() {
+      if (simIdx + 1 < SIM_STEPS.length) { simIdx++; renderSim(); }
+      else if (SIM_STEPS.length > 0 && simAnswered) {
+        $("simOptions").style.display = "none";
+        $("simNextBtn").style.display = "none";
+        $("simTitle").style.display = "none";
+        $("simDesc").style.display = "none";
+        $("simFeedback").className = "feedback";
+        $("simSummaryText").textContent = `Liczba błędów: ${simMistakes}. Łącznie masz ${xp} XP.`;
+        $("simSummary").style.display = "block";
+      }
+    }
+    function restartSim() { simIdx = 0; simMistakes = 0; renderSim(); }
+
+    // ============== INIT ==============
+    renderPills();
+    renderGrid();
+    renderDailyPlan();
+    renderSim();
+    updateUI();
+  </script>
+
+  <!-- FIREBASE AUTH + FIRESTORE (PEŁNA SYNCHRONIZACJA + PROFIL) -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+    import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+    import { getFirestore, doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+
+    const app = initializeApp({
+      apiKey: "AIzaSyCV2VOxaNeoCd4tzA8GBGReiUGLbz58Aso",
+      authDomain: "edu-hub-d5c3c.firebaseapp.com",
+      projectId: "edu-hub-d5c3c",
+      storageBucket: "edu-hub-d5c3c.firebasestorage.app",
+      messagingSenderId: "611031886983",
+      appId: "1:611031886983:web:9e3298ed930c2766d79c22"
+    });
+    const auth = getAuth(app), db = getFirestore(app), provider = new GoogleAuthProvider();
+    let currentUser = null, syncTimeout = null;
+
+    DataStore.cloudEnabled = true;
+    DataStore.syncToCloud = () => {
+      if (!currentUser) return;
+      clearTimeout(syncTimeout);
+      syncTimeout = setTimeout(() => {
+        setDoc(doc(db, "users", currentUser.uid), {
+          xp,
+          streakData,
+          dailyXP,
+          historyLog,
+          completedSims,
+          wrongAnswers,
+          cardMastery,
+          dailyPlan,
+          updatedAt: Date.now()
+        }, { merge: true }).catch(() => {});
+      }, 600);
+    };
+
+    onAuthStateChanged(auth, async (user) => {
+      currentUser = user;
+      const btn = document.getElementById("authBtn");
+      const st = document.getElementById("statSync");
+      const badge = document.getElementById("syncBadge");
+      const pName = document.getElementById("profileName");
+      const pEmail = document.getElementById("profileEmail");
+      const pAvatar = document.getElementById("profileAvatar");
+      const pAuthBtn = document.getElementById("profileAuthBtn");
+
+      if (user) {
+        if (btn) btn.textContent = "👤 Wyloguj";
+        if (st) st.textContent = "Online";
+        if (badge) badge.textContent = user.displayName || user.email;
+        if (pName) pName.textContent = user.displayName || "Użytkownik EduHub";
+        if (pEmail) pEmail.textContent = user.email || "";
+        if (pAuthBtn) pAuthBtn.textContent = "👤 Wyloguj się";
+        if (pAvatar) {
+          pAvatar.innerHTML = user.photoURL
+            ? `<img src="${user.photoURL}" alt="Avatar" style="width:100%;height:100%;object-fit:cover;" />`
+            : (user.displayName || user.email || "U").charAt(0).toUpperCase();
+        }
+
+        try {
+          const snap = await getDoc(doc(db, "users", user.uid));
+          if (snap.exists()) {
+            const d = snap.data();
+
+            if (typeof d.xp === "number" && d.xp >= xp) {
+              xp = d.xp;
+              localStorage.setItem("eduhub_xp", String(xp));
+            }
+            if (d.streakData) {
+              streakData = d.streakData;
+              localStorage.setItem("eduhub_streak", JSON.stringify(streakData));
+            }
+            if (d.dailyXP && d.dailyXP.date === todayStr()) {
+              dailyXP = d.dailyXP;
+              localStorage.setItem("eduhub_daily_xp", JSON.stringify(dailyXP));
+            }
+            if (Array.isArray(d.historyLog) && d.historyLog.length) {
+              historyLog = d.historyLog;
+              localStorage.setItem("eduhub_history", JSON.stringify(historyLog));
+            }
+            if (d.completedSims && typeof d.completedSims === "object") {
+              completedSims = { ...completedSims, ...d.completedSims };
+              localStorage.setItem("eduhub_completed_sims", JSON.stringify(completedSims));
+            }
+            if (Array.isArray(d.wrongAnswers)) {
+              wrongAnswers = d.wrongAnswers;
+              localStorage.setItem("eduhub_wrong_answers", JSON.stringify(wrongAnswers));
+            }
+            if (d.cardMastery && typeof d.cardMastery === "object") {
+              cardMastery = { ...cardMastery, ...d.cardMastery };
+              localStorage.setItem("eduhub_flashcard_mastery", JSON.stringify(cardMastery));
+            }
+            if (d.dailyPlan && d.dailyPlan.date === todayStr()) {
+              dailyPlan = d.dailyPlan;
+              localStorage.setItem("eduhub_daily_plan", JSON.stringify(dailyPlan));
+            }
+
+            updateUI();
+            renderDailyPlan();
+          } else {
+            DataStore.syncToCloud();
+          }
+        } catch (e) {
+          showToast("Nie udało się pobrać postępów z chmury", "err");
+        }
+      } else {
+        if (btn) btn.textContent = "🔐 Zaloguj";
+        if (st) st.textContent = "Offline";
+        if (badge) badge.textContent = "Tryb lokalny";
+        if (pName) pName.textContent = "Gość";
+        if (pEmail) pEmail.textContent = "Tryb lokalny (zaloguj się, aby synchronizować postępy)";
+        if (pAuthBtn) pAuthBtn.textContent = "🔐 Zaloguj się";
+        if (pAvatar) pAvatar.textContent = "G";
+      }
+    });
+
+    window.handleAuthClick = async () => {
+      try {
+        if (currentUser) {
+          await signOut(auth);
+          showToast("Wylogowano");
+        } else {
+          await signInWithPopup(auth, provider);
+          showToast("Zalogowano i zsynchronizowano!", "ok");
+        }
+      } catch {
+        showToast("Logowanie anulowane", "err");
+      }
+    };
+  </script>
+</body>
+</html>
