@@ -655,8 +655,8 @@
     }
     applyTheme(localStorage.getItem('eduhub_theme') || 'light');
 
-    // ============== DANE ==============
-    const PROFESSIONS = [
+    // ============== DANE (ZAPASOWE + NADPISYWANE Z FIRESTORE) ==============
+    let PROFESSIONS = [
       { id:"med14", cat:"Medyczne", code:"MED.14", icon:"🩺", title:"Opiekun medyczny", grad:"linear-gradient(135deg,#0D9488,#0284C7)", modules:8, lessons:32, desc:"Pielęgnacja pacjenta, profilaktyka odleżyn, parametry życiowe i egzaminy.", url:"https://hgrzyb01-oss.github.io/Opiekun-med-14/" },
       { id:"med22", cat:"Medyczne", code:"MED.22", icon:"💆", title:"Technik masażysta", grad:"linear-gradient(135deg,#2563EB,#4F46E5)", modules:7, lessons:28, desc:"Anatomia palpacyjna, kości czaszki, chwyty masażu klasycznego i drenaż.", url:"https://hgrzyb01-oss.github.io/Technik-masazysta-you-/" },
       { id:"med13", cat:"Medyczne", code:"MED.13", icon:"🎨", title:"Terapeuta zajęciowy", grad:"linear-gradient(135deg,#D97706,#EA580C)", modules:6, lessons:24, desc:"Planowanie zajęć terapeutycznych, aktywizacja seniorów i metodyka pracy.", url:"https://hgrzyb01-oss.github.io/Terapeuta-Zaj-ciowy-/" },
@@ -1036,11 +1036,11 @@
     updateUI();
   </script>
 
-  <!-- FIREBASE AUTH + FIRESTORE (PEŁNA SYNCHRONIZACJA + PROFIL) -->
+  <!-- FIREBASE AUTH + FIRESTORE (PEŁNA SYNCHRONIZACJA + PROFIL + KATALOG KIERUNKÓW) -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
     import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
-    import { getFirestore, doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+    import { getFirestore, doc, getDoc, setDoc, collection, getDocs } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 
     const app = initializeApp({
       apiKey: "AIzaSyCV2VOxaNeoCd4tzA8GBGReiUGLbz58Aso",
@@ -1052,6 +1052,20 @@
     });
     const auth = getAuth(app), db = getFirestore(app), provider = new GoogleAuthProvider();
     let currentUser = null, syncTimeout = null;
+
+    async function loadProfessionsFromCloud() {
+      try {
+        const snap = await getDocs(collection(db, "professions"));
+        if (!snap.empty) {
+          PROFESSIONS = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+          renderPills();
+          renderGrid();
+        }
+      } catch (e) {
+        // W razie braku sieci zostaje lokalna lista zapasowa
+      }
+    }
+    loadProfessionsFromCloud();
 
     DataStore.cloudEnabled = true;
     DataStore.syncToCloud = () => {
