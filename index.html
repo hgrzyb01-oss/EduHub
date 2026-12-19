@@ -6,33 +6,60 @@
   <meta name="theme-color" content="#F4F8FC" />
   <meta name="description" content="EduHub 2.1 – nowoczesna platforma do nauki zawodowej: dashboard, katalog kierunków, strefa nauki, symulator i AI Hub." />
   <title>EduHub 2.1 – Twoja wiedza. Twój zawód. Twoja przyszłość.</title>
+  /* ===== CZYSTY BIAŁY STYL ===== */
+:root {
+  --bg: #FFFFFF;
+  --surface: #FFFFFF;
+  --surface-soft: #F9FAFB;
+  --text: #111827;
+  --muted: #6B7280;
+  --primary-soft: #F0FDFA;
+  --blue-soft: #F0F9FF;
+  --border: #E5E7EB;
+  --green-soft: #F0FDF4;
+  --amber-soft: #FFFBEB;
+  --red-soft: #FEF2F2;
+  --radius-lg: 18px;
+  --radius-md: 14px;
+  --radius-sm: 10px;
+  --shadow-sm: none;
+  --shadow-md: 0 2px 12px rgba(17, 24, 39, 0.04);
+  --shadow-hover: 0 8px 24px rgba(17, 24, 39, 0.07);
+}
+.header { background: rgba(255, 255, 255, 0.98); border-bottom: 1px solid var(--border); }
+.dash-welcome { background: #FFFFFF; border: 1px solid var(--border); box-shadow: none; }
+.card, .sim-card { box-shadow: none; border: 1px solid var(--border); }
+.section { padding: 48px 0; }
+
   <style>
-    :root {
-      --bg: #F4F8FC;
-      --surface: #FFFFFF;
-      --surface-soft: #F8FBFF;
-      --text: #172D46;
-      --muted: #5A6B82;
-      --primary: #0D9488;
-      --primary-hover: #0F766E;
-      --primary-soft: #E6F7F5;
-      --blue: #0284C7;
-      --blue-soft: #EAF1FF;
-      --border: #E2E8F0;
-      --green: #16A34A;
-      --green-soft: #DCFCE7;
-      --amber: #D97706;
-      --amber-soft: #FEF3C7;
-      --red: #DC2626;
-      --red-soft: #FEE2E2;
-      --focus: #0D9488;
-      --radius-lg: 22px;
-      --radius-md: 16px;
-      --radius-sm: 12px;
-      --shadow-sm: 0 2px 10px rgba(23, 45, 70, 0.04);
-      --shadow-md: 0 10px 30px rgba(23, 45, 70, 0.06);
-      --shadow-hover: 0 16px 36px rgba(13, 148, 136, 0.12);
-    }
+   :root {
+  --bg: #FFFFFF;           /* czyste białe tło całej strony */
+  --surface: #FFFFFF;      /* białe karty */
+  --surface-soft: #F9FAFB; /* bardzo delikatny odcień do wnętrz opcji/list */
+  --text: #111827;         /* wyraźny, kontrastowy ciemny tekst */
+  --muted: #6B7280;        /* spokojny szary dla opisów */
+  --primary: #0D9488;      /* turkusowy akcent */
+  --primary-hover: #0F766E;
+  --primary-soft: #F0FDFA;
+  --blue: #0284C7;
+  --blue-soft: #F0F9FF;
+  --border: #E5E7EB;       /* cienkie, czyste ramki zamiast cieni */
+  --green: #16A34A;
+  --green-soft: #F0FDF4;
+  --amber: #D97706;
+  --amber-soft: #FFFBEB;
+  --red: #DC2626;
+  --red-soft: #FEF2F2;
+  --focus: #0D9488;
+  --radius-lg: 18px;
+  --radius-md: 14px;
+  --radius-sm: 10px;
+  --shadow-sm: none;
+  --shadow-md: 0 2px 12px rgba(17, 24, 39, 0.04);
+  --shadow-hover: 0 8px 24px rgba(17, 24, 39, 0.07);
+}
+
+    
 
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
     html { scroll-behavior: smooth; overflow-x: hidden; }
