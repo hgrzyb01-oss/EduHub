@@ -1,2176 +1,1003 @@
 <!DOCTYPE html>
-<html lang="pl" class="dark">
+<html lang="pl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Asystent Egzaminacyjny MED.14 – Opiekun Medyczny</title>
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Inter -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-    <!-- Font Awesome Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <!-- Supabase JS SDK -->
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    
-    <script>
-        tailwind.config = {
-            darkMode: 'class',
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                    },
-                    colors: {
-                        slate: {
-                            850: '#151e2e',
-                            900: '#0f172a',
-                            950: '#090d16',
-                        },
-                        emerald: {
-                            450: '#10b981',
-                        }
-                    }
-                }
-            }
-        }
-    </script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#FFFFFF" id="themeColorMeta" />
+  <title>EduHub 2.2 – Akademia zawodowa</title>
+  <style>
+    :root {
+      --bg: #F8FAFC;
+      --surface: #FFFFFF;
+      --surface-soft: #F1F5F9;
+      --text: #0F172A;
+      --muted: #64748B;
+      --primary: #2563EB;
+      --primary-hover: #1D4ED8;
+      --primary-soft: #EFF6FF;
+      --teal: #0D9488;
+      --teal-soft: #F0FDFA;
+      --border: #E2E8F0;
+      --green: #16A34A;
+      --green-soft: #F0FDF4;
+      --amber: #D97706;
+      --amber-soft: #FFFBEB;
+      --red: #DC2626;
+      --red-soft: #FEF2F2;
+      --radius-lg: 14px;
+      --radius-md: 10px;
+      --radius-pill: 999px;
+      --shadow-card: 0 2px 10px rgba(15, 23, 42, 0.04);
+      --shadow-hover: 0 10px 26px rgba(15, 23, 42, 0.08);
+    }
 
-    <style>
-        /* Custom scrollbar & touch improvements */
-        body {
-            font-family: 'Inter', sans-serif;
-            -webkit-tap-highlight-color: transparent;
-            overscroll-behavior-y: none;
-        }
-        
-        /* 3D Flashcard Flip Mechanics */
-        .perspective-1000 {
-            perspective: 1000px;
-        }
-        .transform-style-3d {
-            transform-style: preserve-3d;
-        }
-        .backface-hidden {
-            backface-visibility: hidden;
-            -webkit-backface-visibility: hidden;
-        }
-        .rotate-y-180 {
-            transform: rotateY(180deg);
-        }
+    [data-theme="dark"] {
+      --bg: #0B1120;
+      --surface: #111827;
+      --surface-soft: #1E293B;
+      --text: #F1F5F9;
+      --muted: #94A3B8;
+      --primary: #3B82F6;
+      --primary-hover: #60A5FA;
+      --primary-soft: rgba(59, 130, 246, 0.16);
+      --teal: #14B8A6;
+      --teal-soft: rgba(20, 184, 166, 0.15);
+      --border: #1E293B;
+      --green: #22C55E;
+      --green-soft: rgba(34, 197, 94, 0.15);
+      --amber: #F59E0B;
+      --amber-soft: rgba(245, 158, 11, 0.15);
+      --red: #EF4444;
+      --red-soft: rgba(239, 68, 68, 0.15);
+      --shadow-card: 0 4px 16px rgba(0, 0, 0, 0.3);
+      --shadow-hover: 0 10px 28px rgba(0, 0, 0, 0.45);
+    }
 
-        /* Hide scrollbar for horizontal pill filters */
-        .no-scrollbar::-webkit-scrollbar {
-            display: none;
-        }
-        .no-scrollbar {
-            -ms-overflow-style: none;
-            scrollbar-width: none;
-        }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      line-height: 1.5;
+      overflow-x: hidden;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
 
-        /* Smooth transitions */
-        .tab-content {
-            animation: fadeIn 0.2s ease-out;
-        }
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(4px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
+    /* ===== GÓRNY PASEK (TOP HEADER) ===== */
+    .topbar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 120;
+    }
+    .topbar-inner {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 800;
+      font-size: 1.08rem;
+      flex-shrink: 0;
+    }
+    .logo {
+      width: 34px; height: 34px; border-radius: 10px;
+      background: linear-gradient(135deg, #2563EB, #0D9488);
+      color: #fff; display: grid; place-items: center;
+      font-size: 0.9rem; font-weight: 800;
+    }
 
-        /* ========== TRYB JASNY (Light Mode) ========== */
-        html:not(.dark) body {
-            background-color: #f8fafc !important;
-            color: #0f172a !important;
-        }
-        html:not(.dark) header,
-        html:not(.dark) nav.fixed {
-            background-color: rgba(255, 255, 255, 0.95) !important;
-            border-color: #e2e8f0 !important;
-        }
-        html:not(.dark) .bg-slate-900,
-        html:not(.dark) .bg-slate-900\/95 {
-            background-color: #ffffff !important;
-            border-color: #e2e8f0 !important;
-        }
-        html:not(.dark) .bg-slate-850,
-        html:not(.dark) .bg-slate-850\/90,
-        html:not(.dark) .bg-slate-950,
-        html:not(.dark) .bg-slate-950\/70,
-        html:not(.dark) .bg-slate-950\/80 {
-            background-color: #f1f5f9 !important;
-            border-color: #e2e8f0 !important;
-        }
-        html:not(.dark) .bg-slate-800 {
-            background-color: #e2e8f0 !important;
-            border-color: #cbd5e1 !important;
-        }
-        html:not(.dark) .border-slate-800,
-        html:not(.dark) .border-slate-800\/80,
-        html:not(.dark) .border-slate-800\/70,
-        html:not(.dark) .border-slate-700,
-        html:not(.dark) .border-slate-700\/80,
-        html:not(.dark) .border-slate-700\/90 {
-            border-color: #cbd5e1 !important;
-        }
-        html:not(.dark) .text-white {
-            color: #0f172a !important;
-        }
-        html:not(.dark) .text-slate-100,
-        html:not(.dark) .text-slate-200 {
-            color: #1e293b !important;
-        }
-        html:not(.dark) .text-slate-300 {
-            color: #334155 !important;
-        }
-        html:not(.dark) .text-slate-400 {
-            color: #64748b !important;
-        }
-        html:not(.dark) input,
-        html:not(.dark) textarea {
-            background-color: #ffffff !important;
-            color: #0f172a !important;
-            border-color: #cbd5e1 !important;
-        }
-        /* Zachowanie białego tekstu na kolorowych przyciskach */
-        html:not(.dark) .bg-emerald-600,
-        html:not(.dark) .bg-emerald-500,
-        html:not(.dark) .bg-cyan-600,
-        html:not(.dark) .bg-rose-600,
-        html:not(.dark) .bg-gradient-to-br.from-emerald-500 {
-            color: #ffffff !important;
-        }
-        html:not(.dark) .bg-emerald-600 *,
-        html:not(.dark) .bg-cyan-600 *,
-        html:not(.dark) .bg-rose-600 * {
-            color: #ffffff !important;
-        }
-        /* Fiszki 3D w trybie jasnym */
-        html:not(.dark) .from-slate-900.to-slate-850 {
-            background-image: linear-gradient(to bottom right, #ffffff, #f8fafc) !important;
-            border-color: #cbd5e1 !important;
-        }
-        html:not(.dark) .from-emerald-950\/90.to-slate-900 {
-            background-image: linear-gradient(to bottom right, #ecfdf5, #ffffff) !important;
-            border-color: #10b981 !important;
-        }
-        html:not(.dark) .text-emerald-50 {
-            color: #064e3b !important;
-        }
-        /* Modale w trybie jasnym */
-        html:not(.dark) #cheatsheet-modal,
-        html:not(.dark) #reset-modal {
-            background-color: rgba(15, 23, 42, 0.5) !important;
-        }
-    </style>
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: nowrap;
+    }
+    .icon-btn {
+      width: 36px; height: 36px; border-radius: 10px;
+      border: 1px solid var(--border); background: var(--surface);
+      color: var(--text); cursor: pointer; display: grid; place-items: center;
+      font-size: 1rem; transition: all 0.15s ease;
+    }
+    .icon-btn:hover { border-color: var(--primary); background: var(--primary-soft); }
+
+    .coffee-btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: #00A884; color: #FFFFFF; border: none;
+      padding: 7px 14px; border-radius: var(--radius-pill);
+      font-size: 0.8rem; font-weight: 700; text-decoration: none;
+      white-space: nowrap; transition: opacity 0.15s ease;
+    }
+    .coffee-btn:hover { opacity: 0.9; }
+
+    .auth-btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: var(--primary-soft); color: var(--primary);
+      border: 1px solid rgba(37, 99, 235, 0.25);
+      padding: 6px 12px; border-radius: var(--radius-pill);
+      font-size: 0.8rem; font-weight: 700; cursor: pointer; white-space: nowrap;
+    }
+
+    /* ===== TYTUŁ I ZAKŁADKI (JAK NA SZABLONIE) ===== */
+    .hero-tabs-bar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      text-align: center;
+      padding: 22px 16px 0;
+    }
+    .hero-tabs-bar h1 {
+      font-size: clamp(1.35rem, 2.5vw, 1.9rem);
+      font-weight: 800;
+      letter-spacing: -0.4px;
+      margin-bottom: 14px;
+    }
+    .main-tabs {
+      display: inline-flex;
+      gap: 24px;
+      overflow-x: auto;
+      max-width: 100%;
+      padding: 0 8px;
+    }
+    .main-tab {
+      background: none;
+      border: none;
+      border-bottom: 2px solid transparent;
+      padding: 10px 4px 12px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: color 0.15s ease, border-color 0.15s ease;
+    }
+    .main-tab:hover { color: var(--text); }
+    .main-tab.active {
+      color: var(--text);
+      font-weight: 700;
+      border-bottom-color: var(--primary);
+    }
+
+    /* ===== GŁÓWNY UKŁAD: LEWY PASEK + PRAWA TREŚĆ ===== */
+    .layout {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 24px;
+      display: grid;
+      grid-template-columns: 230px minmax(0, 1fr);
+      gap: 28px;
+      align-items: start;
+    }
+
+    /* ===== LEWY PASEK BOCZNY (SIDEBAR) ===== */
+    .sidebar {
+      position: sticky;
+      top: 76px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .sidebar-label {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--muted);
+      padding: 10px 12px 6px;
+    }
+    .side-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      text-align: left;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 0.92rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .side-item .ico { font-size: 1.05rem; width: 22px; text-align: center; }
+    .side-item:hover { background: var(--surface-soft); color: var(--text); }
+    .side-item.active {
+      background: var(--surface);
+      color: var(--text);
+      font-weight: 700;
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.06);
+    }
+
+    /* ===== PASEK PIGUŁEK (FILTRY U GÓRY TREŚCI) ===== */
+    .pill-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      padding-bottom: 16px;
+      margin-bottom: 8px;
+      scrollbar-width: none;
+    }
+    .pill-bar::-webkit-scrollbar { display: none; }
+    .pill {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 7px 16px;
+      border-radius: var(--radius-pill);
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+    .pill:hover { border-color: var(--primary); color: var(--primary); }
+    .pill.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #FFFFFF;
+    }
+
+    /* ===== WIDOKI ===== */
+    .view { display: none; }
+    .view.active { display: block; animation: fadeIn 0.2s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* ===== SIATKA KART (3 KOLUMNY JAK NA SZABLONIE) ===== */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 22px;
+    }
+    .tpl-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-card);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+    .tpl-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-hover);
+      border-color: rgba(37, 99, 235, 0.35);
+    }
+    .tpl-preview {
+      height: 120px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      color: #FFFFFF;
+    }
+    .tpl-preview .code-tag {
+      align-self: flex-start;
+      background: rgba(255, 255, 255, 0.22);
+      backdrop-filter: blur(6px);
+      padding: 3px 10px;
+      border-radius: var(--radius-pill);
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+    }
+    .tpl-preview .big-icon {
+      font-size: 2.3rem;
+      align-self: flex-end;
+      line-height: 1;
+    }
+    .tpl-body {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+      text-align: center;
+    }
+    .tpl-body h3 { font-size: 1.05rem; font-weight: 800; color: var(--text); }
+    .tpl-body p { font-size: 0.85rem; color: var(--muted); flex: 1; }
+    .tpl-meta { font-size: 0.76rem; color: var(--muted); font-weight: 600; }
+    .tpl-actions { display: flex; gap: 8px; margin-top: 8px; }
+
+    /* ===== BUTTONS ===== */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 9px 16px; border-radius: var(--radius-md);
+      font-size: 0.86rem; font-weight: 700; text-decoration: none;
+      border: 1px solid var(--border); background: var(--surface); color: var(--text);
+      cursor: pointer; transition: all 0.15s ease; flex: 1;
+    }
+    .btn:hover { border-color: var(--primary); color: var(--primary); }
+    .btn-primary { background: var(--primary); border-color: var(--primary); color: #FFFFFF; }
+    .btn-primary:hover { background: var(--primary-hover); border-color: var(--primary-hover); color: #FFFFFF; }
+    .btn-soft { background: var(--primary-soft); border-color: transparent; color: var(--primary); }
+    .btn-amber { background: var(--amber-soft); border-color: transparent; color: var(--amber); }
+
+    /* ===== PANELE WEWNĘTRZNE (NAUKA, SYMULATOR, POSTĘPY) ===== */
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-card);
+      margin-bottom: 20px;
+    }
+    .panel h2 { font-size: 1.25rem; font-weight: 800; margin-bottom: 6px; }
+    .panel .sub { color: var(--muted); font-size: 0.9rem; margin-bottom: 16px; }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+    .stat-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      box-shadow: var(--shadow-card);
+    }
+    .stat-box .val { font-size: 1.45rem; font-weight: 800; }
+    .stat-box .lbl { font-size: 0.78rem; color: var(--muted); font-weight: 600; margin-top: 2px; }
+
+    .progress-track { width: 100%; height: 8px; background: var(--surface-soft); border-radius: 999px; overflow: hidden; margin-top: 8px; }
+    .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #2563EB, #0D9488); transition: width 0.4s ease; }
+
+    .flashcard {
+      background: var(--surface-soft);
+      border: 2px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 36px 24px;
+      min-height: 190px;
+      display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center;
+      cursor: pointer; transition: all 0.2s ease;
+    }
+    .flashcard.flipped { border-color: var(--primary); background: var(--primary-soft); }
+
+    .opt-btn {
+      width: 100%; text-align: left; padding: 13px 16px; margin-top: 10px;
+      border-radius: var(--radius-md); border: 1px solid var(--border);
+      background: var(--surface-soft); color: var(--text);
+      font-size: 0.92rem; cursor: pointer; transition: all 0.15s ease;
+    }
+    .opt-btn:hover:not(:disabled) { border-color: var(--primary); background: var(--primary-soft); }
+    .opt-btn.ok { border-color: var(--green); background: var(--green-soft); color: var(--green); font-weight: 700; }
+    .opt-btn.err { border-color: var(--red); background: var(--red-soft); color: var(--red); font-weight: 700; }
+
+    .feedback { margin-top: 14px; padding: 12px 16px; border-radius: var(--radius-md); font-size: 0.9rem; display: none; }
+    .feedback.ok { display: block; background: var(--green-soft); color: var(--green); border-left: 4px solid var(--green); }
+    .feedback.err { display: block; background: var(--red-soft); color: var(--red); border-left: 4px solid var(--red); }
+
+    .list { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+    .list-item {
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      padding: 10px 14px; background: var(--surface-soft); border: 1px solid var(--border);
+      border-radius: var(--radius-md); font-size: 0.88rem;
+    }
+    .list-item input[type="checkbox"] { width: 17px; height: 17px; accent-color: var(--primary); }
+    .list-item.done span { text-decoration: line-through; color: var(--muted); }
+
+    /* ===== RESPONSYWNOŚĆ (TELEFONY) ===== */
+    .mobile-menu-btn { display: none; }
+    @media (max-width: 1024px) {
+      .cards-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 820px) {
+      .layout { grid-template-columns: 1fr; padding: 16px; gap: 16px; }
+      .sidebar {
+        display: none;
+        position: static;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-lg);
+        padding: 10px;
+      }
+      .sidebar.open { display: flex; }
+      .mobile-menu-btn { display: grid; }
+      .cards-grid { grid-template-columns: 1fr; }
+      .coffee-btn span { display: none; }
+    }
+
+    .toast-wrap {
+      position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%);
+      z-index: 300; display: flex; flex-direction: column; gap: 8px; pointer-events: none;
+    }
+    .toast {
+      background: #0F172A; color: #fff; padding: 10px 18px;
+      border-radius: 999px; font-size: 0.85rem; font-weight: 600;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+    }
+    .toast.ok { background: #16A34A; }
+    .toast.err { background: #DC2626; }
+  </style>
 </head>
-<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col pb-24 md:pb-10">
+<body>
 
-    <!-- ==================== TOP HEADER & DASHBOARD ==================== -->
-    <header class="sticky top-0 z-30 bg-slate-900/95 backdrop-blur-md border-b border-slate-800 shadow-lg">
-        <div class="max-w-5xl mx-auto px-4 py-3">
-            <div class="flex items-center justify-between gap-3">
-                <div class="flex items-center gap-2.5">
-                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-600 flex items-center justify-center shadow-md shadow-emerald-500/20 shrink-0">
-                        <i class="fa-solid fa-staff-snake text-white text-lg"></i>
-                    </div>
-                    <div>
-                        <div class="flex items-center gap-2">
-                            <h1 class="font-bold text-base sm:text-lg tracking-tight text-white leading-tight">MED.14 Pro</h1>
-                            <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">Opiekun Medyczny</span>
-                        </div>
-                        <p class="text-xs text-slate-400 hidden sm:block">Kompleksowe przygotowanie do egzaminu zawodowego CKE</p>
-                    </div>
-                </div>
+  <!-- PASEK U GÓRY -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div style="display:flex;align-items:center;gap:10px;">
+        <button type="button" class="icon-btn mobile-menu-btn" onclick="toggleMobileSidebar()" aria-label="Menu">☰</button>
+        <a href="#katalog" class="brand" onclick="switchView('catalog');return false;">
+          <div class="logo">EH</div>
+          <span>EduHub 2.2</span>
+        </a>
+      </div>
 
-                <!-- Quick Action: Motyw & Ściągawka Norm -->
-                <div class="flex items-center gap-2">
-                    <button id="theme-toggle-btn" onclick="toggleTheme()" title="Przełącz motyw jasny/ciemny" aria-label="Przełącz motyw jasny/ciemny" class="w-9 h-9 rounded-xl bg-slate-800 hover:bg-slate-700 text-amber-400 border border-slate-700 flex items-center justify-center transition active:scale-95">
-                        <i id="theme-toggle-icon" class="fa-solid fa-sun text-sm"></i>
-                    </button>
-                    <button onclick="openCheatSheet()" class="px-3 py-2 rounded-xl bg-teal-500/15 hover:bg-teal-500/25 text-teal-300 border border-teal-500/30 text-xs font-semibold flex items-center gap-1.5 transition active:scale-95">
-                        <i class="fa-solid fa-clipboard-list"></i>
-                        <span>Ściągawka Norm</span>
-                    </button>
-                </div>
-            </div>
+      <div class="topbar-actions">
+        <button type="button" id="themeToggle" class="icon-btn" onclick="toggleTheme()" title="Zmień motyw">🌙</button>
+        <a href="https://buycoffee.to/grynakibelek" target="_blank" rel="noopener noreferrer" class="coffee-btn">☕ <span>BuyCoffee</span></a>
+        <button type="button" id="authBtn" class="auth-btn" onclick="handleAuthClick()">🔐 Zaloguj</button>
+      </div>
+    </div>
+  </header>
 
-            <!-- Progress Overview Strip -->
-            <div class="mt-3 pt-2.5 border-t border-slate-800/80 grid grid-cols-4 gap-2 text-center">
-                <div class="bg-slate-850/90 rounded-xl p-2 border border-slate-800">
-                    <div class="text-[10px] uppercase tracking-wider text-slate-400 font-medium">Gotowość</div>
-                    <div id="stat-overall" class="text-sm sm:text-base font-extrabold text-emerald-400">0%</div>
-                </div>
-                <div class="bg-slate-850/90 rounded-xl p-2 border border-slate-800">
-                    <div class="text-[10px] uppercase tracking-wider text-slate-400 font-medium">Tematy</div>
-                    <div id="stat-topics" class="text-sm sm:text-base font-bold text-slate-100">0/15</div>
-                </div>
-                <div class="bg-slate-850/90 rounded-xl p-2 border border-slate-800">
-                    <div class="text-[10px] uppercase tracking-wider text-slate-400 font-medium">Fiszki</div>
-                    <div id="stat-flashcards" class="text-sm sm:text-base font-bold text-cyan-400">0/28</div>
-                </div>
-                <div class="bg-slate-850/90 rounded-xl p-2 border border-slate-800">
-                    <div class="text-[10px] uppercase tracking-wider text-slate-400 font-medium">Najl. Quiz</div>
-                    <div id="stat-quiz" class="text-sm sm:text-base font-bold text-amber-400">–</div>
-                </div>
-            </div>
+  <!-- TYTUŁ + GŁÓWNE ZAKŁADKI (WZÓR ZE SZABLONU) -->
+  <div class="hero-tabs-bar">
+    <h1>Wybierz swój kierunek</h1>
+    <div class="main-tabs" role="tablist">
+      <button type="button" class="main-tab active" data-view="catalog" onclick="switchView('catalog')">Katalog kierunków</button>
+      <button type="button" class="main-tab" data-view="study" onclick="switchView('study')">Strefa Nauki</button>
+      <button type="button" class="main-tab" data-view="simulator" onclick="switchView('simulator')">Symulator MED.14</button>
+      <button type="button" class="main-tab" data-view="progress" onclick="switchView('progress')">Postępy i plan</button>
+    </div>
+  </div>
 
-            <!-- Overall Progress Bar -->
-            <div class="w-full bg-slate-800 h-1.5 rounded-full overflow-hidden mt-2">
-                <div id="overall-progress-bar" class="bg-gradient-to-r from-emerald-500 to-teal-400 h-full transition-all duration-500" style="width: 0%"></div>
-            </div>
+  <!-- UKŁAD DWUKOLUMNOWY: LEWY PASEK + TREŚĆ -->
+  <div class="layout">
 
-            <!-- Desktop Navigation Tabs -->
-            <nav class="hidden md:flex items-center gap-1.5 mt-3 pt-1">
-                <button onclick="switchTab('knowledge')" data-tab="knowledge" class="nav-btn-desktop flex-1 py-2.5 px-3 rounded-xl text-xs font-semibold flex items-center justify-center gap-2 transition">
-                    <i class="fa-solid fa-book-medical"></i> Baza Wiedzy
-                </button>
-                <button onclick="switchTab('procedures')" data-tab="procedures" class="nav-btn-desktop flex-1 py-2.5 px-3 rounded-xl text-xs font-semibold flex items-center justify-center gap-2 transition">
-                    <i class="fa-solid fa-hand-holding-medical"></i> Procedury Praktyczne
-                </button>
-                <button onclick="switchTab('flashcards')" data-tab="flashcards" class="nav-btn-desktop flex-1 py-2.5 px-3 rounded-xl text-xs font-semibold flex items-center justify-center gap-2 transition">
-                    <i class="fa-solid fa-layer-group"></i> Fiszki (28)
-                </button>
-                <button onclick="switchTab('quiz')" data-tab="quiz" class="nav-btn-desktop flex-1 py-2.5 px-3 rounded-xl text-xs font-semibold flex items-center justify-center gap-2 transition">
-                    <i class="fa-solid fa-file-circle-check"></i> Test Egzaminacyjny
-                </button>
-                <button onclick="switchTab('planner')" data-tab="planner" class="nav-btn-desktop flex-1 py-2.5 px-3 rounded-xl text-xs font-semibold flex items-center justify-center gap-2 transition">
-                    <i class="fa-solid fa-note-sticky"></i> Plan i Notatki
-                </button>
-            </nav>
+    <!-- LEWY PASEK BOCZNY -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-label">Kategorie</div>
+      <button type="button" class="side-item active" data-cat="Wszystkie" onclick="selectSideCategory('Wszystkie')"><span class="ico">🗂️</span> Wszystkie</button>
+      <button type="button" class="side-item" data-cat="Medyczne" onclick="selectSideCategory('Medyczne')"><span class="ico">🩺</span> Medyczne</button>
+      <button type="button" class="side-item" data-cat="Opiekuńcze" onclick="selectSideCategory('Opiekuńcze')"><span class="ico">🧸</span> Opiekuńcze</button>
+      <button type="button" class="side-item" data-cat="IT i Biznes" onclick="selectSideCategory('IT i Biznes')"><span class="ico">💻</span> IT i Biznes</button>
+
+      <div class="sidebar-label" style="margin-top:12px;">Narzędzia</div>
+      <button type="button" class="side-item" onclick="switchView('study');switchStudyTab('flashcards')"><span class="ico">🃏</span> Fiszki (powtórki)</button>
+      <button type="button" class="side-item" onclick="switchView('study');switchStudyTab('exam')"><span class="ico">⏱️</span> Egzamin próbny</button>
+      <button type="button" class="side-item" onclick="switchView('study');switchStudyTab('mistakes')"><span class="ico">🔁</span> Moje błędy (<span id="sideWrongCount">0</span>)</button>
+      <button type="button" class="side-item" onclick="switchView('simulator')"><span class="ico">🚑</span> Symulator dyżuru</button>
+      <button type="button" class="side-item" onclick="switchView('progress')"><span class="ico">🏆</span> Postępy i plan</button>
+      <button type="button" class="side-item" onclick="switchView('ai')"><span class="ico">🤖</span> Nauczyciel AI</button>
+    </aside>
+
+    <!-- PRAWA KOLUMNA -->
+    <main>
+
+      <!-- WIDOK 1: KATALOG KIERUNKÓW -->
+      <section id="view-catalog" class="view active">
+        <div class="pill-bar" id="pillBar"></div>
+        <div class="cards-grid" id="professionGrid"></div>
+      </section>
+
+      <!-- WIDOK 2: STREFA NAUKI -->
+      <section id="view-study" class="view">
+        <div class="pill-bar">
+          <button type="button" class="pill active" id="stab-flashcards" onclick="switchStudyTab('flashcards')">🗂️ Inteligentne fiszki</button>
+          <button type="button" class="pill" id="stab-quiz" onclick="switchStudyTab('quiz')">📝 Test tematyczny</button>
+          <button type="button" class="pill" id="stab-exam" onclick="switchStudyTab('exam')">⏱️ Egzamin próbny</button>
+          <button type="button" class="pill" id="stab-mistakes" onclick="switchStudyTab('mistakes')">🔁 Moje błędy (<span id="mistakesTabCount">0</span>)</button>
         </div>
-    </header>
+        <div class="panel" id="studyPanel"></div>
+      </section>
 
-    <!-- ==================== MAIN CONTENT AREA ==================== -->
-    <main class="flex-1 max-w-5xl w-full mx-auto px-4 pt-4">
+      <!-- WIDOK 3: SYMULATOR MED.14 -->
+      <section id="view-simulator" class="view">
+        <div class="pill-bar">
+          <button type="button" class="pill" id="diff-easy" onclick="setDifficulty('easy')">Łatwy (+20 XP)</button>
+          <button type="button" class="pill active" id="diff-standard" onclick="setDifficulty('standard')">Standard (+30 XP)</button>
+          <button type="button" class="pill" id="diff-hard" onclick="setDifficulty('hard')">Trudny (+45 XP)</button>
+        </div>
+        <div class="panel">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:8px;flex-wrap:wrap;">
+            <span style="font-size:0.78rem;font-weight:800;color:var(--primary);">SYMULATOR • MED.14</span>
+            <span id="simStepLabel" style="font-size:0.84rem;font-weight:700;color:var(--muted);">Sytuacja 1 / 8</span>
+          </div>
+          <h2 id="simTitle"></h2>
+          <p class="sub" id="simDesc" style="white-space:pre-line;"></p>
+          <div id="simOptions"></div>
+          <div id="simFeedback" class="feedback"></div>
+          <div id="simSummary" style="display:none;text-align:center;padding:16px 0;">
+            <div style="font-size:2.4rem;">🏆</div>
+            <h2 style="color:var(--green);margin:6px 0;">Dyżur ukończony!</h2>
+            <p class="sub" id="simSummaryText"></p>
+            <button type="button" class="btn btn-primary" style="flex:0;" onclick="restartSim()">🔄 Jeszcze raz</button>
+          </div>
+          <div style="margin-top:16px;">
+            <button type="button" class="btn btn-primary" id="simNextBtn" style="display:none;flex:0;" onclick="nextSim()">Następna sytuacja →</button>
+          </div>
+        </div>
+      </section>
 
-        <!-- ==================== TAB 1: BAZA WIEDZY ==================== -->
-        <section id="tab-knowledge" class="tab-content space-y-4">
-            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 shadow-sm">
-                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-3">
-                    <div>
-                        <h2 class="text-lg font-bold text-white flex items-center gap-2">
-                            <i class="fa-solid fa-book-medical text-emerald-400"></i> Kompendium MED.14
-                        </h2>
-                        <p class="text-xs text-slate-400">Przeglądaj kluczowe zagadnienia i oznaczaj opanowane tematy.</p>
-                    </div>
-                    <!-- Search Input -->
-                    <div class="relative w-full sm:w-64">
-                        <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
-                        <input type="text" id="knowledge-search" oninput="renderKnowledge()" placeholder="Szukaj pojęcia (np. odleżyny, tętno)..." 
-                            class="w-full bg-slate-950 border border-slate-700 rounded-xl pl-8 pr-3 py-2 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500">
-                    </div>
-                </div>
+      <!-- WIDOK 4: POSTĘPY I PLAN -->
+      <section id="view-progress" class="view">
+        <div class="stats-grid">
+          <div class="stat-box"><div class="val" id="statLevel">Poz. 1</div><div class="lbl" id="statXP">0 XP</div></div>
+          <div class="stat-box"><div class="val" id="statStreak">0 dni</div><div class="lbl">Seria nauki 🔥</div></div>
+          <div class="stat-box"><div class="val" id="dashTodayXP">0 / 60</div><div class="lbl">Cel dzienny XP</div></div>
+          <div class="stat-box"><div class="val" id="statSync">Offline</div><div class="lbl" id="syncBadge">Tryb lokalny</div></div>
+        </div>
 
-                <!-- Category Filter Pills -->
-                <div id="knowledge-filters" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
-                    <!-- Rendered via JS -->
-                </div>
-            </div>
+        <div class="panel">
+          <div style="display:flex;justify-content:space-between;font-size:0.86rem;font-weight:700;">
+            <span>Postęp do kolejnego poziomu</span>
+            <span id="overallPctLabel">0%</span>
+          </div>
+          <div class="progress-track"><div class="progress-fill" id="levelProgressBar"></div></div>
+        </div>
 
-            <!-- Knowledge Cards List -->
-            <div id="knowledge-list" class="space-y-3">
-                <!-- Rendered via JS -->
-            </div>
-        </section>
+        <div class="panel">
+          <h2>Osobisty plan nauki na dziś</h2>
+          <p class="sub">Odhaczaj wykonane kroki. Plan resetuje się automatycznie każdego dnia.</p>
+          <ul class="list" id="dailyPlanList"></ul>
+        </div>
 
-        <!-- ==================== TAB 2: PROCEDURY PRAKTYCZNE ==================== -->
-        <section id="tab-procedures" class="tab-content hidden space-y-4">
-            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 shadow-sm">
-                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                    <div>
-                        <h2 class="text-lg font-bold text-white flex items-center gap-2">
-                            <i class="fa-solid fa-hand-holding-medical text-emerald-400"></i> Symulator Procedur Praktycznych
-                        </h2>
-                        <p class="text-xs text-slate-400">Algorytmy egzaminacyjne krok po kroku: Przygotowanie → Wykonanie → Zakończenie.</p>
-                    </div>
-                    <!-- Exam Mode Toggle -->
-                    <button id="exam-mode-btn" onclick="toggleExamMode()" class="px-3.5 py-2 rounded-xl border text-xs font-semibold flex items-center justify-center gap-2 transition active:scale-95 bg-slate-800 border-slate-700 text-slate-300">
-                        <i class="fa-solid fa-eye-slash"></i>
-                        <span>Tryb Egzaminacyjny: WYŁ.</span>
-                    </button>
-                </div>
+        <div class="panel">
+          <h2>Ostatnia aktywność</h2>
+          <ul class="list" id="recentHistoryList"></ul>
+        </div>
+      </section>
 
-                <!-- Procedure Selector Pills -->
-                <div id="procedure-selector" class="flex items-center gap-2 overflow-x-auto no-scrollbar mt-4 pb-1">
-                    <!-- Rendered via JS -->
-                </div>
-            </div>
-
-            <!-- Active Procedure Detail Card -->
-            <div id="procedure-detail" class="bg-slate-900 border border-slate-800 rounded-2xl p-4 sm:p-5 shadow-sm">
-                <!-- Rendered via JS -->
-            </div>
-        </section>
-
-        <!-- ==================== TAB 3: FISZKI MED.14 ==================== -->
-        <section id="tab-flashcards" class="tab-content hidden space-y-4">
-            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 shadow-sm">
-                <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-                    <div>
-                        <h2 class="text-lg font-bold text-white flex items-center gap-2">
-                            <i class="fa-solid fa-layer-group text-cyan-400"></i> Fiszki Egzaminacyjne
-                        </h2>
-                        <p class="text-xs text-slate-400">Dotknij kartę, aby odwrócić. Oznacz opanowane definicje i normy.</p>
-                    </div>
-                    <div class="flex items-center gap-2">
-                        <button onclick="shuffleFlashcards()" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-semibold text-slate-200 flex items-center gap-1.5 transition active:scale-95">
-                            <i class="fa-solid fa-shuffle text-cyan-400"></i> Tasuj
-                        </button>
-                        <button onclick="toggleOnlyUnmastered()" id="btn-filter-unmastered" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-semibold text-slate-200 transition active:scale-95">
-                            Tylko do nauki
-                        </button>
-                    </div>
-                </div>
-
-                <!-- Flashcard Category Filters -->
-                <div id="flashcard-categories" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
-                    <!-- Rendered via JS -->
-                </div>
-            </div>
-
-            <!-- Interactive 3D Flashcard Stage -->
-            <div id="flashcard-stage" class="max-w-xl mx-auto">
-                <!-- Rendered via JS -->
-            </div>
-        </section>
-
-        <!-- ==================== TAB 4: TEST EGZAMINACYJNY ==================== -->
-        <section id="tab-quiz" class="tab-content hidden space-y-4">
-            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 sm:p-5 shadow-sm" id="quiz-container">
-                <!-- Rendered via JS -->
-            </div>
-        </section>
-
-        <!-- ==================== TAB 5: PLAN NAUKI I MOJE NOTATKI ==================== -->
-        <section id="tab-planner" class="tab-content hidden space-y-4">
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
-                <!-- Study Roadmap Checklist -->
-                <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 sm:p-5 shadow-sm">
-                    <div class="flex items-center justify-between mb-3">
-                        <div>
-                            <h2 class="text-lg font-bold text-white flex items-center gap-2">
-                                <i class="fa-solid fa-list-check text-emerald-400"></i> Plan Przygotowań MED.14
-                            </h2>
-                            <p class="text-xs text-slate-400">Odhaczaj kolejne etapy powtórek przed egzaminem.</p>
-                        </div>
-                        <span id="roadmap-progress-badge" class="text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">0/8</span>
-                    </div>
-                    <div id="roadmap-list" class="space-y-2.5 mt-4">
-                        <!-- Rendered via JS -->
-                    </div>
-                </div>
-
-                <!-- Personal Scratchpad -->
-                <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 sm:p-5 shadow-sm flex flex-col">
-                    <div class="flex items-center justify-between mb-2">
-                        <div>
-                            <h2 class="text-lg font-bold text-white flex items-center gap-2">
-                                <i class="fa-solid fa-pen-to-square text-amber-400"></i> Moje Notatki Egzaminacyjne
-                            </h2>
-                            <p class="text-xs text-slate-400">Zapisuj własne skróty, trudne pojęcia i wskazówki z zajęć.</p>
-                        </div>
-                        <span id="notes-save-status" class="text-[11px] text-emerald-400 font-medium">Zapisano lokalnie</span>
-                    </div>
-                    <textarea id="personal-notes" oninput="savePersonalNotes()" rows="11" 
-                        placeholder="Wpisz tutaj swoje notatki przed egzaminem MED.14...&#10;Np.:&#10;- Kolejność mycia w łóżku: twarz -> klatka piersiowa -> brzuch -> kończyny górne -> plecy i pośladki -> kończyny dolne -> krocze.&#10;- Skala Nortona <= 14 pkt oznacza podwyższone ryzyko odleżyn."
-                        class="w-full flex-1 mt-2 bg-slate-950 border border-slate-700 rounded-xl p-3.5 text-sm text-slate-100 placeholder-slate-600 focus:outline-none focus:border-emerald-500 leading-relaxed resize-y"></textarea>
-                    
-                    <div class="mt-4 pt-3 border-t border-slate-800 flex items-center justify-between">
-                        <button onclick="openCheatSheet()" class="text-xs font-semibold text-teal-400 hover:text-teal-300 flex items-center gap-1.5">
-                            <i class="fa-solid fa-table-list"></i> Otwórz ściągawkę norm i skal
-                        </button>
-                        <button onclick="confirmResetProgress()" class="text-xs font-semibold text-rose-400 hover:text-rose-300 flex items-center gap-1.5">
-                            <i class="fa-solid fa-rotate-left"></i> Resetuj postęp
-                        </button>
-                    </div>
-                </div>
-            </div>
-        </section>
+      <!-- WIDOK 5: POMOC I NAUCZYCIEL AI -->
+      <section id="view-ai" class="view">
+        <div class="panel">
+          <h2>🤖 Nauczyciel AI i wskazówki</h2>
+          <p class="sub">Jak szybciej zapamiętywać materiał przed egzaminami zawodowymi:</p>
+          <ul class="list">
+            <li class="list-item"><span><strong>1. Fiszki codziennie:</strong> używaj inteligentnej kolejki — najpierw powtarzaj trudne hasła.</span></li>
+            <li class="list-item"><span><strong>2. Sekcja Moje błędy:</strong> wracaj do błędnych odpowiedzi do momentu, aż lista będzie pusta.</span></li>
+            <li class="list-item"><span><strong>3. Pytaj AI prosto:</strong> wklej trudne pytanie i poproś o wyjaśnienie na przykładzie z codziennej pracy.</span></li>
+          </ul>
+        </div>
+      </section>
 
     </main>
+  </div>
 
-    <!-- ==================== MOBILE BOTTOM NAVIGATION ==================== -->
-    <nav class="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-slate-900/95 backdrop-blur-md border-t border-slate-800 px-1 py-1.5 shadow-2xl">
-        <div class="grid grid-cols-5 gap-1">
-            <button onclick="switchTab('knowledge')" data-tab="knowledge" class="nav-btn-mobile flex flex-col items-center justify-center py-1.5 px-1 rounded-xl text-[10px] font-semibold transition">
-                <i class="fa-solid fa-book-medical text-base mb-0.5"></i>
-                <span>Wiedza</span>
-            </button>
-            <button onclick="switchTab('procedures')" data-tab="procedures" class="nav-btn-mobile flex flex-col items-center justify-center py-1.5 px-1 rounded-xl text-[10px] font-semibold transition">
-                <i class="fa-solid fa-hand-holding-medical text-base mb-0.5"></i>
-                <span>Procedury</span>
-            </button>
-            <button onclick="switchTab('flashcards')" data-tab="flashcards" class="nav-btn-mobile flex flex-col items-center justify-center py-1.5 px-1 rounded-xl text-[10px] font-semibold transition">
-                <i class="fa-solid fa-layer-group text-base mb-0.5"></i>
-                <span>Fiszki</span>
-            </button>
-            <button onclick="switchTab('quiz')" data-tab="quiz" class="nav-btn-mobile flex flex-col items-center justify-center py-1.5 px-1 rounded-xl text-[10px] font-semibold transition">
-                <i class="fa-solid fa-file-circle-check text-base mb-0.5"></i>
-                <span>Test</span>
-            </button>
-            <button onclick="switchTab('planner')" data-tab="planner" class="nav-btn-mobile flex flex-col items-center justify-center py-1.5 px-1 rounded-xl text-[10px] font-semibold transition">
-                <i class="fa-solid fa-note-sticky text-base mb-0.5"></i>
-                <span>Plan</span>
-            </button>
-        </div>
-    </nav>
+  <div class="toast-wrap" id="toastWrap"></div>
 
-    <!-- ==================== MODAL: ŚCIĄGAWKA NORM I SKAL ==================== -->
-    <div id="cheatsheet-modal" class="fixed inset-0 z-50 hidden bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5">
-        <div class="bg-slate-900 border border-slate-700 rounded-2xl max-w-2xl w-full max-h-[88vh] flex flex-col shadow-2xl">
-            <div class="flex items-center justify-between px-5 py-4 border-b border-slate-800">
-                <h3 class="font-bold text-base sm:text-lg text-white flex items-center gap-2">
-                    <i class="fa-solid fa-clipboard-check text-emerald-400"></i> Szybka Ściągawka Egzaminacyjna MED.14
-                </h3>
-                <button onclick="closeCheatSheet()" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center">
-                    <i class="fa-solid fa-xmark"></i>
-                </button>
+  <script>
+    'use strict';
+
+    // ============== MOTYW ==============
+    function applyTheme(theme) {
+      document.documentElement.setAttribute('data-theme', theme);
+      const btn = document.getElementById('themeToggle');
+      const meta = document.getElementById('themeColorMeta');
+      if (btn) btn.textContent = theme === 'dark' ? '☀️' : '🌙';
+      if (meta) meta.setAttribute('content', theme === 'dark' ? '#0B1120' : '#FFFFFF');
+    }
+    function toggleTheme() {
+      const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      localStorage.setItem('eduhub_theme', next);
+      applyTheme(next);
+    }
+    applyTheme(localStorage.getItem('eduhub_theme') || 'light');
+
+    // ============== DANE ==============
+    const PROFESSIONS = [
+      { id:"med14", cat:"Medyczne", code:"MED.14", icon:"🩺", title:"Opiekun medyczny", grad:"linear-gradient(135deg,#0D9488,#0284C7)", modules:8, lessons:32, desc:"Pielęgnacja pacjenta, profilaktyka odleżyn, parametry życiowe i egzaminy.", url:"https://hgrzyb01-oss.github.io/Opiekun-med-14/" },
+      { id:"med22", cat:"Medyczne", code:"MED.22", icon:"💆", title:"Technik masażysta", grad:"linear-gradient(135deg,#2563EB,#4F46E5)", modules:7, lessons:28, desc:"Anatomia palpacyjna, kości czaszki, chwyty masażu klasycznego i drenaż.", url:"https://hgrzyb01-oss.github.io/Technik-masazysta-you-/" },
+      { id:"med13", cat:"Medyczne", code:"MED.13", icon:"🎨", title:"Terapeuta zajęciowy", grad:"linear-gradient(135deg,#D97706,#EA580C)", modules:6, lessons:24, desc:"Planowanie zajęć terapeutycznych, aktywizacja seniorów i metodyka pracy.", url:"https://hgrzyb01-oss.github.io/Terapeuta-Zaj-ciowy-/" },
+      { id:"med01", cat:"Medyczne", code:"MED.01", icon:"🦷", title:"Asystentka stomatologiczna", grad:"linear-gradient(135deg,#0891B2,#0D9488)", modules:6, lessons:22, desc:"Gabinet, praca na cztery ręce, autoklaw, diagram FDI i symulator.", url:"https://hgrzyb01-oss.github.io/Asystenrka-Stomatologiczna-/" },
+      { id:"dzieciecy", cat:"Opiekuńcze", code:"OPIEKUN", icon:"🧸", title:"Opiekun dziecięcy", grad:"linear-gradient(135deg,#EC4899,#F43F5E)", modules:7, lessons:26, desc:"Rozwój dziecka, higiena, żywienie, pierwsza pomoc (ERC) i egzamin.", url:"https://hgrzyb01-oss.github.io/Opiekun-dzieciecy-/" },
+      { id:"it", cat:"IT i Biznes", code:"INF.02/03/04", icon:"💻", title:"Technik informatyk / programista", grad:"linear-gradient(135deg,#1E293B,#334155)", modules:10, lessons:40, desc:"Sprzęt, Linux, sieci, HTML/CSS/JS, SQL, OOP, Git i symulator awarii.", url:"https://hgrzyb01-oss.github.io/programista-informatyk/" }
+    ];
+
+    const FLASHCARDS = [
+      { id:"fc1", q:"Co to jest aseptyka?", a:"Postępowanie zapobiegające przedostaniu się drobnoustrojów do organizmu (np. jałowe rękawiczki)." },
+      { id:"fc2", q:"Co to jest antyseptyka?", a:"Niszczenie drobnoustrojów znajdujących się już na skórze, błonach śluzowych lub w ranie." },
+      { id:"fc3", q:"Co ile maksymalnie zmieniamy pozycję u chorego zagrożonego odleżynami?", a:"Co maksymalnie 2 godziny." },
+      { id:"fc4", q:"Co to jest syndrom poszpitalny?", a:"Nabyta słabość po pobycie w szpitalu utrzymująca się do 7 tygodni po wypisie." },
+      { id:"fc5", q:"Jakie są 3 wymiary wypalenia zawodowego wg WHO?", a:"1. Wyczerpanie energii, 2. Dystans psychiczny / cynizm, 3. Spadek poczucia skuteczności." }
+    ];
+
+    const QUIZ_QUESTIONS = [
+      { id:"q1", text:"Które działanie należy do profilaktyki wtórnej?", opts:["Szczepienia ochronne","Badania przesiewowe (screening)","Rehabilitacja po udarze"], ans:1, exp:"Profilaktyka wtórna to wczesne wykrywanie choroby zanim da objawy." },
+      { id:"q2", text:"Jaki jest pierwszy etap procesu pielęgnowania?", opts:["Planowanie opieki","Ocena stanu pacjenta","Ocena wyników"], ans:1, exp:"Proces pielęgnowania zawsze zaczynamy od zebrania danych i oceny stanu pacjenta." },
+      { id:"q3", text:"Jaką barwę mają znaki ewakuacyjne w BHP?", opts:["Czerwoną z białym symbolem","Zieloną z białym symbolem","Żółtą z czarnym symbolem"], ans:1, exp:"Znaki ewakuacyjne są zielone z białym symbolem." },
+      { id:"q4", text:"Co oznacza skrót FAKT – DZIAŁANIE – DALEJ?", opts:["Schemat resuscytacji","Schemat przekazania informacji w zespole","Zasadę zmiany opatrunku"], ans:1, exp:"To schemat bezpiecznego raportowania w zespole bez stawiania etykiet." }
+    ];
+
+    const SIM_STEPS = [
+      { id:"s1", title:"07:00 – Przekazanie dyżuru", desc:"• Pan Jan – silna duszność.\n• Pani Maria – poranna toaleta.\n• Pan Marek – nie chce śniadania.\n\nDo kogo idziesz najpierw?", opts:[
+        { text:"Do pana Jana – pozycja półwysoka i wezwanie pielęgniarki/lekarza.", ok:true, msg:"Idealny priorytet (ABC)!" },
+        { text:"Do pani Marii – toaleta jest w planie.", ok:false, msg:"Higiena czeka, gdy ktoś ma duszność." },
+        { text:"Do pana Marka – śniadanie nie może wystygnąć.", ok:false, msg:"Odmowa posiłku nie zagraża życiu w ciągu minut." }
+      ]},
+      { id:"s2", title:"07:45 – Profilaktyka odleżyn", desc:"Zaczerwienienie nieblednące po ucisku (I stopień). Co robisz?", opts:[
+        { text:"Masuję oliwką.", ok:false, msg:"Błąd! Masowanie odleżyny I stopnia pogłębia uszkodzenie." },
+        { text:"Odciążam miejsce, osuszam skórę i zgłaszam pielęgniarce.", ok:true, msg:"Świetnie! Odciążenie i zgłoszenie zatrzymują odleżynę." },
+        { text:"Zaklejam zwykłym plastrem.", ok:false, msg:"Plaster odcina dostęp powietrza." }
+      ]},
+      { id:"s3", title:"08:30 – Bezpieczny transfer", desc:"Pacjent z niedowładem prawostronnym. Jak ustawiasz wózek?", opts:[
+        { text:"Po chorej stronie i ciągnę za pachy.", ok:false, msg:"Grozi uszkodzeniem stawu barkowego." },
+        { text:"Hamulce zablokowane, wózek po zdrowej (lewej) stronie pod kątem 30–45°.", ok:true, msg:"Wzorowo! Bezpieczna ergonomia." },
+        { text:"Podnoszę samodzielnie siłą pleców.", ok:false, msg:"Ryzyko urazu kręgosłupa." }
+      ]},
+      { id:"s4", title:"09:15 – Odmowa posiłku", desc:"Pani Maria mówi: „Nie będę jadła tej zupy”.", opts:[
+        { text:"Przypominam, że regulamin wymaga jedzenia.", ok:false, msg:"Autorytarny ton buduje opór." },
+        { text:"Siadam na wysokości wzroku i spokojnie pytam, co się dzieje.", ok:true, msg:"Brawo! Empatia buduje zaufanie." },
+        { text:"Zabieram tacę bez słowa.", ok:false, msg:"Pomijasz ważny sygnał." }
+      ]},
+      { id:"s5", title:"10:00 – Kontrola parametrów", desc:"Ciśnienie 165/95 mmHg, tętno 102/min. Co robisz?", opts:[
+        { text:"Czekam do wieczora.", ok:false, msg:"Wynik wymaga szybkiej reakcji." },
+        { text:"Zapisuję wynik i godzinę, od razu informuję pielęgniarkę.", ok:true, msg:"Działanie zgodne z kompetencjami!" },
+        { text:"Podaję podwójną dawkę leku.", ok:false, msg:"Opiekun nie decyduje o dawkach leków." }
+      ]},
+      { id:"s6", title:"10:30 – Ryzyko upadku", desc:"Pacjent z zawrotami głowy chce sam wstać po mokrej podłodze.", opts:[
+        { text:"Pozwalam iść samemu.", ok:false, msg:"Bardzo wysokie ryzyko upadku." },
+        { text:"Wycieram podłogę, zabezpieczam otoczenie i asekuruję.", ok:true, msg:"Świetnie! Usunąłeś zagrożenie." },
+        { text:"Daję krzesło na kółkach.", ok:false, msg:"Niestabilny sprzęt grozi urazem." }
+      ]},
+      { id:"s7", title:"11:00 – Higiena jamy ustnej", desc:"Pacjent nieprzytomny. Jaka pozycja głowy?", opts:[
+        { text:"Na boku, aby zabezpieczyć przed zachłyśnięciem.", ok:true, msg:"Pozycja boczna chroni drogi oddechowe." },
+        { text:"Płasko na wznak.", ok:false, msg:"Ryzyko zachłyśnięcia." },
+        { text:"Pomijam higienę.", ok:false, msg:"Higiena jamy ustnej zapobiega infekcjom." }
+      ]},
+      { id:"s8", title:"11:45 – Raportowanie", desc:"Przekazujesz informację o mniejszej ilości płynów.", opts:[
+        { text:"„Pani Zofia dziś marudzi”.", ok:false, msg:"To etykieta, nie fakt." },
+        { text:"Podaję fakty: ile wypiła i kiedy ostatnio.", ok:true, msg:"Raport oparty na faktach!" },
+        { text:"Nic nie mówię.", ok:false, msg:"Błąd zaniechania." }
+      ]}
+    ];
+
+    const DIFF_XP = { easy: 20, standard: 30, hard: 45 };
+    const DEFAULT_PLAN = [
+      { id:"p1", text:"Powtórz 3 fiszki z inteligentnej kolejki", done:false },
+      { id:"p2", text:"Sprawdź zakładkę Moje błędy", done:false },
+      { id:"p3", text:"Zalicz 1 sytuację w symulatorze", done:false }
+    ];
+
+    // ============== STAN ==============
+    const DataStore = {
+      cloudEnabled: false,
+      get(k, fb) { try { const v = localStorage.getItem(k); return v === null ? fb : v; } catch { return fb; } },
+      set(k, v) { try { localStorage.setItem(k, String(v)); } catch {} this.syncToCloud(); },
+      getJSON(k, fb) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : fb; } catch { return fb; } },
+      setJSON(k, obj) { try { localStorage.setItem(k, JSON.stringify(obj)); } catch {} this.syncToCloud(); },
+      syncToCloud() {}
+    };
+
+    const todayStr = () => new Date().toISOString().slice(0, 10);
+    let xp = Math.max(0, parseInt(DataStore.get("eduhub_xp", "0"), 10) || 0);
+    let streakData = DataStore.getJSON("eduhub_streak", { count: 0, lastDate: "" });
+    let dailyXP = DataStore.getJSON("eduhub_daily_xp", { date: todayStr(), amount: 0 });
+    let historyLog = DataStore.getJSON("eduhub_history", []);
+    let completedSims = DataStore.getJSON("eduhub_completed_sims", {});
+    let wrongAnswers = DataStore.getJSON("eduhub_wrong_answers", []);
+    let cardMastery = DataStore.getJSON("eduhub_flashcard_mastery", {});
+    let dailyPlan = DataStore.getJSON("eduhub_daily_plan", { date: todayStr(), tasks: DEFAULT_PLAN });
+
+    if (dailyXP.date !== todayStr()) { dailyXP = { date: todayStr(), amount: 0 }; DataStore.setJSON("eduhub_daily_xp", dailyXP); }
+    if (dailyPlan.date !== todayStr()) { dailyPlan = { date: todayStr(), tasks: DEFAULT_PLAN.map(t => ({ ...t, done:false })) }; DataStore.setJSON("eduhub_daily_plan", dailyPlan); }
+
+    let activeCat = "Wszystkie", studyTab = "flashcards", fcIdx = 0, fcFlipped = false, quizIdx = 0, examTimer = null, examSeconds = 120, examScore = 0;
+    let difficulty = "standard", simIdx = 0, simMistakes = 0, simAnswered = false;
+
+    const $ = id => document.getElementById(id);
+
+    function showToast(msg, type = "") {
+      const el = document.createElement("div");
+      el.className = "toast " + type;
+      el.textContent = msg;
+      $("toastWrap").appendChild(el);
+      setTimeout(() => el.remove(), 2600);
+    }
+
+    function toggleMobileSidebar() { $("sidebar").classList.toggle("open"); }
+
+    function switchView(view) {
+      document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+      $("view-" + view).classList.add("active");
+      document.querySelectorAll(".main-tab").forEach(t => t.classList.toggle("active", t.dataset.view === view));
+      $("sidebar").classList.remove("open");
+      if (view === "study") renderStudyPanel();
+      if (view === "progress") { updateUI(); renderDailyPlan(); }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function selectSideCategory(cat) {
+      activeCat = cat;
+      document.querySelectorAll(".side-item[data-cat]").forEach(b => b.classList.toggle("active", b.dataset.cat === cat));
+      switchView("catalog");
+      renderPills();
+      renderGrid();
+    }
+
+    function renderPills() {
+      const cats = ["Wszystkie", "Medyczne", "Opiekuńcze", "IT i Biznes"];
+      $("pillBar").innerHTML = cats.map(c => `<button type="button" class="pill ${c === activeCat ? "active" : ""}" onclick="selectSideCategory('${c}')">${c}</button>`).join("");
+    }
+
+    function renderGrid() {
+      const list = PROFESSIONS.filter(p => activeCat === "Wszystkie" || p.cat === activeCat);
+      $("professionGrid").innerHTML = list.map(p => `
+        <article class="tpl-card">
+          <div class="tpl-preview" style="background:${p.grad};">
+            <span class="code-tag">${p.code}</span>
+            <span class="big-icon">${p.icon}</span>
+          </div>
+          <div class="tpl-body">
+            <h3>${p.title}</h3>
+            <p>${p.desc}</p>
+            <div class="tpl-meta">${p.modules} modułów • ${p.lessons} lekcji</div>
+            <div class="tpl-actions">
+              <a href="${p.url}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Otwórz →</a>
+              <button type="button" class="btn btn-soft" onclick="switchView('study')">Ćwicz</button>
             </div>
-            <div class="p-4 sm:p-5 overflow-y-auto space-y-4 text-xs sm:text-sm">
-                <!-- Parametry życiowe -->
-                <div class="bg-slate-950 border border-slate-800 rounded-xl p-3.5">
-                    <h4 class="font-bold text-emerald-400 uppercase tracking-wider text-xs mb-2">1. Normy parametrów życiowych (dorosły w spoczynku)</h4>
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-slate-300">
-                        <div class="bg-slate-900 p-2.5 rounded-lg border border-slate-800">
-                            <span class="font-semibold text-white">Tętno (HR):</span> 60–100 uderzeń/min<br>
-                            <span class="text-[11px] text-slate-400">&lt;60 bradykardia | &gt;100 tachykardia</span>
-                        </div>
-                        <div class="bg-slate-900 p-2.5 rounded-lg border border-slate-800">
-                            <span class="font-semibold text-white">Oddech (RR):</span> 12–20 oddechów/min<br>
-                            <span class="text-[11px] text-slate-400">&lt;12 bradypnoe | &gt;20 tachypnoe | 0 bezdech</span>
-                        </div>
-                        <div class="bg-slate-900 p-2.5 rounded-lg border border-slate-800">
-                            <span class="font-semibold text-white">Ciśnienie tętnicze:</span> optymalne &lt;120/80 mmHg<br>
-                            <span class="text-[11px] text-slate-400">Prawidłowe: 120–129 / 80–84 | Nadciśnienie: ≥140/90</span>
-                        </div>
-                        <div class="bg-slate-900 p-2.5 rounded-lg border border-slate-800">
-                            <span class="font-semibold text-white">Temperatura ciała:</span> 36,0–37,0°C<br>
-                            <span class="text-[11px] text-slate-400">37,1–38,0°C stan podgorączkowy | &gt;38,0°C gorączka</span>
-                        </div>
-                        <div class="bg-slate-900 p-2.5 rounded-lg border border-slate-800">
-                            <span class="font-semibold text-white">Saturacja (SpO₂):</span> 95–99%<br>
-                            <span class="text-[11px] text-slate-400">&lt;90% niewydolność oddechowa (u POChP cel: 88–92%)</span>
-                        </div>
-                        <div class="bg-slate-900 p-2.5 rounded-lg border border-slate-800">
-                            <span class="font-semibold text-white">Diureza dobowa:</span> 1000–2000 ml/24h<br>
-                            <span class="text-[11px] text-slate-400">&lt;500 ml skąpomocz | &lt;100 ml bezmocz | &gt;2500 ml wielomocz</span>
-                        </div>
-                    </div>
-                </div>
+          </div>
+        </article>
+      `).join("");
+    }
 
-                <!-- Segregacja odpadów -->
-                <div class="bg-slate-950 border border-slate-800 rounded-xl p-3.5">
-                    <h4 class="font-bold text-emerald-400 uppercase tracking-wider text-xs mb-2">2. Segregacja odpadów w opiece medycznej</h4>
-                    <ul class="space-y-2 text-slate-300">
-                        <li class="flex items-start gap-2.5">
-                            <span class="w-3.5 h-3.5 rounded-full bg-red-500 shrink-0 mt-0.5"></span>
-                            <div><strong class="text-red-400">Czerwony worek (18 01 03*):</strong> odpady zakaźne – skażone krwią, wydzielinami, opatrunki po zmianie, rękawiczki zakaźne. (Max 72h, zapełnienie do 2/3).</div>
-                        </li>
-                        <li class="flex items-start gap-2.5">
-                            <span class="w-3.5 h-3.5 rounded-full bg-red-600 border border-white shrink-0 mt-0.5"></span>
-                            <div><strong class="text-red-300">Czerwony pojemnik twardościenny:</strong> odpady ostre (igły, skalpele, ampułki) – zapełnienie max do 2/3 wysokości, nigdy nie nakładać osłonek na igły!</div>
-                        </li>
-                        <li class="flex items-start gap-2.5">
-                            <span class="w-3.5 h-3.5 rounded-full bg-amber-400 shrink-0 mt-0.5"></span>
-                            <div><strong class="text-amber-300">Żółty worek (18 01 06*):</strong> odpady chemiczne, przeterminowane leki, odczynniki, resztki środków dezynfekcyjnych.</div>
-                        </li>
-                        <li class="flex items-start gap-2.5">
-                            <span class="w-3.5 h-3.5 rounded-full bg-blue-500 shrink-0 mt-0.5"></span>
-                            <div><strong class="text-blue-400">Niebieski / Czarny worek (18 01 04):</strong> odpady medyczne inne niż niebezpieczne – pieluchomajtki bez zakażenia, podkłady higieniczne, opakowania.</div>
-                        </li>
-                    </ul>
-                </div>
+    function addXP(val, reason) {
+      xp += val;
+      dailyXP.amount += val;
+      DataStore.set("eduhub_xp", xp);
+      DataStore.setJSON("eduhub_daily_xp", dailyXP);
+      const t = todayStr();
+      if (streakData.lastDate !== t) {
+        const y = new Date(Date.now() - 86400000).toISOString().slice(0, 10);
+        streakData.count = streakData.lastDate === y ? streakData.count + 1 : 1;
+        streakData.lastDate = t;
+        DataStore.setJSON("eduhub_streak", streakData);
+      }
+      historyLog.unshift({ label: `${reason} (+${val} XP)`, time: new Date().toLocaleTimeString("pl-PL", { hour:"2-digit", minute:"2-digit" }) });
+      if (historyLog.length > 15) historyLog = historyLog.slice(0, 15);
+      DataStore.setJSON("eduhub_history", historyLog);
+      updateUI();
+      showToast(`+${val} XP • ${reason}`, "ok");
+    }
 
-                <!-- Skala Nortona -->
-                <div class="bg-slate-950 border border-slate-800 rounded-xl p-3.5">
-                    <h4 class="font-bold text-emerald-400 uppercase tracking-wider text-xs mb-2">3. Skala Nortona (ryzyko odleżyn)</h4>
-                    <p class="text-slate-300 mb-1.5">Ocenia 5 kryteriów (1–4 pkt każde, max 20 pkt): <strong>stan fizyczny, stan świadomości, aktywność, zdolność poruszania się, czynność zwieraczy</strong>.</p>
-                    <div class="px-3 py-2 rounded-lg bg-amber-500/15 border border-amber-500/30 text-amber-300 font-semibold">
-                        Wynik ≤ 14 punktów oznacza podwyższone ryzyko rozwoju odleżyn i konieczność wdrożenia profilaktyki!
-                    </div>
-                </div>
-            </div>
-            <div class="px-5 py-3 border-t border-slate-800 flex justify-end">
-                <button onclick="closeCheatSheet()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold">Zamknij</button>
-            </div>
-        </div>
-    </div>
+    function updateUI() {
+      const lvl = Math.floor(xp / 100) + 1;
+      const pct = xp % 100;
+      $("statLevel").textContent = `Poz. ${lvl}`;
+      $("statXP").textContent = `${xp} XP zebranych`;
+      $("statStreak").textContent = `${streakData.count} dni`;
+      $("dashTodayXP").textContent = `${dailyXP.amount} / 60`;
+      $("overallPctLabel").textContent = `${pct}%`;
+      $("levelProgressBar").style.width = `${pct}%`;
+      $("mistakesTabCount").textContent = wrongAnswers.length;
+      $("sideWrongCount").textContent = wrongAnswers.length;
+      $("recentHistoryList").innerHTML = historyLog.length
+        ? historyLog.slice(0, 5).map(h => `<li class="list-item"><span>${h.label}</span><small style="color:var(--muted);">${h.time}</small></li>`).join("")
+        : `<li class="list-item"><span>Brak aktywności — zacznij naukę!</span></li>`;
+    }
 
-    <!-- ==================== MODAL: POTWIERDZENIE RESETU ==================== -->
-    <div id="reset-modal" class="fixed inset-0 z-50 hidden bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
-        <div class="bg-slate-900 border border-slate-700 rounded-2xl max-w-sm w-full p-5 shadow-2xl">
-            <h3 class="font-bold text-base text-white mb-2">Wyzerować cały postęp nauki?</h3>
-            <p class="text-xs text-slate-400 mb-4 leading-relaxed">Spowoduje to wyczyszczenie opanowanych tematów, fiszek, kroków procedur oraz wyniku testu. Twoje własne notatki tekstowe pozostaną nietknięte.</p>
-            <div class="flex justify-end gap-2">
-                <button onclick="closeResetModal()" class="px-3.5 py-2 rounded-xl bg-slate-800 text-slate-300 text-xs font-semibold">Anuluj</button>
-                <button onclick="executeResetProgress()" class="px-3.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-semibold">Tak, resetuj</button>
-            </div>
-        </div>
-    </div>
+    function renderDailyPlan() {
+      $("dailyPlanList").innerHTML = dailyPlan.tasks.map((t, i) => `
+        <li class="list-item ${t.done ? "done" : ""}" style="justify-content:flex-start;cursor:pointer;" onclick="togglePlanTask(${i})">
+          <input type="checkbox" ${t.done ? "checked" : ""} onclick="event.stopPropagation();togglePlanTask(${i})" />
+          <span>${t.text}</span>
+        </li>
+      `).join("");
+    }
+    function togglePlanTask(i) {
+      dailyPlan.tasks[i].done = !dailyPlan.tasks[i].done;
+      DataStore.setJSON("eduhub_daily_plan", dailyPlan);
+      renderDailyPlan();
+    }
 
-    <!-- ==================== JAVASCRIPT APPLICATION DATA & LOGIC ==================== -->
-    <script>
-        // =========================================================================
-        // 1. BAZA DANYCH MERYTORYCZNYCH (MED.14 - OPIEKUN MEDYCZNY)
-        // =========================================================================
-
-        const KNOWLEDGE_CATEGORIES = [
-            { id: 'all', label: 'Wszystkie' },
-            { id: 'anatomia', label: 'Anatomia i patologia' },
-            { id: 'opieka', label: 'Czynności opiekuńcze' },
-            { id: 'pomiary', label: 'Pomiary i stany nagłe' },
-            { id: 'aktywizacja', label: 'Aktywizacja i komunikacja' },
-            { id: 'bhp', label: 'BHP i profilaktyka zakażeń' }
-        ];
-
-        const KNOWLEDGE_TOPICS = [
-            {
-                id: 'k1',
-                category: 'anatomia',
-                categoryLabel: 'Anatomia i patologia',
-                title: 'Zmiany inwolucyjne w wieku podeszłym (geriatria)',
-                summary: 'Naturalne zmiany fizjologiczne zachodzące w organizmie seniora oraz wielochorobowość.',
-                bullets: [
-                    '<strong>Układ ruchu:</strong> spadek masy i siły mięśniowej (sarkopenia), zmniejszenie gęstości kości (osteoporoza), sztywność stawów, pochylona sylwetka, ryzyko upadków.',
-                    '<strong>Układ krążenia i oddechowy:</strong> sztywnienie ścian naczyń (skłonność do nadciśnienia i hipotonii ortostatycznej), zmniejszenie pojemności życiowej płuc oraz osłabienie odruchu kaszlowego.',
-                    '<strong>Układ pokarmowy i moczowy:</strong> osłabienie perystaltyki jelit (zaparcia), zanik kubków smakowych, zmniejszone odczuwanie pragnienia (ryzyko odwodnienia!), nietrzymanie moczu (inkontynencja).',
-                    '<strong>Narządy zmysłów i skóra:</strong> starczowzroczność, zaćma, niedosłuch (szczególnie wysokich tonów), cienka, przesuszona skóra z mniejszą ilością tkanki podskórnej.'
-                ],
-                examTip: 'Na egzaminie pamiętaj: u osób starszych pragnienie jest osłabione, dlatego opiekun musi regularnie proponować płyny, nawet gdy senior nie zgłasza pragnienia.'
-            },
-            {
-                id: 'k2',
-                category: 'anatomia',
-                categoryLabel: 'Anatomia i patologia',
-                title: 'Choroby otępienne (Alzheimera) oraz udar mózgu',
-                summary: 'Charakterystyka zaburzeń neurologicznych i ich wpływ na codzienne funkcjonowanie podopiecznego.',
-                bullets: [
-                    '<strong>Choroba Alzheimera:</strong> postępujące otępienie – zaburzenia pamięci świeżej, dezorientacja w czasie i przestrzeni, afazja (zaburzenia mowy), apraksja (utrata zdolności wykonywania wyuczonych ruchów), agnozja (nierozpoznawanie przedmiotów/osób).',
-                    '<strong>Udar mózgu (niedokrwienny lub krwotoczny):</strong> nagłe wystąpienie niedowładu lub porażenia połowiczego (hemiplegia), asymetria twarzy, zaburzenia mowy (afazja ruchowa lub czuciowa), zaburzenia połykania (dysfagia).',
-                    '<strong>Zespół zaniedbywania stronnego:</strong> chory po udarze może nie zauważać porażonej strony ciała – podchodzimy do niego od strony sprawnej, ale stymulujemy również stronę porażoną.'
-                ],
-                examTip: 'Przy ubieraniu osoby z niedowładem połowiczym obowiązuje zasada: ZDEJMUJEMY najpierw ze strony zdrowej, ZAKŁADAMY najpierw na stronę porażoną!'
-            },
-            {
-                id: 'k3',
-                category: 'anatomia',
-                categoryLabel: 'Anatomia i patologia',
-                title: 'Cukrzyca i najczęstsze choroby przewlekłe (POChP, niewydolność krążenia)',
-                summary: 'Obserwacja objawów zaostrzeń oraz zasady pielęgnacji w chorobach przewlekłych.',
-                bullets: [
-                    '<strong>Hipoglikemia (niedocukrzenie &lt;70 mg/dl):</strong> stan bezpośredniego zagrożenia życia! Objawy: zimne poty, drżenie rąk, bladość, niepokój, zaburzenia świadomości. Postępowanie (gdy przytomny): podać cukier prosty (sok, glukoza).',
-                    '<strong>Hiperglikemia (przecukrzenie):</strong> wzmożone pragnienie (polidypsja), wielomocz (poliuria), suchość skóry, zapach acetonu z ust (kwasica ketonowa).',
-                    '<strong>Stopa cukrzycowa:</strong> codzienna kontrola stóp (lusterkiem), mycie w wodzie max 37°C, dokładne osuszanie między palcami, nieobcinanie paznokci ostrymi narzędziami (tylko piłowanie).',
-                    '<strong>Niewydolność serca i POChP:</strong> duszność (często pozycja ortopnoë – wysoka z podparciem), obrzęki wokół kostek (szczególnie wieczorem), sinica obwodowa.'
-                ],
-                examTip: 'Cukrzykowi nigdy nie moczymy długo stóp i nie używamy ostrych cążków ani tarek do pięt ze względu na zaburzenia czucia i utrudnione gojenie ran.'
-            },
-            {
-                id: 'k4',
-                category: 'opieka',
-                categoryLabel: 'Czynności opiekuńcze',
-                title: 'Profilaktyka odleżyn oraz klasyfikacja stopni (I–IV)',
-                summary: 'Miejsca predysponowane, czynniki ryzyka, skale oceny (Norton, Braden) oraz podział kliniczny.',
-                bullets: [
-                    '<strong>Miejsca szczególnie narażone:</strong> w pozycji na plecach: potylica, łopatki, wyrostki kolczyste kręgosłupa, kość krzyżowa, pięty, łokcie; w pozycji na boku: małżowina uszna, bark, krętarz większy kości udowej, kłykcie kolan, kostki.',
-                    '<strong>Stopień I:</strong> nieblednące pod wpływem ucisku zaczerwienienie nieuszkodzonej skóry (test palca – brak zblednięcia po ucisku).',
-                    '<strong>Stopień II:</strong> powierzchowne uszkodzenie naskórka i/lub skóry właściwej – otarcie, pęcherz surowiczy, płytkie owrzodzenie.',
-                    '<strong>Stopień III:</strong> uszkodzenie pełnej grubości skóry aż do tkanki podskórnej (głęboki krater, bez zajęcia powięzi i mięśni).',
-                    '<strong>Stopień IV:</strong> rozległa martwica obejmująca mięśnie, ścięgna, torebki stawowe i kości.',
-                    '<strong>Profilaktyka:</strong> zmiana pozycji co 2 godziny (w nocy co 3–4h), materac przeciwodleżynowy zmiennociśnieniowy, unikanie tarcia i sił ścinających, gładka pościel bez okruchów, dieta wysokobiałkowa.'
-                ],
-                examTip: 'Nigdy nie masujemy bezpośrednio miejsc zaczerwienionych (I stopień odleżyny) ani nie używamy kółek gumowych pod kość krzyżową (powodują niedokrwienie obręczy tkanek)!'
-            },
-            {
-                id: 'k5',
-                category: 'opieka',
-                categoryLabel: 'Czynności opiekuńcze',
-                title: 'Toaleta ciała w łóżku i higiena jamy ustnej',
-                summary: 'Zasady mycia podopiecznego unieruchomionego zgodnie z kierunkiem od miejsc czystych do brudnych.',
-                bullets: [
-                    '<strong>Temperatura wody i pomieszczenia:</strong> w pomieszczeniu 22–24°C, brak przeciągów; woda do mycia ok. 37–40°C (sprawdzamy termometrem lub wewnętrzną stroną przedramienia).',
-                    '<strong>Kolejność mycia:</strong> 1) oczy (od zewnętrznego do wewnętrznego kącika – każdy osobno!) i twarz (bez mydła lub łagodnym preparatem), 2) szyja i klatka piersiowa, 3) brzuch (ze szczególnym uwzględnieniem pępka i fałdów), 4) kończyny górne (od dłoni w stronę pachy), 5) plecy i pośladki (po obróceniu na bok), 6) kończyny dolne (od stóp w stronę pachwiny), 7) okolice intymne/krocze (zmiana wody i myjki, od spojenia łonowego w stronę odbytu).',
-                    '<strong>Higiena jamy ustnej u nieprzytomnego:</strong> ułożenie na boku (ochrona przed zachłyśnięciem!), użycie szpatułki owiniętej gazikiem zwilżonym roztworem do płukania lub solą fizjologiczną.'
-                ],
-                examTip: 'Oczy myjemy zawsze od kącika zewnętrznego do wewnętrznego (w stronę nosa, zgodnie z odpływem łez), używając osobnego gazika dla każdego oka.'
-            },
-            {
-                id: 'k6',
-                category: 'opieka',
-                categoryLabel: 'Czynności opiekuńcze',
-                title: 'Karmienie podopiecznego i profilaktyka zachłyśnięcia (dysfagia)',
-                summary: 'Bezpieczne wsparcie w przyjmowaniu pokarmów i płynów u osób z zaburzeniami połykania.',
-                bullets: [
-                    '<strong>Pozycja podczas posiłku:</strong> wysoka (Fowlera) lub siedząca pod kątem 75–90° z głową lekko pochyloną do przodu (broda skierowana ku klatce piersiowej – chroni drogi oddechowe!). Po posiłku chory pozostaje w pozycji uniesionej przez min. 30 minut.',
-                    '<strong>Zasady przy dysfagii:</strong> podawanie małych porcji (1/3–1/2 łyżeczki) na środek lub sprawną stronę języka, zagęszczanie płynów specjalnymi zagęszczaczami (rzadkie płyny najłatwiej powodują zakrztuszenie), unikanie pośpiechu i rozmowy w trakcie przełykania.',
-                    '<strong>Objawy cichej aspiracji:</strong> mokry/bulgoczący głos po przełknięciu, pokasływanie, łzawienie oczu, resztki jedzenia zalegające w policzku.'
-                ],
-                examTip: 'U osoby po udarze z niedowładem połowiczym pokarm wkładamy do ust po stronie ZDROWEJ (sprawnej), gdzie zachowane jest czucie i ruchomość mięśni.'
-            },
-            {
-                id: 'k7',
-                category: 'pomiary',
-                categoryLabel: 'Pomiary i stany nagłe',
-                title: 'Pomiar parametrów życiowych (tętno, oddech, RR, temperatura)',
-                summary: 'Technika prawidłowego wykonania pomiarów oraz interpretacja odchyleń od normy.',
-                bullets: [
-                    '<strong>Tętno (HR):</strong> badamy opuszkami palców II, III i IV (nigdy kciukiem!) najczęściej na tętnicy promieniowej przez pełne 60 sekund. Oceniamy: częstość (norma 60–100/min), miarowość (rytm) i napięcie.',
-                    '<strong>Oddech (RR):</strong> liczymy przez 60 sekund niepostrzeżenie (np. trzymając dłoń na nadgarstku podopiecznego jak przy badaniu tętna), aby badany nie zmieniał rytmu oddechu. Norma: 12–20/min.',
-                    '<strong>Ciśnienie tętnicze (RR):</strong> 15 min odpoczynku przed pomiarem, mankiet na wysokości serca (2–3 cm powyżej zgięcia łokciowego), szerokość mankietu dopasowana do obwodu ramienia (zbyt wąski zawyża wynik!).',
-                    '<strong>Temperatura ciała:</strong> pomiar pod pachą (osuszony dół pachowy, norma 36,0–37,0°C), na czole/skroni (bezdotykowy) lub w uchu.'
-                ],
-                examTip: 'Zbyt wąski lub za luźno założony mankiet ciśnieniomierza FAŁSZYWIE ZAWYŻA wynik pomiaru ciśnienia tętniczego.'
-            },
-            {
-                id: 'k8',
-                category: 'pomiary',
-                categoryLabel: 'Pomiary i stany nagłe',
-                title: 'Stany nagłe, pierwsza pomoc i RKO (resuscytacja krążeniowo-oddechowa)',
-                summary: 'Algorytm postępowania w nagłym zatrzymaniu krążenia, zadławieniu i omdleniu.',
-                bullets: [
-                    '<strong>Algorytm BLS (dorosły):</strong> 1) Ocena bezpieczeństwa, 2) Ocena przytomności (potrząśnięcie za ramiona i głośne pytanie), 3) Wołanie o pomoc i udrożnienie dróg oddechowych (odgięcie głowy i uniesienie żuchwy), 4) Ocena oddechu przez 10 sekund (widzę, słyszę, czuję – min. 2 prawidłowe oddechy), 5) Wezwanie ZRM (112/999) i przyniesienie AED, 6) Uciski klatki piersiowej: <strong>30 uciśnięć na głębokość 5–6 cm w tempie 100–120/min</strong> + 2 oddechy ratownicze.',
-                    '<strong>Pozycja boczna bezpieczna:</strong> stosujemy u osoby NIEPRZYTOMNEJ, ale PRAWIDŁOWO ODDYCHAJĄCEJ (bez podejrzenia urazu kręgosłupa).',
-                    '<strong>Zadławienie (niedrożność dróg oddechowych):</strong> jeśli kaszle efektywnie – zachęcamy do kaszlu; jeśli nie może oddychać/mówić – 5 uderzeń w okolicę międzyłopatkową, a następnie 5 uciśnięć nadbrzusza (chwyt Heimlicha) na zmianę.'
-                ],
-                examTip: 'Oddech u nieprzytomnego oceniamy maksymalnie przez 10 sekund. Pojedyncze, wolne westchnienia (oddech agonalny) traktujemy jako BRAK oddechu i rozpoczynamy RKO!'
-            },
-            {
-                id: 'k9',
-                category: 'pomiary',
-                categoryLabel: 'Pomiary i stany nagłe',
-                title: 'Bilans płynów i obserwacja wydalin',
-                summary: 'Monitorowanie gospodarki wodno-elektrolitowej oraz ocena moczu i stolca.',
-                bullets: [
-                    '<strong>Bilans płynów (24h):</strong> zestawienie ilości płynów przyjętych (napoje, zupy, kroplówki, woda metaboliczna) z płynami wydalonymi (mocz, wymioty, biegunka, obfite poty). Bilans zrównoważony wynosi ok. 0 ml.',
-                    '<strong>Ocena moczu:</strong> fizjologicznie słomkowy, przejrzysty, lekko kwaśny. Niepokojące: krwiomocz (czerwony), ropomocz (mętny), ciemny jak piwo (odwodnienie lub choroby wątroby).',
-                    '<strong>Ocena stolca:</strong> stolec smolisty (czarny) – krwawienie z górnego odcinka przewodu pokarmowego; świeża krew – krwawienie z dolnego odcinka; odbarwiony (gliniasty) – zastój żółci.'
-                ],
-                examTip: 'Czarny, smolisty stolec (melena) może świadczyć o krwawieniu z żołądka lub dwunastnicy (chyba że podopieczny przyjmuje preparaty żelaza lub węgiel aktywny) – wymaga pilnego zgłoszenia pielęgniarce/lekarzowi.'
-            },
-            {
-                id: 'k10',
-                category: 'aktywizacja',
-                categoryLabel: 'Aktywizacja i komunikacja',
-                title: 'Komunikacja z podopiecznym z otępieniem, niedosłuchem i afazją',
-                summary: 'Budowanie relacji terapeutycznej, empatia oraz skuteczne porozumiewanie się.',
-                bullets: [
-                    '<strong>Komunikacja z osobą z demencją:</strong> krótkie, proste zdania; jedno polecenie na raz; spokojny, ciepły ton głosu; kontakt wzrokowy na poziomie oczu podopiecznego; nie kłócimy się i nie wytykamy błędów pamięciowych (walidacja emocji).',
-                    '<strong>Komunikacja z osobą niedosłyszącą:</strong> mówimy wyraźnie (nie krzyczymy!), twarzą skierowaną do podopiecznego (umożliwienie czytania z ruchu warg), eliminujemy szumy z otoczenia (radio, TV), upewniamy się, że aparat słuchowy jest włączony i ma sprawną baterię.',
-                    '<strong>Komunikacja przy afazji:</strong> pytania zamknięte (wymagające odpowiedzi TAK/NIE), korzystanie z piktogramów, tablic komunikacyjnych i gestów, dawanie dużej ilości czasu na odpowiedź.'
-                ],
-                examTip: 'Krzyk podnosi ton głosu (częstotliwość), a osoby starsze gorzej słyszą właśnie wysokie dźwięki – dlatego mówimy nieco głośniej, ale NISKIM i wyraźnym głosem.'
-            },
-            {
-                id: 'k11',
-                category: 'aktywizacja',
-                categoryLabel: 'Aktywizacja i komunikacja',
-                title: 'Terapia zajęciowa i aktywizacja podopiecznego',
-                summary: 'Podtrzymywanie sprawności fizycznej, poznawczej i społecznej seniora lub osoby chorej.',
-                bullets: [
-                    '<strong>Ergoterapia:</strong> terapia przez pracę i czynności manualne (lepienie w glinie, dziewiarstwo, prace w ogrodzie, stolarstwo) – poprawia motorykę małą i daje poczucie sprawczości.',
-                    '<strong>Arteterapia:</strong> muzykoterapia (słuchanie, śpiew), biblioterapia (czytanie książek/prasy), choreoterapia (taniec), plastykoterapia (rysowanie, malowanie).',
-                    '<strong>Socjoterapia i ludoterapia:</strong> gry planszowe, zabawy towarzyskie, trening umiejętności społecznych, terapia reminiscencyjna (wspomnieniowa – oglądanie starych zdjęć i pamiątek u osób z otępieniem).',
-                    '<strong>Zasada główna opieki:</strong> „Pomagać tak, aby nie wyręczać” – wspieramy tylko te czynności, których podopieczny nie wykona samodzielnie.'
-                ],
-                examTip: 'Wyręczanie podopiecznego w czynnościach, które potrafi wykonać sam (np. mycie zębów czy jedzenie łyżką), prowadzi do wtórnej niesamodzielności i depresji.'
-            },
-            {
-                id: 'k12',
-                category: 'bhp',
-                categoryLabel: 'BHP i profilaktyka zakażeń',
-                title: 'Higiena rąk (5 momentów WHO) i środki ochrony indywidualnej (ŚOI)',
-                summary: 'Kluczowe zasady przerywania dróg szerzenia się zakażeń w opiece medycznej.',
-                bullets: [
-                    '<strong>5 momentów higieny rąk wg WHO:</strong> 1) Przed kontaktem z podopiecznym, 2) Przed czystą/aseptyczną procedurą, 3) Po kontakcie z płynami ustrojowymi (i po zdjęciu rękawiczek!), 4) Po kontakcie z podopiecznym, 5) Po kontakcie z otoczeniem podopiecznego.',
-                    '<strong>Technika wg Ayliffa:</strong> 6 etapów wcierania preparatu dezynfekcyjnego w suche dłonie przez ok. 30 sekund (aż do całkowitego wyschnięcia).',
-                    '<strong>Kolejność zakładania ŚOI:</strong> fartuch ochronny → maska → gogle/przyłbica → rękawiczki.',
-                    '<strong>Kolejność zdejmowania ŚOI (najbardziej skażone na początku!):</strong> rękawiczki → dezynfekcja rąk → gogle/przyłbica → fartuch (zwijając do środka) → maska (za troczki/gumki) → dezynfekcja rąk.'
-                ],
-                examTip: 'Rękawiczki ochronne NIE zastępują higieny rąk! Ręce dezynfekujemy zarówno PRZED założeniem rękawiczek, jak i natychmiast PO ich zdjęciu.'
-            },
-            {
-                id: 'k13',
-                category: 'bhp',
-                categoryLabel: 'BHP i profilaktyka zakażeń',
-                title: 'Dezynfekcja, sterylizacja oraz postępowanie z odpadami i bielizną',
-                summary: 'Poziomy dekontaminacji sprzętu oraz przepisy sanitarne dotyczące odpadów medycznych.',
-                bullets: [
-                    '<strong>Mycie:</strong> usunięcie widocznych zanieczyszczeń (kurz, białko, tłuszcz) wodą z detergentem.',
-                    '<strong>Dezynfekcja (odkażanie):</strong> niszczenie form wegetatywnych drobnoustrojów (bakterii, wirusów, grzybów) – NIE niszczy form przetrwalnikowych (spor).',
-                    '<strong>Sterylizacja (wyjaławianie):</strong> całkowite zniszczenie wszystkich drobnoustrojów wraz z formami przetrwalnikowymi (np. w autoklawie parowym).',
-                    '<strong>Odpady medyczne:</strong> worki/pojemniki wypełniamy maksymalnie do <strong>2/3 objętości</strong>, opisujemy (kod odpadu, miejsce wytworzenia, data i godzina zamknięcia), nie przesypujemy i nie uciskamy!',
-                    '<strong>Bielizna pościelowa:</strong> brudnej bielizny nie trzepiemy, nie przytulamy do swojego fartucha, nie kładziemy na podłodze – składamy do środka i wkładamy bezpośrednio do worka na brudną bieliznę.'
-                ],
-                examTip: 'Bieliznę zabrudzoną krwią lub wydalinami (zakaźną) umieszczamy w worku koloru czerwonego lub odpowiednio oznakowanym worku rozpuszczalnym w wodzie.'
-            },
-            {
-                id: 'k14',
-                category: 'bhp',
-                categoryLabel: 'BHP i profilaktyka zakażeń',
-                title: 'Ergonomia pracy i bezpieczne przemieszczanie podopiecznego',
-                summary: 'Ochrona kręgosłupa opiekuna oraz bezpieczna transferacja chorego.',
-                bullets: [
-                    '<strong>Zasady ergonomii opiekuna:</strong> zbliżyć się jak najbliżej do podopiecznego, ustawić stopy na szerokość barków (jedna stopa wysunięta w kierunku ruchu), ugiąć nogi w kolanach i biodrach, zachować proste plecy, napiąć mięśnie brzucha, unikać skrętów tułowia podczas dźwigania.',
-                    '<strong>Wysokość łóżka:</strong> do zabiegów pielęgnacyjnych łóżko podnosimy na wysokość bioder opiekuna; do przesiadania (transferu) opuszczamy łóżko tak, aby stopy podopiecznego swobodnie opierały się o podłogę.',
-                    '<strong>Sprzęt pomocniczy:</strong> maty ślizgowe (do podciągania i obracania w łóżku), pasy do transferu, dysk obrotowy, podnośnik transportowo-kąpielowy, balkonik, laska (trzymana zawsze po stronie ZDROWEJ!).'
-                ],
-                examTip: 'Laskę lub kulę łokciową podopieczny trzyma zawsze po stronie ZDROWEJ (przeciwnej do chorej kończyny dolnej), aby odciążyć chorą nogę i zachować równowagę.'
-            },
-            {
-                id: 'k15',
-                category: 'opieka',
-                categoryLabel: 'Czynności opiekuńcze',
-                title: 'Stomia (kolostomia, ileostomia, urostomia) oraz cewnik Foleya',
-                summary: 'Zasady pielęgnacji przetok wydalniczych oraz układu zamkniętego cewnika pęcherzowego.',
-                bullets: [
-                    '<strong>Cewnik Foleya:</strong> worek na mocz musi znajdować się ZAWSZE <strong>poniżej poziomu pęcherza moczowego</strong> (zapobiega cofaniu się moczu i zakażeniom ZUM), nie może dotykać podłogi, dren nie może być zagięty ani zaciśnięty.',
-                    '<strong>Higiena przy cewniku:</strong> codzienne mycie okolicy cewki moczowej wodą z mydłem od ujścia cewki w dół (po drenie), bez szarpania cewnika.',
-                    '<strong>Pielęgnacja stomii:</strong> otwór w płytce stomijnej wycinamy dokładnie na wymiar stomii (z luzem max 1–2 mm, aby treść jelitowa nie podrażniała skóry wokół), worek jednoczęściowy opróżniamy przy zapełnieniu w 1/3–1/2.'
-                ],
-                examTip: 'Prawidłowo ukrwiona stomia ma kolor żywoczerwony/różowy i jest wilgotna jak błona śluzowa jamy ustnej. Zsinienie lub zblednięcie stomii świadczy o niedokrwieniu i wymaga natychmiastowego zgłoszenia lekarzowi!'
-            }
-        ];
-
-        const PROCEDURES_DATA = [
-            {
-                id: 'proc1',
-                title: 'Mycie całego ciała podopiecznego w łóżku',
-                duration: '25–30 min',
-                equipment: '2 miski (do mycia i płukania), dzbanek z wodą (37–40°C), termometr do wody, 2 myjki, 2 ręczniki, łagodny preparat myjący, balsam/oliwka, podkład nieprzemakalny, czysta bielizna osobista, rękawiczki jednorazowe, fartuch ochronny, kosz/worek na brudną bieliznę, worek na odpady.',
-                phases: [
-                    {
-                        name: 'Etap I: Przygotowanie (siebie, stanowiska, sprzętu, podopiecznego)',
-                        steps: [
-                            { text: 'Zamknij okna i drzwi (zapewnij temperaturę 22–24°C), osłoń łóżko parawanem dla zachowania intymności.', hint: 'Ochrona przed wychłodzeniem i poszanowanie godności pacjenta.' },
-                            { text: 'Zdezynfekuj ręce metodą Ayliffa, załóż fartuch ochronny oraz rękawiczki jednorazowe.', hint: 'ŚOI przed kontaktem z płynami ustrojowymi.' },
-                            { text: 'Poinformuj podopiecznego o planowanej czynności i uzyskaj jego zgodę; sprawdź, czy nie chce skorzystać z basenu/kaczki.', hint: 'Pęcherz powinien być opróżniony przed toaletą.' },
-                            { text: 'Przygotuj cały sprzęt w zasięgu ręki; sprawdź temperaturę wody (37–40°C).', hint: 'Unikaj odchodzenia od łóżka z mokrym podopiecznym.' },
-                            { text: 'Zablokuj hamulce łóżka, podnieś łóżko na wysokość swoich bioder (ergonomia), wyjmij poduszki zostawiając jedną płaską, rozbierz podopiecznego okrywając go prześcieradłem kąpielowym.', hint: 'Odsłaniaj tylko aktualnie mytą partię ciała.' }
-                        ]
-                    },
-                    {
-                        name: 'Etap II: Wykonanie czynności higienicznej',
-                        steps: [
-                            { text: 'Umyj oczy gazikami zwilżonymi wodą od kącika zewnętrznego do wewnętrznego (osobny gazik na każde oko), następnie umyj i osusz twarz, uszy i szyję.', hint: 'Twarz myjemy zazwyczaj samą wodą, chyba że pacjent prosi o łagodny preparat.' },
-                            { text: 'Podłóż ręcznik pod klatkę piersiową i brzuch, umyj myjką z preparatem, spłucz czystą wodą (druga myjka) i dokładnie osusz (szczególnie fałdy skórne pod piersiami i pępek).', hint: 'Wilgoć w fałdach sprzyja odparzeniom i grzybicy.' },
-                            { text: 'Umyj i osusz kończyny górne (od dłoni w kierunku dołu pachowego), zwracając uwagę na przestrzenie międzypalcowe.', hint: 'Mycie od obwodu do środka pobudza krążenie żylne.' },
-                            { text: 'Obróć podopiecznego na bok, podłóż ręcznik, umyj plecy i pośladki, spłucz, dokładnie osusz i wklep preparat nawilżający (oceniając skórę pod kątem zaczerwienień!).', hint: 'Kluczowy moment profilaktyki przeciwodleżynowej.' },
-                            { text: 'Zmień wodę w miskach. Umyj i osusz kończyny dolne (od stóp w stronę pachwin) oraz przestrzenie między palcami stóp.', hint: 'Woda po myciu pleców i pośladków wymaga wymiany.' },
-                            { text: 'Zmień wodę i rękawiczki na nowe. Podłóż podkład pod pośladki i wykonaj toaletę krocza (od spojenia łonowego w kierunku odbytu – z przodu do tyłu), spłucz i osusz.', hint: 'Kierunek od przodu do tyłu zapobiega przenoszeniu bakterii kałowych do cewki moczowej.' }
-                        ]
-                    },
-                    {
-                        name: 'Etap III: Uporządkowanie i dokumentacja',
-                        steps: [
-                            { text: 'Załóż czystą bieliznę osobistą, ułóż podopiecznego w wygodnej pozycji (np. na boku z wałkami odciążającymi), popraw pościel, opuść łóżko i podnieś barierki jeśli wymagane.', hint: 'Zapewnienie komfortu i bezpieczeństwa.' },
-                            { text: 'Uporządkuj stanowisko: zużyte gaziki/podkłady wyrzuć do odpowiedniego worka (czerwony jeśli skażone, niebieski/czarny jeśli nie), zdezynfekuj miski.', hint: 'Segregacja odpadów medycznych.' },
-                            { text: 'Zdejmij rękawiczki i fartuch, wykonaj higieniczną dezynfekcję rąk oraz odnotuj wykonanie zabiegu i stan skóry w dokumentacji.', hint: 'Każda czynność musi zostać udokumentowana.' }
-                        ]
-                    }
-                ]
-            },
-            {
-                id: 'proc2',
-                title: 'Zmiana bielizny pościelowej u podopiecznego leżącego',
-                duration: '15–20 min',
-                equipment: 'Czyste prześcieradło dolne, podkład płócienny (lub jednorazowy), poszwa na kołdrę, poszewka na poduszkę, rękawiczki jednorazowe, fartuch ochronny, worek na brudną bieliznę, wózek/krzesło na czystą bieliznę.',
-                phases: [
-                    {
-                        name: 'Etap I: Przygotowanie',
-                        steps: [
-                            { text: 'Zdezynfekuj ręce, załóż fartuch ochronny i rękawiczki. Przygotuj czystą bieliznę ułożoną w kolejności zakładania na krześle obok łóżka.', hint: 'Nigdy nie kładź czystej ani brudnej bielizny na podłodze!' },
-                            { text: 'Poinformuj podopiecznego o czynności, zapewnij intymność (parawan), zablokuj koła łóżka i ustaw je płasko na wysokości swoich bioder.', hint: 'Płaska pozycja ułatwia rolowanie pościeli i przetaczanie pacjenta.' },
-                            { text: 'Zdejmij kołdrę (włóż ją w czystą poszwę lub zostaw prześcieradło do okrycia pacjenta) oraz zdejmij zbędne poduszki.', hint: 'Podopieczny nie może leżeć odkryty.' }
-                        ]
-                    },
-                    {
-                        name: 'Etap II: Zmiana prześcieradła (metoda podłużna na boku)',
-                        steps: [
-                            { text: 'Przetocz podopiecznego bezpiecznie na bok (twarzą w stronę barierki lub drugiego opiekuna) i okryj go.', hint: 'Użyj ergonomicznego chwytu za bark i biodro.' },
-                            { text: 'Zroluj brudne prześcieradło (wraz z podkładem) od brzegu łóżka jak najbliżej pleców podopiecznego (stroną zabrudzoną do środka).', hint: 'Nie trzep pościeli, aby nie unosić drobnoustrojów w powietrzu.' },
-                            { text: 'Rozłóż na wolnej połowie materaca czyste prześcieradło (złożone w harmonijkę/wałek), dokładnie załóż rogi na materac i wsuń brzegi pod materac.', hint: 'Prześcieradło musi być idealnie gładkie (fałdy powodują odleżyny!).' },
-                            { text: 'Przetocz podopiecznego na drugą stronę (przez zrolowane wałki czystego i brudnego prześcieradła).', hint: 'Chory znajduje się teraz na czystej połowie.' },
-                            { text: 'Zdejmij brudne prześcieradło zwijając je do środka i włóż bezpośrednio do worka na brudną bieliznę (nie przyciskaj do swojego ubrania!).', hint: 'Ochrona przed przeniesieniem zakażeń.' },
-                            { text: 'Rozwiń i naciągnij pozostałą część czystego prześcieradła oraz podkładu, podwijając rogi pod materac.', hint: 'Sprawdź ręką, czy nie ma żadnych zmarszczek ani okruchów.' }
-                        ]
-                    },
-                    {
-                        name: 'Etap III: Zakończenie czynności',
-                        steps: [
-                            { text: 'Zmień poszewkę na poduszce, podłóż poduszkę pod głowę pacjenta, okryj go świeżo obleczoną kołdrą i ułóż wygodnie.', hint: 'Zapytaj podopiecznego o komfort ułożenia.' },
-                            { text: 'Opuść łóżko, zamknij worek z brudną bielizną, zdejmij ŚOI, zdezynfekuj ręce i odnotuj czynność w dokumentacji.', hint: 'Pełne domknięcie procedury.' }
-                        ]
-                    }
-                ]
-            },
-            {
-                id: 'proc3',
-                title: 'Pomiar ciśnienia tętniczego (RR) i tętna (HR)',
-                duration: '10 min',
-                equipment: 'Ciśnieniomierz (zegarowy + stetoskop lub automatyczny zwalidowany) z odpowiednio dobranym mankietem, zegarek z sekundnikiem, gazik z preparatem do dezynfekcji sprzętu, karta obserwacji/dokumentacja, długopis.',
-                phases: [
-                    {
-                        name: 'Etap I: Przygotowanie',
-                        steps: [
-                            { text: 'Zdezynfekuj ręce i zdezynfekuj membranę oraz oliwki stetoskopu przed użyciem.', hint: 'Zasada aseptyki sprzętu wielorazowego.' },
-                            { text: 'Upewnij się, że podopieczny odpoczywał min. 10–15 minut, nie pił kawy ani nie palił papierosów przez 30 minut przed pomiarem.', hint: 'Wysiłek i kofeina zawyżają wynik RR i HR.' },
-                            { text: 'Posadź lub ułóż podopiecznego wygodnie; ramię odsłonięte (bez uciskającego rękawa), podparte na poziomie serca, nogi nieskrzyżowane.', hint: 'Opuszczenie ręki poniżej serca zawyża wynik.' }
-                        ]
-                    },
-                    {
-                        name: 'Etap II: Wykonanie pomiarów',
-                        steps: [
-                            { text: 'Zbadaj tętno na tętnicy promieniowej przykładając opuszki palców II, III i IV przez pełne 60 sekund. Oceń częstość, miarowość i napięcie.', hint: 'Nigdy nie badaj tętna kciukiem (własne tętno badającego).' },
-                            { text: 'Załóż mankiet ciśnieniomierza na ramię 2–3 cm powyżej zgięcia łokciowego (znacznik tętnicy nad tętnicą ramienną), na szerokość 1–2 palców luzu.', hint: 'Nie zakładaj mankietu na rękę po mastektomii, z przetoką dializacyjną lub z niedowładem.' },
-                            { text: 'Przy metodzie osłuchowej: wyczuj tętnicę ramienną, przyłóż membranę stetoskopu, napompuj mankiet o ok. 30 mmHg powyżej zaniku tętna, wypuszczaj powietrze powoli (2–3 mmHg/s).', hint: 'I ton Korotkowa = ciśnienie skurczowe; zanik tonów (V ton) = rozkurczowe.' },
-                            { text: 'Wypuść całkowicie powietrze z mankietu i zdejmij go z ramienia podopiecznego.', hint: 'Nie zostawiaj napompowanego mankietu na ręce.' }
-                        ]
-                    },
-                    {
-                        name: 'Etap III: Dokumentacja i dezynfekcja',
-                        steps: [
-                            { text: 'Poinformuj podopiecznego o wyniku pomiaru i zapisz wartości w karcie obserwacji (np. RR 125/80 mmHg, HR 72/min, miarowe).', hint: 'W razie wartości alarmowych natychmiast powiadom pielęgniarkę/lekarza.' },
-                            { text: 'Zdezynfekuj stetoskop i mankiet, odłóż sprzęt na miejsce i zdezynfekuj ręce.', hint: 'Przygotowanie sprzętu do kolejnego użycia.' }
-                        ]
-                    }
-                ]
-            },
-            {
-                id: 'proc4',
-                title: 'Profilaktyka przeciwodleżynowa i zmiana pozycji (co 2h)',
-                duration: '15 min',
-                equipment: 'Wałki, kliny, poduszki do pozycjonowania, krem barierowy/oliwka, czysta pościel/podkład, karta zmiany pozycji ułożeniowych, rękawiczki jednorazowe.',
-                phases: [
-                    {
-                        name: 'Etap I: Ocena ryzyka i przygotowanie',
-                        steps: [
-                            { text: 'Zdezynfekuj ręce, załóż rękawiczki, poinformuj podopiecznego i zapewnij intymność.', hint: 'Podstawowy standard przed kontaktem z chorym.' },
-                            { text: 'Oceń ryzyko odleżyn wg skali Nortona (≤14 pkt = ryzyko) oraz obejrzyj skórę w miejscach wyniosłości kostnych.', hint: 'Zwróć uwagę na kość krzyżową, pięty, biodra, łopatki i łokcie.' }
-                        ]
-                    },
-                    {
-                        name: 'Etap II: Zmiana pozycji i odciążenie',
-                        steps: [
-                            { text: 'Unieś lub przetocz podopiecznego bez ciągnięcia po prześcieradle (eliminacja tarcia i sił ścinających – użyj podkładu lub maty ślizgowej).', hint: 'Ciągnięcie chorego po prześcieradle uszkadza naczynia podskórne.' },
-                            { text: 'Ułóż podopiecznego w nowej pozycji (np. boczna 30° skośna – odciąża jednocześnie kość krzyżową i krętarz większy!).', hint: 'Pozycja boczna 30° jest znacznie bezpieczniejsza niż pełne ułożenie 90° na biodrze.' },
-                            { text: 'Podeprzyj plecy poduszką/klinem, włóż miękką poduszkę między kolana i kostki, a pod łydki podłóż poduszkę tak, aby pięty unosiły się swobodnie w powietrzu.', hint: 'Pięty nie mogą dotykać materaca!' },
-                            { text: 'Wygładź prześcieradło i odzież podopiecznego, sprawdź działanie materaca przeciwodleżynowego zmiennociśnieniowego.', hint: 'Brak fałd i guzików pod ciałem.' }
-                        ]
-                    },
-                    {
-                        name: 'Etap III: Dokumentacja',
-                        steps: [
-                            { text: 'Zdejmij rękawiczki, zdezynfekuj ręce i wpisz godzinę oraz rodzaj ułożenia do Karty Zmiany Pozycji.', hint: 'Zmianę pozycji wykonujemy w dzień co 2 godziny, w nocy co 3–4 godziny.' }
-                        ]
-                    }
-                ]
-            },
-            {
-                id: 'proc5',
-                title: 'Karmienie podopiecznego z zaburzeniami połykania (dysfagia)',
-                duration: '20–30 min',
-                equipment: 'Posiłek o odpowiedniej konsystencji (papkowata/zmiksowana), płyn z dodatkiem zagęszczacza, mała łyżeczka, serwetka/śliniak, kubek z wodą, szczoteczka/zestaw do toalety jamy ustnej, rękawiczki jednorazowe.',
-                phases: [
-                    {
-                        name: 'Etap I: Przygotowanie podopiecznego i otoczenia',
-                        steps: [
-                            { text: 'Przewietrz salę, usuń nieprzyjemne zapachy/przedmioty (basen, kaczka), umyj ręce podopiecznego przed posiłkiem.', hint: 'Estetyka i higiena pobudzają łaknienie.' },
-                            { text: 'Zdezynfekuj własne ręce, załóż rękawiczki i zabezpiecz odzież podopiecznego serwetką.', hint: 'Zachowanie higieny.' },
-                            { text: 'Ułóż podopiecznego w pozycji wysokiej (75–90°), podeprzyj plecy poduszkami, lekko pochyl głowę chorego do przodu (broda w dół).', hint: 'Pochylenie brody w dół zamyka wejście do krtani i chroni przed zakrztuszeniem.' }
-                        ]
-                    },
-                    {
-                        name: 'Etap II: Podawanie posiłku',
-                        steps: [
-                            { text: 'Usiądź na wysokości oczu podopiecznego, nazwij podawane potrawy i sprawdź ich temperaturę.', hint: 'Pozycja siedząca opiekuna eliminuje pośpiech.' },
-                            { text: 'Nakładaj małe porcje (1/3–1/2 małej łyżeczki) na środek lub sprawną stronę języka; poczekaj na pełne przełknięcie przed podaniem kolejnej porcji.', hint: 'Obserwuj ruch krtani ku górze podczas połykania.' },
-                            { text: 'Podawaj zagęszczone płyny małymi łykami; nie rozmawiaj z podopiecznym w trakcie przełykania pokarmu.', hint: 'Mówienie podczas połykania otwiera nagłośnię.' }
-                        ]
-                    },
-                    {
-                        name: 'Etap III: Czynności po posiłku',
-                        steps: [
-                            { text: 'Sprawdź jamę ustną (czy jedzenie nie zalega w policzku po stronie porażonej), wykonaj higienę jamy ustnej.', hint: 'Zalegające resztki mogą wywołać zachłystowe zapalenie płuc.' },
-                            { text: 'Pozostaw podopiecznego w pozycji siedzącej/półwysokiej przez minimum 30 minut po zakończeniu jedzenia.', hint: 'Zapobiega cofaniu się treści pokarmowej (refluks/aspiracja).' },
-                            { text: 'Uporządkuj stanowisko, zdejmij rękawiczki, zdezynfekuj ręce i odnotuj ilość spożytego posiłku i płynów (bilans!).', hint: 'Ważne przy monitorowaniu odżywienia i nawodnienia.' }
-                        ]
-                    }
-                ]
-            }
-        ];
-
-        const FLASHCARDS_DATA = [
-            { id: 'f1', cat: 'Parametry życiowe', q: 'Norma tętna (HR) u dorosłego w spoczynku', a: '60–100 uderzeń/min. Poniżej 60 to bradykardia, powyżej 100 to tachykardia.' },
-            { id: 'f2', cat: 'Parametry życiowe', q: 'Norma liczby oddechów (RR) u dorosłego', a: '12–20 oddechów/min. Poniżej 12 to bradypnoe, powyżej 20 to tachypnoe.' },
-            { id: 'f3', cat: 'Parametry życiowe', q: 'Optymalne i prawidłowe ciśnienie tętnicze (RR)', a: 'Optymalne: <120/80 mmHg. Prawidłowe: 120–129 / 80–84 mmHg. Nadciśnienie: ≥140/90 mmHg.' },
-            { id: 'f4', cat: 'Parametry życiowe', q: 'Norma saturacji (SpO₂) u zdrowego dorosłego', a: '95–99%. Spadek poniżej 90% oznacza niewydolność oddechową (wyjątek: zaawansowane POChP – cel 88–92%).' },
-            { id: 'f5', cat: 'Parametry życiowe', q: 'Prawidłowa dobową diureza (ilość wydalanego moczu)', a: '1000–2000 ml/24h. Skąpomocz (oliguria) <500 ml/24h, bezmocz (anuria) <100 ml/24h.' },
-            { id: 'f6', cat: 'Parametry życiowe', q: 'Dlaczego nie wolno badać tętna kciukiem?', a: 'Ponieważ w kciuku przebiega duża tętnica własna badającego, co może zafałszować pomiar tętna pacjenta.' },
-            { id: 'f7', cat: 'Odleżyny i skale', q: 'Jaki wynik w Skali Nortona wskazuje na ryzyko odleżyn?', a: 'Wynik ≤ 14 punktów (maksymalnie można uzyskać 20 pkt w 5 kategoriach po 1–4 pkt).' },
-            { id: 'f8', cat: 'Odleżyny i skale', q: 'Czym charakteryzuje się I stopień odleżyny?', a: 'Nieblednącym pod wpływem ucisku zaczerwienieniem nieuszkodzonej skóry (dodatni test palca).' },
-            { id: 'f9', cat: 'Odleżyny i skale', q: 'Czym charakteryzuje się II stopień odleżyny?', a: 'Powierzchownym uszkodzeniem naskórka i/lub skóry właściwej (pęcherz surowiczy, otarcie, płytkie owrzodzenie).' },
-            { id: 'f10', cat: 'Odleżyny i skale', q: 'Co ile godzin zmieniamy pozycję ułożeniową w profilaktyce odleżyn?', a: 'W ciągu dnia co 2 godziny, a w nocy co 3–4 godziny (z odnotowaniem w karcie).' },
-            { id: 'f11', cat: 'Odleżyny i skale', q: 'Co ocenia Skala Barthel?', a: 'Stopień samodzielności podopiecznego w 10 podstawowych czynnościach życia codziennego (ADL). Wynik ≤ 40 pkt kwalifikuje do opieki długoterminowej.' },
-            { id: 'f12', cat: 'Odpady i BHP', q: 'Co wrzucamy do CZERWONEGO worka (kod 18 01 03*)?', a: 'Zakaźne odpady medyczne (skażone krwią lub wydzielinami, opatrunki, zużyte rękawiczki po zabiegach).' },
-            { id: 'f13', cat: 'Odpady i BHP', q: 'Co wrzucamy do ŻÓŁTEGO worka (kod 18 01 06*)?', a: 'Odpady chemiczne, przeterminowane leki, resztki preparatów dezynfekcyjnych.' },
-            { id: 'f14', cat: 'Odpady i BHP', q: 'Do jakiej wysokości zapełniamy worki i pojemniki na odpady medyczne?', a: 'Maksymalnie do 2/3 ich objętości (nigdy nie wolno ich ugniatać ani przesypywać).' },
-            { id: 'f15', cat: 'Odpady i BHP', q: 'Różnica między dezynfekcją a sterylizacją', a: 'Dezynfekcja niszczy formy wegetatywne drobnoustrojów; sterylizacja niszczy WSZYSTKIE drobnoustroje wraz z formami przetrwalnikowymi (sporami).' },
-            { id: 'f16', cat: 'Odpady i BHP', q: 'Kolejność zdejmowania środków ochrony indywidualnej (ŚOI)', a: '1. Rękawiczki → 2. Dezynfekcja rąk → 3. Gogle/przyłbica → 4. Fartuch → 5. Maska → 6. Dezynfekcja rąk.' },
-            { id: 'f17', cat: 'Anatomia i choroby', q: 'Objawy hipoglikemii (niedocukrzenia <70 mg/dl)', a: 'Zimne poty, drżenie rąk, kołatanie serca, silny głód, bladość, niepokój, zaburzenia świadomości.' },
-            { id: 'f18', cat: 'Anatomia i choroby', q: 'Co oznacza termin DYSFAGIA?', a: 'Zaburzenia połykania (utrudnione przechodzenie pokarmu lub płynów z jamy ustnej do żołądka – ryzyko zachłyśnięcia).' },
-            { id: 'f19', cat: 'Anatomia i choroby', q: 'Co oznacza termin AFAZJA?', a: 'Utrata lub zaburzenie zdolności rozumienia mowy (afazja czuciowa) lub mówienia (afazja ruchowa) na skutek uszkodzenia mózgu (np. po udarze).' },
-            { id: 'f20', cat: 'Anatomia i choroby', q: 'Co oznacza termin SARKOPENIA?', a: 'Związana z wiekiem postępująca utrata masy, siły i funkcji mięśni szkieletowych.' },
-            { id: 'f21', cat: 'Anatomia i choroby', q: 'Co sugeruje czarny, smolisty stolec (melena)?', a: 'Krwawienie z górnego odcinka przewodu pokarmowego (przełyk, żołądek, dwunastnica).' },
-            { id: 'f22', cat: 'Sprzęt i opieka', q: 'Zasada ubierania osoby z niedowładem połowiczym', a: 'ZDEJMUJEMY ubranie najpierw ze strony ZDROWEJ; ZAKŁADAMY najpierw na stronę PORAŻONĄ.' },
-            { id: 'f23', cat: 'Sprzęt i opieka', q: 'Po której stronie podopieczny trzyma laskę lub kulę?', a: 'Po stronie ZDROWEJ (przeciwnej do chorej kończyny dolnej), aby odciążyć chorą nogę.' },
-            { id: 'f24', cat: 'Sprzęt i opieka', q: 'Gdzie musi znajdować się worek na mocz przy cewniku Foleya?', a: 'Zawsze poniżej poziomu pęcherza moczowego (zapobiega cofaniu się moczu), ale nie może dotykać podłogi.' },
-            { id: 'f25', cat: 'Sprzęt i opieka', q: 'Kierunek mycia oczu oraz okolicy krocza podczas toalety', a: 'Oczy: od zewnętrznego do wewnętrznego kącika. Krocze: od przodu do tyłu (od spojenia łonowego w stronę odbytu).' },
-            { id: 'f26', cat: 'Parametry życiowe', q: 'Stosunek uciśnięć klatki piersiowej do oddechów w RKO dorosłego', a: '30 uciśnięć (głębokość 5–6 cm, tempo 100–120/min) : 2 oddechy ratownicze.' },
-            { id: 'f27', cat: 'Sprzęt i opieka', q: 'Jaki kolor powinna mieć prawidłowo ukrwiona stomia?', a: 'Żywoczerwony lub różowy, lśniący i wilgotny (jak błona śluzowa jamy ustnej).' },
-            { id: 'f28', cat: 'Odpady i BHP', q: 'Ile trwa higieniczna dezynfekcja rąk metodą Ayliffa?', a: 'Ok. 30 sekund wcierania preparatu alkoholowego w suche dłonie (6 etapów) aż do ich całkowitego wyschnięcia.' }
-        ];
-
-        const QUIZ_QUESTIONS = [
-            {
-                id: 'q1',
-                category: 'Czynności opiekuńcze',
-                question: 'Podczas wykonywania toalety w łóżku podopiecznej z cewnikiem Foleya, opiekun medyczny powinien umyć okolicę krocza w kierunku:',
-                options: [
-                    'od odbytu w kierunku spojenia łonowego',
-                    'od spojenia łonowego w kierunku odbytu',
-                    'ruchem okrężnym od zewnątrz do środka',
-                    'kierunek mycia nie ma znaczenia przy założonym cewniku'
-                ],
-                correct: 1,
-                explanation: 'Zawsze myjemy od przodu do tyłu (od spojenia łonowego w stronę odbytu), aby nie przenosić bakterii z okolicy odbytu (np. E. coli) w okolice ujścia cewki moczowej.'
-            },
-            {
-                id: 'q2',
-                category: 'Odleżyny i skale',
-                question: 'Opiekun medyczny podczas toalety porannej zauważył u leżącego podopiecznego zaczerwienienie skóry nad kością krzyżową, które nie blednie po uciśnięciu palcem. Naskórek jest ciągły. Który to stopień odleżyny?',
-                options: [
-                    'Stopień I',
-                    'Stopień II',
-                    'Stopień III',
-                    'Stopień IV'
-                ],
-                correct: 0,
-                explanation: 'Nieblednący rumień przy nieuszkodzonej ciągłości naskórka to klasyczny obraz I stopnia odleżyny. Tego miejsca nie wolno masować!'
-            },
-            {
-                id: 'q3',
-                category: 'Czynności opiekuńcze',
-                question: 'Podopieczny po udarze mózgu ma prawostronny niedowład połowiczy. W jakiej kolejności opiekun medyczny powinien pomóc mu założyć koszulę?',
-                options: [
-                    'Najpierw na lewą (zdrową) rękę, potem na prawą',
-                    'Najpierw na prawą (porażoną) rękę, potem na lewą',
-                    'Kolejność zakładania nie ma znaczenia, liczy się tylko zdejmowanie',
-                    'Obie ręce jednocześnie od przodu'
-                ],
-                correct: 1,
-                explanation: 'Obowiązuje żelazna zasada: ZAKŁADAMY ubranie najpierw na kończynę porażoną (prawą), a ZDEJMUJEMY najpierw z kończyny zdrowej (lewej).'
-            },
-            {
-                id: 'q4',
-                category: 'Pomiary i stany nagłe',
-                question: 'U 76-letniego podopiecznego z cukrzycą pojawiły się nagle: obfite zimne poty, drżenie rąk, bladość skóry oraz niepokój. Podopieczny jest przytomny. O czym świadczą te objawy?',
-                options: [
-                    'O hiperglikemii i kwasicy ketonowej',
-                    'O hipoglikemii (niedocukrzeniu)',
-                    'O udarze cieplnym',
-                    'O zatorowości płucnej'
-                ],
-                correct: 1,
-                explanation: 'Zimne poty, drżenie rąk, bladość i niepokój to typowe objawy hipoglikemii (<70 mg/dl). Przytomnemu podopiecznemu należy niezwłocznie podać węglowodany proste (np. słodki sok, glukozę).'
-            },
-            {
-                id: 'q5',
-                category: 'BHP i profilaktyka zakażeń',
-                question: 'Do worka w jakim kolorze należy wyrzucić gaziki i rękawiczki jednorazowe skażone krwią podopiecznego?',
-                options: [
-                    'Żółtego',
-                    'Niebieskiego',
-                    'Czerwonego',
-                    'Zielonego'
-                ],
-                correct: 2,
-                explanation: 'Odpady medyczne zakaźne (skażone krwią lub wydzielinami, kod 18 01 03*) gromadzimy wyłącznie w workach koloru czerwonego.'
-            },
-            {
-                id: 'q6',
-                category: 'Pomiary i stany nagłe',
-                question: 'Podczas pomiaru tętna u dorosłego podopiecznego w spoczynku opiekun uzyskał wynik 52 uderzenia na minutę. Taki stan nazywamy:',
-                options: [
-                    'tachykardią',
-                    'bradykardią',
-                    'bradypnoe',
-                    'tachypnoe'
-                ],
-                correct: 1,
-                explanation: 'Prawidłowe tętno u dorosłego wynosi 60–100/min. Wartość poniżej 60/min to bradykardia, natomiast powyżej 100/min to tachykardia.'
-            },
-            {
-                id: 'q7',
-                category: 'Czynności opiekuńcze',
-                question: 'Podczas karmienia podopiecznego z dysfagią (zaburzeniami połykania) po udarze mózgu opiekun medyczny powinien:',
-                options: [
-                    'ułożyć podopiecznego płasko na plecach i podawać rzadkie płyny przez słomkę',
-                    'posadzić podopiecznego pod kątem 75–90° z głową lekko pochyloną do przodu i podawać małe porcje na sprawną stronę języka',
-                    'zachęcać podopiecznego do rozmowy podczas przełykania, aby rozluźnić mięśnie gardła',
-                    'od razu po posiłku położyć podopiecznego płasko do snu'
-                ],
-                correct: 1,
-                explanation: 'Wysoka pozycja siedząca z brodą lekko skierowaną ku klatce piersiowej chroni drogi oddechowe przed aspiracją. Płyny należy zagęszczać, a po posiłku utrzymać pozycję siedzącą przez min. 30 min.'
-            },
-            {
-                id: 'q8',
-                category: 'Odleżyny i skale',
-                question: 'W ocenie ryzyka rozwoju odleżyn według Skali Nortona podopieczny uzyskał 12 punktów. Oznacza to, że:',
-                options: [
-                    'nie występuje u niego żadne ryzyko powstania odleżyn',
-                    'występuje podwyższone ryzyko powstania odleżyn (próg ryzyka ≤ 14 pkt)',
-                    'podopieczny jest w pełni samodzielny i nie wymaga profilaktyki',
-                    'odleżyny osiągnęły już IV stopień zaawansowania'
-                ],
-                correct: 1,
-                explanation: 'W Skali Nortona wynik równy lub niższy niż 14 punktów oznacza podwyższone ryzyko rozwoju odleżyn i obliguje zespół opiekuńczy do wdrożenia pełnej profilaktyki.'
-            },
-            {
-                id: 'q9',
-                category: 'BHP i profilaktyka zakażeń',
-                question: 'Jaka jest prawidłowa kolejność zdejmowania środków ochrony indywidualnej (ŚOI) po zakończeniu zabiegu pielęgnacyjnego przy chorym zakaźnym?',
-                options: [
-                    'Maska → gogle → fartuch → rękawiczki',
-                    'Fartuch → rękawiczki → maska → gogle',
-                    'Rękawiczki → dezynfekcja rąk → gogle/przyłbica → fartuch → maska → dezynfekcja rąk',
-                    'Gogle → maska → rękawiczki → fartuch'
-                ],
-                correct: 2,
-                explanation: 'Najpierw zdejmujemy najbardziej skażony element – rękawiczki, dezynfekujemy ręce, następnie zdejmujemy ochronę oczu, fartuch (zwijając do wewnątrz) i na końcu maskę (za gumki/troczki).'
-            },
-            {
-                id: 'q10',
-                category: 'Czynności opiekuńcze',
-                question: 'Podczas przemieszczania podopiecznego z cewnikiem Foleya na wózek inwalidzki należy pamiętać, aby worek na mocz:',
-                options: [
-                    'położyć na kolanach podopiecznego podczas jazdy',
-                    'zawiesić powyżej poziomu pęcherza moczowego',
-                    'umieścić poniżej poziomu pęcherza moczowego, ale tak, aby nie dotykał podłogi',
-                    'odłączyć od cewnika na czas transportu'
-                ],
-                correct: 2,
-                explanation: 'Worek musi być poniżej poziomu pęcherza (grawitacyjny odpływ, brak cofania moczu), nigdy nie może dotykać podłogi (ryzyko skażenia), a układu zamkniętego nie wolno rozłączać.'
-            },
-            {
-                id: 'q11',
-                category: 'Pomiary i stany nagłe',
-                question: 'Zastosowanie zbyt wąskiego mankietu podczas pomiaru ciśnienia tętniczego na ramieniu spowoduje:',
-                options: [
-                    'fałszywe zaniżenie wyniku pomiaru',
-                    'fałszywe zawyżenie wyniku pomiaru',
-                    'brak wpływu na wynik pomiaru',
-                    'wyłącznie zaburzenie pomiaru tętna'
-                ],
-                correct: 1,
-                explanation: 'Zbyt wąski (lub zbyt luźno założony) mankiet wymaga większego ciśnienia do uciśnięcia tętnicy ramiennej, co powoduje fałszywe zawyżenie odczytu ciśnienia.'
-            },
-            {
-                id: 'q12',
-                category: 'Aktywizacja i komunikacja',
-                question: 'Podopieczny z chorobą Alzheimera uporczywie twierdzi, że musi iść do pracy, mimo że od 20 lat jest na emeryturze. Jak powinien zareagować opiekun medyczny?',
-                options: [
-                    'Stanowczo udowodnić mu błąd i pokazać dowód osobisty z datą urodzenia',
-                    'Zignorować podopiecznego i zamknąć drzwi pokoju na klucz',
-                    'Zastosować walidację – uznać jego emocje, spokojnie porozmawiać o jego dawnej pracy i łagodnie przekierować uwagę na inne zajęcie',
-                    'Podnieść głos i nakazać natychmiastowy powrót do łóżka'
-                ],
-                correct: 2,
-                explanation: 'Konfrontowanie osoby z zaawansowaną demencją z faktami wywołuje lęk i agresję. Metoda walidacji (potwierdzenie uczuć i przekierowanie uwagi) jest najskuteczniejszą formą komunikacji.'
-            },
-            {
-                id: 'q13',
-                category: 'Czynności opiekuńcze',
-                question: 'W jaki sposób opiekun medyczny powinien prawidłowo umyć oczy podopiecznego podczas toalety porannej w łóżku?',
-                options: [
-                    'Od kącika wewnętrznego do zewnętrznego jednym gazikiem dla obu oczu',
-                    'Od kącika zewnętrznego do wewnętrznego, używając osobnego gazika dla każdego oka',
-                    'Wodą z dodatkiem mydła od środka oka na zewnątrz',
-                    'Wyłącznie po zakończeniu mycia całego ciała i krocza'
-                ],
-                correct: 1,
-                explanation: 'Oczy myjemy od zewnętrznego do wewnętrznego kącika (zgodnie z naturalnym spływem łez), zawsze osobnym czystym gazikiem dla każdego oka, aby nie przenieść ewentualnej infekcji.'
-            },
-            {
-                id: 'q14',
-                category: 'Pomiary i stany nagłe',
-                question: 'U nieprzytomnego dorosłego podopiecznego podczas 10-sekundowej oceny oddechu zaobserwowano tylko jedno pojedyncze, wolne westchnienie (oddech agonalny). Co powinien zrobić opiekun medyczny?',
-                options: [
-                    'Ułożyć podopiecznego w pozycji bocznej bezpiecznej i czekać na przyjazd karetki',
-                    'Uznać, że oddech jest prawidłowy i kontrolować go co 5 minut',
-                    'Potraktować to jako brak prawidłowego oddechu, wezwać pomoc (112/999) i natychmiast rozpocząć RKO (30:2)',
-                    'Podać podopiecznemu wodę do picia'
-                ],
-                correct: 2,
-                explanation: 'Oddech agonalny występuje w pierwszych minutach po nagłym zatrzymaniu krążenia i NIE jest prawidłowym oddechem. Należy natychmiast podjąć resuscytację krążeniowo-oddechową.'
-            },
-            {
-                id: 'q15',
-                category: 'BHP i profilaktyka zakażeń',
-                question: 'Po której stronie podopieczny z chorobą zwyrodnieniową prawego stawu biodrowego powinien trzymać laskę podczas chodzenia?',
-                options: [
-                    'Po stronie prawej (chorej)',
-                    'Po stronie lewej (zdrowej)',
-                    'Naprzemiennie raz w prawej, raz w lewej ręce',
-                    'Laska nie jest wskazana przy schorzeniach biodra'
-                ],
-                correct: 1,
-                explanation: 'Laskę lub kulę trzymamy zawsze po stronie ZDROWEJ (lewej) i przesuwamy ją jednocześnie z chorą (prawą) nogą, co optymalnie odciąża chory staw biodrowy.'
-            },
-            {
-                id: 'q16',
-                category: 'Czynności opiekuńcze',
-                question: 'Prawidłowo ukrwiona, zdrowa stomia jelitowa (kolostomia) powinna mieć kolor:',
-                options: [
-                    'bladoszary lub siny',
-                    'żywoczerwony lub różowy i być wilgotna',
-                    'ciemnobrązowy z suchym strupem',
-                    'żółtawy z białym nalotem'
-                ],
-                correct: 1,
-                explanation: 'Stomia jest wyłonioną błoną śluzową jelita – w normie jest żywoczerwona/różowa i wilgotna. Zsinienie lub zblednięcie świadczy o niedokrwieniu i jest stanem pilnym.'
-            },
-            {
-                id: 'q17',
-                category: 'BHP i profilaktyka zakażeń',
-                question: 'Maksymalny dopuszczalny stopień wypełnienia worka lub pojemnika na odpady medyczne zakaźne wynosi:',
-                options: [
-                    '1/2 objętości',
-                    '2/3 objętości',
-                    '3/4 objętości',
-                    'do pełnego zamknięcia wieczka'
-                ],
-                correct: 1,
-                explanation: 'Worki i pojemniki na odpady medyczne można zapełniać maksymalnie do 2/3 ich objętości w sposób umożliwiający ich bezpieczne zamknięcie.'
-            },
-            {
-                id: 'q18',
-                category: 'Pomiary i stany nagłe',
-                question: 'Dobowa objętość wydalanego moczu u podopiecznego wyniosła 350 ml/24h. Taki objaw określamy jako:',
-                options: [
-                    'wielomocz (poliuria)',
-                    'skąpomocz (oliguria)',
-                    'bezmocz (anuria)',
-                    'nykturia'
-                ],
-                correct: 1,
-                explanation: 'Skąpomocz (oliguria) to diureza dobowa poniżej 500 ml (a powyżej 100 ml). Poniżej 100 ml/24h to bezmocz (anuria).'
-            },
-            {
-                id: 'q19',
-                category: 'Aktywizacja i komunikacja',
-                question: 'Forma terapii zajęciowej polegająca na wspólnym przeglądaniu starych fotografii, słuchaniu dawnych piosenek i rozmowie o przeszłości (szczególnie polecana w otępieniu) to:',
-                options: [
-                    'ergoterapia',
-                    'terapia reminiscencyjna (wspomnieniowa)',
-                    'silwoterapia',
-                    'hipoterapia'
-                ],
-                correct: 1,
-                explanation: 'Terapia reminiscencyjna wykorzystuje zachowaną u osób z otępieniem pamięć długotrwałą (wspomnienia z młodości), poprawiając nastrój i poczucie tożsamości.'
-            },
-            {
-                id: 'q20',
-                category: 'Czynności opiekuńcze',
-                question: 'Podczas pielęgnacji stóp podopiecznego chorego na cukrzycę (profilaktyka zespołu stopy cukrzycowej) opiekun medyczny powinien:',
-                options: [
-                    'moczyć stopy w gorącej wodzie przez 20 minut, a zrogowaciały naskórek usunąć żyletką',
-                    'umyć stopy w wodzie o temp. max 37°C, dokładnie osuszyć przestrzenie między palcami i skrócić paznokcie papierowym pilniczkiem',
-                    'nałożyć grubą warstwę tłustego kremu bezpośrednio między palce stóp',
-                    'obciąć paznokcie na półokrągło ostrymi cążkami'
-                ],
-                correct: 1,
-                explanation: 'U diabetyka woda nie może przekraczać 37°C (neuropatia zaburza czucie temperatury i grozi oparzeniem), paznokcie piłujemy na prosto bez ostrych narzędzi, a między palcami nie nakładamy kremu (ryzyko grzybicy).'
-            }
-        ];
-
-        const ROADMAP_ITEMS = [
-            { id: 'r1', title: 'Powtórka norm parametrów życiowych (HR, RR, oddechy, temp., SpO₂, diureza)', desc: 'Opanuj wartości prawidłowe oraz nazwy odchyleń (bradykardia, tachypnoe, oliguria).' },
-            { id: 'r2', title: 'Profilaktyka przeciwodleżynowa oraz Skale (Norton, Barthel)', desc: 'Zapamiętaj próg 14 pkt w skali Nortona, stopnie odleżyn I–IV oraz zasady ułożenia 30°.' },
-            { id: 'r3', title: 'Algorytmy zabiegów higienicznych (mycie w łóżku, zmiana pościeli)', desc: 'Przećwicz kolejność mycia ciała oraz kierunek higieny oczu i krocza.' },
-            { id: 'r4', title: 'Higiena rąk (5 momentów WHO, Ayliffe) i segregacja odpadów', desc: 'Rozróżniaj kody i kolory worków (czerwony, żółty, niebieski/czarny) oraz kolejność ŚOI.' },
-            { id: 'r5', title: 'Komunikacja i opieka nad osobą z demencją oraz po udarze', desc: 'Zasada ubierania przy niedowładzie, dysfagia, walidacja emocji w chorobie Alzheimera.' },
-            { id: 'r6', title: 'Pierwsza pomoc przedmedyczna i RKO dorosłego (30:2)', desc: 'Ocena przytomności i oddechu (10 s), pozycja boczna bezpieczna, zadławienia.' },
-            { id: 'r7', title: 'Przerobienie wszystkich 28 fiszek w trybie powtórek', desc: 'Sprawdź znajomość skrótów i definicji egzaminacyjnych.' },
-            { id: 'r8', title: 'Zdanie próbnego testu egzaminacyjnego na minimum 75% (próg CKE to 50% pisemny / 75% praktyczny)', desc: 'Przeanalizuj błędne odpowiedzi i zapisz trudne zagadnienia w notatkach.' }
-        ];
-
-        // =========================================================================
-        // 2. STAN APLIKACJI I PERSYSTENCJA (LOCALSTORAGE)
-        // =========================================================================
-        const STORAGE_KEY = 'med14_exam_app_v1';
-
-        let appState = {
-            activeTab: 'knowledge',
-            completedTopics: [],       // ['k1', 'k2', ...]
-            completedSteps: {},        // { 'proc1-0-0': true, ... }
-            masteredFlashcards: [],    // ['f1', 'f3', ...]
-            completedRoadmap: [],      // ['r1', ...]
-            bestQuizScore: null,       // liczba procentowa 0..100
-            personalNotes: ''
-        };
-
-        // Ephemeral UI states
-        let selectedKnowledgeCat = 'all';
-        let selectedProcedureId = 'proc1';
-        let examModeHiddenHints = false;
-
-        let flashcardCat = 'Wszystkie';
-        let flashcardOnlyUnmastered = false;
-        let flashcardDeck = [...FLASHCARDS_DATA];
-        let flashcardIndex = 0;
-        let flashcardFlipped = false;
-
-        // Quiz state
-        let quizState = {
-            status: 'intro', // 'intro' | 'active' | 'summary'
-            mode: 'exam10',  // 'exam10' | 'all20'
-            questions: [],
-            currentIdx: 0,
-            selectedOption: null,
-            answers: []      // { questionObj, chosenIdx, isCorrect }
-        };
-
-        function loadState() {
-            try {
-                const raw = localStorage.getItem(STORAGE_KEY);
-                if (raw) {
-                    const parsed = JSON.parse(raw);
-                    appState = { ...appState, ...parsed };
-                }
-            } catch (e) {
-                console.warn('Nie udało się odczytać zapisanego stanu:', e);
-            }
+    // ============== STREFA NAUKI ==============
+    function switchStudyTab(tab) {
+      studyTab = tab;
+      if (examTimer) { clearInterval(examTimer); examTimer = null; }
+      ["flashcards","quiz","exam","mistakes"].forEach(k => $("stab-" + k).classList.toggle("active", k === tab));
+      renderStudyPanel();
+    }
+    function getSmartFlashcards() {
+      const rank = id => cardMastery[id] === "repeat" ? 0 : !cardMastery[id] ? 1 : 2;
+      return [...FLASHCARDS].sort((a, b) => rank(a.id) - rank(b.id));
+    }
+    function renderStudyPanel() {
+      const p = $("studyPanel");
+      if (studyTab === "flashcards") {
+        const list = getSmartFlashcards();
+        const c = list[fcIdx % list.length];
+        p.innerHTML = `
+          <div style="display:flex;justify-content:space-between;margin-bottom:12px;font-size:0.84rem;color:var(--muted);font-weight:700;">
+            <span>Fiszka ${(fcIdx % list.length)+1} / ${list.length}</span>
+            <span>${cardMastery[c.id] === "repeat" ? "🔁 Do powtórki" : cardMastery[c.id] === "known" ? "✓ Opanowane" : "Nowa"}</span>
+          </div>
+          <div class="flashcard ${fcFlipped ? "flipped" : ""}" onclick="fcFlipped=!fcFlipped;renderStudyPanel()">
+            <p style="font-size:1.15rem;font-weight:700;">${fcFlipped ? c.a : c.q}</p>
+            <small style="color:var(--muted);margin-top:10px;">Dotknij, aby obrócić</small>
+          </div>
+          <div style="display:flex;gap:10px;margin-top:16px;">
+            <button type="button" class="btn btn-amber" onclick="rateFc('${c.id}','repeat')">🔁 Powtórz</button>
+            <button type="button" class="btn btn-primary" onclick="rateFc('${c.id}','known')">✓ Umiem</button>
+          </div>`;
+      } else if (studyTab === "quiz") {
+        const q = QUIZ_QUESTIONS[quizIdx % QUIZ_QUESTIONS.length];
+        p.innerHTML = `
+          <h2 style="margin-bottom:10px;">${q.text}</h2>
+          <div id="quizOpts">${q.opts.map((o,i) => `<button type="button" class="opt-btn" onclick="answerQuiz(${i},'${q.id}')">${o}</button>`).join("")}</div>
+          <div id="quizFb" class="feedback"></div>
+          <button type="button" class="btn btn-primary" id="quizNext" style="display:none;margin-top:14px;flex:0;" onclick="quizIdx++;renderStudyPanel()">Następne pytanie →</button>`;
+      } else if (studyTab === "exam") {
+        p.innerHTML = `
+          <h2>⏱️ Egzamin próbny (MED.14)</h2>
+          <p class="sub">4 pytania z limitem 2 minut. Zdobywaj XP za poprawne odpowiedzi.</p>
+          <button type="button" class="btn btn-primary" style="flex:0;" onclick="startExam()">Rozpocznij egzamin</button>`;
+      } else {
+        p.innerHTML = wrongAnswers.length
+          ? `<h2 style="margin-bottom:12px;">Moje błędy (${wrongAnswers.length})</h2><ul class="list">${wrongAnswers.map((w,i) => `<li class="list-item"><div><strong>${w.q}</strong><div style="font-size:0.8rem;color:var(--muted);">${w.exp}</div></div><button type="button" class="btn btn-soft" style="flex:0;" onclick="wrongAnswers.splice(${i},1);DataStore.setJSON('eduhub_wrong_answers',wrongAnswers);updateUI();renderStudyPanel()">Umiem ✓</button></li>`).join("")}</ul>`
+          : `<h2>Moje błędy</h2><p class="sub">Świetna robota! Lista błędów jest pusta 🎉</p>`;
+      }
+    }
+    function rateFc(id, r) {
+      cardMastery[id] = r;
+      DataStore.setJSON("eduhub_flashcard_mastery", cardMastery);
+      fcIdx++; fcFlipped = false;
+      renderStudyPanel();
+    }
+    function answerQuiz(i, qid) {
+      const q = QUIZ_QUESTIONS.find(x => x.id === qid);
+      const ok = i === q.ans;
+      document.querySelectorAll("#quizOpts .opt-btn").forEach((b, idx) => { b.disabled = true; if (idx === i) b.classList.add(ok ? "ok" : "err"); });
+      const fb = $("quizFb");
+      fb.className = "feedback " + (ok ? "ok" : "err");
+      fb.textContent = (ok ? "Dobrze! " : "Błąd! ") + q.exp;
+      if (!ok && !wrongAnswers.some(w => w.q === q.text)) {
+        wrongAnswers.unshift({ q: q.text, exp: q.exp });
+        DataStore.setJSON("eduhub_wrong_answers", wrongAnswers);
+        updateUI();
+      }
+      $("quizNext").style.display = "inline-flex";
+    }
+    function startExam() {
+      examSeconds = 120; quizIdx = 0; examScore = 0;
+      const step = () => {
+        const q = QUIZ_QUESTIONS[quizIdx];
+        if (!q) {
+          clearInterval(examTimer); examTimer = null;
+          addXP(examScore * 10, `Egzamin (${examScore}/${QUIZ_QUESTIONS.length})`);
+          $("studyPanel").innerHTML = `<h2>Egzamin zakończony!</h2><p class="sub">Wynik: <strong>${examScore} / ${QUIZ_QUESTIONS.length}</strong></p><button type="button" class="btn btn-primary" style="flex:0;" onclick="startExam()">Spróbuj ponownie</button>`;
+          return;
         }
+        $("studyPanel").innerHTML = `
+          <div style="display:flex;justify-content:space-between;margin-bottom:10px;font-weight:700;">
+            <span>Pytanie ${quizIdx+1} / ${QUIZ_QUESTIONS.length}</span>
+            <span id="examTimerEl" style="color:var(--red);">⏱️ ${String(Math.floor(examSeconds/60)).padStart(2,"0")}:${String(examSeconds%60).padStart(2,"0")}</span>
+          </div>
+          <h2>${q.text}</h2>
+          <div>${q.opts.map((o,i) => `<button type="button" class="opt-btn" onclick="if(${i}===${q.ans})examScore++;quizIdx++;(${step.toString()})()">${o}</button>`).join("")}</div>`;
+      };
+      step();
+      examTimer = setInterval(() => {
+        examSeconds--;
+        const t = $("examTimerEl");
+        if (t) t.textContent = `⏱️ ${String(Math.floor(examSeconds/60)).padStart(2,"0")}:${String(examSeconds%60).padStart(2,"0")}`;
+        if (examSeconds <= 0) { clearInterval(examTimer); examTimer = null; quizIdx = QUIZ_QUESTIONS.length; step(); }
+      }, 1000);
+    }
 
-        function saveState() {
-            try {
-                localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
-            } catch (e) {
-                console.warn('Nie udało się zapisać stanu:', e);
-            }
-            updateDashboardStats();
+    // ============== SYMULATOR ==============
+    function setDifficulty(d) {
+      difficulty = d;
+      ["easy","standard","hard"].forEach(k => $("diff-" + k).classList.toggle("active", k === d));
+      restartSim();
+    }
+    function renderSim() {
+      const s = SIM_STEPS[simIdx];
+      simAnswered = false;
+      $("simSummary").style.display = "none";
+      $("simOptions").style.display = "block";
+      $("simStepLabel").textContent = `Sytuacja ${simIdx+1} / ${SIM_STEPS.length}`;
+      $("simTitle").textContent = s.title;
+      $("simDesc").textContent = s.desc;
+      $("simFeedback").className = "feedback";
+      $("simNextBtn").style.display = "none";
+      $("simOptions").innerHTML = s.opts.map((o,i) => `<button type="button" class="opt-btn" onclick="answerSim(${i})">${o.text}</button>`).join("");
+    }
+    function answerSim(i) {
+      if (simAnswered) return;
+      const s = SIM_STEPS[simIdx], opt = s.opts[i];
+      simAnswered = true;
+      document.querySelectorAll("#simOptions .opt-btn").forEach((b, idx) => { b.disabled = true; if (idx === i) b.classList.add(opt.ok ? "ok" : "err"); });
+      const fb = $("simFeedback");
+      if (opt.ok) {
+        const key = `${difficulty}_${s.id}`;
+        if (!completedSims[key]) { completedSims[key] = true; DataStore.setJSON("eduhub_completed_sims", completedSims); addXP(DIFF_XP[difficulty], "Symulator MED.14"); }
+        fb.className = "feedback ok"; fb.textContent = opt.msg;
+        $("simNextBtn").style.display = "inline-flex";
+      } else {
+        simMistakes++; fb.className = "feedback err"; fb.textContent = opt.msg;
+        document.querySelectorAll("#simOptions .opt-btn").forEach((b, idx) => { if (idx !== i) b.disabled = false; });
+        simAnswered = false;
+      }
+    }
+    function nextSim() {
+      if (simIdx + 1 < SIM_STEPS.length) { simIdx++; renderSim(); }
+      else {
+        $("simOptions").style.display = "none"; $("simNextBtn").style.display = "none"; $("simFeedback").className = "feedback";
+        $("simSummaryText").textContent = `Liczba błędów: ${simMistakes}. Łącznie masz ${xp} XP.`;
+        $("simSummary").style.display = "block";
+      }
+    }
+    function restartSim() { simIdx = 0; simMistakes = 0; renderSim(); }
+
+    // ============== INIT ==============
+    renderPills();
+    renderGrid();
+    renderDailyPlan();
+    renderSim();
+    updateUI();
+  </script>
+
+  <!-- FIREBASE AUTH + FIRESTORE -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+    import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+    import { getFirestore, doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+
+    const app = initializeApp({
+      apiKey: "AIzaSyCV2VOxaNeoCd4tzA8GBGReiUGLbz58Aso",
+      authDomain: "edu-hub-d5c3c.firebaseapp.com",
+      projectId: "edu-hub-d5c3c",
+      storageBucket: "edu-hub-d5c3c.firebasestorage.app",
+      messagingSenderId: "611031886983",
+      appId: "1:611031886983:web:9e3298ed930c2766d79c22"
+    });
+    const auth = getAuth(app), db = getFirestore(app), provider = new GoogleAuthProvider();
+    let currentUser = null, syncTimeout = null;
+
+    DataStore.cloudEnabled = true;
+    DataStore.syncToCloud = () => {
+      if (!currentUser) return;
+      clearTimeout(syncTimeout);
+      syncTimeout = setTimeout(() => {
+        setDoc(doc(db, "users", currentUser.uid), { xp, streakData, dailyXP, historyLog, completedSims, wrongAnswers, cardMastery, updatedAt: Date.now() }, { merge: true }).catch(() => {});
+      }, 600);
+    };
+
+    onAuthStateChanged(auth, async (user) => {
+      currentUser = user;
+      const btn = document.getElementById("authBtn"), st = document.getElementById("statSync"), badge = document.getElementById("syncBadge");
+      if (user) {
+        if (btn) btn.textContent = "👤 Wyloguj";
+        if (st) st.textContent = "Online";
+        if (badge) badge.textContent = user.displayName || user.email;
+        const snap = await getDoc(doc(db, "users", user.uid));
+        if (snap.exists()) {
+          const d = snap.data();
+          if (typeof d.xp === "number" && d.xp > xp) { xp = d.xp; localStorage.setItem("eduhub_xp", String(xp)); }
+          updateUI();
         }
-
-        // =========================================================================
-        // 3. DASHBOARD & NAWIGACJA
-        // =========================================================================
-        function updateDashboardStats() {
-            const totalTopics = KNOWLEDGE_TOPICS.length;
-            const doneTopics = appState.completedTopics.length;
-
-            const totalCards = FLASHCARDS_DATA.length;
-            const doneCards = appState.masteredFlashcards.length;
-
-            // Policz kroki procedur
-            let totalProcSteps = 0;
-            PROCEDURES_DATA.forEach(p => p.phases.forEach(ph => totalProcSteps += ph.steps.length));
-            const doneProcSteps = Object.values(appState.completedSteps).filter(Boolean).length;
-
-            // Oblicz ogólną gotowość (waga: 35% tematy, 30% fiszki, 20% procedury, 15% quiz)
-            const topicRatio = doneTopics / totalTopics;
-            const cardRatio = doneCards / totalCards;
-            const procRatio = totalProcSteps > 0 ? (doneProcSteps / totalProcSteps) : 0;
-            const quizRatio = appState.bestQuizScore !== null ? (appState.bestQuizScore / 100) : 0;
-
-            const readiness = Math.round((topicRatio * 35) + (cardRatio * 30) + (procRatio * 20) + (quizRatio * 15));
-
-            document.getElementById('stat-overall').textContent = `${readiness}%`;
-            document.getElementById('overall-progress-bar').style.width = `${readiness}%`;
-            document.getElementById('stat-topics').textContent = `${doneTopics}/${totalTopics}`;
-            document.getElementById('stat-flashcards').textContent = `${doneCards}/${totalCards}`;
-            document.getElementById('stat-quiz').textContent = appState.bestQuizScore !== null ? `${appState.bestQuizScore}%` : '–';
-        }
-
-        function switchTab(tabId) {
-            appState.activeTab = tabId;
-            saveState();
-
-            // Ukryj wszystkie sekcje
-            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
-            const target = document.getElementById(`tab-${tabId}`);
-            if (target) target.classList.remove('hidden');
-
-            // Zaktualizuj style przycisków nawigacji (desktop i mobile)
-            document.querySelectorAll('.nav-btn-desktop').forEach(btn => {
-                if (btn.dataset.tab === tabId) {
-                    btn.className = 'nav-btn-desktop flex-1 py-2.5 px-3 rounded-xl text-xs font-semibold flex items-center justify-center gap-2 transition bg-emerald-600 text-white shadow-md shadow-emerald-600/20';
-                } else {
-                    btn.className = 'nav-btn-desktop flex-1 py-2.5 px-3 rounded-xl text-xs font-semibold flex items-center justify-center gap-2 transition bg-slate-850 text-slate-400 hover:text-slate-200 hover:bg-slate-800';
-                }
-            });
-
-            document.querySelectorAll('.nav-btn-mobile').forEach(btn => {
-                if (btn.dataset.tab === tabId) {
-                    btn.className = 'nav-btn-mobile flex flex-col items-center justify-center py-1.5 px-1 rounded-xl text-[10px] font-bold transition text-emerald-400 bg-emerald-500/10';
-                } else {
-                    btn.className = 'nav-btn-mobile flex flex-col items-center justify-center py-1.5 px-1 rounded-xl text-[10px] font-semibold transition text-slate-400 hover:text-slate-200';
-                }
-            });
-
-            // Odśwież widok konkretnej zakładki
-            if (tabId === 'knowledge') renderKnowledge();
-            if (tabId === 'procedures') renderProcedures();
-            if (tabId === 'flashcards') renderFlashcardStage();
-            if (tabId === 'quiz') renderQuiz();
-            if (tabId === 'planner') renderPlanner();
-        }
-
-        // =========================================================================
-        // 4. MODUŁ 1: BAZA WIEDZY (KOMPENDIUM)
-        // =========================================================================
-        function renderKnowledgeFilters() {
-            const container = document.getElementById('knowledge-filters');
-            container.innerHTML = KNOWLEDGE_CATEGORIES.map(cat => {
-                const active = selectedKnowledgeCat === cat.id;
-                return `
-                    <button onclick="setKnowledgeCategory('${cat.id}')" 
-                        class="px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition active:scale-95 ${
-                            active 
-                            ? 'bg-emerald-600 text-white shadow-sm' 
-                            : 'bg-slate-850 text-slate-300 border border-slate-700/80 hover:bg-slate-800'
-                        }">
-                        ${cat.label}
-                    </button>
-                `;
-            }).join('');
-        }
-
-        function setKnowledgeCategory(catId) {
-            selectedKnowledgeCat = catId;
-            renderKnowledgeFilters();
-            renderKnowledge();
-        }
-
-        function toggleTopicMastered(topicId) {
-            const idx = appState.completedTopics.indexOf(topicId);
-            if (idx === -1) {
-                appState.completedTopics.push(topicId);
-            } else {
-                appState.completedTopics.splice(idx, 1);
-            }
-            saveState();
-            renderKnowledge();
-        }
-
-        function renderKnowledge() {
-            renderKnowledgeFilters();
-            const query = (document.getElementById('knowledge-search')?.value || '').toLowerCase().trim();
-            const listEl = document.getElementById('knowledge-list');
-
-            const filtered = KNOWLEDGE_TOPICS.filter(t => {
-                const matchCat = selectedKnowledgeCat === 'all' || t.category === selectedKnowledgeCat;
-                const matchQuery = !query || 
-                    t.title.toLowerCase().includes(query) || 
-                    t.summary.toLowerCase().includes(query) ||
-                    t.bullets.some(b => b.toLowerCase().includes(query));
-                return matchCat && matchQuery;
-            });
-
-            if (filtered.length === 0) {
-                listEl.innerHTML = `
-                    <div class="bg-slate-900 border border-slate-800 rounded-2xl p-8 text-center">
-                        <i class="fa-solid fa-magnifying-glass text-2xl text-slate-600 mb-2"></i>
-                        <p class="text-sm text-slate-400">Nie znaleziono zagadnień pasujących do wyszukiwania.</p>
-                    </div>
-                `;
-                return;
-            }
-
-            listEl.innerHTML = filtered.map(topic => {
-                const isDone = appState.completedTopics.includes(topic.id);
-                return `
-                    <article class="bg-slate-900 border ${isDone ? 'border-emerald-500/40' : 'border-slate-800'} rounded-2xl p-4 sm:p-5 shadow-sm transition">
-                        <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-2.5 mb-2.5">
-                            <div>
-                                <span class="inline-block text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md bg-slate-800 text-teal-400 border border-slate-700 mb-1.5">
-                                    ${topic.categoryLabel}
-                                </span>
-                                <h3 class="text-base font-bold text-white leading-snug">${topic.title}</h3>
-                            </div>
-                            <button onclick="toggleTopicMastered('${topic.id}')" 
-                                class="self-start shrink-0 px-3 py-1.5 rounded-xl text-xs font-semibold flex items-center gap-1.5 transition active:scale-95 ${
-                                    isDone 
-                                    ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40' 
-                                    : 'bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700'
-                                }">
-                                <i class="fa-solid ${isDone ? 'fa-circle-check text-emerald-400' : 'fa-regular fa-circle'}"></i>
-                                <span>${isDone ? 'Opanowane' : 'Oznacz jako opanowane'}</span>
-                            </button>
-                        </div>
-
-                        <p class="text-xs text-slate-400 mb-3">${topic.summary}</p>
-
-                        <ul class="space-y-2 text-xs sm:text-sm text-slate-200 leading-relaxed">
-                            ${topic.bullets.map(b => `
-                                <li class="flex items-start gap-2.5 bg-slate-950/70 p-2.5 rounded-xl border border-slate-800/70">
-                                    <i class="fa-solid fa-caret-right text-emerald-400 mt-1 shrink-0"></i>
-                                    <span>${b}</span>
-                                </li>
-                            `).join('')}
-                        </ul>
-
-                        ${topic.examTip ? `
-                            <div class="mt-3 p-3 rounded-xl bg-amber-500/10 border border-amber-500/25 flex items-start gap-2.5 text-xs text-amber-200">
-                                <i class="fa-solid fa-lightbulb text-amber-400 mt-0.5 shrink-0"></i>
-                                <div><strong>Wskazówka egzaminacyjna:</strong> ${topic.examTip}</div>
-                            </div>
-                        ` : ''}
-                    </article>
-                `;
-            }).join('');
-        }
-
-        // =========================================================================
-        // 5. MODUŁ 2: PROCEDURY PRAKTYCZNE (SYMULATOR KROK PO KROKU)
-        // =========================================================================
-        function toggleExamMode() {
-            examModeHiddenHints = !examModeHiddenHints;
-            const btn = document.getElementById('exam-mode-btn');
-            if (examModeHiddenHints) {
-                btn.className = 'px-3.5 py-2 rounded-xl border text-xs font-semibold flex items-center justify-center gap-2 transition active:scale-95 bg-amber-500/20 border-amber-500/40 text-amber-300';
-                btn.innerHTML = '<i class="fa-solid fa-eye"></i><span>Tryb Egzaminacyjny: WŁ. (ukryte podpowiedzi)</span>';
-            } else {
-                btn.className = 'px-3.5 py-2 rounded-xl border text-xs font-semibold flex items-center justify-center gap-2 transition active:scale-95 bg-slate-800 border-slate-700 text-slate-300';
-                btn.innerHTML = '<i class="fa-solid fa-eye-slash"></i><span>Tryb Egzaminacyjny: WYŁ.</span>';
-            }
-            renderProcedures();
-        }
-
-        function selectProcedure(procId) {
-            selectedProcedureId = procId;
-            renderProcedures();
-        }
-
-        function toggleProcedureStep(stepKey) {
-            appState.completedSteps[stepKey] = !appState.completedSteps[stepKey];
-            saveState();
-            renderProcedures();
-        }
-
-        function resetProcedureSteps(procId) {
-            const proc = PROCEDURES_DATA.find(p => p.id === procId);
-            if (!proc) return;
-            proc.phases.forEach((ph, pIdx) => {
-                ph.steps.forEach((_, sIdx) => {
-                    delete appState.completedSteps[`${procId}-${pIdx}-${sIdx}`];
-                });
-            });
-            saveState();
-            renderProcedures();
-        }
-
-        function renderProcedures() {
-            const selectorEl = document.getElementById('procedure-selector');
-            selectorEl.innerHTML = PROCEDURES_DATA.map((proc, idx) => {
-                const active = proc.id === selectedProcedureId;
-                return `
-                    <button onclick="selectProcedure('${proc.id}')" 
-                        class="px-3.5 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition active:scale-95 ${
-                            active 
-                            ? 'bg-emerald-600 text-white shadow-sm' 
-                            : 'bg-slate-850 text-slate-300 border border-slate-700/80 hover:bg-slate-800'
-                        }">
-                        ${idx + 1}. ${proc.title.split('(')[0].trim()}
-                    </button>
-                `;
-            }).join('');
-
-            const proc = PROCEDURES_DATA.find(p => p.id === selectedProcedureId) || PROCEDURES_DATA[0];
-            let totalSteps = 0;
-            let doneSteps = 0;
-            proc.phases.forEach((ph, pIdx) => {
-                ph.steps.forEach((_, sIdx) => {
-                    totalSteps++;
-                    if (appState.completedSteps[`${proc.id}-${pIdx}-${sIdx}`]) doneSteps++;
-                });
-            });
-            const pct = totalSteps > 0 ? Math.round((doneSteps / totalSteps) * 100) : 0;
-
-            const detailEl = document.getElementById('procedure-detail');
-            detailEl.innerHTML = `
-                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-800">
-                    <div>
-                        <h3 class="text-base sm:text-lg font-bold text-white">${proc.title}</h3>
-                        <p class="text-xs text-slate-400 mt-0.5"><i class="fa-regular fa-clock text-emerald-400 mr-1"></i> Czas egzaminacyjny: ~${proc.duration}</p>
-                    </div>
-                    <div class="flex items-center gap-2 self-start sm:self-center">
-                        <span class="text-xs font-bold px-2.5 py-1 rounded-lg bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
-                            Wykonano: ${doneSteps}/${totalSteps} (${pct}%)
-                        </span>
-                        <button onclick="resetProcedureSteps('${proc.id}')" title="Wyczyść kroki" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs border border-slate-700">
-                            <i class="fa-solid fa-rotate-left"></i>
-                        </button>
-                    </div>
-                </div>
-
-                <!-- Wyposażenie stanowiska -->
-                <div class="mt-3 p-3 rounded-xl bg-slate-950 border border-slate-800 text-xs text-slate-300">
-                    <div class="font-bold text-teal-400 uppercase tracking-wider text-[11px] mb-1">
-                        <i class="fa-solid fa-kit-medical mr-1"></i> Wymagane wyposażenie i sprzęt:
-                    </div>
-                    <p class="${examModeHiddenHints ? 'blur-sm select-none hover:blur-none transition' : ''}">${proc.equipment}</p>
-                </div>
-
-                <!-- Etapy procedury -->
-                <div class="mt-4 space-y-4">
-                    ${proc.phases.map((phase, pIdx) => `
-                        <div>
-                            <h4 class="text-xs font-bold uppercase tracking-wider text-emerald-400 mb-2 flex items-center gap-2">
-                                <span class="w-5 h-5 rounded-full bg-emerald-500/20 text-emerald-300 flex items-center justify-center text-[11px]">${pIdx + 1}</span>
-                                ${phase.name}
-                            </h4>
-                            <div class="space-y-2">
-                                ${phase.steps.map((step, sIdx) => {
-                                    const stepKey = `${proc.id}-${pIdx}-${sIdx}`;
-                                    const checked = !!appState.completedSteps[stepKey];
-                                    return `
-                                        <div onclick="toggleProcedureStep('${stepKey}')" 
-                                            class="cursor-pointer p-3 rounded-xl border transition select-none flex items-start gap-3 ${
-                                                checked 
-                                                ? 'bg-emerald-950/30 border-emerald-500/40' 
-                                                : 'bg-slate-950/80 border-slate-800 hover:border-slate-700'
-                                            }">
-                                            <div class="mt-0.5 w-5 h-5 rounded-md border flex items-center justify-center shrink-0 transition ${
-                                                checked 
-                                                ? 'bg-emerald-500 border-emerald-500 text-slate-950' 
-                                                : 'border-slate-600 bg-slate-900'
-                                            }">
-                                                ${checked ? '<i class="fa-solid fa-check text-xs font-bold"></i>' : ''}
-                                            </div>
-                                            <div class="flex-1">
-                                                <p class="text-xs sm:text-sm ${checked ? 'line-through text-slate-400' : 'text-slate-100'} leading-snug">
-                                                    ${step.text}
-                                                </p>
-                                                ${!examModeHiddenHints ? `
-                                                    <p class="text-[11px] text-teal-400/90 mt-1">
-                                                        <i class="fa-solid fa-circle-info mr-1"></i>${step.hint}
-                                                    </p>
-                                                ` : ''}
-                                            </div>
-                                        </div>
-                                    `;
-                                }).join('')}
-                            </div>
-                        </div>
-                    `).join('')}
-                </div>
-            `;
-        }
-
-        // =========================================================================
-        // 6. MODUŁ 3: FISZKI (3D FLIP FLASHCARDS)
-        // =========================================================================
-        function rebuildFlashcardDeck() {
-            let list = [...FLASHCARDS_DATA];
-            if (flashcardCat !== 'Wszystkie') {
-                list = list.filter(c => c.cat === flashcardCat);
-            }
-            if (flashcardOnlyUnmastered) {
-                list = list.filter(c => !appState.masteredFlashcards.includes(c.id));
-            }
-            flashcardDeck = list;
-            flashcardIndex = 0;
-            flashcardFlipped = false;
-        }
-
-        function setFlashcardCategory(cat) {
-            flashcardCat = cat;
-            rebuildFlashcardDeck();
-            renderFlashcardStage();
-        }
-
-        function toggleOnlyUnmastered() {
-            flashcardOnlyUnmastered = !flashcardOnlyUnmastered;
-            const btn = document.getElementById('btn-filter-unmastered');
-            btn.className = flashcardOnlyUnmastered
-                ? 'px-3 py-2 rounded-xl bg-cyan-500/20 border border-cyan-500/40 text-xs font-semibold text-cyan-300 transition active:scale-95'
-                : 'px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-semibold text-slate-200 transition active:scale-95';
-            rebuildFlashcardDeck();
-            renderFlashcardStage();
-        }
-
-        function shuffleFlashcards() {
-            for (let i = flashcardDeck.length - 1; i > 0; i--) {
-                const j = Math.floor(Math.random() * (i + 1));
-                [flashcardDeck[i], flashcardDeck[j]] = [flashcardDeck[j], flashcardDeck[i]];
-            }
-            flashcardIndex = 0;
-            flashcardFlipped = false;
-            renderFlashcardStage();
-        }
-
-        function flipCurrentFlashcard() {
-            flashcardFlipped = !flashcardFlipped;
-            const inner = document.getElementById('flashcard-inner');
-            if (inner) {
-                inner.classList.toggle('rotate-y-180', flashcardFlipped);
-            }
-        }
-
-        function nextFlashcard(dir = 1) {
-            if (flashcardDeck.length === 0) return;
-            flashcardIndex = (flashcardIndex + dir + flashcardDeck.length) % flashcardDeck.length;
-            flashcardFlipped = false;
-            renderFlashcardStage();
-        }
-
-        function markFlashcardMastered(cardId, mastered) {
-            const idx = appState.masteredFlashcards.indexOf(cardId);
-            if (mastered && idx === -1) {
-                appState.masteredFlashcards.push(cardId);
-            } else if (!mastered && idx !== -1) {
-                appState.masteredFlashcards.splice(idx, 1);
-            }
-            saveState();
-            if (flashcardOnlyUnmastered) {
-                rebuildFlashcardDeck();
-                renderFlashcardStage();
-            } else {
-                nextFlashcard(1);
-            }
-        }
-
-        function renderFlashcardStage() {
-            const cats = ['Wszystkie', ...new Set(FLASHCARDS_DATA.map(c => c.cat))];
-            document.getElementById('flashcard-categories').innerHTML = cats.map(c => `
-                <button onclick="setFlashcardCategory('${c}')" 
-                    class="px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition active:scale-95 ${
-                        flashcardCat === c 
-                        ? 'bg-cyan-600 text-white shadow-sm' 
-                        : 'bg-slate-850 text-slate-300 border border-slate-700/80 hover:bg-slate-800'
-                    }">
-                    ${c}
-                </button>
-            `).join('');
-
-            const stage = document.getElementById('flashcard-stage');
-            if (flashcardDeck.length === 0) {
-                stage.innerHTML = `
-                    <div class="bg-slate-900 border border-slate-800 rounded-2xl p-8 text-center">
-                        <i class="fa-solid fa-award text-3xl text-emerald-400 mb-2"></i>
-                        <h3 class="text-base font-bold text-white">Wszystkie fiszki w tej kategorii są już opanowane!</h3>
-                        <p class="text-xs text-slate-400 mt-1 mb-4">Wyłącz filtr „Tylko do nauki” lub wybierz inną kategorię.</p>
-                        <button onclick="toggleOnlyUnmastered()" class="px-4 py-2 rounded-xl bg-emerald-600 text-white text-xs font-bold">Pokaż wszystkie fiszki</button>
-                    </div>
-                `;
-                return;
-            }
-
-            const card = flashcardDeck[flashcardIndex];
-            const isMastered = appState.masteredFlashcards.includes(card.id);
-
-            stage.innerHTML = `
-                <div class="flex items-center justify-between text-xs text-slate-400 mb-2 px-1">
-                    <span>Karta <strong class="text-white">${flashcardIndex + 1}</strong> z ${flashcardDeck.length}</span>
-                    <span class="px-2 py-0.5 rounded-md ${isMastered ? 'bg-emerald-500/20 text-emerald-300' : 'bg-slate-800 text-slate-400'}">
-                        ${isMastered ? '<i class="fa-solid fa-check mr-1"></i>Opanowana' : 'Do powtórki'}
-                    </span>
-                </div>
-
-                <!-- 3D Flip Card -->
-                <div onclick="flipCurrentFlashcard()" class="perspective-1000 w-full h-64 sm:h-72 cursor-pointer select-none">
-                    <div id="flashcard-inner" class="relative w-full h-full transition-transform duration-500 transform-style-3d ${flashcardFlipped ? 'rotate-y-180' : ''}">
-                        <!-- FRONT -->
-                        <div class="absolute inset-0 backface-hidden bg-gradient-to-br from-slate-900 to-slate-850 border-2 border-slate-700/90 rounded-3xl p-6 flex flex-col justify-between shadow-xl">
-                            <div class="flex items-center justify-between">
-                                <span class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-lg bg-cyan-500/15 text-cyan-400 border border-cyan-500/30">
-                                    ${card.cat}
-                                </span>
-                                <span class="text-xs text-slate-500"><i class="fa-solid fa-rotate mr-1"></i>Dotknij, aby odwrócić</span>
-                            </div>
-                            <div class="text-center my-auto px-2">
-                                <p class="text-lg sm:text-xl font-bold text-white leading-snug">${card.q}</p>
-                            </div>
-                            <div class="text-center text-[11px] text-slate-500 font-medium">PYTANIE / POJĘCIE</div>
-                        </div>
-
-                        <!-- BACK -->
-                        <div class="absolute inset-0 backface-hidden rotate-y-180 bg-gradient-to-br from-emerald-950/90 to-slate-900 border-2 border-emerald-500/50 rounded-3xl p-6 flex flex-col justify-between shadow-xl">
-                            <div class="flex items-center justify-between">
-                                <span class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-300">
-                                    Odpowiedź MED.14
-                                </span>
-                                <span class="text-xs text-emerald-400/70"><i class="fa-solid fa-rotate mr-1"></i>Obróć</span>
-                            </div>
-                            <div class="text-center my-auto px-2">
-                                <p class="text-sm sm:text-base font-medium text-emerald-50 leading-relaxed">${card.a}</p>
-                            </div>
-                            <div class="text-center text-[11px] text-emerald-400/70 font-medium">NORMA / DEFINICJA</div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Controls -->
-                <div class="mt-4 grid grid-cols-4 gap-2">
-                    <button onclick="nextFlashcard(-1)" class="py-3 rounded-xl bg-slate-850 hover:bg-slate-800 border border-slate-700 text-slate-200 text-xs font-bold flex items-center justify-center gap-1 transition active:scale-95">
-                        <i class="fa-solid fa-arrow-left"></i> Poprz.
-                    </button>
-                    <button onclick="markFlashcardMastered('${card.id}', false)" class="py-3 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/30 text-amber-300 text-xs font-bold flex items-center justify-center gap-1.5 transition active:scale-95">
-                        <i class="fa-solid fa-rotate-right"></i> Powtórz
-                    </button>
-                    <button onclick="markFlashcardMastered('${card.id}', true)" class="py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold flex items-center justify-center gap-1.5 shadow-md shadow-emerald-600/20 transition active:scale-95">
-                        <i class="fa-solid fa-check"></i> Umiem!
-                    </button>
-                    <button onclick="nextFlashcard(1)" class="py-3 rounded-xl bg-slate-850 hover:bg-slate-800 border border-slate-700 text-slate-200 text-xs font-bold flex items-center justify-center gap-1 transition active:scale-95">
-                        Nast. <i class="fa-solid fa-arrow-right"></i>
-                    </button>
-                </div>
-            `;
-        }
-
-        // =========================================================================
-        // 7. MODUŁ 4: TEST EGZAMINACYJNY (QUIZ MED.14)
-        // =========================================================================
-        function startQuiz(mode) {
-            const shuffled = [...QUIZ_QUESTIONS].sort(() => Math.random() - 0.5);
-            const selected = mode === 'exam10' ? shuffled.slice(0, 10) : shuffled;
-            quizState = {
-                status: 'active',
-                mode,
-                questions: selected,
-                currentIdx: 0,
-                selectedOption: null,
-                answers: []
-            };
-            renderQuiz();
-        }
-
-        function submitQuizAnswer(optionIdx) {
-            if (quizState.selectedOption !== null) return; // już odpowiedziano
-            quizState.selectedOption = optionIdx;
-            const q = quizState.questions[quizState.currentIdx];
-            const isCorrect = optionIdx === q.correct;
-            quizState.answers.push({
-                questionObj: q,
-                chosenIdx: optionIdx,
-                isCorrect
-            });
-            renderQuiz();
-        }
-
-        function nextQuizQuestion() {
-            if (quizState.currentIdx + 1 < quizState.questions.length) {
-                quizState.currentIdx++;
-                quizState.selectedOption = null;
-                renderQuiz();
-            } else {
-                // Koniec testu
-                const correctCount = quizState.answers.filter(a => a.isCorrect).length;
-                const scorePct = Math.round((correctCount / quizState.questions.length) * 100);
-                if (appState.bestQuizScore === null || scorePct > appState.bestQuizScore) {
-                    appState.bestQuizScore = scorePct;
-                    saveState();
-                }
-                quizState.status = 'summary';
-                renderQuiz();
-            }
-        }
-
-        function renderQuiz() {
-            const container = document.getElementById('quiz-container');
-
-            if (quizState.status === 'intro') {
-                container.innerHTML = `
-                    <div class="text-center py-4 sm:py-6 max-w-lg mx-auto">
-                        <div class="w-14 h-14 rounded-2xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 flex items-center justify-center text-2xl mx-auto mb-3">
-                            <i class="fa-solid fa-file-signature"></i>
-                        </div>
-                        <h2 class="text-xl font-bold text-white">Próbny Egzamin Pisemny MED.14</h2>
-                        <p class="text-xs sm:text-sm text-slate-400 mt-2 leading-relaxed">
-                            Sprawdź swoją wiedzę w pytaniach testowych opracowanych w stylu egzaminu zawodowego CKE. Po każdej odpowiedzi otrzymasz szczegółowe wyjaśnienie. Próg zdawalności części pisemnej CKE wynosi <strong class="text-emerald-400">50%</strong>.
-                        </p>
-
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-6">
-                            <button onclick="startQuiz('exam10')" class="p-4 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white text-left transition shadow-lg shadow-emerald-600/20 active:scale-98">
-                                <div class="font-bold text-sm flex items-center justify-between">
-                                    <span>Szybki Test Próbny</span>
-                                    <i class="fa-solid fa-bolt"></i>
-                                </div>
-                                <p class="text-xs text-emerald-100 mt-1">10 losowych pytań z różnych działów MED.14</p>
-                            </button>
-
-                            <button onclick="startQuiz('all20')" class="p-4 rounded-2xl bg-slate-850 hover:bg-slate-800 border border-slate-700 text-white text-left transition active:scale-98">
-                                <div class="font-bold text-sm flex items-center justify-between">
-                                    <span>Pełna Baza Pytań</span>
-                                    <i class="fa-solid fa-list-ol text-teal-400"></i>
-                                </div>
-                                <p class="text-xs text-slate-400 mt-1">Wszystkie 20 pytań egzaminacyjnych po kolei</p>
-                            </button>
-                        </div>
-                    </div>
-                `;
-                return;
-            }
-
-            if (quizState.status === 'active') {
-                const q = quizState.questions[quizState.currentIdx];
-                const letters = ['A', 'B', 'C', 'D'];
-                const answered = quizState.selectedOption !== null;
-
-                container.innerHTML = `
-                    <div class="flex items-center justify-between pb-3 border-b border-slate-800 mb-4">
-                        <span class="text-xs font-bold px-2.5 py-1 rounded-lg bg-slate-800 text-teal-400">${q.category}</span>
-                        <span class="text-xs font-semibold text-slate-400">Pytanie <strong class="text-white">${quizState.currentIdx + 1}</strong> / ${quizState.questions.length}</span>
-                    </div>
-
-                    <h3 class="text-base sm:text-lg font-bold text-white leading-snug mb-4">${q.question}</h3>
-
-                    <div class="space-y-2.5">
-                        ${q.options.map((opt, idx) => {
-                            let btnClass = 'bg-slate-950 border-slate-800 hover:border-slate-600 text-slate-200';
-                            let badgeClass = 'bg-slate-800 text-slate-300';
-
-                            if (answered) {
-                                if (idx === q.correct) {
-                                    btnClass = 'bg-emerald-950/60 border-emerald-500 text-emerald-100';
-                                    badgeClass = 'bg-emerald-500 text-slate-950 font-extrabold';
-                                } else if (idx === quizState.selectedOption) {
-                                    btnClass = 'bg-rose-950/50 border-rose-500 text-rose-200';
-                                    badgeClass = 'bg-rose-500 text-white font-extrabold';
-                                } else {
-                                    btnClass = 'bg-slate-950/50 border-slate-800/60 text-slate-500';
-                                }
-                            }
-
-                            return `
-                                <button onclick="submitQuizAnswer(${idx})" ${answered ? 'disabled' : ''}
-                                    class="w-full p-3.5 rounded-xl border text-left transition flex items-start gap-3 ${btnClass}">
-                                    <span class="w-6 h-6 rounded-lg flex items-center justify-center text-xs font-bold shrink-0 mt-0.5 ${badgeClass}">
-                                        ${letters[idx]}
-                                    </span>
-                                    <span class="text-xs sm:text-sm leading-snug">${opt}</span>
-                                </button>
-                            `;
-                        }).join('')}
-                    </div>
-
-                    ${answered ? `
-                        <div class="mt-4 p-3.5 rounded-xl ${quizState.selectedOption === q.correct ? 'bg-emerald-500/15 border-emerald-500/30 text-emerald-200' : 'bg-amber-500/15 border-amber-500/30 text-amber-200'} border text-xs sm:text-sm">
-                            <div class="font-bold mb-1">
-                                ${quizState.selectedOption === q.correct 
-                                    ? '<i class="fa-solid fa-circle-check text-emerald-400 mr-1.5"></i>Prawidłowa odpowiedź!' 
-                                    : '<i class="fa-solid fa-circle-xmark text-rose-400 mr-1.5"></i>Niepoprawna odpowiedź'}
-                            </div>
-                            <p class="leading-relaxed">${q.explanation}</p>
-                        </div>
-
-                        <div class="mt-4 flex justify-end">
-                            <button onclick="nextQuizQuestion()" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-bold flex items-center gap-2 transition active:scale-95">
-                                <span>${quizState.currentIdx + 1 < quizState.questions.length ? 'Następne pytanie' : 'Zobacz wynik testu'}</span>
-                                <i class="fa-solid fa-arrow-right"></i>
-                            </button>
-                        </div>
-                    ` : ''}
-                `;
-                return;
-            }
-
-            if (quizState.status === 'summary') {
-                const correctCount = quizState.answers.filter(a => a.isCorrect).length;
-                const total = quizState.questions.length;
-                const pct = Math.round((correctCount / total) * 100);
-                const passed = pct >= 50;
-                const mistakes = quizState.answers.filter(a => !a.isCorrect);
-
-                container.innerHTML = `
-                    <div class="text-center py-3">
-                        <div class="inline-flex items-center justify-center w-16 h-16 rounded-full ${passed ? 'bg-emerald-500/20 text-emerald-400' : 'bg-rose-500/20 text-rose-400'} text-3xl mb-2">
-                            <i class="fa-solid ${passed ? 'fa-trophy' : 'fa-triangle-exclamation'}"></i>
-                        </div>
-                        <h2 class="text-xl font-extrabold text-white">${passed ? 'Egzamin Zdany!' : 'Wymagana powtórka materiału'}</h2>
-                        <p class="text-sm text-slate-300 mt-1">Twój wynik: <strong class="text-lg ${passed ? 'text-emerald-400' : 'text-rose-400'}">${correctCount}/${total} (${pct}%)</strong></p>
-                        <p class="text-xs text-slate-400 mt-0.5">(Próg zdawalności części pisemnej CKE: 50%)</p>
-
-                        <div class="flex flex-wrap justify-center gap-2 mt-4">
-                            <button onclick="startQuiz('${quizState.mode}')" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold">
-                                <i class="fa-solid fa-rotate-right mr-1"></i> Rozwiąż ponownie
-                            </button>
-                            <button onclick="quizState.status='intro'; renderQuiz();" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold">
-                                Zmień tryb testu
-                            </button>
-                        </div>
-                    </div>
-
-                    ${mistakes.length > 0 ? `
-                        <div class="mt-6 pt-4 border-t border-slate-800">
-                            <h3 class="text-sm font-bold text-rose-400 mb-3"><i class="fa-solid fa-magnifying-glass-chart mr-1.5"></i>Analiza błędnych odpowiedzi (${mistakes.length}):</h3>
-                            <div class="space-y-3">
-                                ${mistakes.map(m => `
-                                    <div class="p-3.5 rounded-xl bg-slate-950 border border-slate-800 text-xs">
-                                        <p class="font-bold text-white mb-1.5">${m.questionObj.question}</p>
-                                        <p class="text-rose-400"><i class="fa-solid fa-xmark mr-1"></i>Twoja odp.: ${m.questionObj.options[m.chosenIdx]}</p>
-                                        <p class="text-emerald-400 mt-0.5"><i class="fa-solid fa-check mr-1"></i>Poprawna odp.: ${m.questionObj.options[m.questionObj.correct]}</p>
-                                        <p class="text-slate-400 mt-1.5 pt-1.5 border-t border-slate-800/80">${m.questionObj.explanation}</p>
-                                    </div>
-                                `).join('')}
-                            </div>
-                        </div>
-                    ` : `
-                        <div class="mt-5 p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-center text-xs text-emerald-300 font-semibold">
-                            Perfekcyjny wynik! Zero błędów w tym podejściu.
-                        </div>
-                    `}
-                `;
-            }
-        }
-
-        // =========================================================================
-        // 8. MODUŁ 5: PLANER NAUKI I NOTATKI
-        // =========================================================================
-        function toggleRoadmapItem(id) {
-            const idx = appState.completedRoadmap.indexOf(id);
-            if (idx === -1) {
-                appState.completedRoadmap.push(id);
-            } else {
-                appState.completedRoadmap.splice(idx, 1);
-            }
-            saveState();
-            renderPlanner();
-        }
-
-        function savePersonalNotes() {
-            const val = document.getElementById('personal-notes').value;
-            appState.personalNotes = val;
-            saveState();
-            const status = document.getElementById('notes-save-status');
-            status.textContent = 'Zapisywanie...';
-            clearTimeout(window._noteTimer);
-            window._noteTimer = setTimeout(() => {
-                status.textContent = 'Zapisano lokalnie ✓';
-            }, 400);
-        }
-
-        function renderPlanner() {
-            const doneCount = appState.completedRoadmap.length;
-            document.getElementById('roadmap-progress-badge').textContent = `${doneCount}/${ROADMAP_ITEMS.length}`;
-
-            const listEl = document.getElementById('roadmap-list');
-            listEl.innerHTML = ROADMAP_ITEMS.map(item => {
-                const checked = appState.completedRoadmap.includes(item.id);
-                return `
-                    <div onclick="toggleRoadmapItem('${item.id}')" 
-                        class="cursor-pointer p-3 rounded-xl border transition select-none flex items-start gap-3 ${
-                            checked 
-                            ? 'bg-emerald-950/30 border-emerald-500/40' 
-                            : 'bg-slate-950/80 border-slate-800 hover:border-slate-700'
-                        }">
-                        <div class="mt-0.5 w-5 h-5 rounded-md border flex items-center justify-center shrink-0 transition ${
-                            checked ? 'bg-emerald-500 border-emerald-500 text-slate-950' : 'border-slate-600 bg-slate-900'
-                        }">
-                            ${checked ? '<i class="fa-solid fa-check text-xs font-bold"></i>' : ''}
-                        </div>
-                        <div>
-                            <div class="text-xs sm:text-sm font-semibold ${checked ? 'line-through text-slate-400' : 'text-white'}">${item.title}</div>
-                            <p class="text-[11px] text-slate-400 mt-0.5">${item.desc}</p>
-                        </div>
-                    </div>
-                `;
-            }).join('');
-
-            const notesArea = document.getElementById('personal-notes');
-            if (notesArea && notesArea.value !== appState.personalNotes) {
-                notesArea.value = appState.personalNotes || '';
-            }
-        }
-
-        // =========================================================================
-        // 9. MODALE (ŚCIĄGAWKA NORM ORAZ RESET POSTĘPU)
-        // =========================================================================
-        function openCheatSheet() {
-            document.getElementById('cheatsheet-modal').classList.remove('hidden');
-        }
-        function closeCheatSheet() {
-            document.getElementById('cheatsheet-modal').classList.add('hidden');
-        }
-        function confirmResetProgress() {
-            document.getElementById('reset-modal').classList.remove('hidden');
-        }
-        function closeResetModal() {
-            document.getElementById('reset-modal').classList.add('hidden');
-        }
-        function executeResetProgress() {
-            appState.completedTopics = [];
-            appState.completedSteps = {};
-            appState.masteredFlashcards = [];
-            appState.completedRoadmap = [];
-            appState.bestQuizScore = null;
-            saveState();
-            closeResetModal();
-            switchTab(appState.activeTab);
-        }
-
-        // =========================================================================
-        // 9.5. PRZEŁĄCZANIE MOTYWU (CIEMNY / JASNY)
-        // =========================================================================
-        const THEME_STORAGE_KEY = 'med14_theme_v1';
-
-        function applyTheme(theme) {
-            const html = document.documentElement;
-            const icon = document.getElementById('theme-toggle-icon');
-            const btn = document.getElementById('theme-toggle-btn');
-
-            if (theme === 'light') {
-                html.classList.remove('dark');
-                if (icon) icon.className = 'fa-solid fa-moon text-sm';
-                if (btn) btn.className = 'w-9 h-9 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-700 border border-slate-300 flex items-center justify-center transition active:scale-95';
-            } else {
-                html.classList.add('dark');
-                if (icon) icon.className = 'fa-solid fa-sun text-sm';
-                if (btn) btn.className = 'w-9 h-9 rounded-xl bg-slate-800 hover:bg-slate-700 text-amber-400 border border-slate-700 flex items-center justify-center transition active:scale-95';
-            }
-        }
-
-        function toggleTheme() {
-            const isDark = document.documentElement.classList.contains('dark');
-            const nextTheme = isDark ? 'light' : 'dark';
-            try {
-                localStorage.setItem(THEME_STORAGE_KEY, nextTheme);
-            } catch (e) {}
-            applyTheme(nextTheme);
-        }
-
-        // Inicjalizacja motywu natychmiast po załadowaniu
-        (function initTheme() {
-            try {
-                const saved = localStorage.getItem(THEME_STORAGE_KEY);
-                applyTheme(saved === 'light' ? 'light' : 'dark');
-            } catch (e) {
-                applyTheme('dark');
-            }
-        })();
-
-        // =========================================================================
-        // 10. INICJALIZACJA APLIKACJI
-        // =========================================================================
-        window.addEventListener('DOMContentLoaded', () => {
-            loadState();
-            updateDashboardStats();
-            switchTab(appState.activeTab || 'knowledge');
-        });
-
-        // =========================================================================
-        // 11. POŁĄCZENIE Z SUPABASE (AUTORYZACJA + BAZA DANYCH)
-        // =========================================================================
-        const SUPABASE_URL = 'https://fitzoqazwfukyrjdsjyk.supabase.co';
-        const SUPABASE_KEY = 'sb_publishable_q0EBq7M_SqLwQKv71kxRoA_KsL7x_PG';
-        const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-
-        let currentUser = null;
-        let isUserPremium = false;
-
-        // Rejestracja nowego użytkownika
-        async function registerUser(email, password) {
-            const { data, error } = await sb.auth.signUp({ email, password });
-            if (error) {
-                alert('Błąd rejestracji: ' + error.message);
-                return false;
-            }
-            alert('Konto utworzone! Możesz się teraz zalogować (lub potwierdź e-mail, jeśli włączona jest weryfikacja).');
-            return true;
-        }
-
-        // Logowanie użytkownika
-        async function loginUser(email, password) {
-            const { data, error } = await sb.auth.signInWithPassword({ email, password });
-            if (error) {
-                alert('Błąd logowania: ' + error.message);
-                return false;
-            }
-            await syncWithSupabase();
-            return true;
-        }
-
-        // Wylogowanie
-        async function logoutUser() {
-            await sb.auth.signOut();
-            currentUser = null;
-            isUserPremium = false;
-            location.reload();
-        }
-
-        // Sprawdzenie sesji, statusu Premium i pobranie treści z bazy
-        async function syncWithSupabase() {
-            const { data: { session } } = await sb.auth.getSession();
-
-            if (session) {
-                currentUser = session.user;
-
-                // Sprawdź status Premium w tabeli profiles
-                const { data: profile } = await sb
-                    .from('profiles')
-                    .select('is_premium, premium_until')
-                    .eq('id', currentUser.id)
-                    .single();
-
-                if (profile) {
-                    const notExpired = !profile.premium_until || new Date(profile.premium_until) > new Date();
-                    isUserPremium = Boolean(profile.is_premium && notExpired);
-                }
-                console.log('Zalogowano:', currentUser.email, '| Premium:', isUserPremium);
-            } else {
-                currentUser = null;
-                isUserPremium = false;
-            }
-
-            // Pobierz pytania z quizu (RLS automatycznie zwróci tylko darmowe lub wszystkie dla Premium)
-            const { data: dbQuestions, error: qErr } = await sb
-                .from('quiz_questions')
-                .select('*')
-                .eq('qualification', 'MED.14');
-
-            if (!qErr && dbQuestions && dbQuestions.length > 0) {
-                QUIZ_QUESTIONS.length = 0;
-                dbQuestions.forEach(q => {
-                    QUIZ_QUESTIONS.push({
-                        id: q.id,
-                        category: q.category,
-                        question: q.question,
-                        options: q.options,
-                        correct: q.correct_index,
-                        explanation: q.explanation
-                    });
-                });
-                console.log(`Załadowano ${dbQuestions.length} pytań z Supabase.`);
-            }
-
-            // Pobierz fiszki z bazy
-            const { data: dbCards, error: fErr } = await sb
-                .from('flashcards')
-                .select('*')
-                .eq('qualification', 'MED.14');
-
-            if (!fErr && dbCards && dbCards.length > 0) {
-                FLASHCARDS_DATA.length = 0;
-                dbCards.forEach(c => {
-                    FLASHCARDS_DATA.push({
-                        id: c.id,
-                        cat: c.category,
-                        q: c.front,
-                        a: c.back
-                    });
-                });
-                if (typeof rebuildFlashcardDeck === 'function') {
-                    rebuildFlashcardDeck();
-                }
-                console.log(`Załadowano ${dbCards.length} fiszek z Supabase.`);
-            }
-        }
-
-        // Uruchom synchronizację przy starcie strony
-        syncWithSupabase();
-    </script>
+      } else {
+        if (btn) btn.textContent = "🔐 Zaloguj";
+        if (st) st.textContent = "Offline";
+        if (badge) badge.textContent = "Tryb lokalny";
+      }
+    });
+
+    window.handleAuthClick = async () => {
+      try {
+        if (currentUser) { await signOut(auth); showToast("Wylogowano"); }
+        else { await signInWithPopup(auth, provider); }
+      } catch { showToast("Logowanie anulowane", "err"); }
+    };
+  </script>
 </body>
 </html>
-
