@@ -79,7 +79,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
+      gap: 12px;
     }
     .brand {
       display: flex;
@@ -108,7 +108,7 @@
       width: 36px; height: 36px; border-radius: 10px;
       border: 1px solid var(--border); background: var(--surface);
       color: var(--text); cursor: pointer; display: grid; place-items: center;
-      font-size: 1rem; transition: all 0.15s ease;
+      font-size: 1rem; transition: all 0.15s ease; flex-shrink: 0;
     }
     .icon-btn:hover { border-color: var(--primary); background: var(--primary-soft); }
 
@@ -129,7 +129,7 @@
       font-size: 0.8rem; font-weight: 700; cursor: pointer; white-space: nowrap;
     }
 
-    /* ===== TYTUŁ I ZAKŁADKI (JAK NA SZABLONIE) ===== */
+    /* ===== TYTUŁ I ZAKŁADKI ===== */
     .hero-tabs-bar {
       background: var(--surface);
       border-bottom: 1px solid var(--border);
@@ -148,7 +148,9 @@
       overflow-x: auto;
       max-width: 100%;
       padding: 0 8px;
+      scrollbar-width: none;
     }
+    .main-tabs::-webkit-scrollbar { display: none; }
     .main-tab {
       background: none;
       border: none;
@@ -220,7 +222,7 @@
       box-shadow: 0 1px 4px rgba(15, 23, 42, 0.06);
     }
 
-    /* ===== PASEK PIGUŁEK (FILTRY U GÓRY TREŚCI) ===== */
+    /* ===== PASEK PIGUŁEK ===== */
     .pill-bar {
       display: flex;
       align-items: center;
@@ -256,7 +258,7 @@
     .view.active { display: block; animation: fadeIn 0.2s ease; }
     @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
 
-    /* ===== SIATKA KART (3 KOLUMNY JAK NA SZABLONIE) ===== */
+    /* ===== SIATKA KART ===== */
     .cards-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -278,15 +280,26 @@
       border-color: rgba(37, 99, 235, 0.35);
     }
     .tpl-preview {
-      height: 120px;
+      height: 130px;
       padding: 18px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       position: relative;
       color: #FFFFFF;
+      overflow: hidden;
+    }
+    .tpl-preview::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(255,255,255,0.18) 1.5px, transparent 1.5px);
+      background-size: 16px 16px;
+      pointer-events: none;
     }
     .tpl-preview .code-tag {
+      position: relative;
+      z-index: 1;
       align-self: flex-start;
       background: rgba(255, 255, 255, 0.22);
       backdrop-filter: blur(6px);
@@ -297,9 +310,12 @@
       letter-spacing: 0.4px;
     }
     .tpl-preview .big-icon {
-      font-size: 2.3rem;
+      position: relative;
+      z-index: 1;
+      font-size: 2.6rem;
       align-self: flex-end;
       line-height: 1;
+      filter: drop-shadow(0 4px 10px rgba(0,0,0,0.15));
     }
     .tpl-body {
       padding: 18px;
@@ -328,7 +344,7 @@
     .btn-soft { background: var(--primary-soft); border-color: transparent; color: var(--primary); }
     .btn-amber { background: var(--amber-soft); border-color: transparent; color: var(--amber); }
 
-    /* ===== PANELE WEWNĘTRZNE (NAUKA, SYMULATOR, POSTĘPY) ===== */
+    /* ===== PANELE WEWNĘTRZNE ===== */
     .panel {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -339,6 +355,19 @@
     }
     .panel h2 { font-size: 1.25rem; font-weight: 800; margin-bottom: 6px; }
     .panel .sub { color: var(--muted); font-size: 0.9rem; margin-bottom: 16px; }
+
+    #simSummary { display: none; text-align: center; padding: 16px 0; }
+
+    .empty-state {
+      text-align: center;
+      padding: 20px 12px;
+      color: var(--muted);
+      font-size: 0.9rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
 
     .stats-grid {
       display: grid;
@@ -390,7 +419,7 @@
       padding: 10px 14px; background: var(--surface-soft); border: 1px solid var(--border);
       border-radius: var(--radius-md); font-size: 0.88rem;
     }
-    .list-item input[type="checkbox"] { width: 17px; height: 17px; accent-color: var(--primary); }
+    .list-item input[type="checkbox"] { width: 17px; height: 17px; accent-color: var(--primary); flex-shrink: 0; }
     .list-item.done span { text-decoration: line-through; color: var(--muted); }
 
     /* ===== RESPONSYWNOŚĆ (TELEFONY) ===== */
@@ -400,7 +429,8 @@
       .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
     @media (max-width: 820px) {
-      .layout { grid-template-columns: 1fr; padding: 16px; gap: 16px; }
+      .topbar-inner { padding: 10px 14px; }
+      .layout { grid-template-columns: 1fr; padding: 14px; gap: 14px; }
       .sidebar {
         display: none;
         position: static;
@@ -413,6 +443,8 @@
       .mobile-menu-btn { display: grid; }
       .cards-grid { grid-template-columns: 1fr; }
       .coffee-btn span { display: none; }
+      .panel { padding: 18px; }
+      .main-tabs { gap: 16px; }
     }
 
     .toast-wrap {
@@ -434,7 +466,7 @@
   <header class="topbar">
     <div class="topbar-inner">
       <div style="display:flex;align-items:center;gap:10px;">
-        <button type="button" class="icon-btn mobile-menu-btn" onclick="toggleMobileSidebar()" aria-label="Menu">☰</button>
+        <button type="button" class="icon-btn mobile-menu-btn" onclick="toggleMobileSidebar()" aria-label="Otwórz menu">☰</button>
         <a href="#katalog" class="brand" onclick="switchView('catalog');return false;">
           <div class="logo">EH</div>
           <span>EduHub 2.2</span>
@@ -442,14 +474,14 @@
       </div>
 
       <div class="topbar-actions">
-        <button type="button" id="themeToggle" class="icon-btn" onclick="toggleTheme()" title="Zmień motyw">🌙</button>
-        <a href="https://buycoffee.to/grynakibelek" target="_blank" rel="noopener noreferrer" class="coffee-btn">☕ <span>BuyCoffee</span></a>
+        <button type="button" id="themeToggle" class="icon-btn" onclick="toggleTheme()" aria-label="Przełącz na tryb ciemny" title="Zmień motyw">🌙</button>
+        <a href="https://buycoffee.to/grynakibelek" target="_blank" rel="noopener noreferrer" class="coffee-btn" aria-label="Postaw kawę na BuyCoffee">☕ <span>BuyCoffee</span></a>
         <button type="button" id="authBtn" class="auth-btn" onclick="handleAuthClick()">🔐 Zaloguj</button>
       </div>
     </div>
   </header>
 
-  <!-- TYTUŁ + GŁÓWNE ZAKŁADKI (WZÓR ZE SZABLONU) -->
+  <!-- TYTUŁ + GŁÓWNE ZAKŁADKI -->
   <div class="hero-tabs-bar">
     <h1>Wybierz swój kierunek</h1>
     <div class="main-tabs" role="tablist">
@@ -460,10 +492,10 @@
     </div>
   </div>
 
-  <!-- UKŁAD DWUKOLUMNOWY: LEWY PASEK + TREŚĆ -->
+  <!-- UKŁAD DWUKOLUMNOWY -->
   <div class="layout">
 
-    <!-- LEWY PASEK BOCZNY -->
+    <!-- LEWY PASEK BOCZNY (bez duplikatów ze Strefy Nauki) -->
     <aside class="sidebar" id="sidebar">
       <div class="sidebar-label">Kategorie</div>
       <button type="button" class="side-item active" data-cat="Wszystkie" onclick="selectSideCategory('Wszystkie')"><span class="ico">🗂️</span> Wszystkie</button>
@@ -471,12 +503,7 @@
       <button type="button" class="side-item" data-cat="Opiekuńcze" onclick="selectSideCategory('Opiekuńcze')"><span class="ico">🧸</span> Opiekuńcze</button>
       <button type="button" class="side-item" data-cat="IT i Biznes" onclick="selectSideCategory('IT i Biznes')"><span class="ico">💻</span> IT i Biznes</button>
 
-      <div class="sidebar-label" style="margin-top:12px;">Narzędzia</div>
-      <button type="button" class="side-item" onclick="switchView('study');switchStudyTab('flashcards')"><span class="ico">🃏</span> Fiszki (powtórki)</button>
-      <button type="button" class="side-item" onclick="switchView('study');switchStudyTab('exam')"><span class="ico">⏱️</span> Egzamin próbny</button>
-      <button type="button" class="side-item" onclick="switchView('study');switchStudyTab('mistakes')"><span class="ico">🔁</span> Moje błędy (<span id="sideWrongCount">0</span>)</button>
-      <button type="button" class="side-item" onclick="switchView('simulator')"><span class="ico">🚑</span> Symulator dyżuru</button>
-      <button type="button" class="side-item" onclick="switchView('progress')"><span class="ico">🏆</span> Postępy i plan</button>
+      <div class="sidebar-label" style="margin-top:12px;">Wsparcie</div>
       <button type="button" class="side-item" onclick="switchView('ai')"><span class="ico">🤖</span> Nauczyciel AI</button>
     </aside>
 
@@ -516,7 +543,7 @@
           <p class="sub" id="simDesc" style="white-space:pre-line;"></p>
           <div id="simOptions"></div>
           <div id="simFeedback" class="feedback"></div>
-          <div id="simSummary" style="display:none;text-align:center;padding:16px 0;">
+          <div id="simSummary">
             <div style="font-size:2.4rem;">🏆</div>
             <h2 style="color:var(--green);margin:6px 0;">Dyżur ukończony!</h2>
             <p class="sub" id="simSummaryText"></p>
@@ -557,7 +584,7 @@
         </div>
       </section>
 
-      <!-- WIDOK 5: POMOC I NAUCZYCIEL AI -->
+      <!-- WIDOK 5: NAUCZYCIEL AI -->
       <section id="view-ai" class="view">
         <div class="panel">
           <h2>🤖 Nauczyciel AI i wskazówki</h2>
@@ -565,7 +592,7 @@
           <ul class="list">
             <li class="list-item"><span><strong>1. Fiszki codziennie:</strong> używaj inteligentnej kolejki — najpierw powtarzaj trudne hasła.</span></li>
             <li class="list-item"><span><strong>2. Sekcja Moje błędy:</strong> wracaj do błędnych odpowiedzi do momentu, aż lista będzie pusta.</span></li>
-            <li class="list-item"><span><strong>3. Pytaj AI prosto:</strong> wklej trudne pytanie i poproś o wyjaśnienie na przykładzie z codziennej pracy.</span></li>
+            <li class="list-item"><span><strong>3. Nauczyciel AI – pytaj prosto:</strong> wklej trudne pytanie i poproś o wyjaśnienie na przykładzie z codziennej pracy.</span></li>
           </ul>
         </div>
       </section>
@@ -583,7 +610,10 @@
       document.documentElement.setAttribute('data-theme', theme);
       const btn = document.getElementById('themeToggle');
       const meta = document.getElementById('themeColorMeta');
-      if (btn) btn.textContent = theme === 'dark' ? '☀️' : '🌙';
+      if (btn) {
+        btn.textContent = theme === 'dark' ? '☀️' : '🌙';
+        btn.setAttribute('aria-label', theme === 'dark' ? 'Przełącz na tryb jasny' : 'Przełącz na tryb ciemny');
+      }
       if (meta) meta.setAttribute('content', theme === 'dark' ? '#0B1120' : '#FFFFFF');
     }
     function toggleTheme() {
@@ -735,7 +765,7 @@
         <article class="tpl-card">
           <div class="tpl-preview" style="background:${p.grad};">
             <span class="code-tag">${p.code}</span>
-            <span class="big-icon">${p.icon}</span>
+            <span class="big-icon" aria-hidden="true">${p.icon}</span>
           </div>
           <div class="tpl-body">
             <h3>${p.title}</h3>
@@ -779,16 +809,20 @@
       $("overallPctLabel").textContent = `${pct}%`;
       $("levelProgressBar").style.width = `${pct}%`;
       $("mistakesTabCount").textContent = wrongAnswers.length;
-      $("sideWrongCount").textContent = wrongAnswers.length;
       $("recentHistoryList").innerHTML = historyLog.length
         ? historyLog.slice(0, 5).map(h => `<li class="list-item"><span>${h.label}</span><small style="color:var(--muted);">${h.time}</small></li>`).join("")
-        : `<li class="list-item"><span>Brak aktywności — zacznij naukę!</span></li>`;
+        : `<li class="empty-state"><span>Brak aktywności — zacznij od fiszek!</span><button type="button" class="btn btn-soft" style="flex:0;" onclick="switchView('study');switchStudyTab('flashcards')">Przejdź do fiszek</button></li>`;
     }
 
     function renderDailyPlan() {
-      $("dailyPlanList").innerHTML = dailyPlan.tasks.map((t, i) => `
+      const tasks = Array.isArray(dailyPlan.tasks) ? dailyPlan.tasks : [];
+      if (!tasks.length) {
+        $("dailyPlanList").innerHTML = `<li class="empty-state"><span>Brak zaplanowanych zadań na dziś — zacznij od fiszek!</span><button type="button" class="btn btn-soft" style="flex:0;" onclick="switchView('study');switchStudyTab('flashcards')">Rozpocznij naukę</button></li>`;
+        return;
+      }
+      $("dailyPlanList").innerHTML = tasks.map((t, i) => `
         <li class="list-item ${t.done ? "done" : ""}" style="justify-content:flex-start;cursor:pointer;" onclick="togglePlanTask(${i})">
-          <input type="checkbox" ${t.done ? "checked" : ""} onclick="event.stopPropagation();togglePlanTask(${i})" />
+          <input type="checkbox" ${t.done ? "checked" : ""} onclick="event.stopPropagation();togglePlanTask(${i})" aria-label="${t.text}" />
           <span>${t.text}</span>
         </li>
       `).join("");
@@ -900,10 +934,13 @@
       restartSim();
     }
     function renderSim() {
+      if (!SIM_STEPS.length || simIdx >= SIM_STEPS.length) return;
       const s = SIM_STEPS[simIdx];
       simAnswered = false;
       $("simSummary").style.display = "none";
       $("simOptions").style.display = "block";
+      $("simTitle").style.display = "block";
+      $("simDesc").style.display = "block";
       $("simStepLabel").textContent = `Sytuacja ${simIdx+1} / ${SIM_STEPS.length}`;
       $("simTitle").textContent = s.title;
       $("simDesc").textContent = s.desc;
@@ -930,8 +967,12 @@
     }
     function nextSim() {
       if (simIdx + 1 < SIM_STEPS.length) { simIdx++; renderSim(); }
-      else {
-        $("simOptions").style.display = "none"; $("simNextBtn").style.display = "none"; $("simFeedback").className = "feedback";
+      else if (SIM_STEPS.length > 0 && simAnswered) {
+        $("simOptions").style.display = "none";
+        $("simNextBtn").style.display = "none";
+        $("simTitle").style.display = "none";
+        $("simDesc").style.display = "none";
+        $("simFeedback").className = "feedback";
         $("simSummaryText").textContent = `Liczba błędów: ${simMistakes}. Łącznie masz ${xp} XP.`;
         $("simSummary").style.display = "block";
       }
