@@ -80,7 +80,7 @@
     }
     .nav-links a:hover, .nav-links a.active { color: var(--primary); background: var(--primary-soft); }
 
-    .header-right { display: flex; align-items: center; gap: 8px; }
+    .header-right { display: flex; align-items: center; gap: 8px; flex-wrap: nowrap; }
     .streak-pill {
       display: inline-flex; align-items: center; gap: 5px;
       background: var(--amber-soft); color: #92400E;
@@ -181,6 +181,7 @@
       .container { padding: 0 16px; }
       .header-inner { padding: 10px 16px; }
       .section { padding: 28px 0; }
+      .streak-pill { display: none; }
     }
 
     .card {
@@ -364,6 +365,9 @@
       </nav>
 
       <div class="header-right">
+        <button type="button" id="authBtn" class="btn btn-soft btn-sm" onclick="handleAuthClick()" style="min-height:34px;padding:4px 12px;font-size:0.78rem;">
+          🔐 Zaloguj
+        </button>
         <div class="streak-pill" title="Seria dni nauki">🔥 <span id="streakHeader">0 dni</span></div>
         <div class="xp-pill" id="xpHeader" aria-live="polite" aria-atomic="true">
           <div class="avatar" aria-hidden="true">U</div>
@@ -452,17 +456,20 @@
       <div class="grid-3" id="professionGrid"></div>
     </section>
 
-    <!-- STREFA NAUKI (FISZKI, TEST, EGZAMIN NA CZAS, BANK BŁĘDÓW) -->
+    <!-- STREFA NAUKI (POKAZUJE SIĘ PO WYBORZE KIERUNKU) -->
     <section id="study" class="section">
       <div class="section-header">
         <div>
-          <span class="section-eyebrow">Strefa Nauki 2.1</span>
-          <h2>Fiszki, testy tematyczne i egzamin próbny</h2>
+          <span class="section-eyebrow">Strefa Nauki</span>
+          <h2 id="studyHeading">Wybierz kierunek, aby rozpocząć</h2>
         </div>
-        <p>Ucz się aktywnie: powtarzaj trudne fiszki, rozwiązuj testy na czas i wracaj do błędnych odpowiedzi.</p>
+        <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
+          <p id="studySubtext">Fiszki, testy i egzamin próbny pojawią się po wybraniu kierunku.</p>
+          <button type="button" class="btn btn-soft btn-sm" id="changeStudyCourseBtn" style="display:none;" onclick="clearStudyCourse()">Zmień kierunek</button>
+        </div>
       </div>
 
-      <div class="study-tabs" role="tablist">
+      <div class="study-tabs" id="studyTabsBar" role="tablist" style="display:none;">
         <button type="button" class="chip active" id="stab-flashcards" onclick="switchStudyTab('flashcards')">🗂️ Fiszki</button>
         <button type="button" class="chip" id="stab-quiz" onclick="switchStudyTab('quiz')">📝 Test tematyczny</button>
         <button type="button" class="chip" id="stab-exam" onclick="switchStudyTab('exam')">⏱️ Egzamin próbny</button>
@@ -673,17 +680,14 @@
 
     const DIFF_XP = { easy: 20, standard: 30, hard: 45 };
 
-    // ============== CENTRALNY DATASTORE (localStorage + haczyk pod Firebase) ==============
+    // ============== CENTRALNY DATASTORE (localStorage + Firebase) ==============
     const DataStore = {
-      cloudEnabled: false, // ustaw true po podłączeniu Firebase Auth + Firestore
+      cloudEnabled: false,
       get(k, fb) { try { const v = localStorage.getItem(k); return v === null ? fb : v; } catch { return fb; } },
       set(k, v) { try { localStorage.setItem(k, String(v)); } catch {} this.syncToCloud(k, v); },
       getJSON(k, fb) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : fb; } catch { return fb; } },
       setJSON(k, obj) { try { localStorage.setItem(k, JSON.stringify(obj)); } catch {} this.syncToCloud(k, obj); },
-      syncToCloud(key, value) {
-        // Miejsce na podpięcie Firebase Firestore po zalogowaniu użytkownika:
-        // if (this.cloudEnabled && window.firebaseUser) { ... }
-      }
+      syncToCloud() {}
     };
 
     const todayStr = () => new Date().toISOString().slice(0, 10);
@@ -692,10 +696,11 @@
     let dailyXP = DataStore.getJSON("eduhub_daily_xp", { date: todayStr(), amount: 0 });
     let historyLog = DataStore.getJSON("eduhub_history", []);
     let courseProgress = DataStore.getJSON("eduhub_course_progress", {});
-    let completedSims = DataStore.getJSON("eduhub_completed_sims", {}); // { "standard_s1": true }
+    let completedSims = DataStore.getJSON("eduhub_completed_sims", {});
     let simHistory = DataStore.getJSON("eduhub_sim_history", []);
     let wrongAnswers = DataStore.getJSON("eduhub_wrong_answers", []);
     let cardMastery = DataStore.getJSON("eduhub_flashcard_mastery", {});
+    let selectedStudyCourse = DataStore.get("eduhub_study_course", "");
 
     if (dailyXP.date !== todayStr()) {
       dailyXP = { date: todayStr(), amount: 0 };
@@ -758,7 +763,8 @@
       $("dashTodayXP").textContent = `${dailyXP.amount} / 60`;
       $("dashLevel").textContent = `Poz. ${lvl}`;
       $("wrongCountBadge").textContent = wrongAnswers.length;
-      $("mistakesTabCount").textContent = wrongAnswers.length;
+      const mc = $("mistakesTabCount");
+      if (mc) mc.textContent = wrongAnswers.length;
 
       $("statLevel").textContent = `Poz. ${lvl}`;
       $("statXP").textContent = `${xp} XP zebranych`;
@@ -801,7 +807,8 @@
           <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
           <div class="card-actions">
             <a href="${p.url}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm" onclick="trackOpen('${p.id}','${p.title}','${p.url}')">Otwórz →</a>
-            <button type="button" class="btn btn-soft btn-sm" onclick="openAcademy('${p.id}')">Akademia</button>
+            <button type="button" class="btn btn-soft btn-sm" onclick="selectStudyCourse('${p.id}')">Ćwicz tutaj</button>
+            <button type="button" class="btn btn-sm" onclick="openAcademy('${p.id}')">Akademia</button>
           </div>
         </article>`;
       }).join("");
@@ -847,6 +854,23 @@
     $("academyModal").addEventListener("click", e => { if (e.target.id === "academyModal") closeAcademy(); });
 
     // ============== STREFA NAUKI ==============
+    function selectStudyCourse(id) {
+      const p = PROFESSIONS.find(x => x.id === id);
+      if (!p) return;
+      selectedStudyCourse = id;
+      DataStore.set("eduhub_study_course", id);
+      fcIdx = 0; fcFlipped = false; quizIdx = 0;
+      renderStudyPanel();
+      $("study").scrollIntoView({ behavior: "smooth" });
+    }
+
+    function clearStudyCourse() {
+      selectedStudyCourse = "";
+      DataStore.set("eduhub_study_course", "");
+      if (examTimer) { clearInterval(examTimer); examTimer = null; }
+      renderStudyPanel();
+    }
+
     function switchStudyTab(tab) {
       studyTab = tab;
       if (examTimer) { clearInterval(examTimer); examTimer = null; }
@@ -856,6 +880,36 @@
 
     function renderStudyPanel() {
       const panel = $("studyPanel");
+      const tabsBar = $("studyTabsBar");
+      const changeBtn = $("changeStudyCourseBtn");
+
+      if (!selectedStudyCourse) {
+        tabsBar.style.display = "none";
+        changeBtn.style.display = "none";
+        $("studyHeading").textContent = "Wybierz kierunek, aby rozpocząć";
+        $("studySubtext").textContent = "Fiszki, testy i egzamin próbny pojawią się po wybraniu kierunku.";
+        panel.innerHTML = `
+          <div class="grid-3">
+            ${PROFESSIONS.map(p => `
+              <button type="button" class="card" style="text-align:left;cursor:pointer;" onclick="selectStudyCourse('${p.id}')">
+                <div class="card-top">
+                  <div class="icon-box">${p.icon}</div>
+                  <span class="badge badge-teal">${p.code}</span>
+                </div>
+                <h3>${p.title}</h3>
+                <p style="font-size:0.86rem;">Kliknij, aby otworzyć fiszki, testy i egzamin próbny dla tego kierunku.</p>
+              </button>
+            `).join("")}
+          </div>`;
+        return;
+      }
+
+      const course = PROFESSIONS.find(x => x.id === selectedStudyCourse);
+      tabsBar.style.display = "flex";
+      changeBtn.style.display = "inline-flex";
+      $("studyHeading").textContent = `${course ? course.title : "Strefa Nauki"}`;
+      $("studySubtext").textContent = course ? `Kierunek: ${course.code}` : "";
+
       if (studyTab === "flashcards") {
         const c = FLASHCARDS[fcIdx];
         const status = cardMastery[c.id] === "known" ? "Umiem ✓" : cardMastery[c.id] === "repeat" ? "Do powtórki" : "Nowa";
@@ -1062,6 +1116,150 @@
       updateXPUI(); updateContinueCard(); renderFilters(); renderGrid(); renderStudyPanel(); renderSim(); setupScrollObserver();
     }
     document.readyState === "loading" ? document.addEventListener("DOMContentLoaded", init) : init();
+  </script>
+
+  <!-- FIREBASE AUTH + FIRESTORE SYNC -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+    import { getAnalytics } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-analytics.js";
+    import {
+      getAuth,
+      GoogleAuthProvider,
+      signInWithPopup,
+      signOut,
+      onAuthStateChanged
+    } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+    import {
+      getFirestore,
+      doc,
+      getDoc,
+      setDoc
+    } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyCV2VOxaNeoCd4tzA8GBGReiUGLbz58Aso",
+      authDomain: "edu-hub-d5c3c.firebaseapp.com",
+      projectId: "edu-hub-d5c3c",
+      storageBucket: "edu-hub-d5c3c.firebasestorage.app",
+      messagingSenderId: "611031886983",
+      appId: "1:611031886983:web:9e3298ed930c2766d79c22",
+      measurementId: "G-4K61SE2HE9"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    getAnalytics(app);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+    const provider = new GoogleAuthProvider();
+
+    let currentUser = null;
+    let syncTimeout = null;
+
+    DataStore.cloudEnabled = true;
+    DataStore.syncToCloud = function () {
+      if (!currentUser) return;
+      clearTimeout(syncTimeout);
+      syncTimeout = setTimeout(async () => {
+        try {
+          await setDoc(doc(db, "users", currentUser.uid), {
+            xp,
+            streakData,
+            dailyXP,
+            historyLog,
+            courseProgress,
+            completedSims,
+            simHistory,
+            wrongAnswers,
+            cardMastery,
+            lastTitle: DataStore.get("eduhub_last_title", ""),
+            lastUrl: DataStore.get("eduhub_last_url", ""),
+            updatedAt: Date.now()
+          }, { merge: true });
+        } catch (err) {
+          console.warn("Błąd zapisu do Firebase:", err);
+        }
+      }, 600);
+    };
+
+    async function pullFromCloud(user) {
+      try {
+        const ref = doc(db, "users", user.uid);
+        const snap = await getDoc(ref);
+        if (!snap.exists()) {
+          DataStore.syncToCloud();
+          return;
+        }
+        const data = snap.data();
+
+        if (typeof data.xp === "number" && data.xp > xp) {
+          xp = data.xp;
+          localStorage.setItem("eduhub_xp", String(xp));
+        }
+        if (data.streakData && data.streakData.count > streakData.count) {
+          streakData = data.streakData;
+          localStorage.setItem("eduhub_streak", JSON.stringify(streakData));
+        }
+        if (Array.isArray(data.historyLog) && data.historyLog.length > historyLog.length) {
+          historyLog = data.historyLog;
+          localStorage.setItem("eduhub_history", JSON.stringify(historyLog));
+        }
+        if (data.completedSims) {
+          completedSims = { ...data.completedSims, ...completedSims };
+          localStorage.setItem("eduhub_completed_sims", JSON.stringify(completedSims));
+        }
+        if (data.cardMastery) {
+          cardMastery = { ...data.cardMastery, ...cardMastery };
+          localStorage.setItem("eduhub_flashcard_mastery", JSON.stringify(cardMastery));
+        }
+        if (data.courseProgress) {
+          courseProgress = { ...data.courseProgress, ...courseProgress };
+          localStorage.setItem("eduhub_course_progress", JSON.stringify(courseProgress));
+        }
+        if (Array.isArray(data.simHistory) && data.simHistory.length > simHistory.length) {
+          simHistory = data.simHistory;
+          localStorage.setItem("eduhub_sim_history", JSON.stringify(simHistory));
+        }
+        if (Array.isArray(data.wrongAnswers) && data.wrongAnswers.length > wrongAnswers.length) {
+          wrongAnswers = data.wrongAnswers;
+          localStorage.setItem("eduhub_wrong_answers", JSON.stringify(wrongAnswers));
+        }
+
+        updateXPUI();
+        renderGrid();
+        showToast("Postępy zsynchronizowane z chmurą ✓", "ok");
+      } catch (err) {
+        console.warn("Błąd odczytu z Firebase:", err);
+        showToast("Brak połączenia z chmurą – działasz lokalnie", "info");
+      }
+    }
+
+    onAuthStateChanged(auth, async (user) => {
+      currentUser = user;
+      const btn = document.getElementById("authBtn");
+      const badge = document.getElementById("syncBadge");
+      if (user) {
+        if (btn) btn.textContent = "👤 Wyloguj";
+        if (badge) badge.textContent = `Zsynchronizowano: ${user.displayName || user.email}`;
+        await pullFromCloud(user);
+      } else {
+        if (btn) btn.textContent = "🔐 Zaloguj";
+        if (badge) badge.textContent = "Tryb lokalny (offline)";
+      }
+    });
+
+    window.handleAuthClick = async () => {
+      try {
+        if (currentUser) {
+          await signOut(auth);
+          showToast("Wylogowano. Postępy zostają lokalnie.", "info");
+        } else {
+          await signInWithPopup(auth, provider);
+        }
+      } catch (err) {
+        console.error(err);
+        showToast("Logowanie anulowane lub zablokowane", "err");
+      }
+    };
   </script>
 </body>
 </html>
