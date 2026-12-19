@@ -495,7 +495,7 @@
   <!-- UKŁAD DWUKOLUMNOWY -->
   <div class="layout">
 
-    <!-- LEWY PASEK BOCZNY (bez duplikatów ze Strefy Nauki) -->
+    <!-- LEWY PASEK BOCZNY -->
     <aside class="sidebar" id="sidebar">
       <div class="sidebar-label">Kategorie</div>
       <button type="button" class="side-item active" data-cat="Wszystkie" onclick="selectSideCategory('Wszystkie')"><span class="ico">🗂️</span> Wszystkie</button>
@@ -987,7 +987,7 @@
     updateUI();
   </script>
 
-  <!-- FIREBASE AUTH + FIRESTORE -->
+  <!-- FIREBASE AUTH + FIRESTORE (PEŁNA SYNCHRONIZACJA) -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
     import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
@@ -1009,22 +1009,76 @@
       if (!currentUser) return;
       clearTimeout(syncTimeout);
       syncTimeout = setTimeout(() => {
-        setDoc(doc(db, "users", currentUser.uid), { xp, streakData, dailyXP, historyLog, completedSims, wrongAnswers, cardMastery, updatedAt: Date.now() }, { merge: true }).catch(() => {});
+        setDoc(doc(db, "users", currentUser.uid), {
+          xp,
+          streakData,
+          dailyXP,
+          historyLog,
+          completedSims,
+          wrongAnswers,
+          cardMastery,
+          dailyPlan,
+          updatedAt: Date.now()
+        }, { merge: true }).catch(() => {});
       }, 600);
     };
 
     onAuthStateChanged(auth, async (user) => {
       currentUser = user;
-      const btn = document.getElementById("authBtn"), st = document.getElementById("statSync"), badge = document.getElementById("syncBadge");
+      const btn = document.getElementById("authBtn");
+      const st = document.getElementById("statSync");
+      const badge = document.getElementById("syncBadge");
+
       if (user) {
         if (btn) btn.textContent = "👤 Wyloguj";
         if (st) st.textContent = "Online";
         if (badge) badge.textContent = user.displayName || user.email;
-        const snap = await getDoc(doc(db, "users", user.uid));
-        if (snap.exists()) {
-          const d = snap.data();
-          if (typeof d.xp === "number" && d.xp > xp) { xp = d.xp; localStorage.setItem("eduhub_xp", String(xp)); }
-          updateUI();
+
+        try {
+          const snap = await getDoc(doc(db, "users", user.uid));
+          if (snap.exists()) {
+            const d = snap.data();
+
+            if (typeof d.xp === "number" && d.xp >= xp) {
+              xp = d.xp;
+              localStorage.setItem("eduhub_xp", String(xp));
+            }
+            if (d.streakData) {
+              streakData = d.streakData;
+              localStorage.setItem("eduhub_streak", JSON.stringify(streakData));
+            }
+            if (d.dailyXP && d.dailyXP.date === todayStr()) {
+              dailyXP = d.dailyXP;
+              localStorage.setItem("eduhub_daily_xp", JSON.stringify(dailyXP));
+            }
+            if (Array.isArray(d.historyLog) && d.historyLog.length) {
+              historyLog = d.historyLog;
+              localStorage.setItem("eduhub_history", JSON.stringify(historyLog));
+            }
+            if (d.completedSims && typeof d.completedSims === "object") {
+              completedSims = { ...completedSims, ...d.completedSims };
+              localStorage.setItem("eduhub_completed_sims", JSON.stringify(completedSims));
+            }
+            if (Array.isArray(d.wrongAnswers)) {
+              wrongAnswers = d.wrongAnswers;
+              localStorage.setItem("eduhub_wrong_answers", JSON.stringify(wrongAnswers));
+            }
+            if (d.cardMastery && typeof d.cardMastery === "object") {
+              cardMastery = { ...cardMastery, ...d.cardMastery };
+              localStorage.setItem("eduhub_flashcard_mastery", JSON.stringify(cardMastery));
+            }
+            if (d.dailyPlan && d.dailyPlan.date === todayStr()) {
+              dailyPlan = d.dailyPlan;
+              localStorage.setItem("eduhub_daily_plan", JSON.stringify(dailyPlan));
+            }
+
+            updateUI();
+            renderDailyPlan();
+          } else {
+            DataStore.syncToCloud();
+          }
+        } catch (e) {
+          showToast("Nie udało się pobrać postępów z chmury", "err");
         }
       } else {
         if (btn) btn.textContent = "🔐 Zaloguj";
@@ -1035,9 +1089,16 @@
 
     window.handleAuthClick = async () => {
       try {
-        if (currentUser) { await signOut(auth); showToast("Wylogowano"); }
-        else { await signInWithPopup(auth, provider); }
-      } catch { showToast("Logowanie anulowane", "err"); }
+        if (currentUser) {
+          await signOut(auth);
+          showToast("Wylogowano");
+        } else {
+          await signInWithPopup(auth, provider);
+          showToast("Zalogowano i zsynchronizowano!", "ok");
+        }
+      } catch {
+        showToast("Logowanie anulowane", "err");
+      }
     };
   </script>
 </body>
