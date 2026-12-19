@@ -64,7 +64,7 @@
       transition: background 0.2s ease, color 0.2s ease;
     }
 
-    /* ===== GÓRNY PASEK (TOP HEADER) ===== */
+    /* ===== GÓRNY PASEK ===== */
     .topbar {
       background: var(--surface);
       border-bottom: 1px solid var(--border);
@@ -98,12 +98,7 @@
       font-size: 0.9rem; font-weight: 800;
     }
 
-    .topbar-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: nowrap;
-    }
+    .topbar-actions { display: flex; align-items: center; gap: 8px; flex-wrap: nowrap; }
     .icon-btn {
       width: 36px; height: 36px; border-radius: 10px;
       border: 1px solid var(--border); background: var(--surface);
@@ -170,7 +165,7 @@
       border-bottom-color: var(--primary);
     }
 
-    /* ===== GŁÓWNY UKŁAD: LEWY PASEK + PRAWA TREŚĆ ===== */
+    /* ===== GŁÓWNY UKŁAD ===== */
     .layout {
       max-width: 1400px;
       margin: 0 auto;
@@ -181,7 +176,6 @@
       align-items: start;
     }
 
-    /* ===== LEWY PASEK BOCZNY (SIDEBAR) ===== */
     .sidebar {
       position: sticky;
       top: 76px;
@@ -222,7 +216,6 @@
       box-shadow: 0 1px 4px rgba(15, 23, 42, 0.06);
     }
 
-    /* ===== PASEK PIGUŁEK ===== */
     .pill-bar {
       display: flex;
       align-items: center;
@@ -247,18 +240,12 @@
       transition: all 0.15s ease;
     }
     .pill:hover { border-color: var(--primary); color: var(--primary); }
-    .pill.active {
-      background: var(--primary);
-      border-color: var(--primary);
-      color: #FFFFFF;
-    }
+    .pill.active { background: var(--primary); border-color: var(--primary); color: #FFFFFF; }
 
-    /* ===== WIDOKI ===== */
     .view { display: none; }
     .view.active { display: block; animation: fadeIn 0.2s ease; }
     @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
 
-    /* ===== SIATKA KART ===== */
     .cards-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -330,7 +317,6 @@
     .tpl-meta { font-size: 0.76rem; color: var(--muted); font-weight: 600; }
     .tpl-actions { display: flex; gap: 8px; margin-top: 8px; }
 
-    /* ===== BUTTONS ===== */
     .btn {
       display: inline-flex; align-items: center; justify-content: center; gap: 6px;
       padding: 9px 16px; border-radius: var(--radius-md);
@@ -344,7 +330,6 @@
     .btn-soft { background: var(--primary-soft); border-color: transparent; color: var(--primary); }
     .btn-amber { background: var(--amber-soft); border-color: transparent; color: var(--amber); }
 
-    /* ===== PANELE WEWNĘTRZNE ===== */
     .panel {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -422,7 +407,16 @@
     .list-item input[type="checkbox"] { width: 17px; height: 17px; accent-color: var(--primary); flex-shrink: 0; }
     .list-item.done span { text-decoration: line-through; color: var(--muted); }
 
-    /* ===== RESPONSYWNOŚĆ (TELEFONY) ===== */
+    .site-footer {
+      max-width: 1400px;
+      margin: 8px auto 28px;
+      padding: 14px 24px 0;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
     .mobile-menu-btn { display: none; }
     @media (max-width: 1024px) {
       .cards-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -483,10 +477,10 @@
 
   <!-- TYTUŁ + GŁÓWNE ZAKŁADKI -->
   <div class="hero-tabs-bar">
-    <h1>Wybierz swój kierunek</h1>
+    <h1 id="pageHeroTitle">Wybierz swój kierunek</h1>
     <div class="main-tabs" role="tablist">
       <button type="button" class="main-tab active" data-view="catalog" onclick="switchView('catalog')">Katalog kierunków</button>
-      <button type="button" class="main-tab" data-view="study" onclick="switchView('study')">Strefa Nauki</button>
+      <button type="button" class="main-tab" data-view="study" onclick="switchView('study')">Strefa Nauki (MED.14)</button>
       <button type="button" class="main-tab" data-view="simulator" onclick="switchView('simulator')">Symulator MED.14</button>
       <button type="button" class="main-tab" data-view="progress" onclick="switchView('progress')">Postępy i plan</button>
     </div>
@@ -504,7 +498,7 @@
       <button type="button" class="side-item" data-cat="IT i Biznes" onclick="selectSideCategory('IT i Biznes')"><span class="ico">💻</span> IT i Biznes</button>
 
       <div class="sidebar-label" style="margin-top:12px;">Wsparcie</div>
-      <button type="button" class="side-item" onclick="switchView('ai')"><span class="ico">🤖</span> Nauczyciel AI</button>
+      <button type="button" class="side-item" onclick="switchView('tips')"><span class="ico">💡</span> Wskazówki do nauki</button>
       <button type="button" class="side-item" onclick="switchView('profile')"><span class="ico">👤</span> Mój profil</button>
     </aside>
 
@@ -575,7 +569,7 @@
 
         <div class="panel">
           <h2>Osobisty plan nauki na dziś</h2>
-          <p class="sub">Odhaczaj wykonane kroki. Plan resetuje się automatycznie każdego dnia.</p>
+          <p class="sub">Odhaczaj wykonane kroki. Plan resetuje się automatycznie każdego dnia o północy (czas lokalny).</p>
           <ul class="list" id="dailyPlanList"></ul>
         </div>
 
@@ -585,15 +579,15 @@
         </div>
       </section>
 
-      <!-- WIDOK 5: NAUCZYCIEL AI -->
-      <section id="view-ai" class="view">
+      <!-- WIDOK 5: WSKAZÓWKI DO NAUKI -->
+      <section id="view-tips" class="view">
         <div class="panel">
-          <h2>🤖 Nauczyciel AI i wskazówki</h2>
+          <h2>💡 Wskazówki do nauki</h2>
           <p class="sub">Jak szybciej zapamiętywać materiał przed egzaminami zawodowymi:</p>
           <ul class="list">
-            <li class="list-item"><span><strong>1. Fiszki codziennie:</strong> używaj inteligentnej kolejki — najpierw powtarzaj trudne hasła.</span></li>
+            <li class="list-item"><span><strong>1. Fiszki codziennie:</strong> używaj kolejki powtórek — najpierw utrwalaj hasła oznaczone jako „Do powtórki”.</span></li>
             <li class="list-item"><span><strong>2. Sekcja Moje błędy:</strong> wracaj do błędnych odpowiedzi do momentu, aż lista będzie pusta.</span></li>
-            <li class="list-item"><span><strong>3. Nauczyciel AI – pytaj prosto:</strong> wklej trudne pytanie i poproś o wyjaśnienie na przykładzie z codziennej pracy.</span></li>
+            <li class="list-item"><span><strong>3. Schemat SBAR w praktyce:</strong> ćwicząc raportowanie, porządkuj informacje jako Sytuacja – Tło – Ocena – Rekomendacja.</span></li>
           </ul>
         </div>
       </section>
@@ -621,7 +615,7 @@
 
         <div class="panel">
           <h2>Zarządzanie danymi</h2>
-          <p class="sub">Twoje postępy zapisują się automatycznie w przeglądarce oraz w chmurze po zalogowaniu.</p>
+          <p class="sub">Twoje postępy zapisują się automatycznie w przeglądarce oraz łączą z chmurą po zalogowaniu.</p>
           <div style="display:flex;gap:10px;flex-wrap:wrap;">
             <button type="button" class="btn btn-soft" style="flex:0;" onclick="switchView('progress')">Zobacz pełne postępy</button>
             <button type="button" class="btn btn-amber" style="flex:0;" onclick="resetLocalProgress()">🗑️ Wyzeruj lokalne dane</button>
@@ -631,6 +625,10 @@
 
     </main>
   </div>
+
+  <footer class="site-footer">
+    EduHub 2.2 • Materiały mają charakter wyłącznie pomocniczy i edukacyjny (nie stanowią oficjalnych wytycznych medycznych ani arkuszy egzaminacyjnych CKE).
+  </footer>
 
   <div class="toast-wrap" id="toastWrap"></div>
 
@@ -655,6 +653,22 @@
     }
     applyTheme(localStorage.getItem('eduhub_theme') || 'light');
 
+    // ============== NARZĘDZIA DATY LOKALNEJ I TASOWANIA ==============
+    const todayStr = () => new Date().toLocaleDateString('sv-SE');
+    const yesterdayStr = () => {
+      const d = new Date();
+      d.setDate(d.getDate() - 1);
+      return d.toLocaleDateString('sv-SE');
+    };
+    function shuffle(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
     // ============== DANE (ZAPASOWE + NADPISYWANE Z FIRESTORE) ==============
     let PROFESSIONS = [
       { id:"med14", cat:"Medyczne", code:"MED.14", icon:"🩺", title:"Opiekun medyczny", grad:"linear-gradient(135deg,#0D9488,#0284C7)", modules:8, lessons:32, desc:"Pielęgnacja pacjenta, profilaktyka odleżyn, parametry życiowe i egzaminy.", url:"https://hgrzyb01-oss.github.io/Opiekun-med-14/" },
@@ -668,8 +682,8 @@
     const FLASHCARDS = [
       { id:"fc1", q:"Co to jest aseptyka?", a:"Postępowanie zapobiegające przedostaniu się drobnoustrojów do organizmu (np. jałowe rękawiczki)." },
       { id:"fc2", q:"Co to jest antyseptyka?", a:"Niszczenie drobnoustrojów znajdujących się już na skórze, błonach śluzowych lub w ranie." },
-      { id:"fc3", q:"Co ile maksymalnie zmieniamy pozycję u chorego zagrożonego odleżynami?", a:"Co maksymalnie 2 godziny." },
-      { id:"fc4", q:"Co to jest syndrom poszpitalny?", a:"Nabyta słabość po pobycie w szpitalu utrzymująca się do 7 tygodni po wypisie." },
+      { id:"fc3", q:"Co ile maksymalnie zmieniamy pozycję u chorego zagrożonego odleżynami?", a:"Zazwyczaj co maksymalnie 2 godziny (zgodnie z planem opieki)." },
+      { id:"fc4", q:"Co to jest syndrom poszpitalny?", a:"Przejściowe osłabienie i zwiększona podatność na powikłania po pobycie w szpitalu, wynikające m.in. ze stresu, snu i unieruchomienia." },
       { id:"fc5", q:"Jakie są 3 wymiary wypalenia zawodowego wg WHO?", a:"1. Wyczerpanie energii, 2. Dystans psychiczny / cynizm, 3. Spadek poczucia skuteczności." }
     ];
 
@@ -677,7 +691,7 @@
       { id:"q1", text:"Które działanie należy do profilaktyki wtórnej?", opts:["Szczepienia ochronne","Badania przesiewowe (screening)","Rehabilitacja po udarze"], ans:1, exp:"Profilaktyka wtórna to wczesne wykrywanie choroby zanim da objawy." },
       { id:"q2", text:"Jaki jest pierwszy etap procesu pielęgnowania?", opts:["Planowanie opieki","Ocena stanu pacjenta","Ocena wyników"], ans:1, exp:"Proces pielęgnowania zawsze zaczynamy od zebrania danych i oceny stanu pacjenta." },
       { id:"q3", text:"Jaką barwę mają znaki ewakuacyjne w BHP?", opts:["Czerwoną z białym symbolem","Zieloną z białym symbolem","Żółtą z czarnym symbolem"], ans:1, exp:"Znaki ewakuacyjne są zielone z białym symbolem." },
-      { id:"q4", text:"Co oznacza skrót FAKT – DZIAŁANIE – DALEJ?", opts:["Schemat resuscytacji","Schemat przekazania informacji w zespole","Zasadę zmiany opatrunku"], ans:1, exp:"To schemat bezpiecznego raportowania w zespole bez stawiania etykiet." }
+      { id:"q4", text:"Co oznacza standard SBAR w komunikacji w zespole medycznym?", opts:["Schemat resuscytacji","Sytuacja, Tło, Ocena, Rekomendacja","Zasadę zmiany opatrunku"], ans:1, exp:"SBAR (Situation, Background, Assessment, Recommendation) to uznany schemat jasnego przekazywania informacji o stanie pacjenta." }
     ];
 
     const SIM_STEPS = [
@@ -716,16 +730,25 @@
         { text:"Płasko na wznak.", ok:false, msg:"Ryzyko zachłyśnięcia." },
         { text:"Pomijam higienę.", ok:false, msg:"Higiena jamy ustnej zapobiega infekcjom." }
       ]},
-      { id:"s8", title:"11:45 – Raportowanie", desc:"Przekazujesz informację o mniejszej ilości płynów.", opts:[
-        { text:"„Pani Zofia dziś marudzi”.", ok:false, msg:"To etykieta, nie fakt." },
-        { text:"Podaję fakty: ile wypiła i kiedy ostatnio.", ok:true, msg:"Raport oparty na faktach!" },
+      { id:"s8", title:"11:45 – Raportowanie (SBAR)", desc:"Przekazujesz informację o mniejszej ilości płynów u pani Marii.", opts:[
+        { text:"„Pani Maria dziś marudzi”.", ok:false, msg:"To etykieta, nie fakt." },
+        { text:"Podaję fakty: ile wypiła, kiedy ostatnio i co mnie niepokoi (SBAR).", ok:true, msg:"Raport oparty na faktach zgodnie ze schematem SBAR!" },
         { text:"Nic nie mówię.", ok:false, msg:"Błąd zaniechania." }
       ]}
     ];
 
+    const VIEW_TITLES = {
+      catalog: "Wybierz swój kierunek",
+      study: "Strefa Nauki (MED.14)",
+      simulator: "Symulator MED.14",
+      progress: "Postępy i plan",
+      tips: "Wskazówki do nauki",
+      profile: "Mój profil"
+    };
+
     const DIFF_XP = { easy: 20, standard: 30, hard: 45 };
     const DEFAULT_PLAN = [
-      { id:"p1", text:"Powtórz 3 fiszki z inteligentnej kolejki", done:false },
+      { id:"p1", text:"Powtórz 3 fiszki z kolejki", done:false },
       { id:"p2", text:"Sprawdź zakładkę Moje błędy", done:false },
       { id:"p3", text:"Zalicz 1 sytuację w symulatorze", done:false }
     ];
@@ -740,7 +763,6 @@
       syncToCloud() {}
     };
 
-    const todayStr = () => new Date().toISOString().slice(0, 10);
     let xp = Math.max(0, parseInt(DataStore.get("eduhub_xp", "0"), 10) || 0);
     let streakData = DataStore.getJSON("eduhub_streak", { count: 0, lastDate: "" });
     let dailyXP = DataStore.getJSON("eduhub_daily_xp", { date: todayStr(), amount: 0 });
@@ -753,7 +775,10 @@
     if (dailyXP.date !== todayStr()) { dailyXP = { date: todayStr(), amount: 0 }; DataStore.setJSON("eduhub_daily_xp", dailyXP); }
     if (dailyPlan.date !== todayStr()) { dailyPlan = { date: todayStr(), tasks: DEFAULT_PLAN.map(t => ({ ...t, done:false })) }; DataStore.setJSON("eduhub_daily_plan", dailyPlan); }
 
-    let activeCat = "Wszystkie", studyTab = "flashcards", fcIdx = 0, fcFlipped = false, quizIdx = 0, examTimer = null, examSeconds = 120, examScore = 0;
+    let activeCat = "Wszystkie", studyTab = "flashcards";
+    let fcQueue = [], fcIdx = 0, fcFlipped = false;
+    let quizIdx = 0;
+    let examTimer = null, examSeconds = 120, examScore = 0, examIdx = 0, examQuestions = [];
     let difficulty = "standard", simIdx = 0, simMistakes = 0, simAnswered = false;
 
     const $ = id => document.getElementById(id);
@@ -772,8 +797,13 @@
       document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
       $("view-" + view).classList.add("active");
       document.querySelectorAll(".main-tab").forEach(t => t.classList.toggle("active", t.dataset.view === view));
+      const heroTitle = $("pageHeroTitle");
+      if (heroTitle && VIEW_TITLES[view]) heroTitle.textContent = VIEW_TITLES[view];
       $("sidebar").classList.remove("open");
-      if (view === "study") renderStudyPanel();
+      if (view === "study") {
+        if (studyTab === "flashcards" && !fcQueue.length) buildFlashcardQueue();
+        renderStudyPanel();
+      }
       if (view === "progress") { updateUI(); renderDailyPlan(); }
       if (view === "profile") updateProfileUI();
       window.scrollTo({ top: 0, behavior: "smooth" });
@@ -792,6 +822,14 @@
       $("pillBar").innerHTML = cats.map(c => `<button type="button" class="pill ${c === activeCat ? "active" : ""}" onclick="selectSideCategory('${c}')">${c}</button>`).join("");
     }
 
+    function handlePracticeClick(profId) {
+      if (profId === "med14") {
+        switchView("study");
+      } else {
+        showToast("Baza pytań dla tego kierunku w przygotowaniu — kliknij „Otwórz →”", "");
+      }
+    }
+
     function renderGrid() {
       const list = PROFESSIONS.filter(p => activeCat === "Wszystkie" || p.cat === activeCat);
       $("professionGrid").innerHTML = list.map(p => `
@@ -806,7 +844,7 @@
             <div class="tpl-meta">${p.modules} modułów • ${p.lessons} lekcji</div>
             <div class="tpl-actions">
               <a href="${p.url}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Otwórz →</a>
-              <button type="button" class="btn btn-soft" onclick="switchView('study')">Ćwicz</button>
+              <button type="button" class="btn btn-soft" onclick="handlePracticeClick('${p.id}')">Ćwicz</button>
             </div>
           </div>
         </article>
@@ -820,8 +858,7 @@
       DataStore.setJSON("eduhub_daily_xp", dailyXP);
       const t = todayStr();
       if (streakData.lastDate !== t) {
-        const y = new Date(Date.now() - 86400000).toISOString().slice(0, 10);
-        streakData.count = streakData.lastDate === y ? streakData.count + 1 : 1;
+        streakData.count = streakData.lastDate === yesterdayStr() ? streakData.count + 1 : 1;
         streakData.lastDate = t;
         DataStore.setJSON("eduhub_streak", streakData);
       }
@@ -883,24 +920,29 @@
     }
 
     // ============== STREFA NAUKI ==============
+    function buildFlashcardQueue() {
+      const rank = id => cardMastery[id] === "repeat" ? 0 : !cardMastery[id] ? 1 : 2;
+      fcQueue = [...FLASHCARDS].sort((a, b) => rank(a.id) - rank(b.id));
+      fcIdx = 0;
+      fcFlipped = false;
+    }
+
     function switchStudyTab(tab) {
       studyTab = tab;
       if (examTimer) { clearInterval(examTimer); examTimer = null; }
       ["flashcards","quiz","exam","mistakes"].forEach(k => $("stab-" + k).classList.toggle("active", k === tab));
+      if (tab === "flashcards") buildFlashcardQueue();
       renderStudyPanel();
     }
-    function getSmartFlashcards() {
-      const rank = id => cardMastery[id] === "repeat" ? 0 : !cardMastery[id] ? 1 : 2;
-      return [...FLASHCARDS].sort((a, b) => rank(a.id) - rank(b.id));
-    }
+
     function renderStudyPanel() {
       const p = $("studyPanel");
       if (studyTab === "flashcards") {
-        const list = getSmartFlashcards();
-        const c = list[fcIdx % list.length];
+        if (!fcQueue.length) buildFlashcardQueue();
+        const c = fcQueue[fcIdx];
         p.innerHTML = `
           <div style="display:flex;justify-content:space-between;margin-bottom:12px;font-size:0.84rem;color:var(--muted);font-weight:700;">
-            <span>Fiszka ${(fcIdx % list.length)+1} / ${list.length}</span>
+            <span>Fiszka ${fcIdx + 1} / ${fcQueue.length}</span>
             <span>${cardMastery[c.id] === "repeat" ? "🔁 Do powtórki" : cardMastery[c.id] === "known" ? "✓ Opanowane" : "Nowa"}</span>
           </div>
           <div class="flashcard ${fcFlipped ? "flipped" : ""}" onclick="fcFlipped=!fcFlipped;renderStudyPanel()">
@@ -913,15 +955,16 @@
           </div>`;
       } else if (studyTab === "quiz") {
         const q = QUIZ_QUESTIONS[quizIdx % QUIZ_QUESTIONS.length];
+        const shuffledOpts = shuffle(q.opts.map((text, idx) => ({ text, isCorrect: idx === q.ans })));
         p.innerHTML = `
           <h2 style="margin-bottom:10px;">${q.text}</h2>
-          <div id="quizOpts">${q.opts.map((o,i) => `<button type="button" class="opt-btn" onclick="answerQuiz(${i},'${q.id}')">${o}</button>`).join("")}</div>
+          <div id="quizOpts">${shuffledOpts.map(o => `<button type="button" class="opt-btn" onclick="answerQuiz(this, ${o.isCorrect}, '${q.id}')">${o.text}</button>`).join("")}</div>
           <div id="quizFb" class="feedback"></div>
           <button type="button" class="btn btn-primary" id="quizNext" style="display:none;margin-top:14px;flex:0;" onclick="quizIdx++;renderStudyPanel()">Następne pytanie →</button>`;
       } else if (studyTab === "exam") {
         p.innerHTML = `
           <h2>⏱️ Egzamin próbny (MED.14)</h2>
-          <p class="sub">4 pytania z limitem 2 minut. Zdobywaj XP za poprawne odpowiedzi.</p>
+          <p class="sub">${QUIZ_QUESTIONS.length} pytania z limitem 2 minut. Zdobywaj XP za poprawne odpowiedzi.</p>
           <button type="button" class="btn btn-primary" style="flex:0;" onclick="startExam()">Rozpocznij egzamin</button>`;
       } else {
         p.innerHTML = wrongAnswers.length
@@ -929,50 +972,76 @@
           : `<h2>Moje błędy</h2><p class="sub">Świetna robota! Lista błędów jest pusta 🎉</p>`;
       }
     }
+
     function rateFc(id, r) {
       cardMastery[id] = r;
       DataStore.setJSON("eduhub_flashcard_mastery", cardMastery);
-      fcIdx++; fcFlipped = false;
+      fcFlipped = false;
+      if (fcIdx + 1 < fcQueue.length) {
+        fcIdx++;
+      } else {
+        showToast("Koniec sesji fiszek! Układam nową kolejkę.", "ok");
+        buildFlashcardQueue();
+      }
       renderStudyPanel();
     }
-    function answerQuiz(i, qid) {
+
+    function answerQuiz(btnEl, isCorrect, qid) {
       const q = QUIZ_QUESTIONS.find(x => x.id === qid);
-      const ok = i === q.ans;
-      document.querySelectorAll("#quizOpts .opt-btn").forEach((b, idx) => { b.disabled = true; if (idx === i) b.classList.add(ok ? "ok" : "err"); });
+      document.querySelectorAll("#quizOpts .opt-btn").forEach(b => b.disabled = true);
+      btnEl.classList.add(isCorrect ? "ok" : "err");
       const fb = $("quizFb");
-      fb.className = "feedback " + (ok ? "ok" : "err");
-      fb.textContent = (ok ? "Dobrze! " : "Błąd! ") + q.exp;
-      if (!ok && !wrongAnswers.some(w => w.q === q.text)) {
+      fb.className = "feedback " + (isCorrect ? "ok" : "err");
+      fb.textContent = (isCorrect ? "Dobrze! " : "Błąd! ") + q.exp;
+      if (!isCorrect && !wrongAnswers.some(w => w.q === q.text)) {
         wrongAnswers.unshift({ q: q.text, exp: q.exp });
         DataStore.setJSON("eduhub_wrong_answers", wrongAnswers);
         updateUI();
       }
       $("quizNext").style.display = "inline-flex";
     }
+
+    function renderExamStep() {
+      const q = examQuestions[examIdx];
+      if (!q) {
+        if (examTimer) { clearInterval(examTimer); examTimer = null; }
+        addXP(examScore * 10, `Egzamin (${examScore}/${examQuestions.length})`);
+        $("studyPanel").innerHTML = `<h2>Egzamin zakończony!</h2><p class="sub">Wynik: <strong>${examScore} / ${examQuestions.length}</strong></p><button type="button" class="btn btn-primary" style="flex:0;" onclick="startExam()">Spróbuj ponownie</button>`;
+        return;
+      }
+      const shuffledOpts = shuffle(q.opts.map((text, idx) => ({ text, isCorrect: idx === q.ans })));
+      $("studyPanel").innerHTML = `
+        <div style="display:flex;justify-content:space-between;margin-bottom:10px;font-weight:700;">
+          <span>Pytanie ${examIdx + 1} / ${examQuestions.length}</span>
+          <span id="examTimerEl" style="color:var(--red);">⏱️ ${String(Math.floor(examSeconds/60)).padStart(2,"0")}:${String(examSeconds%60).padStart(2,"0")}</span>
+        </div>
+        <h2>${q.text}</h2>
+        <div>${shuffledOpts.map(o => `<button type="button" class="opt-btn" onclick="examAnswer(${o.isCorrect})">${o.text}</button>`).join("")}</div>`;
+    }
+
+    function examAnswer(isCorrect) {
+      if (isCorrect) examScore++;
+      examIdx++;
+      renderExamStep();
+    }
+
     function startExam() {
-      examSeconds = 120; quizIdx = 0; examScore = 0;
-      const step = () => {
-        const q = QUIZ_QUESTIONS[quizIdx];
-        if (!q) {
-          clearInterval(examTimer); examTimer = null;
-          addXP(examScore * 10, `Egzamin (${examScore}/${QUIZ_QUESTIONS.length})`);
-          $("studyPanel").innerHTML = `<h2>Egzamin zakończony!</h2><p class="sub">Wynik: <strong>${examScore} / ${QUIZ_QUESTIONS.length}</strong></p><button type="button" class="btn btn-primary" style="flex:0;" onclick="startExam()">Spróbuj ponownie</button>`;
-          return;
-        }
-        $("studyPanel").innerHTML = `
-          <div style="display:flex;justify-content:space-between;margin-bottom:10px;font-weight:700;">
-            <span>Pytanie ${quizIdx+1} / ${QUIZ_QUESTIONS.length}</span>
-            <span id="examTimerEl" style="color:var(--red);">⏱️ ${String(Math.floor(examSeconds/60)).padStart(2,"0")}:${String(examSeconds%60).padStart(2,"0")}</span>
-          </div>
-          <h2>${q.text}</h2>
-          <div>${q.opts.map((o,i) => `<button type="button" class="opt-btn" onclick="if(${i}===${q.ans})examScore++;quizIdx++;(${step.toString()})()">${o}</button>`).join("")}</div>`;
-      };
-      step();
+      if (examTimer) { clearInterval(examTimer); examTimer = null; }
+      examSeconds = 120;
+      examIdx = 0;
+      examScore = 0;
+      examQuestions = shuffle(QUIZ_QUESTIONS);
+      renderExamStep();
       examTimer = setInterval(() => {
         examSeconds--;
         const t = $("examTimerEl");
         if (t) t.textContent = `⏱️ ${String(Math.floor(examSeconds/60)).padStart(2,"0")}:${String(examSeconds%60).padStart(2,"0")}`;
-        if (examSeconds <= 0) { clearInterval(examTimer); examTimer = null; quizIdx = QUIZ_QUESTIONS.length; step(); }
+        if (examSeconds <= 0) {
+          clearInterval(examTimer);
+          examTimer = null;
+          examIdx = examQuestions.length;
+          renderExamStep();
+        }
       }, 1000);
     }
 
@@ -995,13 +1064,15 @@
       $("simDesc").textContent = s.desc;
       $("simFeedback").className = "feedback";
       $("simNextBtn").style.display = "none";
-      $("simOptions").innerHTML = s.opts.map((o,i) => `<button type="button" class="opt-btn" onclick="answerSim(${i})">${o.text}</button>`).join("");
+      const shuffledOpts = shuffle(s.opts.map((o, origIdx) => ({ ...o, origIdx })));
+      $("simOptions").innerHTML = shuffledOpts.map(o => `<button type="button" class="opt-btn" onclick="answerSim(this, ${o.origIdx})">${o.text}</button>`).join("");
     }
-    function answerSim(i) {
+    function answerSim(btnEl, origIdx) {
       if (simAnswered) return;
-      const s = SIM_STEPS[simIdx], opt = s.opts[i];
+      const s = SIM_STEPS[simIdx], opt = s.opts[origIdx];
       simAnswered = true;
-      document.querySelectorAll("#simOptions .opt-btn").forEach((b, idx) => { b.disabled = true; if (idx === i) b.classList.add(opt.ok ? "ok" : "err"); });
+      document.querySelectorAll("#simOptions .opt-btn").forEach(b => b.disabled = true);
+      btnEl.classList.add(opt.ok ? "ok" : "err");
       const fb = $("simFeedback");
       if (opt.ok) {
         const key = `${difficulty}_${s.id}`;
@@ -1010,7 +1081,7 @@
         $("simNextBtn").style.display = "inline-flex";
       } else {
         simMistakes++; fb.className = "feedback err"; fb.textContent = opt.msg;
-        document.querySelectorAll("#simOptions .opt-btn").forEach((b, idx) => { if (idx !== i) b.disabled = false; });
+        document.querySelectorAll("#simOptions .opt-btn").forEach(b => { if (b !== btnEl && !b.classList.contains("err")) b.disabled = false; });
         simAnswered = false;
       }
     }
@@ -1029,6 +1100,7 @@
     function restartSim() { simIdx = 0; simMistakes = 0; renderSim(); }
 
     // ============== INIT ==============
+    buildFlashcardQueue();
     renderPills();
     renderGrid();
     renderDailyPlan();
@@ -1036,7 +1108,7 @@
     updateUI();
   </script>
 
-  <!-- FIREBASE AUTH + FIRESTORE (PEŁNA SYNCHRONIZACJA + PROFIL + KATALOG KIERUNKÓW) -->
+  <!-- FIREBASE AUTH + FIRESTORE (ŁĄCZENIE DANYCH + PROFIL + KATALOG KIERUNKÓW) -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
     import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
@@ -1062,7 +1134,7 @@
           renderGrid();
         }
       } catch (e) {
-        // W razie braku sieci zostaje lokalna lista zapasowa
+        // Zostaje lokalna lista zapasowa
       }
     }
     loadProfessionsFromCloud();
@@ -1114,46 +1186,69 @@
           if (snap.exists()) {
             const d = snap.data();
 
-            if (typeof d.xp === "number" && d.xp >= xp) {
-              xp = d.xp;
+            // 1. XP – zachowaj wyższy wynik
+            if (typeof d.xp === "number") {
+              xp = Math.max(xp, d.xp);
               localStorage.setItem("eduhub_xp", String(xp));
             }
-            if (d.streakData) {
-              streakData = d.streakData;
-              localStorage.setItem("eduhub_streak", JSON.stringify(streakData));
+            // 2. Seria nauki – wybierz dłuższą / nowszą bez utraty lokalnej
+            if (d.streakData && typeof d.streakData.count === "number") {
+              if ((d.streakData.lastDate || "") > (streakData.lastDate || "") ||
+                  (d.streakData.lastDate === streakData.lastDate && d.streakData.count > streakData.count)) {
+                streakData = d.streakData;
+                localStorage.setItem("eduhub_streak", JSON.stringify(streakData));
+              }
             }
+            // 3. Cel dzienny XP – dla dzisiejszej daty weź wyższy wynik
             if (d.dailyXP && d.dailyXP.date === todayStr()) {
-              dailyXP = d.dailyXP;
+              dailyXP.amount = Math.max(dailyXP.amount, d.dailyXP.amount || 0);
               localStorage.setItem("eduhub_daily_xp", JSON.stringify(dailyXP));
             }
+            // 4. Historia aktywności – połącz obie listy bez duplikatów
             if (Array.isArray(d.historyLog) && d.historyLog.length) {
-              historyLog = d.historyLog;
+              const seen = new Set();
+              historyLog = [...historyLog, ...d.historyLog].filter(h => {
+                const key = `${h.label}_${h.time}`;
+                if (seen.has(key)) return false;
+                seen.add(key);
+                return true;
+              }).slice(0, 15);
               localStorage.setItem("eduhub_history", JSON.stringify(historyLog));
             }
+            // 5. Symulator – połącz zaliczone sytuacje
             if (d.completedSims && typeof d.completedSims === "object") {
-              completedSims = { ...completedSims, ...d.completedSims };
+              completedSims = { ...d.completedSims, ...completedSims };
               localStorage.setItem("eduhub_completed_sims", JSON.stringify(completedSims));
             }
+            // 6. Moje błędy – połącz bez duplikatów
             if (Array.isArray(d.wrongAnswers)) {
-              wrongAnswers = d.wrongAnswers;
+              const map = new Map();
+              [...d.wrongAnswers, ...wrongAnswers].forEach(w => { if (w && w.q) map.set(w.q, w); });
+              wrongAnswers = Array.from(map.values());
               localStorage.setItem("eduhub_wrong_answers", JSON.stringify(wrongAnswers));
             }
+            // 7. Fiszki – połącz (lokalna ocena ma priorytet)
             if (d.cardMastery && typeof d.cardMastery === "object") {
-              cardMastery = { ...cardMastery, ...d.cardMastery };
+              cardMastery = { ...d.cardMastery, ...cardMastery };
               localStorage.setItem("eduhub_flashcard_mastery", JSON.stringify(cardMastery));
             }
-            if (d.dailyPlan && d.dailyPlan.date === todayStr()) {
-              dailyPlan = d.dailyPlan;
+            // 8. Plan dnia – połącz stan odhaczonych zadań
+            if (d.dailyPlan && d.dailyPlan.date === todayStr() && Array.isArray(d.dailyPlan.tasks)) {
+              dailyPlan.tasks = dailyPlan.tasks.map(t => {
+                const cloudTask = d.dailyPlan.tasks.find(ct => ct.id === t.id);
+                return { ...t, done: t.done || (cloudTask ? !!cloudTask.done : false) };
+              });
               localStorage.setItem("eduhub_daily_plan", JSON.stringify(dailyPlan));
             }
 
             updateUI();
             renderDailyPlan();
+            DataStore.syncToCloud();
           } else {
             DataStore.syncToCloud();
           }
         } catch (e) {
-          showToast("Nie udało się pobrać postępów z chmury", "err");
+          showToast("Nie udało się połączyć postępów z chmurą", "err");
         }
       } else {
         if (btn) btn.textContent = "🔐 Zaloguj";
