@@ -1,60 +1,24 @@
-const CACHE_NAME = "eduhub-shell-v1";
-const STATIC_ASSETS = [
-  "./",
-  "./index.html",
-  "./manifest.json",
-  "./assets/styles/tokens.css",
-  "./assets/styles/layout.css",
-  "./src/core/config.js",
-  "./src/core/utils.js",
-  "./src/core/store.js",
-  "./src/core/logger.js",
-  "./src/core/auth.js",
-  "./src/brands/medical/data.js",
-  "./src/admin/admin-guard.js",
-  "./src/admin/dashboard.js"
-];
-
-self.addEventListener("install", (event) => {
-  event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(STATIC_ASSETS))
-  );
-  self.skipWaiting();
-});
-
-self.addEventListener("activate", (event) => {
-  event.waitUntil(
-    caches.keys().then((keys) =>
-      Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))
-    )
-  );
-  self.clients.claim();
-});
-
-self.addEventListener("fetch", (event) => {
-  const req = event.request;
-  const url = new URL(req.url);
-
-  // Nie cache'uj zapytań do Firebase, Auth ani zewnętrznych API
-  if (
-    req.method !== "GET" ||
-    url.origin !== self.location.origin
-  ) {
-    return;
-  }
-
-  event.respondWith(
-    caches.match(req).then((cached) => {
-      const networkFetch = fetch(req)
-        .then((res) => {
-          if (res && res.status === 200) {
-            const copy = res.clone();
-            caches.open(CACHE_NAME).then((cache) => cache.put(req, copy));
-          }
-          return res;
-        })
-        .catch(() => cached);
-      return cached || networkFetch;
-    })
-  );
+const NAME="eduhub-shell-v2";
+const files=["./","./index.html","./manifest.json","./eduhub.svg","./informacje.html",
+"./assets/styles/tokens.css","./assets/styles/layout.css?v=3","./src/core/config.js",
+"./src/core/store.js","./src/core/utils.js","./src/brands/medical/data.js"];
+const allowed=new Set(files.map(path=>new URL(path,self.registration.scope).href));
+self.addEventListener("install",e=>e.waitUntil(caches.open(NAME).then(c=>c.addAll(files))));
+self.addEventListener("activate",e=>e.waitUntil(caches.delete("eduhub-shell-v1").then(()=>self.clients.claim())));
+self.addEventListener("fetch",e=>{
+  if(e.request.method!=="GET")return;
+  const url=new URL(e.request.url);
+  url.hash="";
+  if(!allowed.has(url.href))return;
+  e.respondWith((async()=>{
+    const cache=await caches.open(NAME);
+    try {
+      const response=await fetch(e.request);
+      if(response.ok && response.type==="basic"){
+        await cache.put(e.request,response.clone()).catch(()=>{});
+      }
+      if(response.status<500)return response;
+    } catch {}
+    return (await cache.match(e.request)) || Response.error();
+  })());
 });
