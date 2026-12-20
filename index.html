@@ -7,6 +7,7 @@
   <title>EduHub 2.2 – Akademia zawodowa</title>
   <link rel="stylesheet" href="./assets/styles/tokens.css" />
   <link rel="stylesheet" href="./assets/styles/layout.css" />
+  <link rel="manifest" href="./manifest.json" />
 </head>
 <body>
 
@@ -550,6 +551,12 @@
 
     if (sessionStorage.getItem("eduhub_hide_local_banner") === "1") $("localBanner").classList.add("hidden");
     buildFlashcardQueue(); renderPills(); renderDailyPlan(); updateUI();
+
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      });
+    }
   </script>
 </body>
 </html>
