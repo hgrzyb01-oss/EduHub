@@ -1,0 +1,935 @@
+{
+ "version": 1,
+ "source": "d891c20a272f69e442be773154e324169e2aea72",
+ "sections": [
+  {
+   "title": "Anatomia i fizjologia",
+   "items": [
+    [
+     "Ataksja",
+     "Niezborność ruchowa – obniżona koordynacja ruchów i zaburzenia równowagi spowodowane uszkodzeniem układu nerwowego."
+    ],
+    [
+     "Atonia",
+     "Zanik lub zmniejszenie zdolności do skurczu mięśni gładkich lub poprzecznie prążkowanych."
+    ],
+    [
+     "Dysfagia",
+     "Utrudnione przełykanie pokarmów lub płynów."
+    ],
+    [
+     "Parestezja",
+     "Nieprawidłowe odczuwanie bodźców – mrowienie, drętwienie, kłucie lub pieczenie w wyniku uszkodzenia nerwów obwodowych."
+    ],
+    [
+     "Plegia (rodzaje)",
+     "Monoplegia dotyczy jednej kończyny, paraplegia obu dolnych, hemiplegia jednej strony ciała, triplegia trzech kończyn, tetraplegia czterech. Diplegia oznacza obustronne porażenie odpowiadających sobie części ciała."
+    ],
+    [
+     "Spastyczność",
+     "Przy szybszym biernym rozciąganiu mięśnia opór związany z odruchem na rozciąganie wzrasta. Może to ograniczać ruch i powodować ból."
+    ]
+   ]
+  },
+  {
+   "title": "Psychologia i pedagogika",
+   "items": [
+    [
+     "Afazja ruchowa vs. czuciowa",
+     "W afazji Broki mowa często jest niepłynna i wysiłkowa. Rozumienie może być lepiej zachowane, lecz też bywa zaburzone. W afazji Wernickego mowa bywa płynna mimo zaburzeń rozumienia. Oceń potrzeby indywidualnie."
+    ],
+    [
+     "Agnozja",
+     "Utrata zdolności rozpoznawania oczywistych przedmiotów lub zdarzeń (najczęściej wzrokowa)."
+    ],
+    [
+     "Amnezja wsteczna vs. następcza",
+     "Wsteczna: utrata wspomnień sprzed choroby. Następcza: trudność w zapamięrywaniu nowych faktów."
+    ],
+    [
+     "Konfabulacja",
+     "Wspomnienie rzekome – nieświadome uzupełnianie luk pamięciowych nieprawdziwymi informacjami, w które chory wierzy."
+    ],
+    [
+     "Echolalia",
+     "Natychmiastowe lub odroczone powtarzanie zasłyszanych wypowiedzi. Może pełnić funkcję komunikacyjną. Uwzględnij kontekst."
+    ],
+    [
+     "Rewalidacja",
+     "Całokształt działań edukacyjnych, terapeutycznych i wychowawczych przywracających osobie z niepełnosprawnością możliwie pełną sprawność."
+    ]
+   ]
+  },
+  {
+   "title": "Metody i techniki TZ",
+   "items": [
+    [
+     "Klasyfikacja terapii zajęciowej",
+     "Od ogólnego do szczegółowego: Rodzaj (ergoterapia, socjoterapia, arteterapia) → Metoda → Technika (różnicuje materiał lub narzędzie)."
+    ],
+    [
+     "Ergoterapia",
+     "Terapia pracą i zajęciami manualnymi (np. tkactwo, hafciarstwo, wikliniarstwo, garncarstwo, kaletnictwo, ogrodnictwo)."
+    ],
+    [
+     "Arteterapia",
+     "Lecznicze wykorzystanie sztuki: plastykoterapia, muzykoterapia, biblioterapia, dramatoterapia, choreoterapia, filmoterapia."
+    ],
+    [
+     "Muzykoterapia bierna vs. czynna",
+     "Bierna (receptywna) – słuchanie muzyki. Czynna (aktywna) – gra na instrumentach (np. Orffa) i śpiew."
+    ],
+    [
+     "Silwoterapia",
+     "Terapia poprzez spacery po lesie i kontakt z przyrodą (socjoterapia → metoda: rekreacja)."
+    ],
+    [
+     "Biblioterapia (wg R. J. Rubin)",
+     "Trzy rodzaje: instytucjonalna (dydaktyczna), kliniczna (w grupie z problemami emocjonalnymi), rozwojowa (wychowawcza)."
+    ]
+   ]
+  },
+  {
+   "title": "Diagnoza terapeutyczna",
+   "items": [
+    [
+     "Przykładowy model — 6 etapów procesu terapeutycznego",
+     "1. Diagnoza → 2. Określenie celów → 3. Wybór metod → 4. Planowanie → 5. Prowadzenie terapii → 6. Monitorowanie."
+    ],
+    [
+     "3 fazy więzi terapeutycznej",
+     "1. Rozmrażanie (nawiązanie więzi) → 2. Obiektywne omawianie problemów → 3. Planowanie przyszłości przez uczestnika."
+    ],
+    [
+     "Diagnoza terapeutyczna vs. medyczna",
+     "W TZ najważniejsza jest ocena wydolności czynnościowej (fizycznej, poznawczej, emocjonalnej i społecznej), a nie sama diagnoza medyczna."
+    ],
+    [
+     "Środowiskowe Domy Samopomocy",
+     "Typy: A – przewlekle psychicznie chorzy, B – niepełnosprawność intelektualna, C – inne zaburzenia psychiczne, D – osoby ze spektrum autyzmu lub niepełnosprawnościami sprzężonymi."
+    ]
+   ]
+  },
+  {
+   "title": "Komunikacja i aktywizacja",
+   "items": [
+    [
+     "AAC (komunikacja alternatywna)",
+     "Wspomagające i alternatywne sposoby komunikacji (gesty, piktogramy, tablice, aplikacje) dla osób z trudnościami w mowie."
+    ],
+    [
+     "Alfabet Lorma",
+     "System punktów, linii i znaków dotykowych na dłoni dla osób głuchoniewidomych."
+    ],
+    [
+     "Fonogesty",
+     "Umowne ruchy jednej dłoni przy twarzy mówiącego ułatwiające osobom niesłyszącym odczytywanie mowy z ust."
+    ],
+    [
+     "Blindizmy",
+     "Zespoły tików, gestów i póz (np. kołysanie) u osób niewidomych wynikające z braku wzrokowej kontroli zachowania."
+    ]
+   ]
+  },
+  {
+   "title": "BHP i pierwsza pomoc",
+   "items": [
+    [
+     "Bezpieczeństwo w pracowni (niewidomi)",
+     "Stałe miejsce pracy, niezmienianie położenia przedmiotów, drzwi całkowicie otwarte lub zamknięte, dobre oświetlenie dla słabowidzących."
+    ],
+    [
+     "Zasady ogólne zajęć",
+     "Dostosowanie wysiłku fizycznego i psychicznego do możliwości podopiecznego, unikanie przemęczenia, poszanowanie godności i zasady personalizacji."
+    ]
+   ]
+  }
+ ],
+ "cards": [
+  [
+   "Ataksja",
+   "Niezborność ruchowa – obniżona koordynacja ruchów i zaburzenia równowagi spowodowane uszkodzeniem układu nerwowego."
+  ],
+  [
+   "Atonia",
+   "Zanik lub zmniejszenie zdolności do skurczu mięśni gładkich lub poprzecznie prążkowanych."
+  ],
+  [
+   "Dysfagia",
+   "Utrudnione przełykanie pokarmów lub płynów."
+  ],
+  [
+   "Parestezja",
+   "Nieprawidłowe odczuwanie bodźców – mrowienie, drętwienie, kłucie lub pieczenie w wyniku uszkodzenia nerwów obwodowych."
+  ],
+  [
+   "Plegia (rodzaje)",
+   "Monoplegia dotyczy jednej kończyny, paraplegia obu dolnych, hemiplegia jednej strony ciała, triplegia trzech kończyn, tetraplegia czterech. Diplegia oznacza obustronne porażenie odpowiadających sobie części ciała."
+  ],
+  [
+   "Spastyczność",
+   "Przy szybszym biernym rozciąganiu mięśnia opór związany z odruchem na rozciąganie wzrasta. Może to ograniczać ruch i powodować ból."
+  ],
+  [
+   "Afazja ruchowa vs. czuciowa",
+   "W afazji Broki mowa często jest niepłynna i wysiłkowa. Rozumienie może być lepiej zachowane, lecz też bywa zaburzone. W afazji Wernickego mowa bywa płynna mimo zaburzeń rozumienia. Oceń potrzeby indywidualnie."
+  ],
+  [
+   "Agnozja",
+   "Utrata zdolności rozpoznawania oczywistych przedmiotów lub zdarzeń (najczęściej wzrokowa)."
+  ],
+  [
+   "Amnezja wsteczna vs. następcza",
+   "Wsteczna: utrata wspomnień sprzed choroby. Następcza: trudność w zapamięrywaniu nowych faktów."
+  ],
+  [
+   "Konfabulacja",
+   "Wspomnienie rzekome – nieświadome uzupełnianie luk pamięciowych nieprawdziwymi informacjami, w które chory wierzy."
+  ],
+  [
+   "Echolalia",
+   "Natychmiastowe lub odroczone powtarzanie zasłyszanych wypowiedzi. Może pełnić funkcję komunikacyjną. Uwzględnij kontekst."
+  ],
+  [
+   "Rewalidacja",
+   "Całokształt działań edukacyjnych, terapeutycznych i wychowawczych przywracających osobie z niepełnosprawnością możliwie pełną sprawność."
+  ],
+  [
+   "Klasyfikacja terapii zajęciowej",
+   "Od ogólnego do szczegółowego: Rodzaj (ergoterapia, socjoterapia, arteterapia) → Metoda → Technika (różnicuje materiał lub narzędzie)."
+  ],
+  [
+   "Ergoterapia",
+   "Terapia pracą i zajęciami manualnymi (np. tkactwo, hafciarstwo, wikliniarstwo, garncarstwo, kaletnictwo, ogrodnictwo)."
+  ],
+  [
+   "Arteterapia",
+   "Lecznicze wykorzystanie sztuki: plastykoterapia, muzykoterapia, biblioterapia, dramatoterapia, choreoterapia, filmoterapia."
+  ],
+  [
+   "Muzykoterapia bierna vs. czynna",
+   "Bierna (receptywna) – słuchanie muzyki. Czynna (aktywna) – gra na instrumentach (np. Orffa) i śpiew."
+  ],
+  [
+   "Silwoterapia",
+   "Terapia poprzez spacery po lesie i kontakt z przyrodą (socjoterapia → metoda: rekreacja)."
+  ],
+  [
+   "Biblioterapia (wg R. J. Rubin)",
+   "Trzy rodzaje: instytucjonalna (dydaktyczna), kliniczna (w grupie z problemami emocjonalnymi), rozwojowa (wychowawcza)."
+  ],
+  [
+   "Przykładowy model — 6 etapów procesu terapeutycznego",
+   "1. Diagnoza → 2. Określenie celów → 3. Wybór metod → 4. Planowanie → 5. Prowadzenie terapii → 6. Monitorowanie."
+  ],
+  [
+   "3 fazy więzi terapeutycznej",
+   "1. Rozmrażanie (nawiązanie więzi) → 2. Obiektywne omawianie problemów → 3. Planowanie przyszłości przez uczestnika."
+  ],
+  [
+   "Diagnoza terapeutyczna vs. medyczna",
+   "W TZ najważniejsza jest ocena wydolności czynnościowej (fizycznej, poznawczej, emocjonalnej i społecznej), a nie sama diagnoza medyczna."
+  ],
+  [
+   "Środowiskowe Domy Samopomocy",
+   "Typy: A – przewlekle psychicznie chorzy, B – niepełnosprawność intelektualna, C – inne zaburzenia psychiczne, D – osoby ze spektrum autyzmu lub niepełnosprawnościami sprzężonymi."
+  ],
+  [
+   "AAC (komunikacja alternatywna)",
+   "Wspomagające i alternatywne sposoby komunikacji (gesty, piktogramy, tablice, aplikacje) dla osób z trudnościami w mowie."
+  ],
+  [
+   "Alfabet Lorma",
+   "System punktów, linii i znaków dotykowych na dłoni dla osób głuchoniewidomych."
+  ],
+  [
+   "Fonogesty",
+   "Umowne ruchy jednej dłoni przy twarzy mówiącego ułatwiające osobom niesłyszącym odczytywanie mowy z ust."
+  ],
+  [
+   "Blindizmy",
+   "Zespoły tików, gestów i póz (np. kołysanie) u osób niewidomych wynikające z braku wzrokowej kontroli zachowania."
+  ],
+  [
+   "Bezpieczeństwo w pracowni (niewidomi)",
+   "Stałe miejsce pracy, niezmienianie położenia przedmiotów, drzwi całkowicie otwarte lub zamknięte, dobre oświetlenie dla słabowidzących."
+  ],
+  [
+   "Zasady ogólne zajęć",
+   "Dostosowanie wysiłku fizycznego i psychicznego do możliwości podopiecznego, unikanie przemęczenia, poszanowanie godności i zasady personalizacji."
+  ]
+ ],
+ "tests": [
+  {
+   "title": "MED.13",
+   "questions": [
+    [
+     "Co najlepiej pasuje do opisu „Niezborność ruchów”?",
+     [
+      "Ataksja",
+      "Dysfagia",
+      "Parestezje",
+      "Spastyczność"
+     ],
+     0,
+     "Ataksja — Niezborność ruchów."
+    ],
+    [
+     "Co najlepiej pasuje do opisu „Trudności z połykaniem”?",
+     [
+      "Ataksja",
+      "Dysfagia",
+      "Parestezje",
+      "Spastyczność"
+     ],
+     1,
+     "Dysfagia — Trudności z połykaniem."
+    ],
+    [
+     "Co najlepiej pasuje do opisu „Mrowienie lub drętwienie”?",
+     [
+      "Ataksja",
+      "Dysfagia",
+      "Parestezje",
+      "Spastyczność"
+     ],
+     2,
+     "Parestezje — Mrowienie lub drętwienie."
+    ],
+    [
+     "Co najlepiej pasuje do opisu „Wzrost oporu odruchowego przy szybszym rozciąganiu”?",
+     [
+      "Ataksja",
+      "Dysfagia",
+      "Parestezje",
+      "Spastyczność"
+     ],
+     3,
+     "Spastyczność — Wzrost oporu odruchowego przy szybszym rozciąganiu."
+    ],
+    [
+     "Co najlepiej pasuje do opisu „Porażenie jednej kończyny”?",
+     [
+      "Monoplegia",
+      "Hemiplegia",
+      "Paraplegia",
+      "Tetraplegia"
+     ],
+     0,
+     "Monoplegia — Porażenie jednej kończyny."
+    ],
+    [
+     "Co najlepiej pasuje do opisu „Porażenie połowicze”?",
+     [
+      "Monoplegia",
+      "Hemiplegia",
+      "Paraplegia",
+      "Tetraplegia"
+     ],
+     1,
+     "Hemiplegia — Porażenie połowicze."
+    ],
+    [
+     "Co najlepiej pasuje do opisu „Porażenie obu nóg”?",
+     [
+      "Monoplegia",
+      "Hemiplegia",
+      "Paraplegia",
+      "Tetraplegia"
+     ],
+     2,
+     "Paraplegia — Porażenie obu nóg."
+    ],
+    [
+     "Co najlepiej pasuje do opisu „Porażenie czterech kończyn”?",
+     [
+      "Monoplegia",
+      "Hemiplegia",
+      "Paraplegia",
+      "Tetraplegia"
+     ],
+     3,
+     "Tetraplegia — Porażenie czterech kończyn."
+    ],
+    [
+     "Co najlepiej pasuje do opisu „Nabyte zaburzenie funkcji językowych”?",
+     [
+      "Afazja",
+      "Agnozja",
+      "Echolalia",
+      "Konfabulacja"
+     ],
+     0,
+     "Afazja — Nabyte zaburzenie funkcji językowych."
+    ],
+    [
+     "Co najlepiej pasuje do opisu „Trudność rozpoznawania przy zachowanej podstawowej funkcji zmysłu”?",
+     [
+      "Afazja",
+      "Agnozja",
+      "Echolalia",
+      "Konfabulacja"
+     ],
+     1,
+     "Agnozja — Trudność rozpoznawania przy zachowanej podstawowej funkcji zmysłu."
+    ],
+    [
+     "Co najlepiej pasuje do opisu „Powtarzanie zasłyszanych wypowiedzi”?",
+     [
+      "Afazja",
+      "Agnozja",
+      "Echolalia",
+      "Konfabulacja"
+     ],
+     2,
+     "Echolalia — Powtarzanie zasłyszanych wypowiedzi."
+    ],
+    [
+     "Co najlepiej pasuje do opisu „Nieświadome uzupełnianie luk pamięciowych”?",
+     [
+      "Afazja",
+      "Agnozja",
+      "Echolalia",
+      "Konfabulacja"
+     ],
+     3,
+     "Konfabulacja — Nieświadome uzupełnianie luk pamięciowych."
+    ],
+    [
+     "Co najlepiej pasuje do opisu „Celowa aktywność wytwórcza, np. tkactwo”?",
+     [
+      "Ergoterapia",
+      "Biblioterapia",
+      "Choreoterapia",
+      "Dramatoterapia"
+     ],
+     0,
+     "Ergoterapia — Celowa aktywność wytwórcza, np. tkactwo."
+    ],
+    [
+     "Co najlepiej pasuje do opisu „Oddziaływanie przez lekturę”?",
+     [
+      "Ergoterapia",
+      "Biblioterapia",
+      "Choreoterapia",
+      "Dramatoterapia"
+     ],
+     1,
+     "Biblioterapia — Oddziaływanie przez lekturę."
+    ],
+    [
+     "Co najlepiej pasuje do opisu „Terapeutyczne wykorzystanie tańca”?",
+     [
+      "Ergoterapia",
+      "Biblioterapia",
+      "Choreoterapia",
+      "Dramatoterapia"
+     ],
+     2,
+     "Choreoterapia — Terapeutyczne wykorzystanie tańca."
+    ],
+    [
+     "Co najlepiej pasuje do opisu „Odgrywanie ról w terapii”?",
+     [
+      "Ergoterapia",
+      "Biblioterapia",
+      "Choreoterapia",
+      "Dramatoterapia"
+     ],
+     3,
+     "Dramatoterapia — Odgrywanie ról w terapii."
+    ],
+    [
+     "Co najlepiej pasuje do opisu „Słuchanie dobranej muzyki”?",
+     [
+      "Muzykoterapia receptywna",
+      "Muzykoterapia aktywna",
+      "Reminiscencja",
+      "Plastykoterapia"
+     ],
+     0,
+     "Muzykoterapia receptywna — Słuchanie dobranej muzyki."
+    ],
+    [
+     "Co najlepiej pasuje do opisu „Gra na instrumencie w terapii”?",
+     [
+      "Muzykoterapia receptywna",
+      "Muzykoterapia aktywna",
+      "Reminiscencja",
+      "Plastykoterapia"
+     ],
+     1,
+     "Muzykoterapia aktywna — Gra na instrumencie w terapii."
+    ],
+    [
+     "Co najlepiej pasuje do opisu „Przywoływanie wspomnień przy zdjęciach”?",
+     [
+      "Muzykoterapia receptywna",
+      "Muzykoterapia aktywna",
+      "Reminiscencja",
+      "Plastykoterapia"
+     ],
+     2,
+     "Reminiscencja — Przywoływanie wspomnień przy zdjęciach."
+    ],
+    [
+     "Co najlepiej pasuje do opisu „Ekspresja przez malowanie”?",
+     [
+      "Muzykoterapia receptywna",
+      "Muzykoterapia aktywna",
+      "Reminiscencja",
+      "Plastykoterapia"
+     ],
+     3,
+     "Plastykoterapia — Ekspresja przez malowanie."
+    ],
+    [
+     "Co najlepiej pasuje do opisu „Rozpoznanie możliwości podopiecznego”?",
+     [
+      "Diagnoza funkcjonalna",
+      "Cel operacyjny",
+      "Planowanie",
+      "Ewaluacja"
+     ],
+     0,
+     "Diagnoza funkcjonalna — Rozpoznanie możliwości podopiecznego."
+    ],
+    [
+     "Co najlepiej pasuje do opisu „Oczekiwany mierzalny efekt”?",
+     [
+      "Diagnoza funkcjonalna",
+      "Cel operacyjny",
+      "Planowanie",
+      "Ewaluacja"
+     ],
+     1,
+     "Cel operacyjny — Oczekiwany mierzalny efekt."
+    ],
+    [
+     "Co najlepiej pasuje do opisu „Ustalanie kolejności działań i zasobów”?",
+     [
+      "Diagnoza funkcjonalna",
+      "Cel operacyjny",
+      "Planowanie",
+      "Ewaluacja"
+     ],
+     2,
+     "Planowanie — Ustalanie kolejności działań i zasobów."
+    ],
+    [
+     "Co najlepiej pasuje do opisu „Porównanie efektów z założeniami”?",
+     [
+      "Diagnoza funkcjonalna",
+      "Cel operacyjny",
+      "Planowanie",
+      "Ewaluacja"
+     ],
+     3,
+     "Ewaluacja — Porównanie efektów z założeniami."
+    ],
+    [
+     "Co najlepiej pasuje do opisu „Znaki dotykowe na dłoni”?",
+     [
+      "Alfabet Lorma",
+      "Fonogesty",
+      "Braille",
+      "Tablica komunikacyjna"
+     ],
+     0,
+     "Alfabet Lorma — Znaki dotykowe na dłoni."
+    ],
+    [
+     "Co najlepiej pasuje do opisu „Ruchy dłoni uzupełniające odczytywanie mowy z ust”?",
+     [
+      "Alfabet Lorma",
+      "Fonogesty",
+      "Braille",
+      "Tablica komunikacyjna"
+     ],
+     1,
+     "Fonogesty — Ruchy dłoni uzupełniające odczytywanie mowy z ust."
+    ],
+    [
+     "Co najlepiej pasuje do opisu „Wypukłe punkty pisma dotykowego”?",
+     [
+      "Alfabet Lorma",
+      "Fonogesty",
+      "Braille",
+      "Tablica komunikacyjna"
+     ],
+     2,
+     "Braille — Wypukłe punkty pisma dotykowego."
+    ],
+    [
+     "Co najlepiej pasuje do opisu „Wybór wskazywanych symboli na planszy”?",
+     [
+      "Alfabet Lorma",
+      "Fonogesty",
+      "Braille",
+      "Tablica komunikacyjna"
+     ],
+     3,
+     "Tablica komunikacyjna — Wybór wskazywanych symboli na planszy."
+    ],
+    [
+     "Co najlepiej pasuje do opisu „Wsparcie osób przewlekle psychicznie chorych”?",
+     [
+      "ŚDS A",
+      "ŚDS B",
+      "ŚDS C",
+      "ŚDS D"
+     ],
+     0,
+     "ŚDS A — Wsparcie osób przewlekle psychicznie chorych."
+    ],
+    [
+     "Co najlepiej pasuje do opisu „Profil domu dla osób z niepełnosprawnością intelektualną”?",
+     [
+      "ŚDS A",
+      "ŚDS B",
+      "ŚDS C",
+      "ŚDS D"
+     ],
+     1,
+     "ŚDS B — Profil domu dla osób z niepełnosprawnością intelektualną."
+    ],
+    [
+     "Co najlepiej pasuje do opisu „Profil domu dla innych przewlekłych zaburzeń czynności psychicznych”?",
+     [
+      "ŚDS A",
+      "ŚDS B",
+      "ŚDS C",
+      "ŚDS D"
+     ],
+     2,
+     "ŚDS C — Profil domu dla innych przewlekłych zaburzeń czynności psychicznych."
+    ],
+    [
+     "Co najlepiej pasuje do opisu „Profil dla osób ze spektrum autyzmu lub niepełnosprawnościami sprzężonymi”?",
+     [
+      "ŚDS A",
+      "ŚDS B",
+      "ŚDS C",
+      "ŚDS D"
+     ],
+     3,
+     "ŚDS D — Profil dla osób ze spektrum autyzmu lub niepełnosprawnościami sprzężonymi."
+    ],
+    [
+     "Co najlepiej pasuje do opisu „Zapinanie guzika”?",
+     [
+      "Motoryka mała",
+      "Motoryka duża",
+      "Orientacja w czasie",
+      "Orientacja w miejscu"
+     ],
+     0,
+     "Motoryka mała — Zapinanie guzika."
+    ],
+    [
+     "Co najlepiej pasuje do opisu „Pokonywanie schodów”?",
+     [
+      "Motoryka mała",
+      "Motoryka duża",
+      "Orientacja w czasie",
+      "Orientacja w miejscu"
+     ],
+     1,
+     "Motoryka duża — Pokonywanie schodów."
+    ],
+    [
+     "Co najlepiej pasuje do opisu „Określenie dnia tygodnia”?",
+     [
+      "Motoryka mała",
+      "Motoryka duża",
+      "Orientacja w czasie",
+      "Orientacja w miejscu"
+     ],
+     2,
+     "Orientacja w czasie — Określenie dnia tygodnia."
+    ],
+    [
+     "Co najlepiej pasuje do opisu „Rozpoznanie aktualnego otoczenia”?",
+     [
+      "Motoryka mała",
+      "Motoryka duża",
+      "Orientacja w czasie",
+      "Orientacja w miejscu"
+     ],
+     3,
+     "Orientacja w miejscu — Rozpoznanie aktualnego otoczenia."
+    ],
+    [
+     "Co najlepiej pasuje do opisu „Oddanie sensu wypowiedzi własnymi słowami”?",
+     [
+      "Parafraza",
+      "Pytanie otwarte",
+      "Komunikat „ja”",
+      "Obserwacja bez oceny"
+     ],
+     0,
+     "Parafraza — Oddanie sensu wypowiedzi własnymi słowami."
+    ],
+    [
+     "Co najlepiej pasuje do opisu „Co pomogło dziś w pracy?”?",
+     [
+      "Parafraza",
+      "Pytanie otwarte",
+      "Komunikat „ja”",
+      "Obserwacja bez oceny"
+     ],
+     1,
+     "Pytanie otwarte — Co pomogło dziś w pracy?."
+    ],
+    [
+     "Co najlepiej pasuje do opisu „Czuję niepokój, gdy widzę rozlane płyny”?",
+     [
+      "Parafraza",
+      "Pytanie otwarte",
+      "Komunikat „ja”",
+      "Obserwacja bez oceny"
+     ],
+     2,
+     "Komunikat „ja” — Czuję niepokój, gdy widzę rozlane płyny."
+    ],
+    [
+     "Co najlepiej pasuje do opisu „Uczestnik odłożył pędzel po pięciu minutach”?",
+     [
+      "Parafraza",
+      "Pytanie otwarte",
+      "Komunikat „ja”",
+      "Obserwacja bez oceny"
+     ],
+     3,
+     "Obserwacja bez oceny — Uczestnik odłożył pędzel po pięciu minutach."
+    ]
+   ]
+  },
+  {
+   "title": "Arkusz próbny 1: Podstawy i klasyfikacja TZ",
+   "questions": [
+    [
+     "Która kolejność etapów procesu terapeutycznego odpowiada modelowi z lekcji?",
+     [
+      "Diagnoza → Planowanie → Wybór metod → Cele → Prowadzenie → Monitorowanie",
+      "Diagnoza → Określenie celów → Wybór metod → Planowanie → Prowadzenie → Monitorowanie",
+      "Cele → Diagnoza → Planowanie → Metody → Prowadzenie → Monitorowanie",
+      "Diagnoza → Metody → Cele → Prowadzenie → Planowanie → Monitorowanie"
+     ],
+     1,
+     "Właściwa kolejność to: Diagnoza, Określenie celów, Wybór metod i technik, Planowanie, Prowadzenie terapii, Monitorowanie."
+    ],
+    [
+     "Najwęższym pojęciem w klasyfikacji terapii zajęciowej, które różnicuje użyty materiał lub narzędzie, jest:",
+     [
+      "Rodzaj",
+      "Metoda",
+      "Technika",
+      "Forma pracy"
+     ],
+     2,
+     "Hierarchia: Rodzaj → Metoda → Technika."
+    ],
+    [
+     "Silwoterapia (terapia spacerami po lesie) należy do:",
+     [
+      "Ergoterapii",
+      "Arteterapii",
+      "Socjoterapii (rekreacja)",
+      "Plastykoterapii"
+     ],
+     2,
+     "Silwoterapia to technika rekreacyjna w ramach socjoterapii."
+    ],
+    [
+     "Co jest typowe dla afazji Broki?",
+     [
+      "Nie rozumie poleceń",
+      "Niepłynna, wysiłkowa mowa",
+      "Nie rozpoznaje znanych przedmiotów",
+      "Ma drżenie rąk"
+     ],
+     1,
+     "Afazja ruchowa zaburza ekspresję mowy przy często lepiej zachowanym rozumieniu, które też może być zaburzone."
+    ],
+    [
+     "Nieświadome uzupełnianie luk pamięciowych zmyślonymi faktami to:",
+     [
+      "Konfabulacja",
+      "Agnozja",
+      "Echolalia",
+      "Dystymia"
+     ],
+     0,
+     "Konfabulacja to wspomnienie rzekome, w którego prawdziwość pacjent wierzy."
+    ],
+    [
+     "Do ergoterapii zaliczamy:",
+     [
+      "Choreoterapię",
+      "Biblioterapię",
+      "Wikliniarstwo i garncarstwo",
+      "Silwoterapię"
+     ],
+     2,
+     "Ergoterapia to terapia pracą i zajęciami manualnymi."
+    ]
+   ]
+  },
+  {
+   "title": "Arkusz próbny 2: Niepełnosprawność sensoryczna i BHP",
+   "questions": [
+    [
+     "Drzwi do pracowni, w której przebywają osoby niewidome, powinny być:",
+     [
+      "Uchylone do połowy",
+      "Całkowicie otwarte lub całkowicie zamknięte",
+      "Zawsze otwarte na 20 cm",
+      "Zawsze zablokowane"
+     ],
+     1,
+     "Uchylone drzwi to duże zagrożenie urazem dla osoby niewidomej."
+    ],
+    [
+     "Alfabet Lorma służy do komunikacji z osobami:",
+     [
+      "Niesłyszącymi",
+      "Głuchoniewidomymi",
+      "Z afazją czuciową",
+      "Z niepełnosprawnością ruchową"
+     ],
+     1,
+     "To system znaków dotykowych kreślonych na dłoni."
+    ],
+    [
+     "Osoba, która utraciła wzrok po 5. roku życia, to osoba:",
+     [
+      "Niewidoma od urodzenia",
+      "Ociemniała",
+      "Prelingwalna",
+      "Interlingwalna"
+     ],
+     1,
+     "Ociemniałymi nazywa się osoby tracące wzrok w późniejszym okresie życia."
+    ],
+    [
+     "W jakiej technice muzykoterapii pacjent aktywnie gra na instrumencie lub śpiewa?",
+     [
+      "Biernej (receptywnej)",
+      "Czynnej (aktywnej)",
+      "Profilaktycznej",
+      "Klinicznej"
+     ],
+     1,
+     "Muzykoterapia czynna angażuje pacjenta w muzykowanie."
+    ],
+    [
+     "Uszkodzenie słuchu po opanowaniu mowy ustnej to wada:",
+     [
+      "Prelingwalna",
+      "Interlingwalna",
+      "Postlingwalna",
+      "Wrodzona"
+     ],
+     2,
+     "Wada postlingwalna dotyczy osób ogłuchłych."
+    ],
+    [
+     "Środowiskowy Dom Samopomocy typu D jest przeznaczony dla osób:",
+     [
+      "Przewlekle psychicznie chorych",
+      "Z niepełnosprawnością intelektualną",
+      "Z innymi zaburzeniami psychicznymi",
+      "Ze spektrum autyzmu lub niepełnosprawnościami sprzężonymi"
+     ],
+     3,
+     "Typ D obejmuje spektrum autyzmu i niepełnosprawności sprzężone."
+    ]
+   ]
+  }
+ ],
+ "scenarios": [
+  {
+   "title": "Trening pamięci: „Wspomnienia z młodości”",
+   "desc": "Rozmowa przy starych fotografiach i znanych melodiach (reminiscencja z muzyką). Cel: aktywizacja pamięci długotrwałej i integracja.",
+   "options": []
+  },
+  {
+   "title": "Praca z gliną / masą solną",
+   "desc": "Ugniatanie, wałkowanie i formowanie prostych naczyń. Cel: usprawnianie motoryki małej, siły dłoni i rozładowanie napięcia.",
+   "options": []
+  },
+  {
+   "title": "Malowanie muzyką",
+   "desc": "Swobodne rysowanie lub malowanie farbami do muzyki spokojnej i dynamicznej. Cel: niewerbalna ekspresja emocji.",
+   "options": []
+  },
+  {
+   "title": "Spotkanie z dźwiękiem i wibracjami",
+   "desc": "Dla osób z dysfunkcją słuchu: odczuwanie drgań głośnika i gra na prostych instrumentach perkusyjnych Orffa.",
+   "options": []
+  }
+ ],
+ "checklist": [
+  "Przeprowadzenie wywiadu i diagnozy funkcjonalnej podopiecznego",
+  "Sformułowanie celów terapii dopasowanych do możliwości pacjenta",
+  "Dobór bezpiecznych materiałów i narzędzi (BHP)",
+  "Poprowadzenie zajęć grupowych i indywidualnych",
+  "Zastosowanie elementów komunikacji alternatywnej (AAC)",
+  "Monitorowanie i ocena efektów prowadzonej terapii"
+ ],
+ "sources": [
+  [
+   "CKE MED.13",
+   "https://bip.cke.gov.pl/attachments/download/8629#page=5"
+  ],
+  [
+   "CKE • egzamin",
+   "https://bip.cke.gov.pl/attachments/download/9076#page=9"
+  ],
+  [
+   "Spastyczność • badanie",
+   "https://pubmed.ncbi.nlm.nih.gov/2913927/"
+  ],
+  [
+   "NIDCD • afazja",
+   "https://www.nidcd.nih.gov/sites/default/files/Documents/health/voice/Aphasia.pdf#page=2"
+  ],
+  [
+   "ASHA • echolalia",
+   "https://pubs.asha.org/doi/10.1044/2025_AJSLP-24-00211"
+  ],
+  [
+   "NIDCD • afazja",
+   "https://www.nidcd.nih.gov/sites/default/files/Documents/health/voice/Aphasia.pdf#page=2"
+  ],
+  [
+   "CKE MED.13",
+   "https://bip.cke.gov.pl/attachments/download/8629#page=5"
+  ],
+  [
+   "Przepisy o ŚDS",
+   "https://eli.gov.pl/api/acts/DU/2020/249/text/O/D20200249.pdf#page=4"
+  ],
+  [
+   "Minister Zdrowia • zakres czynności",
+   "https://eli.gov.pl/eli/DU/2025/626/ogl"
+  ],
+  [
+   "ASHA • AAC",
+   "https://www.asha.org/njc/aac"
+  ],
+  [
+   "ASHA • echolalia",
+   "https://pubs.asha.org/doi/10.1044/2025_AJSLP-24-00211"
+  ],
+  [
+   "CKE MED.13",
+   "https://bip.cke.gov.pl/attachments/download/8629#page=5"
+  ],
+  [
+   "RCUK • pierwsza pomoc",
+   "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/first-aid-guidelines?googsrc=ai-uk"
+  ]
+ ]
+}
