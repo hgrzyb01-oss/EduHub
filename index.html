@@ -7,7 +7,6 @@
   <title>EduHub 2.2 – Akademia zawodowa</title>
   <link rel="stylesheet" href="./assets/styles/tokens.css" />
   <link rel="stylesheet" href="./assets/styles/layout.css" />
-  <link rel="manifest" href="./manifest.json" />
 </head>
 <body>
 
@@ -56,7 +55,6 @@
       <div class="sidebar-label" style="margin-top:12px;">Wsparcie</div>
       <button type="button" class="side-item" onclick="switchView('tips')"><span class="ico">💡</span> Wskazówki do nauki</button>
       <button type="button" class="side-item" onclick="switchView('profile')"><span class="ico">👤</span> Mój profil</button>
-      <button type="button" class="side-item" id="adminNavBtn" style="display:none;" onclick="switchView('admin')"><span class="ico">🛡️</span> SuperAdmin</button>
     </aside>
 
     <main>
@@ -198,12 +196,6 @@
           </div>
         </div>
       </section>
-
-      <!-- WIDOK 7: PANEL SUPERADMIN -->
-      <section id="view-admin" class="view">
-        <h2 class="section-heading">Centralny Panel SuperAdmin</h2>
-        <div id="adminDashboard"></div>
-      </section>
     </main>
   </div>
 
@@ -222,8 +214,6 @@
     import { $, todayStr, yesterdayStr, shuffle, showToast } from "./src/core/utils.js";
     import { DataStore, mergeCloudProgress } from "./src/core/store.js";
     import { DEFAULT_PROFESSIONS, FLASHCARDS, QUIZ_QUESTIONS, SIM_STEPS, DEFAULT_PLAN } from "./src/brands/medical/data.js";
-    import { verifyAdminAccess } from "./src/admin/admin-guard.js";
-    import { renderAdminDashboard } from "./src/admin/dashboard.js";
 
     import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
     import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
@@ -272,7 +262,6 @@
       $("view-" + view).classList.add("active");
       document.querySelectorAll(".main-tab").forEach(t => t.classList.toggle("active", t.dataset.view === view));
       if ($("pageHeroTitle") && PLATFORM_CONFIG.viewTitles[view]) $("pageHeroTitle").textContent = PLATFORM_CONFIG.viewTitles[view];
-      else if ($("pageHeroTitle") && view === "admin") $("pageHeroTitle").textContent = "Panel SuperAdmin";
       const ctaWrap = document.querySelector(".hero-cta-wrap");
       if (ctaWrap) ctaWrap.style.display = (view === "catalog") ? "flex" : "none";
       $("sidebar").classList.remove("open");
@@ -280,7 +269,6 @@
       if (view === "progress") { updateUI(); renderDailyPlan(); }
       if (view === "profile") updateProfileUI();
       if (view === "catalog") renderGrid();
-      if (view === "admin") renderAdminDashboard($("adminDashboard"), { db, user: currentUser, professions: PROFESSIONS });
       window.scrollTo({ top: 0, behavior: "smooth" });
     };
 
@@ -511,7 +499,6 @@
       currentUser = user;
       const btn = $("authBtn"), st = $("statSync"), badge = $("syncBadge"), banner = $("localBanner");
       const pName = $("profileName"), pEmail = $("profileEmail"), pAvatar = $("profileAvatar"), pAuthBtn = $("profileAuthBtn");
-      const adminBtn = $("adminNavBtn");
       if (user) {
         if (banner) banner.classList.add("hidden");
         if (btn) btn.textContent = "👤 Wyloguj";
@@ -525,9 +512,6 @@
           const snap = await getDoc(doc(db, "users", user.uid));
           if (snap.exists()) state = mergeCloudProgress(state, snap.data());
           updateUI(); renderDailyPlan(); DataStore.syncToCloud();
-          const { allowed, role } = await verifyAdminAccess(user);
-          if (adminBtn) adminBtn.style.display = allowed ? "flex" : "none";
-          if (allowed && $("profilePlanBadge")) $("profilePlanBadge").textContent = role.toUpperCase();
         } catch { showToast("Nie udało się połączyć postępów z chmurą", "err"); }
       } else {
         if (banner && sessionStorage.getItem("eduhub_hide_local_banner") !== "1") banner.classList.remove("hidden");
@@ -538,7 +522,6 @@
         if (pEmail) pEmail.textContent = "Tryb lokalny (zaloguj się, aby synchronizować postępy)";
         if (pAuthBtn) pAuthBtn.textContent = "🔐 Zaloguj się";
         if (pAvatar) pAvatar.textContent = "G";
-        if (adminBtn) adminBtn.style.display = "none";
       }
     });
 
@@ -551,12 +534,6 @@
 
     if (sessionStorage.getItem("eduhub_hide_local_banner") === "1") $("localBanner").classList.add("hidden");
     buildFlashcardQueue(); renderPills(); renderDailyPlan(); updateUI();
-
-    if ("serviceWorker" in navigator) {
-      window.addEventListener("load", () => {
-        navigator.serviceWorker.register("./sw.js").catch(() => {});
-      });
-    }
   </script>
 </body>
 </html>
