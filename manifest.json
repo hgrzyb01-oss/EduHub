@@ -8,5 +8,12 @@
   "background_color": "#F8FAFC",
   "theme_color": "#2563EB",
   "lang": "pl",
-  "orientation": "portrait-primary"
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "./eduhub.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
 }
