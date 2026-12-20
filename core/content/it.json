@@ -1,0 +1,1956 @@
+{
+ "version": 1,
+ "source": "2370550f4fc1f33992f13c7ad7ba56ab4a54825d",
+ "sections": [
+  {
+   "title": "Sprzęt komputerowy i architektura (INF.02)",
+   "items": [
+    [
+     "Kluczowe podzespoły komputera",
+     "CPU (procesor) wykonuje obliczenia i instrukcje programów. RAM to szybka, ulotna pamięć operacyjna. Dyski SSD/NVMe przechowują dane trwale (NVMe przez PCIe może osiągać wyższe transfery niż SATA). Płyta główna łączy wszystkie elementy, a zasilacz (PSU) dostarcza stabilne napięcia.",
+     "Szybkość odczytu orientacyjnie:\nHDD SATA:   ~120 MB/s\nSSD SATA:   ~550 MB/s\nSSD NVMe:   ~3500–7000 MB/s"
+    ],
+    [
+     "Diagnostyka usterek i kody BIOS/UEFI",
+     "Podczas startu (POST – Power-On Self-Test) BIOS/UEFI sprawdza sprzęt. Jeśli ekran jest czarny i słychać sygnały dźwiękowe (beep codes), odczytaj kod według instrukcji producenta. Po odłączeniu zasilania zadbaj o ochronę ESD, sprawdź połączenia, osadzenie kości RAM i kartę graficzną.",
+     ""
+    ],
+    [
+     "POST",
+     "Test podstawowych podzespołów wykonywany przez BIOS/UEFI przy uruchomieniu."
+    ],
+    [
+     "NVMe",
+     "Protokół używany m.in. przez SSD PCIe. Sam format M.2 nie przesądza o protokole."
+    ],
+    [
+     "Przykład",
+     "W firmowym PC po transporcie wentylatory się kręcą, ale monitor nie dostaje obrazu. Po odłączeniu zasilania i zabezpieczeniu przed ESD technik wyjmuje i ponownie dociska kości RAM – komputer startuje poprawnie."
+    ],
+    [
+     "Ćwiczenie",
+     "Sprawdź w swoim systemie (Menedżer zadań lub lscpu i free -h), ile rdzeni i wątków ma procesor oraz ile GB RAM jest zainstalowane."
+    ]
+   ],
+   "links": [
+    [
+     "CKE INF.02 i INF.03",
+     "https://bip.cke.gov.pl/attachments/download/8553#page=5"
+    ]
+   ]
+  },
+  {
+   "title": "Systemy operacyjne (Windows i Linux)",
+   "items": [
+    [
+     "Uprawnienia i zarządzanie procesami",
+     "Zarówno w Windows, jak i w Linuxie zasada najmniejszych uprawnień (least privilege) zwiększa bezpieczeństwo. Codzienną pracę wykonuj na koncie zwykłym, a uprawnień administratora/sudo używaj tylko wtedy, gdy jest to konieczne.",
+     ""
+    ],
+    [
+     "Podstawowe komendy terminala Linux",
+     "Opanowanie terminala to podstawa pracy administratora i programisty:",
+     "ls -la              # lista plików z uprawnieniami\ncd /var/log         # przejście do katalogu\nchmod 755 skrypt.sh # zmiana uprawnień (rwxr-xr-x)\ngrep 'error' app.log # wyszukiwanie tekstu w pliku\nsudo systemctl status nginx # sprawdzenie usługi"
+    ],
+    [
+     "chmod",
+     "Polecenie Linux zmieniające uprawnienia do pliku/katalogu."
+    ],
+    [
+     "sudo",
+     "Uruchomienie pojedynczego polecenia z uprawnieniami administratora (root)."
+    ],
+    [
+     "Przykład",
+     "Na serwerze aplikacja przestaje odpowiadać. Administrator łączy się przez SSH, sprawdza `sudo systemctl status nginx` i restartuje usługę."
+    ],
+    [
+     "Ćwiczenie",
+     "Wypisz, jakie uprawnienia ma właściciel, grupa i pozostali dla zapisu `chmod 644 index.html`."
+    ]
+   ],
+   "links": [
+    [
+     "Bash",
+     "https://www.gnu.org/software/bash/manual/bash.pdf?from=20423#page=15"
+    ]
+   ]
+  },
+  {
+   "title": "Sieci i adresacja (INF.02)",
+   "items": [
+    [
+     "Adresowanie IPv4",
+     "Maska /24 wyznacza 24 bity sieci. W 192.168.1.0/24 typowy zakres hostów to .1–.254. DHCP może przekazać adres, maskę, bramę i serwery DNS. W OSI ramki należą do warstwy drugiej, pakiety IP do trzeciej.",
+     "ipconfig /all"
+    ],
+    [
+     "Diagnostyka",
+     "Sprawdź adres, trasę i osobno rozpoznawanie nazw. ping może korzystać z pliku hosts. Brak odpowiedzi ICMP nie dowodzi awarii DNS. W Windows użyj tracert do sprawdzenia trasy.",
+     "nslookup example.org"
+    ],
+    [
+     "DNS",
+     "Rozproszony system nazw domenowych."
+    ],
+    [
+     "Przykład",
+     "nslookup example.org"
+    ],
+    [
+     "Ćwiczenie",
+     "Wyznacz adres sieci dla 192.168.4.27/24 i porównaj go z bramą 192.168.4.1."
+    ]
+   ],
+   "links": [
+    [
+     "Microsoft • ping",
+     "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/ping?trk=article-ssr-frontend-pulse_little-text-block"
+    ],
+    [
+     "Microsoft • DHCP",
+     "https://learn.microsoft.com/en-us/windows-server/troubleshoot/dynamic-host-configuration-protocol-basics"
+    ]
+   ]
+  },
+  {
+   "title": "HTML i CSS (INF.03)",
+   "items": [
+    [
+     "Struktura dokumentu",
+     "Użyj elementów nav, main i footer zgodnie z rolą treści. Łącze prowadzi pod adres href, przycisk wykonuje akcję. Powiąż etykietę z polem przez for oraz id.",
+     "<label for=\"city\">Miasto</label><input id=\"city\">"
+    ],
+    [
+     "Układ strony",
+     "Selektor z kropką wskazuje klasę, z krzyżykiem identyfikator. Przy border-box szerokość obejmuje padding i border. Margin leży poza obramowaniem.",
+     ".card { box-sizing: border-box; padding: 1rem; width: 100%; }"
+    ],
+    [
+     "alt",
+     "Tekst zastępczy obrazu. Dla obrazu wyłącznie dekoracyjnego użyj pustego alt."
+    ],
+    [
+     "Przykład",
+     ".card { box-sizing: border-box; padding: 1rem; width: 100%; }"
+    ],
+    [
+     "Ćwiczenie",
+     "Utwórz formularz z etykietą i sprawdź obsługę klawiaturą."
+    ]
+   ],
+   "links": [
+    [
+     "MDN • HTML",
+     "https://developer.mozilla.org/en-US/docs/Learn_web_development/Getting_started/Your_first_website/Creating_the_content"
+    ],
+    [
+     "MDN • strony WWW",
+     "https://developer.mozilla.org/en-US/docs/Learn_web_development"
+    ]
+   ]
+  },
+  {
+   "title": "JavaScript i DOM (INF.03)",
+   "items": [
+    [
+     "Obsługa zdarzeń",
+     "Uruchom kod po utworzeniu elementów. querySelector może zwrócić null. Przez textContent wstawisz zwykły tekst bez interpretacji HTML.",
+     "document.querySelector('button')?.addEventListener('click', () => console.log('Klik'));"
+    ],
+    [
+     "Dane z formularza",
+     "Wartość input.value jest tekstem. Przed obliczeniami sprawdź pusty tekst, przekonwertuj dane i odrzuć wartości spoza zakresu. Waliduj też po stronie serwera.",
+     "const poprawna = s => s.trim() !== '' && Number.isFinite(Number(s));"
+    ],
+    [
+     "DOM",
+     "Obiektowy model dokumentu."
+    ],
+    [
+     "Przykład",
+     "const poprawna = s => s.trim() !== '' && Number.isFinite(Number(s));"
+    ],
+    [
+     "Ćwiczenie",
+     "Wyświetl wynik dodawania dwóch pól i przetestuj puste pole."
+    ]
+   ],
+   "links": [
+    [
+     "MDN • strony WWW",
+     "https://developer.mozilla.org/en-US/docs/Learn_web_development"
+    ]
+   ]
+  },
+  {
+   "title": "SQL i relacje (INF.03)",
+   "items": [
+    [
+     "Filtrowanie danych",
+     "SELECT wybiera kolumny. WHERE ogranicza wiersze przed grupowaniem, HAVING filtruje grupy. ORDER BY ustala kolejność.",
+     "SELECT miasto, COUNT(*) FROM osoby GROUP BY miasto HAVING COUNT(*) > 1 ORDER BY miasto;"
+    ],
+    [
+     "Relacje",
+     "Klucz główny identyfikuje wiersz. Klucz obcy wiąże go z rekordem innej lub tej samej tabeli. Dane użytkownika przekazuj parametrami sterownika.",
+     "SELECT o.imie, k.nazwa FROM osoby o JOIN kursy k ON k.id = o.kurs_id;"
+    ],
+    [
+     "JOIN",
+     "Łączenie wierszy według warunku."
+    ],
+    [
+     "Przykład",
+     "SELECT o.imie, k.nazwa FROM osoby o JOIN kursy k ON k.id = o.kurs_id;"
+    ],
+    [
+     "Ćwiczenie",
+     "Utwórz w SQLite dwie tabele z przykładu i sprawdź wynik dla osoby bez kursu."
+    ]
+   ],
+   "links": [
+    [
+     "SQLite",
+     "https://www.sqlite.org/lang_select.html"
+    ],
+    [
+     "OWASP • SQL",
+     "https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html"
+    ]
+   ]
+  },
+  {
+   "title": "Python i obiekty (INF.04)",
+   "items": [
+    [
+     "Funkcje i typy",
+     "def tworzy funkcję, return oddaje wynik. Lista zachowuje kolejność i pozwala zmieniać elementy. Słownik wiąże klucze z wartościami.",
+     "def podwoj(x): return x * 2"
+    ],
+    [
+     "Obiekty i wyjątki",
+     "Klasa określa zachowanie instancji. Metoda instancji otrzymuje obiekt jako self. Przechwytuj konkretny wyjątek i opisuj problem zrozumiale.",
+     "class Licznik:\n    def __init__(self): self.n = 0\n    def dodaj(self): self.n += 1"
+    ],
+    [
+     "Instancja",
+     "Obiekt utworzony na podstawie klasy."
+    ],
+    [
+     "Przykład",
+     "class Licznik:\n    def __init__(self): self.n = 0\n    def dodaj(self): self.n += 1"
+    ],
+    [
+     "Ćwiczenie",
+     "Utwórz dwa liczniki. Zmień jeden i sprawdź drugi."
+    ]
+   ],
+   "links": [
+    [
+     "Python",
+     "https://docs.python.org/pl/3/"
+    ]
+   ]
+  },
+  {
+   "title": "Git i historia zmian (INF.04)",
+   "items": [
+    [
+     "Małe zmiany",
+     "git status pokazuje stan plików. git add umieszcza wybrane zmiany w indeksie. Przed zapisem obejrzyj przygotowaną różnicę.",
+     "git status\ngit add README.md\ngit diff --staged"
+    ],
+    [
+     "Historia",
+     "Commit zapisuje lokalną migawkę indeksu. Nie publikuje jej automatycznie. Sprawdź historię poleceniem git log.",
+     "git commit -m \"Opis uruchamiania\"\ngit log --oneline"
+    ],
+    [
+     "Indeks",
+     "Zestaw zmian przygotowanych do zatwierdzenia."
+    ],
+    [
+     "Przykład",
+     "git commit -m \"Opis uruchamiania\"\ngit log --oneline"
+    ],
+    [
+     "Ćwiczenie",
+     "W lokalnym repozytorium porównaj git diff z git diff --staged."
+    ]
+   ],
+   "links": [
+    [
+     "Git",
+     "https://git-scm.com/book/pl"
+    ]
+   ]
+  },
+  {
+   "title": "Testowanie i ochrona danych (INF.04)",
+   "items": [
+    [
+     "Test jednostkowy",
+     "Zapisz dane wejściowe, oczekiwany wynik i porównanie. Sprawdź typowy przypadek, wartości graniczne i błędy. Test regresji chroni przed powrotem usterki.",
+     "import unittest\nclass TestSumy(unittest.TestCase):\n    def test_pusta(self): self.assertEqual(sum([]), 0)"
+    ],
+    [
+     "Zapytania parametryzowane",
+     "W Pythonie z modułem sqlite3 użyj parametrów dla wartości. Nie zapisuj sekretów w historii Git. Ogranicz dostęp do potrzebnego minimum.",
+     "cur.execute(\"SELECT id FROM osoby WHERE imie = ?\", (imie,))"
+    ],
+    [
+     "Test integracyjny",
+     "Sprawdzenie współpracy komponentów."
+    ],
+    [
+     "Przykład",
+     "cur.execute(\"SELECT id FROM osoby WHERE imie = ?\", (imie,))"
+    ],
+    [
+     "Ćwiczenie",
+     "Dodaj testy listy z jedną i kilkoma liczbami."
+    ]
+   ],
+   "links": [
+    [
+     "unittest",
+     "https://docs.python.org/pl/3.12/library/unittest.html"
+    ],
+    [
+     "OWASP • SQL",
+     "https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html"
+    ]
+   ]
+  },
+  {
+   "title": "Zadanie praktyczne (INF.04)",
+   "items": [
+    [
+     "Algorytmy",
+     "Stos działa według LIFO, kolejka FIFO według kolejności dodania. Wyszukiwanie liniowe działa bez sortowania. Binarne wymaga uporządkowanych danych.",
+     "def znajdz(dane, x):\n    for i, v in enumerate(dane):\n        if v == x: return i\n    return None"
+    ],
+    [
+     "Kryteria odbioru",
+     "Dla powtórzeń zwracaj pierwszy indeks, a przy braku elementu None. Sprawdź pustą listę i nie pomyl indeksu zero z brakiem wyniku.",
+     "assert znajdz([3,3],3) == 0\nassert znajdz([],1) is None"
+    ],
+    [
+     "FIFO",
+     "Najpierw pobierany jest najwcześniej dodany element."
+    ],
+    [
+     "Przykład",
+     "assert znajdz([3,3],3) == 0\nassert znajdz([],1) is None"
+    ],
+    [
+     "Ćwiczenie",
+     "Zaimplementuj prostą kolejkę z collections.deque, dodaj testy i instrukcję uruchomienia."
+    ]
+   ],
+   "links": [
+    [
+     "Python",
+     "https://docs.python.org/pl/3/"
+    ],
+    [
+     "unittest",
+     "https://docs.python.org/pl/3.12/library/unittest.html"
+    ]
+   ]
+  }
+ ],
+ "cards": [
+  [
+   "POST",
+   "Test podstawowych podzespołów wykonywany przez BIOS/UEFI przy uruchomieniu."
+  ],
+  [
+   "Kluczowa zasada: Sprzęt komputerowy i architektura (INF.02)",
+   "CPU (procesor) wykonuje obliczenia i instrukcje programów. RAM to szybka, ulotna pamięć operacyjna. Dyski SSD/NVMe przechowują dane trwale (NVMe przez PCIe może osiągać wyższe transfery niż SATA). Płyta główna łączy wszystkie elementy, a zasilacz (PSU) dostarcza stabilne napięcia."
+  ],
+  [
+   "chmod",
+   "Polecenie Linux zmieniające uprawnienia do pliku/katalogu."
+  ],
+  [
+   "Kluczowa zasada: Systemy operacyjne (Windows i Linux)",
+   "Zarówno w Windows, jak i w Linuxie zasada najmniejszych uprawnień (least privilege) zwiększa bezpieczeństwo. Codzienną pracę wykonuj na koncie zwykłym, a uprawnień administratora/sudo używaj tylko wtedy, gdy jest to konieczne."
+  ],
+  [
+   "DNS",
+   "Rozproszony system nazw domenowych."
+  ],
+  [
+   "Kluczowa zasada: Sieci i adresacja (INF.02)",
+   "Maska /24 wyznacza 24 bity sieci. W 192.168.1.0/24 typowy zakres hostów to .1–.254. DHCP może przekazać adres, maskę, bramę i serwery DNS. W OSI ramki należą do warstwy drugiej, pakiety IP do trzeciej."
+  ],
+  [
+   "alt",
+   "Tekst zastępczy obrazu. Dla obrazu wyłącznie dekoracyjnego użyj pustego alt."
+  ],
+  [
+   "Kluczowa zasada: HTML i CSS (INF.03)",
+   "Użyj elementów nav, main i footer zgodnie z rolą treści. Łącze prowadzi pod adres href, przycisk wykonuje akcję. Powiąż etykietę z polem przez for oraz id."
+  ],
+  [
+   "DOM",
+   "Obiektowy model dokumentu."
+  ],
+  [
+   "Kluczowa zasada: JavaScript i DOM (INF.03)",
+   "Uruchom kod po utworzeniu elementów. querySelector może zwrócić null. Przez textContent wstawisz zwykły tekst bez interpretacji HTML."
+  ],
+  [
+   "JOIN",
+   "Łączenie wierszy według warunku."
+  ],
+  [
+   "Kluczowa zasada: SQL i relacje (INF.03)",
+   "SELECT wybiera kolumny. WHERE ogranicza wiersze przed grupowaniem, HAVING filtruje grupy. ORDER BY ustala kolejność."
+  ],
+  [
+   "Instancja",
+   "Obiekt utworzony na podstawie klasy."
+  ],
+  [
+   "Kluczowa zasada: Python i obiekty (INF.04)",
+   "def tworzy funkcję, return oddaje wynik. Lista zachowuje kolejność i pozwala zmieniać elementy. Słownik wiąże klucze z wartościami."
+  ],
+  [
+   "Indeks",
+   "Zestaw zmian przygotowanych do zatwierdzenia."
+  ],
+  [
+   "Kluczowa zasada: Git i historia zmian (INF.04)",
+   "git status pokazuje stan plików. git add umieszcza wybrane zmiany w indeksie. Przed zapisem obejrzyj przygotowaną różnicę."
+  ],
+  [
+   "Test integracyjny",
+   "Sprawdzenie współpracy komponentów."
+  ],
+  [
+   "Kluczowa zasada: Testowanie i ochrona danych (INF.04)",
+   "Zapisz dane wejściowe, oczekiwany wynik i porównanie. Sprawdź typowy przypadek, wartości graniczne i błędy. Test regresji chroni przed powrotem usterki."
+  ],
+  [
+   "FIFO",
+   "Najpierw pobierany jest najwcześniej dodany element."
+  ],
+  [
+   "Kluczowa zasada: Zadanie praktyczne (INF.04)",
+   "Stos działa według LIFO, kolejka FIFO według kolejności dodania. Wyszukiwanie liniowe działa bez sortowania. Binarne wymaga uporządkowanych danych."
+  ]
+ ],
+ "tests": [
+  {
+   "title": "INF.02",
+   "questions": [
+    [
+     "Co najlepiej pasuje do opisu „Wykonywanie instrukcji programu”?",
+     [
+      "CPU",
+      "RAM",
+      "SSD",
+      "PSU"
+     ],
+     0,
+     "CPU — Wykonywanie instrukcji programu."
+    ],
+    [
+     "Co najlepiej pasuje do opisu „Ulotna pamięć robocza komputera”?",
+     [
+      "CPU",
+      "RAM",
+      "SSD",
+      "PSU"
+     ],
+     1,
+     "RAM — Ulotna pamięć robocza komputera."
+    ],
+    [
+     "Co najlepiej pasuje do opisu „Trwały nośnik półprzewodnikowy”?",
+     [
+      "CPU",
+      "RAM",
+      "SSD",
+      "PSU"
+     ],
+     2,
+     "SSD — Trwały nośnik półprzewodnikowy."
+    ],
+    [
+     "Co najlepiej pasuje do opisu „Zasilacz komputera”?",
+     [
+      "CPU",
+      "RAM",
+      "SSD",
+      "PSU"
+     ],
+     3,
+     "PSU — Zasilacz komputera."
+    ],
+    [
+     "Co najlepiej pasuje do opisu „Test sprzętu przy uruchomieniu”?",
+     [
+      "POST",
+      "UEFI",
+      "NVMe",
+      "M.2"
+     ],
+     0,
+     "POST — Test sprzętu przy uruchomieniu."
+    ],
+    [
+     "Co najlepiej pasuje do opisu „Interfejs oprogramowania układowego następcy BIOS”?",
+     [
+      "POST",
+      "UEFI",
+      "NVMe",
+      "M.2"
+     ],
+     1,
+     "UEFI — Interfejs oprogramowania układowego następcy BIOS."
+    ],
+    [
+     "Co najlepiej pasuje do opisu „Protokół dostępu do pamięci nieulotnej m.in. przez PCIe”?",
+     [
+      "POST",
+      "UEFI",
+      "NVMe",
+      "M.2"
+     ],
+     2,
+     "NVMe — Protokół dostępu do pamięci nieulotnej m.in. przez PCIe."
+    ],
+    [
+     "Co najlepiej pasuje do opisu „Format modułu stosowany m.in. w dyskach SSD”?",
+     [
+      "POST",
+      "UEFI",
+      "NVMe",
+      "M.2"
+     ],
+     3,
+     "M.2 — Format modułu stosowany m.in. w dyskach SSD."
+    ],
+    [
+     "Co najlepiej pasuje do opisu „Lista zawartości katalogu”?",
+     [
+      "ls",
+      "cd",
+      "grep",
+      "chmod"
+     ],
+     0,
+     "ls — Lista zawartości katalogu."
+    ],
+    [
+     "Co najlepiej pasuje do opisu „Zmiana katalogu bieżącego”?",
+     [
+      "ls",
+      "cd",
+      "grep",
+      "chmod"
+     ],
+     1,
+     "cd — Zmiana katalogu bieżącego."
+    ],
+    [
+     "Co najlepiej pasuje do opisu „Wybór wierszy pasujących do wzorca”?",
+     [
+      "ls",
+      "cd",
+      "grep",
+      "chmod"
+     ],
+     2,
+     "grep — Wybór wierszy pasujących do wzorca."
+    ],
+    [
+     "Co najlepiej pasuje do opisu „Zmiana praw dostępu do pliku”?",
+     [
+      "ls",
+      "cd",
+      "grep",
+      "chmod"
+     ],
+     3,
+     "chmod — Zmiana praw dostępu do pliku."
+    ],
+    [
+     "Co najlepiej pasuje do opisu „rwxr-xr-x”?",
+     [
+      "755",
+      "644",
+      "600",
+      "700"
+     ],
+     0,
+     "755 — rwxr-xr-x."
+    ],
+    [
+     "Co najlepiej pasuje do opisu „rw-r--r--”?",
+     [
+      "755",
+      "644",
+      "600",
+      "700"
+     ],
+     1,
+     "644 — rw-r--r--."
+    ],
+    [
+     "Co najlepiej pasuje do opisu „rw-------”?",
+     [
+      "755",
+      "644",
+      "600",
+      "700"
+     ],
+     2,
+     "600 — rw-------."
+    ],
+    [
+     "Co najlepiej pasuje do opisu „rwx------”?",
+     [
+      "755",
+      "644",
+      "600",
+      "700"
+     ],
+     3,
+     "700 — rwx------."
+    ],
+    [
+     "Co najlepiej pasuje do opisu „System nazw domenowych”?",
+     [
+      "DNS",
+      "DHCP",
+      "NTP",
+      "SSH"
+     ],
+     0,
+     "DNS — System nazw domenowych."
+    ],
+    [
+     "Co najlepiej pasuje do opisu „Automatyczna dzierżawa konfiguracji IP”?",
+     [
+      "DNS",
+      "DHCP",
+      "NTP",
+      "SSH"
+     ],
+     1,
+     "DHCP — Automatyczna dzierżawa konfiguracji IP."
+    ],
+    [
+     "Co najlepiej pasuje do opisu „Synchronizacja czasu”?",
+     [
+      "DNS",
+      "DHCP",
+      "NTP",
+      "SSH"
+     ],
+     2,
+     "NTP — Synchronizacja czasu."
+    ],
+    [
+     "Co najlepiej pasuje do opisu „Szyfrowana zdalna sesja terminalowa”?",
+     [
+      "DNS",
+      "DHCP",
+      "NTP",
+      "SSH"
+     ],
+     3,
+     "SSH — Szyfrowana zdalna sesja terminalowa."
+    ],
+    [
+     "Co najlepiej pasuje do opisu „Konfiguracja IP w Windows”?",
+     [
+      "ipconfig",
+      "tracert",
+      "ping",
+      "nslookup"
+     ],
+     0,
+     "ipconfig — Konfiguracja IP w Windows."
+    ],
+    [
+     "Co najlepiej pasuje do opisu „Śledzenie drogi do hosta w Windows”?",
+     [
+      "ipconfig",
+      "tracert",
+      "ping",
+      "nslookup"
+     ],
+     1,
+     "tracert — Śledzenie drogi do hosta w Windows."
+    ],
+    [
+     "Co najlepiej pasuje do opisu „Test ICMP Echo”?",
+     [
+      "ipconfig",
+      "tracert",
+      "ping",
+      "nslookup"
+     ],
+     2,
+     "ping — Test ICMP Echo."
+    ],
+    [
+     "Co najlepiej pasuje do opisu „Zapytanie o rekord DNS”?",
+     [
+      "ipconfig",
+      "tracert",
+      "ping",
+      "nslookup"
+     ],
+     3,
+     "nslookup — Zapytanie o rekord DNS."
+    ],
+    [
+     "Co najlepiej pasuje do opisu „Maska 255.255.255.0”?",
+     [
+      "/24",
+      "/16",
+      "/8",
+      "/30"
+     ],
+     0,
+     "/24 — Maska 255.255.255.0."
+    ],
+    [
+     "Co najlepiej pasuje do opisu „Maska 255.255.0.0”?",
+     [
+      "/24",
+      "/16",
+      "/8",
+      "/30"
+     ],
+     1,
+     "/16 — Maska 255.255.0.0."
+    ],
+    [
+     "Co najlepiej pasuje do opisu „Maska 255.0.0.0”?",
+     [
+      "/24",
+      "/16",
+      "/8",
+      "/30"
+     ],
+     2,
+     "/8 — Maska 255.0.0.0."
+    ],
+    [
+     "Co najlepiej pasuje do opisu „Maska 255.255.255.252”?",
+     [
+      "/24",
+      "/16",
+      "/8",
+      "/30"
+     ],
+     3,
+     "/30 — Maska 255.255.255.252."
+    ],
+    [
+     "Co najlepiej pasuje do opisu „Przekazywanie pakietów między sieciami IP”?",
+     [
+      "Router",
+      "Przełącznik warstwy 2",
+      "Punkt dostępowy",
+      "Repeater"
+     ],
+     0,
+     "Router — Przekazywanie pakietów między sieciami IP."
+    ],
+    [
+     "Co najlepiej pasuje do opisu „Przekazywanie ramek na podstawie tablicy MAC”?",
+     [
+      "Router",
+      "Przełącznik warstwy 2",
+      "Punkt dostępowy",
+      "Repeater"
+     ],
+     1,
+     "Przełącznik warstwy 2 — Przekazywanie ramek na podstawie tablicy MAC."
+    ],
+    [
+     "Co najlepiej pasuje do opisu „Udostępnianie sieci bezprzewodowej klientom Wi-Fi”?",
+     [
+      "Router",
+      "Przełącznik warstwy 2",
+      "Punkt dostępowy",
+      "Repeater"
+     ],
+     2,
+     "Punkt dostępowy — Udostępnianie sieci bezprzewodowej klientom Wi-Fi."
+    ],
+    [
+     "Co najlepiej pasuje do opisu „Regeneracja sygnału w warstwie fizycznej”?",
+     [
+      "Router",
+      "Przełącznik warstwy 2",
+      "Punkt dostępowy",
+      "Repeater"
+     ],
+     3,
+     "Repeater — Regeneracja sygnału w warstwie fizycznej."
+    ],
+    [
+     "Co najlepiej pasuje do opisu „Przesyłanie bitów przez medium”?",
+     [
+      "Warstwa fizyczna OSI",
+      "Warstwa łącza danych OSI",
+      "Warstwa sieciowa OSI",
+      "Warstwa transportowa OSI"
+     ],
+     0,
+     "Warstwa fizyczna OSI — Przesyłanie bitów przez medium."
+    ],
+    [
+     "Co najlepiej pasuje do opisu „Ramki i adresy MAC”?",
+     [
+      "Warstwa fizyczna OSI",
+      "Warstwa łącza danych OSI",
+      "Warstwa sieciowa OSI",
+      "Warstwa transportowa OSI"
+     ],
+     1,
+     "Warstwa łącza danych OSI — Ramki i adresy MAC."
+    ],
+    [
+     "Co najlepiej pasuje do opisu „Trasowanie pakietów IP”?",
+     [
+      "Warstwa fizyczna OSI",
+      "Warstwa łącza danych OSI",
+      "Warstwa sieciowa OSI",
+      "Warstwa transportowa OSI"
+     ],
+     2,
+     "Warstwa sieciowa OSI — Trasowanie pakietów IP."
+    ],
+    [
+     "Co najlepiej pasuje do opisu „Porty TCP i UDP”?",
+     [
+      "Warstwa fizyczna OSI",
+      "Warstwa łącza danych OSI",
+      "Warstwa sieciowa OSI",
+      "Warstwa transportowa OSI"
+     ],
+     3,
+     "Warstwa transportowa OSI — Porty TCP i UDP."
+    ],
+    [
+     "Co najlepiej pasuje do opisu „Dodatkowa kopia do odtworzenia danych”?",
+     [
+      "Kopia zapasowa",
+      "UPS",
+      "Zasada najmniejszych uprawnień",
+      "MFA"
+     ],
+     0,
+     "Kopia zapasowa — Dodatkowa kopia do odtworzenia danych."
+    ],
+    [
+     "Co najlepiej pasuje do opisu „Zasilanie awaryjne po zaniku napięcia”?",
+     [
+      "Kopia zapasowa",
+      "UPS",
+      "Zasada najmniejszych uprawnień",
+      "MFA"
+     ],
+     1,
+     "UPS — Zasilanie awaryjne po zaniku napięcia."
+    ],
+    [
+     "Co najlepiej pasuje do opisu „Nadawanie tylko praw koniecznych do pracy”?",
+     [
+      "Kopia zapasowa",
+      "UPS",
+      "Zasada najmniejszych uprawnień",
+      "MFA"
+     ],
+     2,
+     "Zasada najmniejszych uprawnień — Nadawanie tylko praw koniecznych do pracy."
+    ],
+    [
+     "Co najlepiej pasuje do opisu „Uwierzytelnianie czynnikami z różnych kategorii”?",
+     [
+      "Kopia zapasowa",
+      "UPS",
+      "Zasada najmniejszych uprawnień",
+      "MFA"
+     ],
+     3,
+     "MFA — Uwierzytelnianie czynnikami z różnych kategorii."
+    ]
+   ]
+  },
+  {
+   "title": "INF.03",
+   "questions": [
+    [
+     "Co najlepiej pasuje do opisu „Struktura dokumentu strony”?",
+     [
+      "HTML",
+      "CSS",
+      "JavaScript",
+      "SQL"
+     ],
+     0,
+     "HTML — Struktura dokumentu strony."
+    ],
+    [
+     "Co najlepiej pasuje do opisu „Prezentacja i wygląd elementów”?",
+     [
+      "HTML",
+      "CSS",
+      "JavaScript",
+      "SQL"
+     ],
+     1,
+     "CSS — Prezentacja i wygląd elementów."
+    ],
+    [
+     "Co najlepiej pasuje do opisu „Skrypty obsługujące zdarzenia w przeglądarce”?",
+     [
+      "HTML",
+      "CSS",
+      "JavaScript",
+      "SQL"
+     ],
+     2,
+     "JavaScript — Skrypty obsługujące zdarzenia w przeglądarce."
+    ],
+    [
+     "Co najlepiej pasuje do opisu „Język zapytań relacyjnych”?",
+     [
+      "HTML",
+      "CSS",
+      "JavaScript",
+      "SQL"
+     ],
+     3,
+     "SQL — Język zapytań relacyjnych."
+    ],
+    [
+     "Co najlepiej pasuje do opisu „Sekcja głównej nawigacji”?",
+     [
+      "nav",
+      "main",
+      "footer",
+      "button"
+     ],
+     0,
+     "nav — Sekcja głównej nawigacji."
+    ],
+    [
+     "Co najlepiej pasuje do opisu „Główna treść dokumentu”?",
+     [
+      "nav",
+      "main",
+      "footer",
+      "button"
+     ],
+     1,
+     "main — Główna treść dokumentu."
+    ],
+    [
+     "Co najlepiej pasuje do opisu „Stopka strony lub sekcji”?",
+     [
+      "nav",
+      "main",
+      "footer",
+      "button"
+     ],
+     2,
+     "footer — Stopka strony lub sekcji."
+    ],
+    [
+     "Co najlepiej pasuje do opisu „Element przycisku”?",
+     [
+      "nav",
+      "main",
+      "footer",
+      "button"
+     ],
+     3,
+     "button — Element przycisku."
+    ],
+    [
+     "Co najlepiej pasuje do opisu „Alternatywa tekstowa obrazu”?",
+     [
+      "alt",
+      "href",
+      "src",
+      "lang"
+     ],
+     0,
+     "alt — Alternatywa tekstowa obrazu."
+    ],
+    [
+     "Co najlepiej pasuje do opisu „Cel odnośnika”?",
+     [
+      "alt",
+      "href",
+      "src",
+      "lang"
+     ],
+     1,
+     "href — Cel odnośnika."
+    ],
+    [
+     "Co najlepiej pasuje do opisu „Adres zasobu elementu img”?",
+     [
+      "alt",
+      "href",
+      "src",
+      "lang"
+     ],
+     2,
+     "src — Adres zasobu elementu img."
+    ],
+    [
+     "Co najlepiej pasuje do opisu „Język treści elementu”?",
+     [
+      "alt",
+      "href",
+      "src",
+      "lang"
+     ],
+     3,
+     "lang — Język treści elementu."
+    ],
+    [
+     "Co najlepiej pasuje do opisu „Odstęp poza obramowaniem”?",
+     [
+      "margin",
+      "padding",
+      "border",
+      "color"
+     ],
+     0,
+     "margin — Odstęp poza obramowaniem."
+    ],
+    [
+     "Co najlepiej pasuje do opisu „Odstęp wewnątrz obramowania”?",
+     [
+      "margin",
+      "padding",
+      "border",
+      "color"
+     ],
+     1,
+     "padding — Odstęp wewnątrz obramowania."
+    ],
+    [
+     "Co najlepiej pasuje do opisu „Obramowanie elementu”?",
+     [
+      "margin",
+      "padding",
+      "border",
+      "color"
+     ],
+     2,
+     "border — Obramowanie elementu."
+    ],
+    [
+     "Co najlepiej pasuje do opisu „Kolor tekstu”?",
+     [
+      "margin",
+      "padding",
+      "border",
+      "color"
+     ],
+     3,
+     "color — Kolor tekstu."
+    ],
+    [
+     "Co najlepiej pasuje do opisu „Selektor klasy query”?",
+     [
+      ".query",
+      "#query",
+      "p",
+      "*"
+     ],
+     0,
+     ".query — Selektor klasy query."
+    ],
+    [
+     "Co najlepiej pasuje do opisu „Selektor identyfikatora query”?",
+     [
+      ".query",
+      "#query",
+      "p",
+      "*"
+     ],
+     1,
+     "#query — Selektor identyfikatora query."
+    ],
+    [
+     "Co najlepiej pasuje do opisu „Selektor wszystkich akapitów HTML”?",
+     [
+      ".query",
+      "#query",
+      "p",
+      "*"
+     ],
+     2,
+     "p — Selektor wszystkich akapitów HTML."
+    ],
+    [
+     "Co najlepiej pasuje do opisu „Selektor uniwersalny CSS”?",
+     [
+      ".query",
+      "#query",
+      "p",
+      "*"
+     ],
+     3,
+     "* — Selektor uniwersalny CSS."
+    ],
+    [
+     "Co najlepiej pasuje do opisu „Pierwszy element pasujący do selektora”?",
+     [
+      "querySelector",
+      "addEventListener",
+      "textContent",
+      "createElement"
+     ],
+     0,
+     "querySelector — Pierwszy element pasujący do selektora."
+    ],
+    [
+     "Co najlepiej pasuje do opisu „Rejestracja funkcji obsługi zdarzenia”?",
+     [
+      "querySelector",
+      "addEventListener",
+      "textContent",
+      "createElement"
+     ],
+     1,
+     "addEventListener — Rejestracja funkcji obsługi zdarzenia."
+    ],
+    [
+     "Co najlepiej pasuje do opisu „Właściwość tekstowej treści węzła”?",
+     [
+      "querySelector",
+      "addEventListener",
+      "textContent",
+      "createElement"
+     ],
+     2,
+     "textContent — Właściwość tekstowej treści węzła."
+    ],
+    [
+     "Co najlepiej pasuje do opisu „Utworzenie nowego elementu DOM”?",
+     [
+      "querySelector",
+      "addEventListener",
+      "textContent",
+      "createElement"
+     ],
+     3,
+     "createElement — Utworzenie nowego elementu DOM."
+    ],
+    [
+     "Co najlepiej pasuje do opisu „Pobieranie danych w zapytaniu”?",
+     [
+      "SELECT",
+      "INSERT",
+      "UPDATE",
+      "DELETE"
+     ],
+     0,
+     "SELECT — Pobieranie danych w zapytaniu."
+    ],
+    [
+     "Co najlepiej pasuje do opisu „Dodanie nowych wierszy”?",
+     [
+      "SELECT",
+      "INSERT",
+      "UPDATE",
+      "DELETE"
+     ],
+     1,
+     "INSERT — Dodanie nowych wierszy."
+    ],
+    [
+     "Co najlepiej pasuje do opisu „Modyfikacja istniejących wierszy”?",
+     [
+      "SELECT",
+      "INSERT",
+      "UPDATE",
+      "DELETE"
+     ],
+     2,
+     "UPDATE — Modyfikacja istniejących wierszy."
+    ],
+    [
+     "Co najlepiej pasuje do opisu „Usunięcie wierszy tabeli”?",
+     [
+      "SELECT",
+      "INSERT",
+      "UPDATE",
+      "DELETE"
+     ],
+     3,
+     "DELETE — Usunięcie wierszy tabeli."
+    ],
+    [
+     "Co najlepiej pasuje do opisu „Filtrowanie wierszy przed grupowaniem”?",
+     [
+      "WHERE",
+      "GROUP BY",
+      "HAVING",
+      "ORDER BY"
+     ],
+     0,
+     "WHERE — Filtrowanie wierszy przed grupowaniem."
+    ],
+    [
+     "Co najlepiej pasuje do opisu „Grupowanie wierszy”?",
+     [
+      "WHERE",
+      "GROUP BY",
+      "HAVING",
+      "ORDER BY"
+     ],
+     1,
+     "GROUP BY — Grupowanie wierszy."
+    ],
+    [
+     "Co najlepiej pasuje do opisu „Filtrowanie grup”?",
+     [
+      "WHERE",
+      "GROUP BY",
+      "HAVING",
+      "ORDER BY"
+     ],
+     2,
+     "HAVING — Filtrowanie grup."
+    ],
+    [
+     "Co najlepiej pasuje do opisu „Sortowanie wyniku”?",
+     [
+      "WHERE",
+      "GROUP BY",
+      "HAVING",
+      "ORDER BY"
+     ],
+     3,
+     "ORDER BY — Sortowanie wyniku."
+    ],
+    [
+     "Co najlepiej pasuje do opisu „Liczba wierszy”?",
+     [
+      "COUNT(*)",
+      "SUM",
+      "AVG",
+      "MAX"
+     ],
+     0,
+     "COUNT(*) — Liczba wierszy."
+    ],
+    [
+     "Co najlepiej pasuje do opisu „Suma wartości”?",
+     [
+      "COUNT(*)",
+      "SUM",
+      "AVG",
+      "MAX"
+     ],
+     1,
+     "SUM — Suma wartości."
+    ],
+    [
+     "Co najlepiej pasuje do opisu „Średnia arytmetyczna”?",
+     [
+      "COUNT(*)",
+      "SUM",
+      "AVG",
+      "MAX"
+     ],
+     2,
+     "AVG — Średnia arytmetyczna."
+    ],
+    [
+     "Co najlepiej pasuje do opisu „Największa wartość”?",
+     [
+      "COUNT(*)",
+      "SUM",
+      "AVG",
+      "MAX"
+     ],
+     3,
+     "MAX — Największa wartość."
+    ],
+    [
+     "Co najlepiej pasuje do opisu „Główny identyfikator wiersza w modelu relacyjnym”?",
+     [
+      "PRIMARY KEY",
+      "FOREIGN KEY",
+      "NOT NULL",
+      "DEFAULT"
+     ],
+     0,
+     "PRIMARY KEY — Główny identyfikator wiersza w modelu relacyjnym."
+    ],
+    [
+     "Co najlepiej pasuje do opisu „Ograniczenie referencyjne między kluczami”?",
+     [
+      "PRIMARY KEY",
+      "FOREIGN KEY",
+      "NOT NULL",
+      "DEFAULT"
+     ],
+     1,
+     "FOREIGN KEY — Ograniczenie referencyjne między kluczami."
+    ],
+    [
+     "Co najlepiej pasuje do opisu „Jawny zakaz wartości NULL”?",
+     [
+      "PRIMARY KEY",
+      "FOREIGN KEY",
+      "NOT NULL",
+      "DEFAULT"
+     ],
+     2,
+     "NOT NULL — Jawny zakaz wartości NULL."
+    ],
+    [
+     "Co najlepiej pasuje do opisu „Wartość domyślna kolumny”?",
+     [
+      "PRIMARY KEY",
+      "FOREIGN KEY",
+      "NOT NULL",
+      "DEFAULT"
+     ],
+     3,
+     "DEFAULT — Wartość domyślna kolumny."
+    ]
+   ]
+  },
+  {
+   "title": "INF.04",
+   "questions": [
+    [
+     "Co najlepiej pasuje do opisu „Typ liczby całkowitej w Pythonie, np. 12”?",
+     [
+      "int",
+      "str",
+      "list",
+      "dict"
+     ],
+     0,
+     "int — Typ liczby całkowitej w Pythonie, np. 12."
+    ],
+    [
+     "Co najlepiej pasuje do opisu „Typ tekstu w Pythonie”?",
+     [
+      "int",
+      "str",
+      "list",
+      "dict"
+     ],
+     1,
+     "str — Typ tekstu w Pythonie."
+    ],
+    [
+     "Co najlepiej pasuje do opisu „Modyfikowalna sekwencja zapisywana w nawiasach kwadratowych”?",
+     [
+      "int",
+      "str",
+      "list",
+      "dict"
+     ],
+     2,
+     "list — Modyfikowalna sekwencja zapisywana w nawiasach kwadratowych."
+    ],
+    [
+     "Co najlepiej pasuje do opisu „Mapa kluczy na wartości w Pythonie”?",
+     [
+      "int",
+      "str",
+      "list",
+      "dict"
+     ],
+     3,
+     "dict — Mapa kluczy na wartości w Pythonie."
+    ],
+    [
+     "Co najlepiej pasuje do opisu „Definicja funkcji w Pythonie”?",
+     [
+      "def",
+      "return",
+      "import",
+      "class"
+     ],
+     0,
+     "def — Definicja funkcji w Pythonie."
+    ],
+    [
+     "Co najlepiej pasuje do opisu „Zwrócenie wyniku funkcji”?",
+     [
+      "def",
+      "return",
+      "import",
+      "class"
+     ],
+     1,
+     "return — Zwrócenie wyniku funkcji."
+    ],
+    [
+     "Co najlepiej pasuje do opisu „Dołączenie modułu”?",
+     [
+      "def",
+      "return",
+      "import",
+      "class"
+     ],
+     2,
+     "import — Dołączenie modułu."
+    ],
+    [
+     "Co najlepiej pasuje do opisu „Definicja klasy”?",
+     [
+      "def",
+      "return",
+      "import",
+      "class"
+     ],
+     3,
+     "class — Definicja klasy."
+    ],
+    [
+     "Co najlepiej pasuje do opisu „Iteracja po elementach kolekcji”?",
+     [
+      "for",
+      "while",
+      "break",
+      "continue"
+     ],
+     0,
+     "for — Iteracja po elementach kolekcji."
+    ],
+    [
+     "Co najlepiej pasuje do opisu „Pętla wykonywana dopóki warunek jest prawdziwy”?",
+     [
+      "for",
+      "while",
+      "break",
+      "continue"
+     ],
+     1,
+     "while — Pętla wykonywana dopóki warunek jest prawdziwy."
+    ],
+    [
+     "Co najlepiej pasuje do opisu „Przerwanie najbliższej pętli”?",
+     [
+      "for",
+      "while",
+      "break",
+      "continue"
+     ],
+     2,
+     "break — Przerwanie najbliższej pętli."
+    ],
+    [
+     "Co najlepiej pasuje do opisu „Przejście do kolejnej iteracji”?",
+     [
+      "for",
+      "while",
+      "break",
+      "continue"
+     ],
+     3,
+     "continue — Przejście do kolejnej iteracji."
+    ],
+    [
+     "Co najlepiej pasuje do opisu „Liczba elementów kolekcji”?",
+     [
+      "len",
+      "min",
+      "sorted",
+      "sum"
+     ],
+     0,
+     "len — Liczba elementów kolekcji."
+    ],
+    [
+     "Co najlepiej pasuje do opisu „Najmniejsza wartość”?",
+     [
+      "len",
+      "min",
+      "sorted",
+      "sum"
+     ],
+     1,
+     "min — Najmniejsza wartość."
+    ],
+    [
+     "Co najlepiej pasuje do opisu „Nowa posortowana lista”?",
+     [
+      "len",
+      "min",
+      "sorted",
+      "sum"
+     ],
+     2,
+     "sorted — Nowa posortowana lista."
+    ],
+    [
+     "Co najlepiej pasuje do opisu „Suma elementów liczbowych”?",
+     [
+      "len",
+      "min",
+      "sorted",
+      "sum"
+     ],
+     3,
+     "sum — Suma elementów liczbowych."
+    ],
+    [
+     "Co najlepiej pasuje do opisu „Definicja typu obiektów”?",
+     [
+      "Klasa",
+      "Instancja",
+      "Dziedziczenie",
+      "Polimorfizm"
+     ],
+     0,
+     "Klasa — Definicja typu obiektów."
+    ],
+    [
+     "Co najlepiej pasuje do opisu „Konkretny obiekt danej klasy”?",
+     [
+      "Klasa",
+      "Instancja",
+      "Dziedziczenie",
+      "Polimorfizm"
+     ],
+     1,
+     "Instancja — Konkretny obiekt danej klasy."
+    ],
+    [
+     "Co najlepiej pasuje do opisu „Tworzenie klasy pochodnej na bazie innej klasy”?",
+     [
+      "Klasa",
+      "Instancja",
+      "Dziedziczenie",
+      "Polimorfizm"
+     ],
+     2,
+     "Dziedziczenie — Tworzenie klasy pochodnej na bazie innej klasy."
+    ],
+    [
+     "Co najlepiej pasuje do opisu „Różne realizacje tej samej operacji w zależności od typu”?",
+     [
+      "Klasa",
+      "Instancja",
+      "Dziedziczenie",
+      "Polimorfizm"
+     ],
+     3,
+     "Polimorfizm — Różne realizacje tej samej operacji w zależności od typu."
+    ],
+    [
+     "Co najlepiej pasuje do opisu „Początek bloku chronionego obsługą wyjątków”?",
+     [
+      "try",
+      "except",
+      "finally",
+      "raise"
+     ],
+     0,
+     "try — Początek bloku chronionego obsługą wyjątków."
+    ],
+    [
+     "Co najlepiej pasuje do opisu „Obsługa dopasowanego wyjątku”?",
+     [
+      "try",
+      "except",
+      "finally",
+      "raise"
+     ],
+     1,
+     "except — Obsługa dopasowanego wyjątku."
+    ],
+    [
+     "Co najlepiej pasuje do opisu „Blok sprzątający wykonywany także przy wyjątku”?",
+     [
+      "try",
+      "except",
+      "finally",
+      "raise"
+     ],
+     2,
+     "finally — Blok sprzątający wykonywany także przy wyjątku."
+    ],
+    [
+     "Co najlepiej pasuje do opisu „Jawne zgłoszenie wyjątku”?",
+     [
+      "try",
+      "except",
+      "finally",
+      "raise"
+     ],
+     3,
+     "raise — Jawne zgłoszenie wyjątku."
+    ],
+    [
+     "Co najlepiej pasuje do opisu „Stan katalogu roboczego i indeksu”?",
+     [
+      "git status",
+      "git add",
+      "git commit",
+      "git log"
+     ],
+     0,
+     "git status — Stan katalogu roboczego i indeksu."
+    ],
+    [
+     "Co najlepiej pasuje do opisu „Przygotowanie zmian do zatwierdzenia”?",
+     [
+      "git status",
+      "git add",
+      "git commit",
+      "git log"
+     ],
+     1,
+     "git add — Przygotowanie zmian do zatwierdzenia."
+    ],
+    [
+     "Co najlepiej pasuje do opisu „Zapis migawki indeksu w lokalnej historii”?",
+     [
+      "git status",
+      "git add",
+      "git commit",
+      "git log"
+     ],
+     2,
+     "git commit — Zapis migawki indeksu w lokalnej historii."
+    ],
+    [
+     "Co najlepiej pasuje do opisu „Historia zatwierdzeń”?",
+     [
+      "git status",
+      "git add",
+      "git commit",
+      "git log"
+     ],
+     3,
+     "git log — Historia zatwierdzeń."
+    ],
+    [
+     "Co najlepiej pasuje do opisu „Izolowane sprawdzenie funkcji”?",
+     [
+      "Test jednostkowy",
+      "Test integracyjny",
+      "Test regresji",
+      "Test akceptacyjny"
+     ],
+     0,
+     "Test jednostkowy — Izolowane sprawdzenie funkcji."
+    ],
+    [
+     "Co najlepiej pasuje do opisu „Sprawdzenie współpracy modułów”?",
+     [
+      "Test jednostkowy",
+      "Test integracyjny",
+      "Test regresji",
+      "Test akceptacyjny"
+     ],
+     1,
+     "Test integracyjny — Sprawdzenie współpracy modułów."
+    ],
+    [
+     "Co najlepiej pasuje do opisu „Sprawdzenie czy wcześniej naprawiony błąd nie powrócił”?",
+     [
+      "Test jednostkowy",
+      "Test integracyjny",
+      "Test regresji",
+      "Test akceptacyjny"
+     ],
+     2,
+     "Test regresji — Sprawdzenie czy wcześniej naprawiony błąd nie powrócił."
+    ],
+    [
+     "Co najlepiej pasuje do opisu „Ocena spełnienia kryteriów odbioru”?",
+     [
+      "Test jednostkowy",
+      "Test integracyjny",
+      "Test regresji",
+      "Test akceptacyjny"
+     ],
+     3,
+     "Test akceptacyjny — Ocena spełnienia kryteriów odbioru."
+    ],
+    [
+     "Co najlepiej pasuje do opisu „Sprawdzenie równości wartości w unittest”?",
+     [
+      "assertEqual",
+      "assertTrue",
+      "assertIsNone",
+      "assertRaises"
+     ],
+     0,
+     "assertEqual — Sprawdzenie równości wartości w unittest."
+    ],
+    [
+     "Co najlepiej pasuje do opisu „Sprawdzenie prawdziwości wyrażenia w unittest”?",
+     [
+      "assertEqual",
+      "assertTrue",
+      "assertIsNone",
+      "assertRaises"
+     ],
+     1,
+     "assertTrue — Sprawdzenie prawdziwości wyrażenia w unittest."
+    ],
+    [
+     "Co najlepiej pasuje do opisu „Sprawdzenie czy wartością jest None”?",
+     [
+      "assertEqual",
+      "assertTrue",
+      "assertIsNone",
+      "assertRaises"
+     ],
+     2,
+     "assertIsNone — Sprawdzenie czy wartością jest None."
+    ],
+    [
+     "Co najlepiej pasuje do opisu „Oczekiwanie określonego wyjątku”?",
+     [
+      "assertEqual",
+      "assertTrue",
+      "assertIsNone",
+      "assertRaises"
+     ],
+     3,
+     "assertRaises — Oczekiwanie określonego wyjątku."
+    ],
+    [
+     "Co najlepiej pasuje do opisu „Organizacja LIFO”?",
+     [
+      "Stos",
+      "Kolejka FIFO",
+      "Wyszukiwanie binarne",
+      "Wyszukiwanie liniowe"
+     ],
+     0,
+     "Stos — Organizacja LIFO."
+    ],
+    [
+     "Co najlepiej pasuje do opisu „Pierwszy dodany element wychodzi pierwszy”?",
+     [
+      "Stos",
+      "Kolejka FIFO",
+      "Wyszukiwanie binarne",
+      "Wyszukiwanie liniowe"
+     ],
+     1,
+     "Kolejka FIFO — Pierwszy dodany element wychodzi pierwszy."
+    ],
+    [
+     "Co najlepiej pasuje do opisu „Połowienie zakresu w posortowanym ciągu”?",
+     [
+      "Stos",
+      "Kolejka FIFO",
+      "Wyszukiwanie binarne",
+      "Wyszukiwanie liniowe"
+     ],
+     2,
+     "Wyszukiwanie binarne — Połowienie zakresu w posortowanym ciągu."
+    ],
+    [
+     "Co najlepiej pasuje do opisu „Sprawdzanie po kolei od początku ciągu”?",
+     [
+      "Stos",
+      "Kolejka FIFO",
+      "Wyszukiwanie binarne",
+      "Wyszukiwanie liniowe"
+     ],
+     3,
+     "Wyszukiwanie liniowe — Sprawdzanie po kolei od początku ciągu."
+    ]
+   ]
+  }
+ ],
+ "scenarios": [
+  {
+   "title": "Brak obrazu",
+   "desc": "Po transporcie komputer wydaje sygnał POST.",
+   "options": [
+    [
+     "Sprawdź kod producenta, odłącz zasilanie przed kontrolą osadzenia pamięci.",
+     true,
+     "Sprawdź kod producenta, odłącz zasilanie przed kontrolą osadzenia pamięci."
+    ],
+    [
+     "Przeinstaluj edytor tekstu.",
+     false,
+     "Wróć do diagnostyki. Sprawdź kod producenta, odłącz zasilanie przed kontrolą osadzenia pamięci."
+    ]
+   ]
+  },
+  {
+   "title": "Linux",
+   "desc": "Polecenie grep odczytuje plik app.log# zamiast app.log.",
+   "options": [
+    [
+     "Zmień edytor zdjęć.",
+     false,
+     "Wróć do diagnostyki. Oddziel komentarz spacją od nazwy pliku."
+    ],
+    [
+     "Oddziel komentarz spacją od nazwy pliku.",
+     true,
+     "Oddziel komentarz spacją od nazwy pliku."
+    ]
+   ]
+  },
+  {
+   "title": "Sieć",
+   "desc": "Nazwa domeny nie jest rozpoznawana.",
+   "options": [
+    [
+     "Sprawdź konfigurację i odpowiedź nslookup.",
+     true,
+     "Sprawdź konfigurację i odpowiedź nslookup."
+    ],
+    [
+     "Wymień monitor.",
+     false,
+     "Wróć do diagnostyki. Sprawdź konfigurację i odpowiedź nslookup."
+    ]
+   ]
+  },
+  {
+   "title": "Formularz",
+   "desc": "Dodanie dwóch wartości daje 23 zamiast 5.",
+   "options": [
+    [
+     "Zmień kolor przycisku.",
+     false,
+     "Wróć do diagnostyki. Sprawdź typy i przekonwertuj poprawne dane na liczby."
+    ],
+    [
+     "Sprawdź typy i przekonwertuj poprawne dane na liczby.",
+     true,
+     "Sprawdź typy i przekonwertuj poprawne dane na liczby."
+    ]
+   ]
+  },
+  {
+   "title": "SQL",
+   "desc": "Raport ma pokazywać grupy z więcej niż trzema rekordami.",
+   "options": [
+    [
+     "Zastosuj HAVING COUNT(*) > 3 po GROUP BY.",
+     true,
+     "Zastosuj HAVING COUNT(*) > 3 po GROUP BY."
+    ],
+    [
+     "Zastosuj wyłącznie ORDER BY.",
+     false,
+     "Wróć do diagnostyki. Zastosuj HAVING COUNT(*) > 3 po GROUP BY."
+    ]
+   ]
+  },
+  {
+   "title": "Python",
+   "desc": "Funkcja uznaje znaleziony indeks 0 za brak wyniku.",
+   "options": [
+    [
+     "Pomiń pierwszy element.",
+     false,
+     "Wróć do diagnostyki. Sprawdź, czy wynik jest None."
+    ],
+    [
+     "Sprawdź, czy wynik jest None.",
+     true,
+     "Sprawdź, czy wynik jest None."
+    ]
+   ]
+  }
+ ],
+ "checklist": [],
+ "sources": [
+  [
+   "CKE INF.02 i INF.03",
+   "https://bip.cke.gov.pl/attachments/download/8553#page=5"
+  ],
+  [
+   "CKE INF.03 i INF.04",
+   "https://bip.cke.gov.pl/attachments/download/8580#page=5"
+  ],
+  [
+   "CKE • egzamin",
+   "https://bip.cke.gov.pl/attachments/download/9076#page=9"
+  ],
+  [
+   "CKE INF.02 i INF.03",
+   "https://bip.cke.gov.pl/attachments/download/8553#page=5"
+  ],
+  [
+   "Bash",
+   "https://www.gnu.org/software/bash/manual/bash.pdf?from=20423#page=15"
+  ],
+  [
+   "Microsoft • ping",
+   "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/ping?trk=article-ssr-frontend-pulse_little-text-block"
+  ],
+  [
+   "Microsoft • DHCP",
+   "https://learn.microsoft.com/en-us/windows-server/troubleshoot/dynamic-host-configuration-protocol-basics"
+  ],
+  [
+   "MDN • HTML",
+   "https://developer.mozilla.org/en-US/docs/Learn_web_development/Getting_started/Your_first_website/Creating_the_content"
+  ],
+  [
+   "MDN • strony WWW",
+   "https://developer.mozilla.org/en-US/docs/Learn_web_development"
+  ],
+  [
+   "MDN • strony WWW",
+   "https://developer.mozilla.org/en-US/docs/Learn_web_development"
+  ],
+  [
+   "SQLite",
+   "https://www.sqlite.org/lang_select.html"
+  ],
+  [
+   "OWASP • SQL",
+   "https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html"
+  ],
+  [
+   "Python",
+   "https://docs.python.org/pl/3/"
+  ],
+  [
+   "Git",
+   "https://git-scm.com/book/pl"
+  ],
+  [
+   "unittest",
+   "https://docs.python.org/pl/3.12/library/unittest.html"
+  ],
+  [
+   "OWASP • SQL",
+   "https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html"
+  ],
+  [
+   "Python",
+   "https://docs.python.org/pl/3/"
+  ],
+  [
+   "unittest",
+   "https://docs.python.org/pl/3.12/library/unittest.html"
+  ]
+ ]
+}
