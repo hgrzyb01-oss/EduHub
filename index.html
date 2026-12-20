@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#FFFFFF" id="themeColorMeta" />
   <title>EduHub 2.2 – Akademia zawodowa</title>
   <link rel="stylesheet" href="./assets/styles/tokens.css" />
-  <link rel="stylesheet" href="./assets/styles/layout.css" />
+  <link rel="stylesheet" href="./assets/styles/layout.css?v=3" />
 </head>
 <body>
 
@@ -14,10 +14,9 @@
   <header class="topbar">
     <div class="topbar-inner">
       <div style="display:flex;align-items:center;gap:10px;">
-        <button type="button" class="icon-btn mobile-menu-btn" onclick="toggleMobileSidebar()" aria-label="Otwórz menu">☰</button>
         <a href="#katalog" class="brand" onclick="switchView('catalog');return false;">
           <div class="logo">EH</div>
-          <span>EduHub 2.2</span>
+          <span>EduHub</span>
         </a>
       </div>
 
@@ -35,40 +34,29 @@
     <div class="hero-cta-wrap">
       <button type="button" id="heroCtaBtn" class="hero-cta" onclick="switchView('study')">Zacznij naukę (MED.14) →</button>
     </div>
-    <div class="main-tabs" role="tablist">
-      <button type="button" class="main-tab active" data-view="catalog" onclick="switchView('catalog')">Katalog kierunków</button>
-      <button type="button" class="main-tab" data-view="study" onclick="switchView('study')">Strefa Nauki (MED.14)</button>
-      <button type="button" class="main-tab" data-view="simulator" onclick="switchView('simulator')">Symulator MED.14</button>
-      <button type="button" class="main-tab" data-view="progress" onclick="switchView('progress')">Postępy i plan</button>
-    </div>
+    <nav class="main-tabs" aria-label="Menu główne">
+      <button type="button" class="main-tab active" aria-current="page" data-view="catalog" onclick="switchView('catalog')">Kierunki</button>
+      <button type="button" class="main-tab" data-view="study" onclick="switchView('study')">Nauka MED.14</button>
+      <button type="button" class="main-tab" data-view="simulator" onclick="switchView('simulator')">Symulator</button>
+      <button type="button" class="main-tab" data-view="progress" onclick="switchView('progress')">Postępy</button>
+      <button type="button" class="main-tab" data-view="tips" onclick="switchView('tips')">Wskazówki</button>
+      <button type="button" class="main-tab" data-view="profile" onclick="switchView('profile')">Profil</button>
+    </nav>
   </div>
 
-  <!-- UKŁAD DWUKOLUMNOWY -->
   <div class="layout">
-    <aside class="sidebar" id="sidebar">
-      <div class="sidebar-label">Kategorie</div>
-      <button type="button" class="side-item active" data-cat="Wszystkie" onclick="selectSideCategory('Wszystkie')"><span class="ico">🗂️</span> Wszystkie</button>
-      <button type="button" class="side-item" data-cat="Medyczne" onclick="selectSideCategory('Medyczne')"><span class="ico">🩺</span> Medyczne</button>
-      <button type="button" class="side-item" data-cat="Opiekuńcze" onclick="selectSideCategory('Opiekuńcze')"><span class="ico">🧸</span> Opiekuńcze</button>
-      <button type="button" class="side-item" data-cat="IT i Biznes" onclick="selectSideCategory('IT i Biznes')"><span class="ico">💻</span> IT i Biznes</button>
-
-      <div class="sidebar-label" style="margin-top:12px;">Wsparcie</div>
-      <button type="button" class="side-item" onclick="switchView('tips')"><span class="ico">💡</span> Wskazówki do nauki</button>
-      <button type="button" class="side-item" onclick="switchView('profile')"><span class="ico">👤</span> Mój profil</button>
-    </aside>
 
     <main>
       <div id="localBanner" class="local-banner">
-        <span><strong>Tryb lokalny</strong> – postępy zapisują się tylko w tej przeglądarce. Zaloguj się, aby synchronizować je między urządzeniami.</span>
+        <span>Postępy zapisujesz w tej przeglądarce. Zaloguj się, by synchronizować je między urządzeniami.</span>
         <div class="local-banner-actions">
-          <button type="button" class="btn btn-primary" style="flex:0;padding:6px 12px;font-size:0.8rem;" onclick="handleAuthClick()">Zaloguj się</button>
           <button type="button" class="icon-btn" style="width:28px;height:28px;font-size:0.8rem;" onclick="dismissLocalBanner()" aria-label="Zamknij komunikat">✕</button>
         </div>
       </div>
 
       <!-- WIDOK 1: KATALOG KIERUNKÓW -->
       <section id="view-catalog" class="view active">
-        <h2 class="section-heading">Kierunki kształcenia</h2>
+        
         <div class="catalog-controls">
           <div class="pill-bar" id="pillBar"></div>
           <input type="search" id="catalogSearch" class="search-input" placeholder="Szukaj kierunku lub kodu..." oninput="renderGrid()" aria-label="Szukaj kierunku" />
@@ -255,16 +243,14 @@
     };
     window.showToast = showToast;
     window.dismissLocalBanner = () => { sessionStorage.setItem("eduhub_hide_local_banner", "1"); $("localBanner").classList.add("hidden"); };
-    window.toggleMobileSidebar = () => $("sidebar").classList.toggle("open");
 
     window.switchView = (view) => {
       document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
       $("view-" + view).classList.add("active");
-      document.querySelectorAll(".main-tab").forEach(t => t.classList.toggle("active", t.dataset.view === view));
+      document.querySelectorAll(".main-tab").forEach(t => { t.classList.toggle("active", t.dataset.view === view); t.setAttribute("aria-current", t.dataset.view === view ? "page" : "false"); });
       if ($("pageHeroTitle") && PLATFORM_CONFIG.viewTitles[view]) $("pageHeroTitle").textContent = PLATFORM_CONFIG.viewTitles[view];
       const ctaWrap = document.querySelector(".hero-cta-wrap");
       if (ctaWrap) ctaWrap.style.display = (view === "catalog") ? "flex" : "none";
-      $("sidebar").classList.remove("open");
       if (view === "study") { if (studyTab === "flashcards" && !fcQueue.length) buildFlashcardQueue(); renderStudyPanel(); }
       if (view === "progress") { updateUI(); renderDailyPlan(); }
       if (view === "profile") updateProfileUI();
@@ -274,7 +260,6 @@
 
     window.selectSideCategory = (cat) => {
       activeCat = cat;
-      document.querySelectorAll(".side-item[data-cat]").forEach(b => b.classList.toggle("active", b.dataset.cat === cat));
       window.switchView("catalog");
       renderPills();
       renderGrid();
@@ -282,13 +267,9 @@
 
     function renderPills() {
       const cats = ["Wszystkie", "Medyczne", "Opiekuńcze", "IT i Biznes"];
-      $("pillBar").innerHTML = cats.map(c => `<button type="button" class="pill ${c === activeCat ? "active" : ""}" onclick="selectSideCategory('${c}')">${c}</button>`).join("");
+      $("pillBar").innerHTML = cats.map(c => `<button type="button" aria-pressed="${c === activeCat}" class="pill ${c === activeCat ? "active" : ""}" onclick="selectSideCategory('${c}')">${c}</button>`).join("");
     }
 
-    window.handlePracticeClick = (profId) => {
-      if (profId === "med14") window.switchView("study");
-      else showToast("Baza pytań dla tego kierunku w przygotowaniu — kliknij „Otwórz →”", "");
-    };
 
     function getMed14Progress() {
       const uniqueSims = new Set(Object.keys(state.completedSims).map(k => k.split("_")[1]).filter(Boolean)).size;
@@ -301,14 +282,14 @@
       const query = ($("catalogSearch")?.value || "").trim().toLowerCase();
       const list = PROFESSIONS.filter(p => (activeCat === "Wszystkie" || p.cat === activeCat) && (!query || p.title.toLowerCase().includes(query) || p.code.toLowerCase().includes(query) || p.desc.toLowerCase().includes(query)));
       if (!list.length) {
-        $("professionGrid").innerHTML = `<div class="panel empty-state" style="grid-column:1/-1;"><span>Nie znaleziono kierunku pasującego do „${query}”.</span></div>`;
+        $("professionGrid").innerHTML = `<div class="panel empty-state" style="grid-column:1/-1;"><span>Brak wyników. Zmień kategorię lub wpisz inną nazwę.</span></div>`;
         return;
       }
       const m14 = getMed14Progress();
       $("professionGrid").innerHTML = list.map(p => {
         const isMed14 = p.id === "med14";
         const progressHtml = isMed14 ? `<div class="card-progress"><div class="card-progress-top"><span>Postęp: ${m14.pct}%</span><span>Symulacje ${m14.uniqueSims}/${SIM_STEPS.length} • Fiszki ${m14.knownCards}/${FLASHCARDS.length}</span></div><div class="progress-track"><div class="progress-fill" style="width:${m14.pct}%"></div></div></div>` : "";
-        return `<article class="tpl-card"><div class="tpl-preview" style="background:${p.grad};"><span class="code-tag" title="Kod kwalifikacji zawodowej">${p.code}</span><span class="big-icon" aria-hidden="true">${p.icon}</span></div><div class="tpl-body"><h3>${p.title}</h3><p>${p.desc}</p><div class="tpl-meta">${p.modules} modułów • ${p.lessons} lekcji</div>${progressHtml}<div class="tpl-actions"><a href="${p.url}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Otwórz →</a><button type="button" class="btn btn-soft" onclick="handlePracticeClick('${p.id}')">${isMed14 && m14.pct > 0 ? "Kontynuuj" : "Ćwicz"}</button></div></div></article>`;
+        return `<article class="tpl-card"><div class="tpl-preview" ><span class="code-tag" title="Kod kwalifikacji zawodowej">${p.code}</span><span class="big-icon" aria-hidden="true">${p.icon}</span></div><div class="tpl-body"><h3>${p.title}</h3><p>${p.desc}</p><div class="tpl-meta">${p.modules} modułów • ${p.lessons} lekcji</div>${progressHtml}<div class="tpl-actions"><a href="${p.url}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Otwórz →</a>${isMed14 ? `<button type="button" class="btn btn-soft" onclick="switchView('study')">${m14.pct > 0 ? "Kontynuuj" : "Ćwicz"}</button>` : ""}</div></div></article>`;
       }).join("");
     };
 
