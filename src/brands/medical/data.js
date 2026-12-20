@@ -1,10 +1,10 @@
 export const DEFAULT_PROFESSIONS = [
   { id: "med14", cat: "Medyczne", code: "MED.14", icon: "🩺", title: "Opiekun medyczny", grad: "linear-gradient(135deg,#0D9488,#0284C7)", modules: 8, lessons: 32, desc: "Pielęgnacja pacjenta, profilaktyka odleżyn, parametry życiowe i egzaminy.", url: "https://hgrzyb01-oss.github.io/Opiekun-med-14/" },
-  { id: "med22", cat: "Medyczne", code: "MED.22", icon: "💆", title: "Technik masażysta", grad: "linear-gradient(135deg,#2563EB,#4F46E5)", modules: 7, lessons: 28, desc: "Anatomia palpacyjna, kości czaszki, chwyty masażu klasycznego i drenaż.", url: "https://hgrzyb01-oss.github.io/Technik-masazysta-you-/" },
-  { id: "med13", cat: "Medyczne", code: "MED.13", icon: "🎨", title: "Terapeuta zajęciowy", grad: "linear-gradient(135deg,#D97706,#EA580C)", modules: 6, lessons: 24, desc: "Planowanie zajęć terapeutycznych, aktywizacja seniorów i metodyka pracy.", url: "https://hgrzyb01-oss.github.io/Terapeuta-Zaj-ciowy-/" },
-  { id: "med01", cat: "Medyczne", code: "MED.01", icon: "🦷", title: "Asystentka stomatologiczna", grad: "linear-gradient(135deg,#0891B2,#0D9488)", modules: 6, lessons: 22, desc: "Gabinet, praca na cztery ręce, autoklaw, diagram FDI i symulator.", url: "https://hgrzyb01-oss.github.io/Asystenrka-Stomatologiczna-/" },
-  { id: "dzieciecy", cat: "Opiekuńcze", code: "OPIEKUN", icon: "🧸", title: "Opiekun dziecięcy", grad: "linear-gradient(135deg,#EC4899,#F43F5E)", modules: 7, lessons: 26, desc: "Rozwój dziecka, higiena, żywienie, pierwsza pomoc (ERC) i egzamin.", url: "https://hgrzyb01-oss.github.io/Opiekun-dzieciecy-/" },
-  { id: "it", cat: "IT i Biznes", code: "INF.02/03/04", icon: "💻", title: "Technik informatyk / programista", grad: "linear-gradient(135deg,#1E293B,#334155)", modules: 10, lessons: 40, desc: "Sprzęt, Linux, sieci, HTML/CSS/JS, SQL, OOP, Git i symulator awarii.", url: "https://hgrzyb01-oss.github.io/programista-informatyk/" }
+  { id: "med22", cat: "Medyczne", code: "MED.10", icon: "💆", title: "Technik masażysta", grad: "linear-gradient(135deg,#2563EB,#4F46E5)", modules: 5, lessons: 17, desc: "Anatomia palpacyjna, kości czaszki, chwyty masażu klasycznego i drenaż.", url: "https://hgrzyb01-oss.github.io/Technik-masazysta-you-/" },
+  { id: "med13", cat: "Medyczne", code: "MED.13", icon: "🎨", title: "Terapeuta zajęciowy", grad: "linear-gradient(135deg,#D97706,#EA580C)", modules: 6, lessons: 28, desc: "Planowanie zajęć terapeutycznych, aktywizacja seniorów i metodyka pracy.", url: "https://hgrzyb01-oss.github.io/Terapeuta-Zaj-ciowy-/" },
+  { id: "med01", cat: "Medyczne", code: "MED.01", icon: "🦷", title: "Asystentka stomatologiczna", grad: "linear-gradient(135deg,#0891B2,#0D9488)", modules: 6, lessons: 6, desc: "Gabinet, praca na cztery ręce, autoklaw, diagram FDI i symulator.", url: "https://hgrzyb01-oss.github.io/Asystenrka-Stomatologiczna-/" },
+  { id: "dzieciecy", cat: "Opiekuńcze", code: "SPO.04", icon: "🧸", title: "Opiekunka dziecięca", grad: "linear-gradient(135deg,#EC4899,#F43F5E)", modules: 10, lessons: 25, desc: "Rozwój dziecka, higiena, żywienie, pierwsza pomoc (ERC) i egzamin.", url: "https://hgrzyb01-oss.github.io/Opiekun-dzieciecy-/" },
+  { id: "it", cat: "IT i Biznes", code: "INF.02/03/04", icon: "💻", title: "Technik informatyk / programista", grad: "linear-gradient(135deg,#1E293B,#334155)", modules: 10, lessons: 20, desc: "Technik informatyk — INF.02 i INF.03. Technik programista — INF.03 i INF.04.", url: "https://hgrzyb01-oss.github.io/programista-informatyk/" }
 ];
 
 export const FLASHCARDS = [
@@ -70,3 +70,4 @@ export const DEFAULT_PLAN = [
   { id: "p2", text: "Sprawdź zakładkę Moje błędy", done: false },
   { id: "p3", text: "Zalicz 1 sytuację w symulatorze", done: false }
 ];
+
