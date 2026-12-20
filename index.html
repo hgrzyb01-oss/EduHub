@@ -5,548 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#FFFFFF" id="themeColorMeta" />
   <title>EduHub 2.2 – Akademia zawodowa</title>
-  <style>
-    :root {
-      --bg: #F8FAFC;
-      --surface: #FFFFFF;
-      --surface-soft: #F1F5F9;
-      --text: #0F172A;
-      --muted: #475569;
-      --primary: #2563EB;
-      --primary-hover: #1D4ED8;
-      --primary-soft: #EFF6FF;
-      --teal: #0D9488;
-      --teal-soft: #F0FDFA;
-      --border: #E2E8F0;
-      --green: #16A34A;
-      --green-soft: #F0FDF4;
-      --amber: #D97706;
-      --amber-soft: #FFFBEB;
-      --red: #DC2626;
-      --red-soft: #FEF2F2;
-      --radius-lg: 14px;
-      --radius-md: 10px;
-      --radius-pill: 999px;
-      --shadow-card: 0 2px 10px rgba(15, 23, 42, 0.04);
-      --shadow-hover: 0 10px 26px rgba(15, 23, 42, 0.08);
-    }
-
-    [data-theme="dark"] {
-      --bg: #0B1120;
-      --surface: #111827;
-      --surface-soft: #1E293B;
-      --text: #F1F5F9;
-      --muted: #94A3B8;
-      --primary: #3B82F6;
-      --primary-hover: #60A5FA;
-      --primary-soft: rgba(59, 130, 246, 0.16);
-      --teal: #14B8A6;
-      --teal-soft: rgba(20, 184, 166, 0.15);
-      --border: #1E293B;
-      --green: #22C55E;
-      --green-soft: rgba(34, 197, 94, 0.15);
-      --amber: #F59E0B;
-      --amber-soft: rgba(245, 158, 11, 0.15);
-      --red: #EF4444;
-      --red-soft: rgba(239, 68, 68, 0.15);
-      --shadow-card: 0 4px 16px rgba(0, 0, 0, 0.3);
-      --shadow-hover: 0 10px 28px rgba(0, 0, 0, 0.45);
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
-    html { scroll-behavior: smooth; }
-    body {
-      background: var(--bg);
-      color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
-      line-height: 1.5;
-      overflow-x: hidden;
-      transition: background 0.2s ease, color 0.2s ease;
-    }
-
-    /* ===== GÓRNY PASEK ===== */
-    .topbar {
-      background: var(--surface);
-      border-bottom: 1px solid var(--border);
-      position: sticky;
-      top: 0;
-      z-index: 120;
-    }
-    .topbar-inner {
-      max-width: 1400px;
-      margin: 0 auto;
-      padding: 12px 24px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      text-decoration: none;
-      color: var(--text);
-      font-weight: 800;
-      font-size: 1.08rem;
-      flex-shrink: 0;
-    }
-    .logo {
-      width: 34px; height: 34px; border-radius: 10px;
-      background: linear-gradient(135deg, #2563EB, #0D9488);
-      color: #fff; display: grid; place-items: center;
-      font-size: 0.9rem; font-weight: 800;
-    }
-
-    .topbar-actions { display: flex; align-items: center; gap: 8px; flex-wrap: nowrap; }
-    .icon-btn {
-      width: 36px; height: 36px; border-radius: 10px;
-      border: 1px solid var(--border); background: var(--surface);
-      color: var(--text); cursor: pointer; display: grid; place-items: center;
-      font-size: 1rem; transition: all 0.15s ease; flex-shrink: 0;
-    }
-    .icon-btn:hover { border-color: var(--primary); background: var(--primary-soft); }
-
-    .coffee-btn {
-      display: inline-flex; align-items: center; gap: 6px;
-      background: #00A884; color: #FFFFFF; border: none;
-      padding: 7px 14px; border-radius: var(--radius-pill);
-      font-size: 0.8rem; font-weight: 700; text-decoration: none;
-      white-space: nowrap; transition: opacity 0.15s ease;
-    }
-    .coffee-btn:hover { opacity: 0.9; }
-
-    .auth-btn {
-      display: inline-flex; align-items: center; gap: 6px;
-      background: var(--primary-soft); color: var(--primary);
-      border: 1px solid rgba(37, 99, 235, 0.25);
-      padding: 6px 12px; border-radius: var(--radius-pill);
-      font-size: 0.8rem; font-weight: 700; cursor: pointer; white-space: nowrap;
-    }
-
-    /* ===== TYTUŁ, CTA I ZAKŁADKI ===== */
-    .hero-tabs-bar {
-      background: var(--surface);
-      border-bottom: 1px solid var(--border);
-      text-align: center;
-      padding: 20px 16px 0;
-    }
-    .hero-tabs-bar h1 {
-      font-size: clamp(1.4rem, 2.5vw, 1.95rem);
-      font-weight: 800;
-      letter-spacing: -0.4px;
-      margin-bottom: 10px;
-    }
-    .hero-cta-wrap {
-      margin-bottom: 12px;
-      display: flex;
-      justify-content: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-    .hero-cta {
-      display: inline-flex; align-items: center; gap: 8px;
-      background: var(--primary); color: #FFFFFF;
-      border: none; border-radius: var(--radius-pill);
-      padding: 10px 22px; font-size: 0.9rem; font-weight: 700;
-      cursor: pointer; transition: background 0.15s ease, transform 0.15s ease;
-      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
-    }
-    .hero-cta:hover { background: var(--primary-hover); transform: translateY(-1px); }
-
-    .main-tabs {
-      display: inline-flex;
-      gap: 24px;
-      overflow-x: auto;
-      max-width: 100%;
-      padding: 0 8px;
-      scrollbar-width: none;
-    }
-    .main-tabs::-webkit-scrollbar { display: none; }
-    .main-tab {
-      background: none;
-      border: none;
-      border-bottom: 2px solid transparent;
-      padding: 10px 4px 12px;
-      font-size: 0.92rem;
-      font-weight: 600;
-      color: var(--muted);
-      cursor: pointer;
-      white-space: nowrap;
-      transition: color 0.15s ease, border-color 0.15s ease;
-    }
-    .main-tab:hover { color: var(--text); }
-    .main-tab.active {
-      color: var(--text);
-      font-weight: 700;
-      border-bottom-color: var(--primary);
-    }
-
-    /* ===== BANER TRYBU LOKALNEGO ===== */
-    .local-banner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      background: var(--amber-soft);
-      border: 1px solid rgba(217, 119, 6, 0.3);
-      color: var(--text);
-      padding: 10px 14px;
-      border-radius: var(--radius-md);
-      font-size: 0.86rem;
-      margin-bottom: 16px;
-      flex-wrap: wrap;
-    }
-    .local-banner.hidden { display: none; }
-    .local-banner-actions { display: flex; align-items: center; gap: 8px; }
-
-    /* ===== GŁÓWNY UKŁAD ===== */
-    .layout {
-      max-width: 1400px;
-      margin: 0 auto;
-      padding: 24px;
-      display: grid;
-      grid-template-columns: 230px minmax(0, 1fr);
-      gap: 28px;
-      align-items: start;
-    }
-
-    .sidebar {
-      position: sticky;
-      top: 76px;
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-    }
-    .sidebar-label {
-      font-size: 0.7rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.6px;
-      color: var(--muted);
-      padding: 10px 12px 6px;
-    }
-    .side-item {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      width: 100%;
-      text-align: left;
-      padding: 10px 12px;
-      border-radius: 10px;
-      border: none;
-      background: transparent;
-      color: var(--muted);
-      font-size: 0.92rem;
-      font-weight: 500;
-      cursor: pointer;
-      transition: background 0.15s ease, color 0.15s ease;
-    }
-    .side-item .ico { font-size: 1.05rem; width: 22px; text-align: center; }
-    .side-item:hover { background: var(--surface-soft); color: var(--text); }
-    .side-item.active {
-      background: var(--surface);
-      color: var(--text);
-      font-weight: 700;
-      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.06);
-    }
-
-    .section-heading {
-      font-size: 1.15rem;
-      font-weight: 800;
-      margin-bottom: 12px;
-      color: var(--text);
-    }
-
-    /* ===== FILTRY + WYSZUKIWARKA ===== */
-    .catalog-controls {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-      margin-bottom: 16px;
-    }
-    .pill-bar {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: nowrap;
-      overflow-x: auto;
-      scrollbar-width: none;
-    }
-    .pill-bar::-webkit-scrollbar { display: none; }
-    .pill {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      color: var(--muted);
-      padding: 7px 16px;
-      border-radius: var(--radius-pill);
-      font-size: 0.84rem;
-      font-weight: 600;
-      cursor: pointer;
-      white-space: nowrap;
-      transition: all 0.15s ease;
-    }
-    .pill:hover { border-color: var(--primary); color: var(--primary); }
-    .pill.active { background: var(--primary); border-color: var(--primary); color: #FFFFFF; }
-
-    .search-input {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      color: var(--text);
-      padding: 8px 14px;
-      border-radius: var(--radius-pill);
-      font-size: 0.88rem;
-      min-width: 220px;
-      outline: none;
-      transition: border-color 0.15s ease;
-    }
-    .search-input:focus { border-color: var(--primary); }
-
-    .view { display: none; }
-    .view.active { display: block; animation: fadeIn 0.2s ease; }
-    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
-
-    .cards-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 22px;
-    }
-    .tpl-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      box-shadow: var(--shadow-card);
-      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
-    }
-    .tpl-card:hover {
-      transform: translateY(-3px);
-      box-shadow: var(--shadow-hover);
-      border-color: rgba(37, 99, 235, 0.35);
-    }
-    .tpl-preview {
-      height: 124px;
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      position: relative;
-      color: #FFFFFF;
-      overflow: hidden;
-    }
-    .tpl-preview::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background-image: radial-gradient(rgba(255,255,255,0.18) 1.5px, transparent 1.5px);
-      background-size: 16px 16px;
-      pointer-events: none;
-    }
-    .tpl-preview .code-tag {
-      position: relative;
-      z-index: 1;
-      align-self: flex-start;
-      background: rgba(255, 255, 255, 0.22);
-      backdrop-filter: blur(6px);
-      padding: 3px 10px;
-      border-radius: var(--radius-pill);
-      font-size: 0.72rem;
-      font-weight: 800;
-      letter-spacing: 0.4px;
-      cursor: help;
-    }
-    .tpl-preview .big-icon {
-      position: relative;
-      z-index: 1;
-      font-size: 2.5rem;
-      align-self: flex-end;
-      line-height: 1;
-      filter: drop-shadow(0 4px 10px rgba(0,0,0,0.15));
-    }
-    .tpl-body {
-      padding: 18px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      flex: 1;
-      text-align: center;
-    }
-    .tpl-body h3 { font-size: 1.05rem; font-weight: 800; color: var(--text); }
-    .tpl-body p { font-size: 0.88rem; color: var(--muted); flex: 1; }
-    .tpl-meta { font-size: 0.8rem; color: var(--muted); font-weight: 600; }
-    .card-progress {
-      text-align: left;
-      background: var(--surface-soft);
-      padding: 8px 10px;
-      border-radius: 8px;
-      margin-top: 2px;
-    }
-    .card-progress-top {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.76rem;
-      font-weight: 700;
-      color: var(--text);
-    }
-    .tpl-actions { display: flex; gap: 8px; margin-top: 8px; }
-
-    .btn {
-      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-      padding: 9px 16px; border-radius: var(--radius-md);
-      font-size: 0.86rem; font-weight: 700; text-decoration: none;
-      border: 1px solid var(--border); background: var(--surface); color: var(--text);
-      cursor: pointer; transition: all 0.15s ease; flex: 1;
-    }
-    .btn:hover { border-color: var(--primary); color: var(--primary); }
-    .btn-primary { background: var(--primary); border-color: var(--primary); color: #FFFFFF; }
-    .btn-primary:hover { background: var(--primary-hover); border-color: var(--primary-hover); color: #FFFFFF; }
-    .btn-soft { background: var(--primary-soft); border-color: transparent; color: var(--primary); }
-    .btn-amber { background: var(--amber-soft); border-color: transparent; color: var(--amber); }
-
-    .panel {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 24px;
-      box-shadow: var(--shadow-card);
-      margin-bottom: 20px;
-    }
-    .panel h2 { font-size: 1.25rem; font-weight: 800; margin-bottom: 6px; }
-    .panel .sub { color: var(--muted); font-size: 0.92rem; margin-bottom: 16px; }
-
-    #simSummary { display: none; text-align: center; padding: 16px 0; }
-    #simIntro { text-align: center; padding: 20px 12px; }
-    #simActive { display: none; }
-
-    .empty-state {
-      text-align: center;
-      padding: 20px 12px;
-      color: var(--muted);
-      font-size: 0.92rem;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 14px;
-      margin-bottom: 20px;
-    }
-    .stat-box {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 18px;
-      box-shadow: var(--shadow-card);
-    }
-    .stat-box .val { font-size: 1.45rem; font-weight: 800; }
-    .stat-box .lbl { font-size: 0.8rem; color: var(--muted); font-weight: 600; margin-top: 2px; }
-
-    .progress-track { width: 100%; height: 8px; background: var(--surface-soft); border-radius: 999px; overflow: hidden; margin-top: 6px; }
-    .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #2563EB, #0D9488); transition: width 0.4s ease; }
-
-    .flashcard {
-      background: var(--surface-soft);
-      border: 2px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 36px 24px;
-      min-height: 190px;
-      display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center;
-      cursor: pointer; transition: all 0.2s ease;
-    }
-    .flashcard.flipped { border-color: var(--primary); background: var(--primary-soft); }
-
-    .opt-btn {
-      width: 100%; text-align: left; padding: 13px 16px; margin-top: 10px;
-      border-radius: var(--radius-md); border: 1px solid var(--border);
-      background: var(--surface-soft); color: var(--text);
-      font-size: 0.94rem; cursor: pointer; transition: all 0.15s ease;
-    }
-    .opt-btn:hover:not(:disabled) { border-color: var(--primary); background: var(--primary-soft); }
-    .opt-btn.ok { border-color: var(--green); background: var(--green-soft); color: var(--green); font-weight: 700; }
-    .opt-btn.err { border-color: var(--red); background: var(--red-soft); color: var(--red); font-weight: 700; }
-
-    .feedback { margin-top: 14px; padding: 12px 16px; border-radius: var(--radius-md); font-size: 0.9rem; display: none; }
-    .feedback.ok { display: block; background: var(--green-soft); color: var(--green); border-left: 4px solid var(--green); }
-    .feedback.err { display: block; background: var(--red-soft); color: var(--red); border-left: 4px solid var(--red); }
-
-    .list { list-style: none; display: flex; flex-direction: column; gap: 8px; }
-    .list-item {
-      display: flex; justify-content: space-between; align-items: center; gap: 10px;
-      padding: 10px 14px; background: var(--surface-soft); border: 1px solid var(--border);
-      border-radius: var(--radius-md); font-size: 0.9rem;
-    }
-    .list-item input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--primary); flex-shrink: 0; }
-    .list-item.done span { text-decoration: line-through; color: var(--muted); }
-
-    .site-footer {
-      max-width: 1400px;
-      margin: 8px auto 28px;
-      padding: 16px 24px 0;
-      border-top: 1px solid var(--border);
-      text-align: center;
-      font-size: 0.8rem;
-      color: var(--muted);
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-    .footer-links {
-      display: flex;
-      justify-content: center;
-      gap: 16px;
-      flex-wrap: wrap;
-    }
-    .footer-links a {
-      color: var(--primary);
-      text-decoration: none;
-      font-weight: 600;
-    }
-
-    .mobile-menu-btn { display: none; }
-    @media (max-width: 1024px) {
-      .cards-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    }
-    @media (max-width: 820px) {
-      .topbar-inner { padding: 10px 14px; }
-      .layout { grid-template-columns: 1fr; padding: 14px; gap: 14px; }
-      .sidebar {
-        display: none;
-        position: static;
-        background: var(--surface);
-        border: 1px solid var(--border);
-        border-radius: var(--radius-lg);
-        padding: 10px;
-      }
-      .sidebar.open { display: flex; }
-      .mobile-menu-btn { display: grid; }
-      .cards-grid { grid-template-columns: 1fr; }
-      .search-input { width: 100%; min-width: 0; }
-      .coffee-btn span { display: none; }
-      .panel { padding: 18px; }
-      .main-tabs { gap: 16px; }
-    }
-
-    .toast-wrap {
-      position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%);
-      z-index: 300; display: flex; flex-direction: column; gap: 8px; pointer-events: none;
-    }
-    .toast {
-      background: #0F172A; color: #fff; padding: 10px 18px;
-      border-radius: 999px; font-size: 0.85rem; font-weight: 600;
-      box-shadow: 0 8px 24px rgba(0,0,0,0.2);
-    }
-    .toast.ok { background: #16A34A; }
-    .toast.err { background: #DC2626; }
-  </style>
+  <link rel="stylesheet" href="./assets/styles/tokens.css" />
+  <link rel="stylesheet" href="./assets/styles/layout.css" />
 </head>
 <body>
 
@@ -585,8 +45,6 @@
 
   <!-- UKŁAD DWUKOLUMNOWY -->
   <div class="layout">
-
-    <!-- LEWY PASEK BOCZNY -->
     <aside class="sidebar" id="sidebar">
       <div class="sidebar-label">Kategorie</div>
       <button type="button" class="side-item active" data-cat="Wszystkie" onclick="selectSideCategory('Wszystkie')"><span class="ico">🗂️</span> Wszystkie</button>
@@ -599,10 +57,7 @@
       <button type="button" class="side-item" onclick="switchView('profile')"><span class="ico">👤</span> Mój profil</button>
     </aside>
 
-    <!-- PRAWA KOLUMNA -->
     <main>
-
-      <!-- BANER TRYBU LOKALNEGO -->
       <div id="localBanner" class="local-banner">
         <span><strong>Tryb lokalny</strong> – postępy zapisują się tylko w tej przeglądarce. Zaloguj się, aby synchronizować je między urządzeniami.</span>
         <div class="local-banner-actions">
@@ -642,15 +97,12 @@
           <button type="button" class="pill" id="diff-hard" onclick="setDifficulty('hard')">Trudny (+45 XP)</button>
         </div>
         <div class="panel">
-          <!-- KARTA STARTOWA SYMULATORA -->
           <div id="simIntro">
             <div style="font-size:2.4rem;margin-bottom:8px;">🩺</div>
             <h2>Gotowy na dyżur?</h2>
             <p class="sub" style="max-width:480px;margin:0 auto 16px;">8 realistycznych sytuacji z codziennej pracy opiekuna medycznego. Czas trwania: ok. <strong>3–5 min</strong>. Za każdą nową sytuację zdobywasz punkty XP.</p>
             <button type="button" class="btn btn-primary" style="flex:0;padding:11px 26px;font-size:0.95rem;" onclick="startSim()">Rozpocznij symulator →</button>
           </div>
-
-          <!-- AKTYWNA SYTUACJA -->
           <div id="simActive">
             <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:8px;flex-wrap:wrap;">
               <span style="font-size:0.78rem;font-weight:800;color:var(--primary);">SYMULATOR • MED.14</span>
@@ -664,8 +116,6 @@
               <button type="button" class="btn btn-primary" id="simNextBtn" style="display:none;flex:0;" onclick="nextSim()">Następna sytuacja →</button>
             </div>
           </div>
-
-          <!-- PODSUMOWANIE -->
           <div id="simSummary">
             <div style="font-size:2.4rem;">🏆</div>
             <h2 style="color:var(--green);margin:6px 0;">Dyżur ukończony!</h2>
@@ -684,7 +134,6 @@
           <div class="stat-box" title="Cel dzienny = 60 XP, reset o północy czasu lokalnego"><div class="val" id="dashTodayXP">0 / 60</div><div class="lbl">Cel dzienny XP (?)</div></div>
           <div class="stat-box"><div class="val" id="statSync">Lokalnie</div><div class="lbl" id="syncBadge">Tylko w tej przeglądarce</div></div>
         </div>
-
         <div class="panel">
           <div style="display:flex;justify-content:space-between;font-size:0.86rem;font-weight:700;">
             <span>Postęp do kolejnego poziomu</span>
@@ -692,7 +141,6 @@
           </div>
           <div class="progress-track"><div class="progress-fill" id="levelProgressBar"></div></div>
         </div>
-
         <div class="panel">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px;">
             <h2 style="margin-bottom:0;">Osobisty plan nauki na dziś</h2>
@@ -701,7 +149,6 @@
           <p class="sub">Odhaczaj wykonane kroki. Plan resetuje się automatycznie każdego dnia o północy.</p>
           <ul class="list" id="dailyPlanList"></ul>
         </div>
-
         <div class="panel">
           <h2>Ostatnia aktywność</h2>
           <ul class="list" id="recentHistoryList"></ul>
@@ -733,7 +180,6 @@
             </div>
             <button type="button" class="btn btn-primary" style="flex:0;" id="profileAuthBtn" onclick="handleAuthClick()">🔐 Zaloguj się</button>
           </div>
-
           <div class="stats-grid" style="margin-bottom:0;">
             <div class="stat-box"><div class="val" id="profLevel">Poz. 1</div><div class="lbl" id="profXP">0 XP</div></div>
             <div class="stat-box"><div class="val" id="profStreak">0 dni</div><div class="lbl">Seria nauki</div></div>
@@ -741,7 +187,6 @@
             <div class="stat-box"><div class="val" id="profWrong">0</div><div class="lbl">Błędy do powtórki</div></div>
           </div>
         </div>
-
         <div class="panel">
           <h2>Zarządzanie danymi</h2>
           <p class="sub">Twoje postępy zapisują się automatycznie w przeglądarce oraz łączą z chmurą po zalogowaniu.</p>
@@ -751,7 +196,6 @@
           </div>
         </div>
       </section>
-
     </main>
   </div>
 
@@ -765,148 +209,30 @@
 
   <div class="toast-wrap" id="toastWrap"></div>
 
-  <script>
-    'use strict';
+  <script type="module">
+    import { PLATFORM_CONFIG, FIREBASE_CONFIG } from "./src/core/config.js";
+    import { $, todayStr, yesterdayStr, shuffle, showToast } from "./src/core/utils.js";
+    import { DataStore, mergeCloudProgress } from "./src/core/store.js";
+    import { DEFAULT_PROFESSIONS, FLASHCARDS, QUIZ_QUESTIONS, SIM_STEPS, DEFAULT_PLAN } from "./src/brands/medical/data.js";
 
-    // ============== MOTYW ==============
-    function applyTheme(theme) {
-      document.documentElement.setAttribute('data-theme', theme);
-      const btn = document.getElementById('themeToggle');
-      const meta = document.getElementById('themeColorMeta');
-      if (btn) {
-        btn.textContent = theme === 'dark' ? '☀️' : '🌙';
-        btn.setAttribute('aria-label', theme === 'dark' ? 'Przełącz na tryb jasny' : 'Przełącz na tryb ciemny');
-      }
-      if (meta) meta.setAttribute('content', theme === 'dark' ? '#0B1120' : '#FFFFFF');
-    }
-    function toggleTheme() {
-      const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-      localStorage.setItem('eduhub_theme', next);
-      applyTheme(next);
-    }
-    applyTheme(localStorage.getItem('eduhub_theme') || 'light');
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+    import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+    import { getFirestore, doc, getDoc, setDoc, collection, getDocs } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 
-    // ============== NARZĘDZIA DATY LOKALNEJ I TASOWANIA ==============
-    const todayStr = () => new Date().toLocaleDateString('sv-SE');
-    const yesterdayStr = () => {
-      const d = new Date();
-      d.setDate(d.getDate() - 1);
-      return d.toLocaleDateString('sv-SE');
-    };
-    function shuffle(arr) {
-      const copy = [...arr];
-      for (let i = copy.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [copy[i], copy[j]] = [copy[j], copy[i]];
-      }
-      return copy;
-    }
-
-    // ============== DANE (ZAPASOWE + NADPISYWANE Z FIRESTORE) ==============
-    let PROFESSIONS = [
-      { id:"med14", cat:"Medyczne", code:"MED.14", icon:"🩺", title:"Opiekun medyczny", grad:"linear-gradient(135deg,#0D9488,#0284C7)", modules:8, lessons:32, desc:"Pielęgnacja pacjenta, profilaktyka odleżyn, parametry życiowe i egzaminy.", url:"https://hgrzyb01-oss.github.io/Opiekun-med-14/" },
-      { id:"med22", cat:"Medyczne", code:"MED.22", icon:"💆", title:"Technik masażysta", grad:"linear-gradient(135deg,#2563EB,#4F46E5)", modules:7, lessons:28, desc:"Anatomia palpacyjna, kości czaszki, chwyty masażu klasycznego i drenaż.", url:"https://hgrzyb01-oss.github.io/Technik-masazysta-you-/" },
-      { id:"med13", cat:"Medyczne", code:"MED.13", icon:"🎨", title:"Terapeuta zajęciowy", grad:"linear-gradient(135deg,#D97706,#EA580C)", modules:6, lessons:24, desc:"Planowanie zajęć terapeutycznych, aktywizacja seniorów i metodyka pracy.", url:"https://hgrzyb01-oss.github.io/Terapeuta-Zaj-ciowy-/" },
-      { id:"med01", cat:"Medyczne", code:"MED.01", icon:"🦷", title:"Asystentka stomatologiczna", grad:"linear-gradient(135deg,#0891B2,#0D9488)", modules:6, lessons:22, desc:"Gabinet, praca na cztery ręce, autoklaw, diagram FDI i symulator.", url:"https://hgrzyb01-oss.github.io/Asystenrka-Stomatologiczna-/" },
-      { id:"dzieciecy", cat:"Opiekuńcze", code:"OPIEKUN", icon:"🧸", title:"Opiekun dziecięcy", grad:"linear-gradient(135deg,#EC4899,#F43F5E)", modules:7, lessons:26, desc:"Rozwój dziecka, higiena, żywienie, pierwsza pomoc (ERC) i egzamin.", url:"https://hgrzyb01-oss.github.io/Opiekun-dzieciecy-/" },
-      { id:"it", cat:"IT i Biznes", code:"INF.02/03/04", icon:"💻", title:"Technik informatyk / programista", grad:"linear-gradient(135deg,#1E293B,#334155)", modules:10, lessons:40, desc:"Sprzęt, Linux, sieci, HTML/CSS/JS, SQL, OOP, Git i symulator awarii.", url:"https://hgrzyb01-oss.github.io/programista-informatyk/" }
-    ];
-
-    const FLASHCARDS = [
-      { id:"fc1", q:"Co to jest aseptyka?", a:"Postępowanie zapobiegające przedostaniu się drobnoustrojów do organizmu (np. jałowe rękawiczki)." },
-      { id:"fc2", q:"Co to jest antyseptyka?", a:"Niszczenie drobnoustrojów znajdujących się już na skórze, błonach śluzowych lub w ranie." },
-      { id:"fc3", q:"Co ile maksymalnie zmieniamy pozycję u chorego zagrożonego odleżynami?", a:"Zazwyczaj co maksymalnie 2 godziny (zgodnie z planem opieki)." },
-      { id:"fc4", q:"Co to jest syndrom poszpitalny?", a:"Przejściowe osłabienie i zwiększona podatność na powikłania po pobycie w szpitalu, wynikające m.in. ze stresu, snu i unieruchomienia." },
-      { id:"fc5", q:"Jakie są 3 wymiary wypalenia zawodowego wg WHO?", a:"1. Wyczerpanie energii, 2. Dystans psychiczny / cynizm, 3. Spadek poczucia skuteczności." }
-    ];
-
-    const QUIZ_QUESTIONS = [
-      { id:"q1", text:"Które działanie należy do profilaktyki wtórnej?", opts:["Szczepienia ochronne","Badania przesiewowe (screening)","Rehabilitacja po udarze"], ans:1, exp:"Profilaktyka wtórna to wczesne wykrywanie choroby zanim da objawy." },
-      { id:"q2", text:"Jaki jest pierwszy etap procesu pielęgnowania?", opts:["Planowanie opieki","Ocena stanu pacjenta","Ocena wyników"], ans:1, exp:"Proces pielęgnowania zawsze zaczynamy od zebrania danych i oceny stanu pacjenta." },
-      { id:"q3", text:"Jaką barwę mają znaki ewakuacyjne w BHP?", opts:["Czerwoną z białym symbolem","Zieloną z białym symbolem","Żółtą z czarnym symbolem"], ans:1, exp:"Znaki ewakuacyjne są zielone z białym symbolem." },
-      { id:"q4", text:"Co oznacza standard SBAR w komunikacji w zespole medycznym?", opts:["Schemat resuscytacji","Sytuacja, Tło, Ocena, Rekomendacja","Zasadę zmiany opatrunku"], ans:1, exp:"SBAR (Situation, Background, Assessment, Recommendation) to uznany schemat jasnego przekazywania informacji o stanie pacjenta." }
-    ];
-
-    const SIM_STEPS = [
-      { id:"s1", title:"07:00 – Przekazanie dyżuru", desc:"• Pan Jan – silna duszność.\n• Pani Maria – poranna toaleta.\n• Pan Marek – nie chce śniadania.\n\nDo kogo idziesz najpierw?", opts:[
-        { text:"Do pana Jana – pozycja półwysoka i wezwanie pielęgniarki/lekarza.", ok:true, msg:"Idealny priorytet (ABC)!" },
-        { text:"Do pani Marii – toaleta jest w planie.", ok:false, msg:"Higiena czeka, gdy ktoś ma duszność." },
-        { text:"Do pana Marka – śniadanie nie może wystygnąć.", ok:false, msg:"Odmowa posiłku nie zagraża życiu w ciągu minut." }
-      ]},
-      { id:"s2", title:"07:45 – Profilaktyka odleżyn", desc:"Zaczerwienienie nieblednące po ucisku (I stopień). Co robisz?", opts:[
-        { text:"Masuję oliwką.", ok:false, msg:"Błąd! Masowanie odleżyny I stopnia pogłębia uszkodzenie." },
-        { text:"Odciążam miejsce, osuszam skórę i zgłaszam pielęgniarce.", ok:true, msg:"Świetnie! Odciążenie i zgłoszenie zatrzymują odleżynę." },
-        { text:"Zaklejam zwykłym plastrem.", ok:false, msg:"Plaster odcina dostęp powietrza." }
-      ]},
-      { id:"s3", title:"08:30 – Bezpieczny transfer", desc:"Pacjent z niedowładem prawostronnym. Jak ustawiasz wózek?", opts:[
-        { text:"Po chorej stronie i ciągnę za pachy.", ok:false, msg:"Grozi uszkodzeniem stawu barkowego." },
-        { text:"Hamulce zablokowane, wózek po zdrowej (lewej) stronie pod kątem 30–45°.", ok:true, msg:"Wzorowo! Bezpieczna ergonomia." },
-        { text:"Podnoszę samodzielnie siłą pleców.", ok:false, msg:"Ryzyko urazu kręgosłupa." }
-      ]},
-      { id:"s4", title:"09:15 – Odmowa posiłku", desc:"Pani Maria mówi: „Nie będę jadła tej zupy”.", opts:[
-        { text:"Przypominam, że regulamin wymaga jedzenia.", ok:false, msg:"Autorytarny ton buduje opór." },
-        { text:"Siadam na wysokości wzroku i spokojnie pytam, co się dzieje.", ok:true, msg:"Brawo! Empatia buduje zaufanie." },
-        { text:"Zabieram tacę bez słowa.", ok:false, msg:"Pomijasz ważny sygnał." }
-      ]},
-      { id:"s5", title:"10:00 – Kontrola parametrów", desc:"Ciśnienie 165/95 mmHg, tętno 102/min. Co robisz?", opts:[
-        { text:"Czekam do wieczora.", ok:false, msg:"Wynik wymaga szybkiej reakcji." },
-        { text:"Zapisuję wynik i godzinę, od razu informuję pielęgniarkę.", ok:true, msg:"Działanie zgodne z kompetencjami!" },
-        { text:"Podaję podwójną dawkę leku.", ok:false, msg:"Opiekun nie decyduje o dawkach leków." }
-      ]},
-      { id:"s6", title:"10:30 – Ryzyko upadku", desc:"Pacjent z zawrotami głowy chce sam wstać po mokrej podłodze.", opts:[
-        { text:"Pozwalam iść samemu.", ok:false, msg:"Bardzo wysokie ryzyko upadku." },
-        { text:"Wycieram podłogę, zabezpieczam otoczenie i asekuruję.", ok:true, msg:"Świetnie! Usunąłeś zagrożenie." },
-        { text:"Daję krzesło na kółkach.", ok:false, msg:"Niestabilny sprzęt grozi urazem." }
-      ]},
-      { id:"s7", title:"11:00 – Higiena jamy ustnej", desc:"Pacjent nieprzytomny. Jaka pozycja głowy?", opts:[
-        { text:"Na boku, aby zabezpieczyć przed zachłyśnięciem.", ok:true, msg:"Pozycja boczna chroni drogi oddechowe." },
-        { text:"Płasko na wznak.", ok:false, msg:"Ryzyko zachłyśnięcia." },
-        { text:"Pomijam higienę.", ok:false, msg:"Higiena jamy ustnej zapobiega infekcjom." }
-      ]},
-      { id:"s8", title:"11:45 – Raportowanie (SBAR)", desc:"Przekazujesz informację o mniejszej ilości płynów u pani Marii.", opts:[
-        { text:"„Pani Maria dziś marudzi”.", ok:false, msg:"To etykieta, nie fakt." },
-        { text:"Podaję fakty: ile wypiła, kiedy ostatnio i co mnie niepokoi (SBAR).", ok:true, msg:"Raport oparty na faktach zgodnie ze schematem SBAR!" },
-        { text:"Nic nie mówię.", ok:false, msg:"Błąd zaniechania." }
-      ]}
-    ];
-
-    const VIEW_TITLES = {
-      catalog: "Wybierz swój kierunek",
-      study: "Strefa Nauki (MED.14)",
-      simulator: "Symulator MED.14",
-      progress: "Postępy i plan",
-      tips: "Wskazówki do nauki",
-      profile: "Mój profil"
+    let PROFESSIONS = [...DEFAULT_PROFESSIONS];
+    let state = {
+      xp: Math.max(0, parseInt(DataStore.get("eduhub_xp", "0"), 10) || 0),
+      streakData: DataStore.getJSON("eduhub_streak", { count: 0, lastDate: "" }),
+      dailyXP: DataStore.getJSON("eduhub_daily_xp", { date: todayStr(), amount: 0 }),
+      historyLog: DataStore.getJSON("eduhub_history", []),
+      completedSims: DataStore.getJSON("eduhub_completed_sims", {}),
+      wrongAnswers: DataStore.getJSON("eduhub_wrong_answers", []),
+      cardMastery: DataStore.getJSON("eduhub_flashcard_mastery", {}),
+      dailyPlan: DataStore.getJSON("eduhub_daily_plan", { date: todayStr(), tasks: DEFAULT_PLAN })
     };
 
-    const DIFF_XP = { easy: 20, standard: 30, hard: 45 };
-    const DEFAULT_PLAN = [
-      { id:"p1", text:"Powtórz 3 fiszki z kolejki", done:false },
-      { id:"p2", text:"Sprawdź zakładkę Moje błędy", done:false },
-      { id:"p3", text:"Zalicz 1 sytuację w symulatorze", done:false }
-    ];
-
-    // ============== STAN ==============
-    const DataStore = {
-      cloudEnabled: false,
-      get(k, fb) { try { const v = localStorage.getItem(k); return v === null ? fb : v; } catch { return fb; } },
-      set(k, v) { try { localStorage.setItem(k, String(v)); } catch {} this.syncToCloud(); },
-      getJSON(k, fb) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : fb; } catch { return fb; } },
-      setJSON(k, obj) { try { localStorage.setItem(k, JSON.stringify(obj)); } catch {} this.syncToCloud(); },
-      syncToCloud() {}
-    };
-
-    let xp = Math.max(0, parseInt(DataStore.get("eduhub_xp", "0"), 10) || 0);
-    let streakData = DataStore.getJSON("eduhub_streak", { count: 0, lastDate: "" });
-    let dailyXP = DataStore.getJSON("eduhub_daily_xp", { date: todayStr(), amount: 0 });
-    let historyLog = DataStore.getJSON("eduhub_history", []);
-    let completedSims = DataStore.getJSON("eduhub_completed_sims", {});
-    let wrongAnswers = DataStore.getJSON("eduhub_wrong_answers", []);
-    let cardMastery = DataStore.getJSON("eduhub_flashcard_mastery", {});
-    let dailyPlan = DataStore.getJSON("eduhub_daily_plan", { date: todayStr(), tasks: DEFAULT_PLAN });
-
-    if (dailyXP.date !== todayStr()) { dailyXP = { date: todayStr(), amount: 0 }; DataStore.setJSON("eduhub_daily_xp", dailyXP); }
-    if (dailyPlan.date !== todayStr()) { dailyPlan = { date: todayStr(), tasks: DEFAULT_PLAN.map(t => ({ ...t, done:false })) }; DataStore.setJSON("eduhub_daily_plan", dailyPlan); }
+    if (state.dailyXP.date !== todayStr()) { state.dailyXP = { date: todayStr(), amount: 0 }; DataStore.setJSON("eduhub_daily_xp", state.dailyXP); }
+    if (state.dailyPlan.date !== todayStr()) { state.dailyPlan = { date: todayStr(), tasks: DEFAULT_PLAN.map(t => ({ ...t, done: false })) }; DataStore.setJSON("eduhub_daily_plan", state.dailyPlan); }
 
     let activeCat = "Wszystkie", studyTab = "flashcards";
     let fcQueue = [], fcIdx = 0, fcFlipped = false;
@@ -914,79 +240,66 @@
     let examTimer = null, examSeconds = 120, examScore = 0, examIdx = 0, examQuestions = [];
     let difficulty = "standard", simIdx = 0, simMistakes = 0, simAnswered = false;
 
-    const $ = id => document.getElementById(id);
-
-    function showToast(msg, type = "") {
-      const el = document.createElement("div");
-      el.className = "toast " + type;
-      el.textContent = msg;
-      $("toastWrap").appendChild(el);
-      setTimeout(() => el.remove(), 2600);
+    function applyTheme(theme) {
+      document.documentElement.setAttribute("data-theme", theme);
+      const btn = $("themeToggle"), meta = $("themeColorMeta");
+      if (btn) btn.textContent = theme === "dark" ? "☀️" : "🌙";
+      if (meta) meta.setAttribute("content", theme === "dark" ? "#0B1120" : "#FFFFFF");
     }
+    applyTheme(localStorage.getItem("eduhub_theme") || "light");
 
-    function dismissLocalBanner() {
-      sessionStorage.setItem("eduhub_hide_local_banner", "1");
-      $("localBanner").classList.add("hidden");
-    }
+    window.toggleTheme = () => {
+      const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      localStorage.setItem("eduhub_theme", next);
+      applyTheme(next);
+    };
+    window.showToast = showToast;
+    window.dismissLocalBanner = () => { sessionStorage.setItem("eduhub_hide_local_banner", "1"); $("localBanner").classList.add("hidden"); };
+    window.toggleMobileSidebar = () => $("sidebar").classList.toggle("open");
 
-    function toggleMobileSidebar() { $("sidebar").classList.toggle("open"); }
-
-    function switchView(view) {
+    window.switchView = (view) => {
       document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
       $("view-" + view).classList.add("active");
       document.querySelectorAll(".main-tab").forEach(t => t.classList.toggle("active", t.dataset.view === view));
-      const heroTitle = $("pageHeroTitle");
-      if (heroTitle && VIEW_TITLES[view]) heroTitle.textContent = VIEW_TITLES[view];
+      if ($("pageHeroTitle") && PLATFORM_CONFIG.viewTitles[view]) $("pageHeroTitle").textContent = PLATFORM_CONFIG.viewTitles[view];
       const ctaWrap = document.querySelector(".hero-cta-wrap");
       if (ctaWrap) ctaWrap.style.display = (view === "catalog") ? "flex" : "none";
       $("sidebar").classList.remove("open");
-      if (view === "study") {
-        if (studyTab === "flashcards" && !fcQueue.length) buildFlashcardQueue();
-        renderStudyPanel();
-      }
+      if (view === "study") { if (studyTab === "flashcards" && !fcQueue.length) buildFlashcardQueue(); renderStudyPanel(); }
       if (view === "progress") { updateUI(); renderDailyPlan(); }
       if (view === "profile") updateProfileUI();
       if (view === "catalog") renderGrid();
       window.scrollTo({ top: 0, behavior: "smooth" });
-    }
+    };
 
-    function selectSideCategory(cat) {
+    window.selectSideCategory = (cat) => {
       activeCat = cat;
       document.querySelectorAll(".side-item[data-cat]").forEach(b => b.classList.toggle("active", b.dataset.cat === cat));
-      switchView("catalog");
+      window.switchView("catalog");
       renderPills();
       renderGrid();
-    }
+    };
 
     function renderPills() {
       const cats = ["Wszystkie", "Medyczne", "Opiekuńcze", "IT i Biznes"];
       $("pillBar").innerHTML = cats.map(c => `<button type="button" class="pill ${c === activeCat ? "active" : ""}" onclick="selectSideCategory('${c}')">${c}</button>`).join("");
     }
 
-    function handlePracticeClick(profId) {
-      if (profId === "med14") {
-        switchView("study");
-      } else {
-        showToast("Baza pytań dla tego kierunku w przygotowaniu — kliknij „Otwórz →”", "");
-      }
-    }
+    window.handlePracticeClick = (profId) => {
+      if (profId === "med14") window.switchView("study");
+      else showToast("Baza pytań dla tego kierunku w przygotowaniu — kliknij „Otwórz →”", "");
+    };
 
     function getMed14Progress() {
-      const uniqueSims = new Set(Object.keys(completedSims).map(k => k.split("_")[1]).filter(Boolean)).size;
-      const knownCards = FLASHCARDS.filter(c => cardMastery[c.id] === "known").length;
+      const uniqueSims = new Set(Object.keys(state.completedSims).map(k => k.split("_")[1]).filter(Boolean)).size;
+      const knownCards = FLASHCARDS.filter(c => state.cardMastery[c.id] === "known").length;
       const total = SIM_STEPS.length + FLASHCARDS.length;
-      const done = uniqueSims + knownCards;
-      const pct = total ? Math.round((done / total) * 100) : 0;
-      return { uniqueSims, knownCards, pct };
+      return { uniqueSims, knownCards, pct: total ? Math.round(((uniqueSims + knownCards) / total) * 100) : 0 };
     }
 
-    function renderGrid() {
+    window.renderGrid = () => {
       const query = ($("catalogSearch")?.value || "").trim().toLowerCase();
-      const list = PROFESSIONS.filter(p => {
-        const matchCat = activeCat === "Wszystkie" || p.cat === activeCat;
-        const matchQuery = !query || p.title.toLowerCase().includes(query) || p.code.toLowerCase().includes(query) || p.desc.toLowerCase().includes(query);
-        return matchCat && matchQuery;
-      });
+      const list = PROFESSIONS.filter(p => (activeCat === "Wszystkie" || p.cat === activeCat) && (!query || p.title.toLowerCase().includes(query) || p.code.toLowerCase().includes(query) || p.desc.toLowerCase().includes(query)));
       if (!list.length) {
         $("professionGrid").innerHTML = `<div class="panel empty-state" style="grid-column:1/-1;"><span>Nie znaleziono kierunku pasującego do „${query}”.</span></div>`;
         return;
@@ -994,191 +307,100 @@
       const m14 = getMed14Progress();
       $("professionGrid").innerHTML = list.map(p => {
         const isMed14 = p.id === "med14";
-        const progressHtml = isMed14 ? `
-          <div class="card-progress">
-            <div class="card-progress-top">
-              <span>Postęp: ${m14.pct}%</span>
-              <span>Symulacje ${m14.uniqueSims}/${SIM_STEPS.length} • Fiszki ${m14.knownCards}/${FLASHCARDS.length}</span>
-            </div>
-            <div class="progress-track"><div class="progress-fill" style="width:${m14.pct}%"></div></div>
-          </div>` : "";
-        return `
-          <article class="tpl-card">
-            <div class="tpl-preview" style="background:${p.grad};">
-              <span class="code-tag" title="Kod kwalifikacji zawodowej">${p.code}</span>
-              <span class="big-icon" aria-hidden="true">${p.icon}</span>
-            </div>
-            <div class="tpl-body">
-              <h3>${p.title}</h3>
-              <p>${p.desc}</p>
-              <div class="tpl-meta">${p.modules} modułów • ${p.lessons} lekcji</div>
-              ${progressHtml}
-              <div class="tpl-actions">
-                <a href="${p.url}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Otwórz →</a>
-                <button type="button" class="btn btn-soft" onclick="handlePracticeClick('${p.id}')">${isMed14 && m14.pct > 0 ? "Kontynuuj" : "Ćwicz"}</button>
-              </div>
-            </div>
-          </article>`;
+        const progressHtml = isMed14 ? `<div class="card-progress"><div class="card-progress-top"><span>Postęp: ${m14.pct}%</span><span>Symulacje ${m14.uniqueSims}/${SIM_STEPS.length} • Fiszki ${m14.knownCards}/${FLASHCARDS.length}</span></div><div class="progress-track"><div class="progress-fill" style="width:${m14.pct}%"></div></div></div>` : "";
+        return `<article class="tpl-card"><div class="tpl-preview" style="background:${p.grad};"><span class="code-tag" title="Kod kwalifikacji zawodowej">${p.code}</span><span class="big-icon" aria-hidden="true">${p.icon}</span></div><div class="tpl-body"><h3>${p.title}</h3><p>${p.desc}</p><div class="tpl-meta">${p.modules} modułów • ${p.lessons} lekcji</div>${progressHtml}<div class="tpl-actions"><a href="${p.url}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Otwórz →</a><button type="button" class="btn btn-soft" onclick="handlePracticeClick('${p.id}')">${isMed14 && m14.pct > 0 ? "Kontynuuj" : "Ćwicz"}</button></div></div></article>`;
       }).join("");
-    }
+    };
 
     function addXP(val, reason) {
-      xp += val;
-      dailyXP.amount += val;
-      DataStore.set("eduhub_xp", xp);
-      DataStore.setJSON("eduhub_daily_xp", dailyXP);
+      state.xp += val;
+      state.dailyXP.amount += val;
+      DataStore.set("eduhub_xp", state.xp);
+      DataStore.setJSON("eduhub_daily_xp", state.dailyXP);
       const t = todayStr();
-      if (streakData.lastDate !== t) {
-        streakData.count = streakData.lastDate === yesterdayStr() ? streakData.count + 1 : 1;
-        streakData.lastDate = t;
-        DataStore.setJSON("eduhub_streak", streakData);
+      if (state.streakData.lastDate !== t) {
+        state.streakData.count = state.streakData.lastDate === yesterdayStr() ? state.streakData.count + 1 : 1;
+        state.streakData.lastDate = t;
+        DataStore.setJSON("eduhub_streak", state.streakData);
       }
-      historyLog.unshift({ label: `${reason} (+${val} XP)`, time: new Date().toLocaleTimeString("pl-PL", { hour:"2-digit", minute:"2-digit" }) });
-      if (historyLog.length > 15) historyLog = historyLog.slice(0, 15);
-      DataStore.setJSON("eduhub_history", historyLog);
+      state.historyLog.unshift({ label: `${reason} (+${val} XP)`, time: new Date().toLocaleTimeString("pl-PL", { hour: "2-digit", minute: "2-digit" }) });
+      if (state.historyLog.length > 15) state.historyLog = state.historyLog.slice(0, 15);
+      DataStore.setJSON("eduhub_history", state.historyLog);
       updateUI();
       showToast(`+${val} XP • ${reason}`, "ok");
     }
 
     function updateUI() {
-      const lvl = Math.floor(xp / 100) + 1;
-      const pct = xp % 100;
+      const lvl = Math.floor(state.xp / PLATFORM_CONFIG.xpPerLevel) + 1;
+      const pct = state.xp % PLATFORM_CONFIG.xpPerLevel;
       $("statLevel").textContent = `Poz. ${lvl}`;
-      $("statXP").textContent = `${xp} XP zebranych`;
-      $("statStreak").textContent = `${streakData.count} dni`;
-      $("dashTodayXP").textContent = `${dailyXP.amount} / 60`;
+      $("statXP").textContent = `${state.xp} XP zebranych`;
+      $("statStreak").textContent = `${state.streakData.count} dni`;
+      $("dashTodayXP").textContent = `${state.dailyXP.amount} / ${PLATFORM_CONFIG.dailyXpGoal}`;
       $("overallPctLabel").textContent = `${pct}%`;
       $("levelProgressBar").style.width = `${pct}%`;
-      $("mistakesTabCount").textContent = wrongAnswers.length;
-      const heroCta = $("heroCtaBtn");
-      if (heroCta) heroCta.textContent = xp > 0 ? "Kontynuuj naukę (MED.14) →" : "Zacznij naukę (MED.14) →";
-      $("recentHistoryList").innerHTML = historyLog.length
-        ? historyLog.slice(0, 5).map(h => `<li class="list-item"><span>${h.label}</span><small style="color:var(--muted);">${h.time}</small></li>`).join("")
+      $("mistakesTabCount").textContent = state.wrongAnswers.length;
+      if ($("heroCtaBtn")) $("heroCtaBtn").textContent = state.xp > 0 ? "Kontynuuj naukę (MED.14) →" : "Zacznij naukę (MED.14) →";
+      $("recentHistoryList").innerHTML = state.historyLog.length
+        ? state.historyLog.slice(0, 5).map(h => `<li class="list-item"><span>${h.label}</span><small style="color:var(--muted);">${h.time}</small></li>`).join("")
         : `<li class="empty-state"><span>Zacznij od 3 fiszek – zajmie to tylko 2 minuty!</span><button type="button" class="btn btn-primary" style="flex:0;" onclick="switchView('study');switchStudyTab('flashcards')">Rozpocznij fiszki →</button></li>`;
       updateProfileUI();
-      renderGrid();
+      window.renderGrid();
     }
 
     function updateProfileUI() {
-      const lvl = Math.floor(xp / 100) + 1;
+      const lvl = Math.floor(state.xp / PLATFORM_CONFIG.xpPerLevel) + 1;
       $("profLevel").textContent = `Poz. ${lvl}`;
-      $("profXP").textContent = `${xp} XP`;
-      $("profStreak").textContent = `${streakData.count} dni`;
-      $("profSims").textContent = Object.keys(completedSims).length;
-      $("profWrong").textContent = wrongAnswers.length;
+      $("profXP").textContent = `${state.xp} XP`;
+      $("profStreak").textContent = `${state.streakData.count} dni`;
+      $("profSims").textContent = Object.keys(state.completedSims).length;
+      $("profWrong").textContent = state.wrongAnswers.length;
     }
 
-    function resetLocalProgress() {
-      if (!confirm("Czy na pewno chcesz wyzerować wszystkie lokalne postępy (XP, fiszki, błędy, symulator)?")) return;
+    window.resetLocalProgress = () => {
+      if (!confirm("Czy na pewno chcesz wyzerować wszystkie lokalne postępy?")) return;
       ["eduhub_xp","eduhub_streak","eduhub_daily_xp","eduhub_history","eduhub_completed_sims","eduhub_wrong_answers","eduhub_flashcard_mastery","eduhub_daily_plan"].forEach(k => localStorage.removeItem(k));
       location.reload();
-    }
+    };
 
     function renderDailyPlan() {
-      const tasks = Array.isArray(dailyPlan.tasks) ? dailyPlan.tasks : [];
-      const doneCount = tasks.filter(t => t.done).length;
-      const counterEl = $("planCounter");
-      if (counterEl) counterEl.textContent = `${doneCount}/${tasks.length} zrobione`;
-      if (!tasks.length) {
-        $("dailyPlanList").innerHTML = `<li class="empty-state"><span>Brak zaplanowanych zadań na dziś — zacznij od fiszek!</span><button type="button" class="btn btn-soft" style="flex:0;" onclick="switchView('study');switchStudyTab('flashcards')">Rozpocznij naukę</button></li>`;
-        return;
-      }
-      $("dailyPlanList").innerHTML = tasks.map((t, i) => `
-        <li class="list-item ${t.done ? "done" : ""}" style="justify-content:flex-start;cursor:pointer;" onclick="togglePlanTask(${i})">
-          <input type="checkbox" ${t.done ? "checked" : ""} onclick="event.stopPropagation();togglePlanTask(${i})" aria-label="${t.text}" />
-          <span>${t.text}</span>
-        </li>
-      `).join("");
+      const tasks = Array.isArray(state.dailyPlan.tasks) ? state.dailyPlan.tasks : [];
+      if ($("planCounter")) $("planCounter").textContent = `${tasks.filter(t => t.done).length}/${tasks.length} zrobione`;
+      $("dailyPlanList").innerHTML = tasks.map((t, i) => `<li class="list-item ${t.done ? "done" : ""}" style="justify-content:flex-start;cursor:pointer;" onclick="togglePlanTask(${i})"><input type="checkbox" ${t.done ? "checked" : ""} onclick="event.stopPropagation();togglePlanTask(${i})" aria-label="${t.text}" /><span>${t.text}</span></li>`).join("");
     }
-    function togglePlanTask(i) {
-      dailyPlan.tasks[i].done = !dailyPlan.tasks[i].done;
-      DataStore.setJSON("eduhub_daily_plan", dailyPlan);
-      renderDailyPlan();
-    }
+    window.togglePlanTask = (i) => { state.dailyPlan.tasks[i].done = !state.dailyPlan.tasks[i].done; DataStore.setJSON("eduhub_daily_plan", state.dailyPlan); renderDailyPlan(); };
 
-    // ============== STREFA NAUKI ==============
     function buildFlashcardQueue() {
-      const rank = id => cardMastery[id] === "repeat" ? 0 : !cardMastery[id] ? 1 : 2;
+      const rank = id => state.cardMastery[id] === "repeat" ? 0 : !state.cardMastery[id] ? 1 : 2;
       fcQueue = [...FLASHCARDS].sort((a, b) => rank(a.id) - rank(b.id));
-      fcIdx = 0;
-      fcFlipped = false;
+      fcIdx = 0; fcFlipped = false;
     }
-
-    function switchStudyTab(tab) {
+    window.switchStudyTab = (tab) => {
       studyTab = tab;
       if (examTimer) { clearInterval(examTimer); examTimer = null; }
       ["flashcards","quiz","exam","mistakes"].forEach(k => $("stab-" + k).classList.toggle("active", k === tab));
       if (tab === "flashcards") buildFlashcardQueue();
       renderStudyPanel();
-    }
-
-    function renderStudyPanel() {
-      const p = $("studyPanel");
-      if (studyTab === "flashcards") {
-        if (!fcQueue.length) buildFlashcardQueue();
-        const c = fcQueue[fcIdx];
-        p.innerHTML = `
-          <div style="display:flex;justify-content:space-between;margin-bottom:12px;font-size:0.84rem;color:var(--muted);font-weight:700;">
-            <span>Fiszka ${fcIdx + 1} / ${fcQueue.length}</span>
-            <span>${cardMastery[c.id] === "repeat" ? "🔁 Do powtórki" : cardMastery[c.id] === "known" ? "✓ Opanowane" : "Nowa"}</span>
-          </div>
-          <div class="flashcard ${fcFlipped ? "flipped" : ""}" onclick="fcFlipped=!fcFlipped;renderStudyPanel()">
-            <p style="font-size:1.15rem;font-weight:700;">${fcFlipped ? c.a : c.q}</p>
-            <small style="color:var(--muted);margin-top:10px;">Dotknij, aby obrócić</small>
-          </div>
-          <div style="display:flex;gap:10px;margin-top:16px;">
-            <button type="button" class="btn btn-amber" onclick="rateFc('${c.id}','repeat')">🔁 Powtórz</button>
-            <button type="button" class="btn btn-primary" onclick="rateFc('${c.id}','known')">✓ Umiem</button>
-          </div>`;
-      } else if (studyTab === "quiz") {
-        const q = QUIZ_QUESTIONS[quizIdx % QUIZ_QUESTIONS.length];
-        const shuffledOpts = shuffle(q.opts.map((text, idx) => ({ text, isCorrect: idx === q.ans })));
-        p.innerHTML = `
-          <h2 style="margin-bottom:10px;">${q.text}</h2>
-          <div id="quizOpts">${shuffledOpts.map(o => `<button type="button" class="opt-btn" onclick="answerQuiz(this, ${o.isCorrect}, '${q.id}')">${o.text}</button>`).join("")}</div>
-          <div id="quizFb" class="feedback"></div>
-          <button type="button" class="btn btn-primary" id="quizNext" style="display:none;margin-top:14px;flex:0;" onclick="quizIdx++;renderStudyPanel()">Następne pytanie →</button>`;
-      } else if (studyTab === "exam") {
-        p.innerHTML = `
-          <h2>⏱️ Egzamin próbny (MED.14)</h2>
-          <p class="sub">${QUIZ_QUESTIONS.length} pytania z limitem 2 minut. Zdobywaj XP za poprawne odpowiedzi.</p>
-          <button type="button" class="btn btn-primary" style="flex:0;" onclick="startExam()">Rozpocznij egzamin</button>`;
-      } else {
-        p.innerHTML = wrongAnswers.length
-          ? `<h2 style="margin-bottom:12px;">Moje błędy (${wrongAnswers.length})</h2><ul class="list">${wrongAnswers.map((w,i) => `<li class="list-item"><div><strong>${w.q}</strong><div style="font-size:0.82rem;color:var(--muted);">${w.exp}</div></div><button type="button" class="btn btn-soft" style="flex:0;" onclick="wrongAnswers.splice(${i},1);DataStore.setJSON('eduhub_wrong_answers',wrongAnswers);updateUI();renderStudyPanel()">Umiem ✓</button></li>`).join("")}</ul>`
-          : `<h2>Moje błędy</h2><p class="sub">Świetna robota! Lista błędów jest pusta 🎉</p>`;
-      }
-    }
-
-    function rateFc(id, r) {
-      cardMastery[id] = r;
-      DataStore.setJSON("eduhub_flashcard_mastery", cardMastery);
+    };
+    window.flipFc = () => { fcFlipped = !fcFlipped; renderStudyPanel(); };
+    window.rateFc = (id, r) => {
+      state.cardMastery[id] = r;
+      DataStore.setJSON("eduhub_flashcard_mastery", state.cardMastery);
       fcFlipped = false;
       updateUI();
-      if (fcIdx + 1 < fcQueue.length) {
-        fcIdx++;
-      } else {
-        showToast("Koniec sesji fiszek! Układam nową kolejkę.", "ok");
-        buildFlashcardQueue();
-      }
+      if (fcIdx + 1 < fcQueue.length) fcIdx++; else { showToast("Koniec sesji fiszek! Układam nową kolejkę.", "ok"); buildFlashcardQueue(); }
       renderStudyPanel();
-    }
-
-    function answerQuiz(btnEl, isCorrect, qid) {
+    };
+    window.removeMistake = (i) => { state.wrongAnswers.splice(i, 1); DataStore.setJSON("eduhub_wrong_answers", state.wrongAnswers); updateUI(); renderStudyPanel(); };
+    window.nextQuiz = () => { quizIdx++; renderStudyPanel(); };
+    window.answerQuiz = (btnEl, isCorrect, qid) => {
       const q = QUIZ_QUESTIONS.find(x => x.id === qid);
       document.querySelectorAll("#quizOpts .opt-btn").forEach(b => b.disabled = true);
       btnEl.classList.add(isCorrect ? "ok" : "err");
-      const fb = $("quizFb");
-      fb.className = "feedback " + (isCorrect ? "ok" : "err");
-      fb.textContent = (isCorrect ? "Dobrze! " : "Błąd! ") + q.exp;
-      if (!isCorrect && !wrongAnswers.some(w => w.q === q.text)) {
-        wrongAnswers.unshift({ q: q.text, exp: q.exp });
-        DataStore.setJSON("eduhub_wrong_answers", wrongAnswers);
-        updateUI();
-      }
+      const fb = $("quizFb"); fb.className = "feedback " + (isCorrect ? "ok" : "err"); fb.textContent = (isCorrect ? "Dobrze! " : "Błąd! ") + q.exp;
+      if (!isCorrect && !state.wrongAnswers.some(w => w.q === q.text)) { state.wrongAnswers.unshift({ q: q.text, exp: q.exp }); DataStore.setJSON("eduhub_wrong_answers", state.wrongAnswers); updateUI(); }
       $("quizNext").style.display = "inline-flex";
-    }
-
+    };
     function renderExamStep() {
       const q = examQuestions[examIdx];
       if (!q) {
@@ -1188,68 +410,51 @@
         return;
       }
       const shuffledOpts = shuffle(q.opts.map((text, idx) => ({ text, isCorrect: idx === q.ans })));
-      $("studyPanel").innerHTML = `
-        <div style="display:flex;justify-content:space-between;margin-bottom:10px;font-weight:700;">
-          <span>Pytanie ${examIdx + 1} / ${examQuestions.length}</span>
-          <span id="examTimerEl" style="color:var(--red);">⏱️ ${String(Math.floor(examSeconds/60)).padStart(2,"0")}:${String(examSeconds%60).padStart(2,"0")}</span>
-        </div>
-        <h2>${q.text}</h2>
-        <div>${shuffledOpts.map(o => `<button type="button" class="opt-btn" onclick="examAnswer(${o.isCorrect})">${o.text}</button>`).join("")}</div>`;
+      $("studyPanel").innerHTML = `<div style="display:flex;justify-content:space-between;margin-bottom:10px;font-weight:700;"><span>Pytanie ${examIdx + 1} / ${examQuestions.length}</span><span id="examTimerEl" style="color:var(--red);">⏱️ ${String(Math.floor(examSeconds/60)).padStart(2,"0")}:${String(examSeconds%60).padStart(2,"0")}</span></div><h2>${q.text}</h2><div>${shuffledOpts.map(o => `<button type="button" class="opt-btn" onclick="examAnswer(${o.isCorrect})">${o.text}</button>`).join("")}</div>`;
     }
-
-    function examAnswer(isCorrect) {
-      if (isCorrect) examScore++;
-      examIdx++;
-      renderExamStep();
-    }
-
-    function startExam() {
+    window.examAnswer = (isCorrect) => { if (isCorrect) examScore++; examIdx++; renderExamStep(); };
+    window.startExam = () => {
       if (examTimer) { clearInterval(examTimer); examTimer = null; }
-      examSeconds = 120;
-      examIdx = 0;
-      examScore = 0;
-      examQuestions = shuffle(QUIZ_QUESTIONS);
-      renderExamStep();
+      examSeconds = 120; examIdx = 0; examScore = 0; examQuestions = shuffle(QUIZ_QUESTIONS); renderExamStep();
       examTimer = setInterval(() => {
         examSeconds--;
         const t = $("examTimerEl");
         if (t) t.textContent = `⏱️ ${String(Math.floor(examSeconds/60)).padStart(2,"0")}:${String(examSeconds%60).padStart(2,"0")}`;
-        if (examSeconds <= 0) {
-          clearInterval(examTimer);
-          examTimer = null;
-          examIdx = examQuestions.length;
-          renderExamStep();
-        }
+        if (examSeconds <= 0) { clearInterval(examTimer); examTimer = null; examIdx = examQuestions.length; renderExamStep(); }
       }, 1000);
+    };
+    function renderStudyPanel() {
+      const p = $("studyPanel");
+      if (studyTab === "flashcards") {
+        if (!fcQueue.length) buildFlashcardQueue();
+        const c = fcQueue[fcIdx];
+        p.innerHTML = `<div style="display:flex;justify-content:space-between;margin-bottom:12px;font-size:0.84rem;color:var(--muted);font-weight:700;"><span>Fiszka ${fcIdx + 1} / ${fcQueue.length}</span><span>${state.cardMastery[c.id] === "repeat" ? "🔁 Do powtórki" : state.cardMastery[c.id] === "known" ? "✓ Opanowane" : "Nowa"}</span></div><div class="flashcard ${fcFlipped ? "flipped" : ""}" onclick="flipFc()"><p style="font-size:1.15rem;font-weight:700;">${fcFlipped ? c.a : c.q}</p><small style="color:var(--muted);margin-top:10px;">Dotknij, aby obrócić</small></div><div style="display:flex;gap:10px;margin-top:16px;"><button type="button" class="btn btn-amber" onclick="rateFc('${c.id}','repeat')">🔁 Powtórz</button><button type="button" class="btn btn-primary" onclick="rateFc('${c.id}','known')">✓ Umiem</button></div>`;
+      } else if (studyTab === "quiz") {
+        const q = QUIZ_QUESTIONS[quizIdx % QUIZ_QUESTIONS.length];
+        const shuffledOpts = shuffle(q.opts.map((text, idx) => ({ text, isCorrect: idx === q.ans })));
+        p.innerHTML = `<h2 style="margin-bottom:10px;">${q.text}</h2><div id="quizOpts">${shuffledOpts.map(o => `<button type="button" class="opt-btn" onclick="answerQuiz(this, ${o.isCorrect}, '${q.id}')">${o.text}</button>`).join("")}</div><div id="quizFb" class="feedback"></div><button type="button" class="btn btn-primary" id="quizNext" style="display:none;margin-top:14px;flex:0;" onclick="nextQuiz()">Następne pytanie →</button>`;
+      } else if (studyTab === "exam") {
+        p.innerHTML = `<h2>⏱️ Egzamin próbny (MED.14)</h2><p class="sub">${QUIZ_QUESTIONS.length} pytania z limitem 2 minut. Zdobywaj XP za poprawne odpowiedzi.</p><button type="button" class="btn btn-primary" style="flex:0;" onclick="startExam()">Rozpocznij egzamin</button>`;
+      } else {
+        p.innerHTML = state.wrongAnswers.length
+          ? `<h2 style="margin-bottom:12px;">Moje błędy (${state.wrongAnswers.length})</h2><ul class="list">${state.wrongAnswers.map((w,i) => `<li class="list-item"><div><strong>${w.q}</strong><div style="font-size:0.82rem;color:var(--muted);">${w.exp}</div></div><button type="button" class="btn btn-soft" style="flex:0;" onclick="removeMistake(${i})">Umiem ✓</button></li>`).join("")}</ul>`
+          : `<h2>Moje błędy</h2><p class="sub">Świetna robota! Lista błędów jest pusta 🎉</p>`;
+      }
     }
 
-    // ============== SYMULATOR ==============
-    function setDifficulty(d) {
-      difficulty = d;
-      ["easy","standard","hard"].forEach(k => $("diff-" + k).classList.toggle("active", k === d));
-      restartSim();
-    }
-    function startSim() {
-      simIdx = 0;
-      simMistakes = 0;
-      $("simIntro").style.display = "none";
-      $("simSummary").style.display = "none";
-      $("simActive").style.display = "block";
-      renderSim();
-    }
+    window.setDifficulty = (d) => { difficulty = d; ["easy","standard","hard"].forEach(k => $("diff-" + k).classList.toggle("active", k === d)); window.startSim(); };
+    window.startSim = () => { simIdx = 0; simMistakes = 0; $("simIntro").style.display = "none"; $("simSummary").style.display = "none"; $("simActive").style.display = "block"; renderSim(); };
+    window.restartSim = window.startSim;
     function renderSim() {
-      if (!SIM_STEPS.length || simIdx >= SIM_STEPS.length) return;
-      const s = SIM_STEPS[simIdx];
+      const s = SIM_STEPS[simIdx]; if (!s) return;
       simAnswered = false;
-      $("simStepLabel").textContent = `Sytuacja ${simIdx+1} / ${SIM_STEPS.length}`;
-      $("simTitle").textContent = s.title;
-      $("simDesc").textContent = s.desc;
-      $("simFeedback").className = "feedback";
-      $("simNextBtn").style.display = "none";
+      $("simStepLabel").textContent = `Sytuacja ${simIdx + 1} / ${SIM_STEPS.length}`;
+      $("simTitle").textContent = s.title; $("simDesc").textContent = s.desc;
+      $("simFeedback").className = "feedback"; $("simNextBtn").style.display = "none";
       const shuffledOpts = shuffle(s.opts.map((o, origIdx) => ({ ...o, origIdx })));
       $("simOptions").innerHTML = shuffledOpts.map(o => `<button type="button" class="opt-btn" onclick="answerSim(this, ${o.origIdx})">${o.text}</button>`).join("");
     }
-    function answerSim(btnEl, origIdx) {
+    window.answerSim = (btnEl, origIdx) => {
       if (simAnswered) return;
       const s = SIM_STEPS[simIdx], opt = s.opts[origIdx];
       simAnswered = true;
@@ -1258,7 +463,7 @@
       const fb = $("simFeedback");
       if (opt.ok) {
         const key = `${difficulty}_${s.id}`;
-        if (!completedSims[key]) { completedSims[key] = true; DataStore.setJSON("eduhub_completed_sims", completedSims); addXP(DIFF_XP[difficulty], "Symulator MED.14"); }
+        if (!state.completedSims[key]) { state.completedSims[key] = true; DataStore.setJSON("eduhub_completed_sims", state.completedSims); addXP(PLATFORM_CONFIG.difficultyXp[difficulty], "Symulator MED.14"); }
         fb.className = "feedback ok"; fb.textContent = opt.msg;
         $("simNextBtn").style.display = "inline-flex";
       } else {
@@ -1266,88 +471,34 @@
         document.querySelectorAll("#simOptions .opt-btn").forEach(b => { if (b !== btnEl && !b.classList.contains("err")) b.disabled = false; });
         simAnswered = false;
       }
-    }
-    function nextSim() {
+    };
+    window.nextSim = () => {
       if (simIdx + 1 < SIM_STEPS.length) { simIdx++; renderSim(); }
-      else if (SIM_STEPS.length > 0 && simAnswered) {
-        $("simActive").style.display = "none";
-        $("simSummaryText").textContent = `Liczba błędów: ${simMistakes}. Łącznie masz ${xp} XP.`;
-        $("simSummary").style.display = "block";
-      }
-    }
-    function restartSim() {
-      startSim();
-    }
+      else if (simAnswered) { $("simActive").style.display = "none"; $("simSummaryText").textContent = `Liczba błędów: ${simMistakes}. Łącznie masz ${state.xp} XP.`; $("simSummary").style.display = "block"; }
+    };
 
-    // ============== INIT ==============
-    if (sessionStorage.getItem("eduhub_hide_local_banner") === "1") {
-      $("localBanner").classList.add("hidden");
-    }
-    buildFlashcardQueue();
-    renderPills();
-    renderDailyPlan();
-    updateUI();
-  </script>
-
-  <!-- FIREBASE AUTH + FIRESTORE -->
-  <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
-    import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
-    import { getFirestore, doc, getDoc, setDoc, collection, getDocs } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
-
-    const app = initializeApp({
-      apiKey: "AIzaSyCV2VOxaNeoCd4tzA8GBGReiUGLbz58Aso",
-      authDomain: "edu-hub-d5c3c.firebaseapp.com",
-      projectId: "edu-hub-d5c3c",
-      storageBucket: "edu-hub-d5c3c.firebasestorage.app",
-      messagingSenderId: "611031886983",
-      appId: "1:611031886983:web:9e3298ed930c2766d79c22"
-    });
+    // ============== FIREBASE ==============
+    const app = initializeApp(FIREBASE_CONFIG);
     const auth = getAuth(app), db = getFirestore(app), provider = new GoogleAuthProvider();
     let currentUser = null, syncTimeout = null;
 
-    async function loadProfessionsFromCloud() {
-      try {
-        const snap = await getDocs(collection(db, "professions"));
-        if (!snap.empty) {
-          PROFESSIONS = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-          renderPills();
-          renderGrid();
-        }
-      } catch (e) {}
-    }
-    loadProfessionsFromCloud();
+    getDocs(collection(db, "professions")).then(snap => {
+      if (!snap.empty) { PROFESSIONS = snap.docs.map(d => ({ id: d.id, ...d.data() })); renderPills(); window.renderGrid(); }
+    }).catch(() => {});
 
     DataStore.cloudEnabled = true;
     DataStore.syncToCloud = () => {
       if (!currentUser) return;
       clearTimeout(syncTimeout);
       syncTimeout = setTimeout(() => {
-        setDoc(doc(db, "users", currentUser.uid), {
-          xp,
-          streakData,
-          dailyXP,
-          historyLog,
-          completedSims,
-          wrongAnswers,
-          cardMastery,
-          dailyPlan,
-          updatedAt: Date.now()
-        }, { merge: true }).catch(() => {});
+        setDoc(doc(db, "users", currentUser.uid), { ...state, updatedAt: Date.now() }, { merge: true }).catch(() => {});
       }, 600);
     };
 
     onAuthStateChanged(auth, async (user) => {
       currentUser = user;
-      const btn = document.getElementById("authBtn");
-      const st = document.getElementById("statSync");
-      const badge = document.getElementById("syncBadge");
-      const banner = document.getElementById("localBanner");
-      const pName = document.getElementById("profileName");
-      const pEmail = document.getElementById("profileEmail");
-      const pAvatar = document.getElementById("profileAvatar");
-      const pAuthBtn = document.getElementById("profileAuthBtn");
-
+      const btn = $("authBtn"), st = $("statSync"), badge = $("syncBadge"), banner = $("localBanner");
+      const pName = $("profileName"), pEmail = $("profileEmail"), pAvatar = $("profileAvatar"), pAuthBtn = $("profileAuthBtn");
       if (user) {
         if (banner) banner.classList.add("hidden");
         if (btn) btn.textContent = "👤 Wyloguj";
@@ -1356,73 +507,12 @@
         if (pName) pName.textContent = user.displayName || "Użytkownik EduHub";
         if (pEmail) pEmail.textContent = user.email || "";
         if (pAuthBtn) pAuthBtn.textContent = "👤 Wyloguj się";
-        if (pAvatar) {
-          pAvatar.innerHTML = user.photoURL
-            ? `<img src="${user.photoURL}" alt="Avatar" style="width:100%;height:100%;object-fit:cover;" />`
-            : (user.displayName || user.email || "U").charAt(0).toUpperCase();
-        }
-
+        if (pAvatar) pAvatar.innerHTML = user.photoURL ? `<img src="${user.photoURL}" alt="Avatar" style="width:100%;height:100%;object-fit:cover;" />` : (user.displayName || user.email || "U").charAt(0).toUpperCase();
         try {
           const snap = await getDoc(doc(db, "users", user.uid));
-          if (snap.exists()) {
-            const d = snap.data();
-
-            if (typeof d.xp === "number") {
-              xp = Math.max(xp, d.xp);
-              localStorage.setItem("eduhub_xp", String(xp));
-            }
-            if (d.streakData && typeof d.streakData.count === "number") {
-              if ((d.streakData.lastDate || "") > (streakData.lastDate || "") ||
-                  (d.streakData.lastDate === streakData.lastDate && d.streakData.count > streakData.count)) {
-                streakData = d.streakData;
-                localStorage.setItem("eduhub_streak", JSON.stringify(streakData));
-              }
-            }
-            if (d.dailyXP && d.dailyXP.date === todayStr()) {
-              dailyXP.amount = Math.max(dailyXP.amount, d.dailyXP.amount || 0);
-              localStorage.setItem("eduhub_daily_xp", JSON.stringify(dailyXP));
-            }
-            if (Array.isArray(d.historyLog) && d.historyLog.length) {
-              const seen = new Set();
-              historyLog = [...historyLog, ...d.historyLog].filter(h => {
-                const key = `${h.label}_${h.time}`;
-                if (seen.has(key)) return false;
-                seen.add(key);
-                return true;
-              }).slice(0, 15);
-              localStorage.setItem("eduhub_history", JSON.stringify(historyLog));
-            }
-            if (d.completedSims && typeof d.completedSims === "object") {
-              completedSims = { ...d.completedSims, ...completedSims };
-              localStorage.setItem("eduhub_completed_sims", JSON.stringify(completedSims));
-            }
-            if (Array.isArray(d.wrongAnswers)) {
-              const map = new Map();
-              [...d.wrongAnswers, ...wrongAnswers].forEach(w => { if (w && w.q) map.set(w.q, w); });
-              wrongAnswers = Array.from(map.values());
-              localStorage.setItem("eduhub_wrong_answers", JSON.stringify(wrongAnswers));
-            }
-            if (d.cardMastery && typeof d.cardMastery === "object") {
-              cardMastery = { ...d.cardMastery, ...cardMastery };
-              localStorage.setItem("eduhub_flashcard_mastery", JSON.stringify(cardMastery));
-            }
-            if (d.dailyPlan && d.dailyPlan.date === todayStr() && Array.isArray(d.dailyPlan.tasks)) {
-              dailyPlan.tasks = dailyPlan.tasks.map(t => {
-                const cloudTask = d.dailyPlan.tasks.find(ct => ct.id === t.id);
-                return { ...t, done: t.done || (cloudTask ? !!cloudTask.done : false) };
-              });
-              localStorage.setItem("eduhub_daily_plan", JSON.stringify(dailyPlan));
-            }
-
-            updateUI();
-            renderDailyPlan();
-            DataStore.syncToCloud();
-          } else {
-            DataStore.syncToCloud();
-          }
-        } catch (e) {
-          showToast("Nie udało się połączyć postępów z chmurą", "err");
-        }
+          if (snap.exists()) state = mergeCloudProgress(state, snap.data());
+          updateUI(); renderDailyPlan(); DataStore.syncToCloud();
+        } catch { showToast("Nie udało się połączyć postępów z chmurą", "err"); }
       } else {
         if (banner && sessionStorage.getItem("eduhub_hide_local_banner") !== "1") banner.classList.remove("hidden");
         if (btn) btn.textContent = "🔐 Zaloguj";
@@ -1437,17 +527,13 @@
 
     window.handleAuthClick = async () => {
       try {
-        if (currentUser) {
-          await signOut(auth);
-          showToast("Wylogowano");
-        } else {
-          await signInWithPopup(auth, provider);
-          showToast("Zalogowano i zsynchronizowano!", "ok");
-        }
-      } catch {
-        showToast("Logowanie anulowane", "err");
-      }
+        if (currentUser) { await signOut(auth); showToast("Wylogowano"); }
+        else { await signInWithPopup(auth, provider); showToast("Zalogowano i zsynchronizowano!", "ok"); }
+      } catch { showToast("Logowanie anulowane", "err"); }
     };
+
+    if (sessionStorage.getItem("eduhub_hide_local_banner") === "1") $("localBanner").classList.add("hidden");
+    buildFlashcardQueue(); renderPills(); renderDailyPlan(); updateUI();
   </script>
 </body>
 </html>
