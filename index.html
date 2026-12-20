@@ -217,7 +217,7 @@
       try {
         if (value === undefined) return sessionStorage.getItem(key);
         if (value === null) sessionStorage.removeItem(key);
-        else session(key, value);
+        else sessionStorage.setItem(key, value);
       } catch {}
     }
 
@@ -278,7 +278,6 @@
       activeCat = cat;
       window.switchView("catalog");
       renderPills();
-      renderGrid();
     };
 
     function renderPills() {
