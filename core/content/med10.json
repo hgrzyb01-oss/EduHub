@@ -1,0 +1,808 @@
+{
+ "version": 1,
+ "source": "3d7be99ca5a904a1b3a98f24bb1f145e423193e6",
+ "sections": [
+  {
+   "title": "Anatomia palpacyjna i mięśnie",
+   "items": [
+    [
+     "Mięsień żwacz (m. masseter)",
+     "Silny mięsień żucia biegnący od łuku jarzmowego do kąta żuchwy. W palpacji dostępny zewnętrznie na gałęzi żuchwy i wewnątrzustnie."
+    ],
+    [
+     "Mięsień MOS (mostkowo-obojczynowo-sutkowy)",
+     "Kluczowy rotator i stabilizator głowy. Stanowi granicę trójkątów szyi. Palpacja wymaga ostrożności ze względu na naczynia krwionośne."
+    ],
+    [
+     "Mięsień czworoboczny (m. trapezius)",
+     "Dzieli się na część zstępującą (karkową), poprzeczną i wstępującą. Odpowiada za ruchy łopatki i stabilizację kręgosłupa piersiowego/szyjnego."
+    ],
+    [
+     "Mięsień najszerszy grzbietu",
+     "Duży mięsień powierzchowny grzbietu. Odpowiada za przywodzenie, prostowanie i rotację wewnętrzną ramienia."
+    ]
+   ]
+  },
+  {
+   "title": "Anatomia i kości czaszki",
+   "items": [
+    [
+     "Kość czołowa i kości ciemieniowe",
+     "Kościec sklepienia czaszki. W masażu twarzy palpacyjnie opracowuje się przyczepy czepca ścięgnistego na łuku brwiowym."
+    ],
+    [
+     "Kość skroniowa i wyrostek sutkowaty",
+     "Do wyrostka sutkowatego kości skroniowej przyczepia się m.in. mięsień mostkowo-obojczykowo-sutkowy. Żwacz biegnie od łuku jarzmowego do żuchwy."
+    ],
+    [
+     "Żuchwa (mandibula) i kość jarzmowa",
+     "Kluczowe punkty kostne w pracy z mimiką oraz bruksizmem. Łuk jarzmowy stanowi górną granicę dla mięśnia żwacza."
+    ],
+    [
+     "Kość gnykowa",
+     "Kość nieposiadająca połączeń stawowych z innymi kośćmi. Punkt orientacyjny dla pracy z przednią grupą mięśni szyi."
+    ]
+   ]
+  },
+  {
+   "title": "Mechanizmy i techniki masażu",
+   "items": [
+    [
+     "Głaskanie (effleurage)",
+     "Technika wprowadzająca i kończąca. Powierzchowne lub głębokie ruchy posuwiste zgodne z przebiegiem naczyń krwionośnych i chłonnych."
+    ],
+    [
+     "Rozcieranie (friction)",
+     "Technika kolista lub poprzeczna. Sposób wykonania dobiera się do stanu tkanek i tolerancji pacjenta. Nie gwarantuje usunięcia zrostów."
+    ],
+    [
+     "Ugniatanie (petrissage)",
+     "Chwyty szczypcowe, podłużne lub poprzeczne. Głęboka technika wpływowa, poprawiająca trofikę mięśni i wymianę metaboliczną."
+    ],
+    [
+     "Oklepywanie (tapotement)",
+     "Techniki intermitujące (siekające, dłoniowe, miotełkowe). W zależności od intensywności działają pobudzająco lub rozluźniająco."
+    ]
+   ]
+  },
+  {
+   "title": "Fizjologia i wskazania",
+   "items": [
+    [
+     "Drenaż limfatyczny",
+     "Delikatne, rytmiczne przesuwanie skóry wspomagające odpływ chłonki do sprawnych obszarów. Kierunek i okolice opracowania dobiera przeszkolony specjalista do stanu układu chłonnego."
+    ],
+    [
+     "Punkt spustowy (Trigger Point)",
+     "Nadwrażliwe miejsce w obrębie pasma mięśniowo-powięziowego, wywołujące ból rzutowany przy ucisku. Wymaga techniki izometrycznej lub ucisku."
+    ],
+    [
+     "Hipertonus vs. Hipotonus",
+     "Hipertonus – wzmożone napięcie mięśniowe (wskazanie do technik rozluźniających). Hipotonus – obniżone napięcie (wskazanie do technik stymulujących)."
+    ]
+   ]
+  },
+  {
+   "title": "BHP i przeciwwskazania",
+   "items": [
+    [
+     "Bezpieczeństwo i kwalifikacja do masażu",
+     "Przy podejrzeniu ostrej zakrzepicy nie masuj i skieruj do pilnej oceny lekarskiej. Przy gorączce, ostrej infekcji lub świeżym urazie odrocz planowy zabieg do oceny. Choroba nowotworowa wymaga indywidualnej kwalifikacji z zespołem leczącym. Uwzględnij przerzuty do kości, ryzyko złamań, stan skóry i leczenie. W osteoporozie uwzględnij kruchość kości."
+    ],
+    [
+     "Zasady ergonomii masażysty",
+     "Praca z wykorzystaniem ciężaru własnego ciała, właściwa wysokość stołu, stabilna postawa, dbałość o nadgarstki i stawy łokciowe."
+    ]
+   ]
+  }
+ ],
+ "cards": [
+  [
+   "Mięsień żwacz (m. masseter)",
+   "Silny mięsień żucia biegnący od łuku jarzmowego do kąta żuchwy. W palpacji dostępny zewnętrznie na gałęzi żuchwy i wewnątrzustnie."
+  ],
+  [
+   "Mięsień MOS (mostkowo-obojczynowo-sutkowy)",
+   "Kluczowy rotator i stabilizator głowy. Stanowi granicę trójkątów szyi. Palpacja wymaga ostrożności ze względu na naczynia krwionośne."
+  ],
+  [
+   "Mięsień czworoboczny (m. trapezius)",
+   "Dzieli się na część zstępującą (karkową), poprzeczną i wstępującą. Odpowiada za ruchy łopatki i stabilizację kręgosłupa piersiowego/szyjnego."
+  ],
+  [
+   "Mięsień najszerszy grzbietu",
+   "Duży mięsień powierzchowny grzbietu. Odpowiada za przywodzenie, prostowanie i rotację wewnętrzną ramienia."
+  ],
+  [
+   "Kość czołowa i kości ciemieniowe",
+   "Kościec sklepienia czaszki. W masażu twarzy palpacyjnie opracowuje się przyczepy czepca ścięgnistego na łuku brwiowym."
+  ],
+  [
+   "Kość skroniowa i wyrostek sutkowaty",
+   "Do wyrostka sutkowatego kości skroniowej przyczepia się m.in. mięsień mostkowo-obojczykowo-sutkowy. Żwacz biegnie od łuku jarzmowego do żuchwy."
+  ],
+  [
+   "Żuchwa (mandibula) i kość jarzmowa",
+   "Kluczowe punkty kostne w pracy z mimiką oraz bruksizmem. Łuk jarzmowy stanowi górną granicę dla mięśnia żwacza."
+  ],
+  [
+   "Kość gnykowa",
+   "Kość nieposiadająca połączeń stawowych z innymi kośćmi. Punkt orientacyjny dla pracy z przednią grupą mięśni szyi."
+  ],
+  [
+   "Głaskanie (effleurage)",
+   "Technika wprowadzająca i kończąca. Powierzchowne lub głębokie ruchy posuwiste zgodne z przebiegiem naczyń krwionośnych i chłonnych."
+  ],
+  [
+   "Rozcieranie (friction)",
+   "Technika kolista lub poprzeczna. Sposób wykonania dobiera się do stanu tkanek i tolerancji pacjenta. Nie gwarantuje usunięcia zrostów."
+  ],
+  [
+   "Ugniatanie (petrissage)",
+   "Chwyty szczypcowe, podłużne lub poprzeczne. Głęboka technika wpływowa, poprawiająca trofikę mięśni i wymianę metaboliczną."
+  ],
+  [
+   "Oklepywanie (tapotement)",
+   "Techniki intermitujące (siekające, dłoniowe, miotełkowe). W zależności od intensywności działają pobudzająco lub rozluźniająco."
+  ],
+  [
+   "Drenaż limfatyczny",
+   "Delikatne, rytmiczne przesuwanie skóry wspomagające odpływ chłonki do sprawnych obszarów. Kierunek i okolice opracowania dobiera przeszkolony specjalista do stanu układu chłonnego."
+  ],
+  [
+   "Punkt spustowy (Trigger Point)",
+   "Nadwrażliwe miejsce w obrębie pasma mięśniowo-powięziowego, wywołujące ból rzutowany przy ucisku. Wymaga techniki izometrycznej lub ucisku."
+  ],
+  [
+   "Hipertonus vs. Hipotonus",
+   "Hipertonus – wzmożone napięcie mięśniowe (wskazanie do technik rozluźniających). Hipotonus – obniżone napięcie (wskazanie do technik stymulujących)."
+  ],
+  [
+   "Bezpieczeństwo i kwalifikacja do masażu",
+   "Przy podejrzeniu ostrej zakrzepicy nie masuj i skieruj do pilnej oceny lekarskiej. Przy gorączce, ostrej infekcji lub świeżym urazie odrocz planowy zabieg do oceny. Choroba nowotworowa wymaga indywidualnej kwalifikacji z zespołem leczącym. Uwzględnij przerzuty do kości, ryzyko złamań, stan skóry i leczenie. W osteoporozie uwzględnij kruchość kości."
+  ],
+  [
+   "Zasady ergonomii masażysty",
+   "Praca z wykorzystaniem ciężaru własnego ciała, właściwa wysokość stołu, stabilna postawa, dbałość o nadgarstki i stawy łokciowe."
+  ]
+ ],
+ "tests": [
+  {
+   "title": "MED.10",
+   "questions": [
+    [
+     "Co najlepiej pasuje do opisu „Mięsień unoszący żuchwę od łuku jarzmowego”?",
+     [
+      "Żwacz",
+      "MOS",
+      "Czworoboczny",
+      "Najszerszy grzbietu"
+     ],
+     0,
+     "Żwacz — Mięsień unoszący żuchwę od łuku jarzmowego."
+    ],
+    [
+     "Co najlepiej pasuje do opisu „Mięsień od mostka i obojczyka do wyrostka sutkowatego”?",
+     [
+      "Żwacz",
+      "MOS",
+      "Czworoboczny",
+      "Najszerszy grzbietu"
+     ],
+     1,
+     "MOS — Mięsień od mostka i obojczyka do wyrostka sutkowatego."
+    ],
+    [
+     "Co najlepiej pasuje do opisu „Mięsień z częścią zstępującą, poprzeczną i wstępującą”?",
+     [
+      "Żwacz",
+      "MOS",
+      "Czworoboczny",
+      "Najszerszy grzbietu"
+     ],
+     2,
+     "Czworoboczny — Mięsień z częścią zstępującą, poprzeczną i wstępującą."
+    ],
+    [
+     "Co najlepiej pasuje do opisu „Rozległy mięsień grzbietu przywodzący ramię i obracający je do wewnątrz”?",
+     [
+      "Żwacz",
+      "MOS",
+      "Czworoboczny",
+      "Najszerszy grzbietu"
+     ],
+     3,
+     "Najszerszy grzbietu — Rozległy mięsień grzbietu przywodzący ramię i obracający je do wewnątrz."
+    ],
+    [
+     "Co najlepiej pasuje do opisu „Ruchoma kość dolnej części twarzoczaszki”?",
+     [
+      "Żuchwa",
+      "Kość gnykowa",
+      "Kość skroniowa",
+      "Kość czołowa"
+     ],
+     0,
+     "Żuchwa — Ruchoma kość dolnej części twarzoczaszki."
+    ],
+    [
+     "Co najlepiej pasuje do opisu „Kość szyi bez połączeń stawowych z innymi kośćmi”?",
+     [
+      "Żuchwa",
+      "Kość gnykowa",
+      "Kość skroniowa",
+      "Kość czołowa"
+     ],
+     1,
+     "Kość gnykowa — Kość szyi bez połączeń stawowych z innymi kośćmi."
+    ],
+    [
+     "Co najlepiej pasuje do opisu „Kość z wyrostkiem sutkowatym”?",
+     [
+      "Żuchwa",
+      "Kość gnykowa",
+      "Kość skroniowa",
+      "Kość czołowa"
+     ],
+     2,
+     "Kość skroniowa — Kość z wyrostkiem sutkowatym."
+    ],
+    [
+     "Co najlepiej pasuje do opisu „Kość tworząca czoło”?",
+     [
+      "Żuchwa",
+      "Kość gnykowa",
+      "Kość skroniowa",
+      "Kość czołowa"
+     ],
+     3,
+     "Kość czołowa — Kość tworząca czoło."
+    ],
+    [
+     "Co najlepiej pasuje do opisu „Posuwisty ruch dłoni po powierzchni skóry”?",
+     [
+      "Głaskanie",
+      "Ugniatanie",
+      "Oklepywanie",
+      "Wibracja"
+     ],
+     0,
+     "Głaskanie — Posuwisty ruch dłoni po powierzchni skóry."
+    ],
+    [
+     "Co najlepiej pasuje do opisu „Chwytanie i odkształcanie tkanek”?",
+     [
+      "Głaskanie",
+      "Ugniatanie",
+      "Oklepywanie",
+      "Wibracja"
+     ],
+     1,
+     "Ugniatanie — Chwytanie i odkształcanie tkanek."
+    ],
+    [
+     "Co najlepiej pasuje do opisu „Seria krótkich rytmicznych uderzeń”?",
+     [
+      "Głaskanie",
+      "Ugniatanie",
+      "Oklepywanie",
+      "Wibracja"
+     ],
+     2,
+     "Oklepywanie — Seria krótkich rytmicznych uderzeń."
+    ],
+    [
+     "Co najlepiej pasuje do opisu „Przenoszenie drgań na tkanki”?",
+     [
+      "Głaskanie",
+      "Ugniatanie",
+      "Oklepywanie",
+      "Wibracja"
+     ],
+     3,
+     "Wibracja — Przenoszenie drgań na tkanki."
+    ],
+    [
+     "Co najlepiej pasuje do opisu „Francuska nazwa głaskania”?",
+     [
+      "Effleurage",
+      "Petrissage",
+      "Tapotement",
+      "Friction"
+     ],
+     0,
+     "Effleurage — Francuska nazwa głaskania."
+    ],
+    [
+     "Co najlepiej pasuje do opisu „Francuska nazwa ugniatania”?",
+     [
+      "Effleurage",
+      "Petrissage",
+      "Tapotement",
+      "Friction"
+     ],
+     1,
+     "Petrissage — Francuska nazwa ugniatania."
+    ],
+    [
+     "Co najlepiej pasuje do opisu „Francuska nazwa oklepywania”?",
+     [
+      "Effleurage",
+      "Petrissage",
+      "Tapotement",
+      "Friction"
+     ],
+     2,
+     "Tapotement — Francuska nazwa oklepywania."
+    ],
+    [
+     "Co najlepiej pasuje do opisu „Termin oznaczający rozcieranie”?",
+     [
+      "Effleurage",
+      "Petrissage",
+      "Tapotement",
+      "Friction"
+     ],
+     3,
+     "Friction — Termin oznaczający rozcieranie."
+    ],
+    [
+     "Co najlepiej pasuje do opisu „Wzmożone napięcie mięśni”?",
+     [
+      "Hipertonus",
+      "Hipotonus",
+      "Obrzęk",
+      "Ból rzutowany"
+     ],
+     0,
+     "Hipertonus — Wzmożone napięcie mięśni."
+    ],
+    [
+     "Co najlepiej pasuje do opisu „Obniżone napięcie mięśni”?",
+     [
+      "Hipertonus",
+      "Hipotonus",
+      "Obrzęk",
+      "Ból rzutowany"
+     ],
+     1,
+     "Hipotonus — Obniżone napięcie mięśni."
+    ],
+    [
+     "Co najlepiej pasuje do opisu „Nadmierne gromadzenie płynu w tkankach”?",
+     [
+      "Hipertonus",
+      "Hipotonus",
+      "Obrzęk",
+      "Ból rzutowany"
+     ],
+     2,
+     "Obrzęk — Nadmierne gromadzenie płynu w tkankach."
+    ],
+    [
+     "Co najlepiej pasuje do opisu „Ból odczuwany poza obszarem źródłowym”?",
+     [
+      "Hipertonus",
+      "Hipotonus",
+      "Obrzęk",
+      "Ból rzutowany"
+     ],
+     3,
+     "Ból rzutowany — Ból odczuwany poza obszarem źródłowym."
+    ],
+    [
+     "Co najlepiej pasuje do opisu „Zebranie informacji od pacjenta”?",
+     [
+      "Wywiad",
+      "Oglądanie",
+      "Palpacja",
+      "Dokumentowanie"
+     ],
+     0,
+     "Wywiad — Zebranie informacji od pacjenta."
+    ],
+    [
+     "Co najlepiej pasuje do opisu „Wzrokowa ocena skóry”?",
+     [
+      "Wywiad",
+      "Oglądanie",
+      "Palpacja",
+      "Dokumentowanie"
+     ],
+     1,
+     "Oglądanie — Wzrokowa ocena skóry."
+    ],
+    [
+     "Co najlepiej pasuje do opisu „Badanie dotykiem”?",
+     [
+      "Wywiad",
+      "Oglądanie",
+      "Palpacja",
+      "Dokumentowanie"
+     ],
+     2,
+     "Palpacja — Badanie dotykiem."
+    ],
+    [
+     "Co najlepiej pasuje do opisu „Zapis wykonanych działań i reakcji”?",
+     [
+      "Wywiad",
+      "Oglądanie",
+      "Palpacja",
+      "Dokumentowanie"
+     ],
+     3,
+     "Dokumentowanie — Zapis wykonanych działań i reakcji."
+    ],
+    [
+     "Co najlepiej pasuje do opisu „Zmniejszenie kąta w łokciu”?",
+     [
+      "Zgięcie",
+      "Wyprost",
+      "Odwodzenie",
+      "Przywodzenie"
+     ],
+     0,
+     "Zgięcie — Zmniejszenie kąta w łokciu."
+    ],
+    [
+     "Co najlepiej pasuje do opisu „Powrót łokcia ze zgięcia do pozycji anatomicznej”?",
+     [
+      "Zgięcie",
+      "Wyprost",
+      "Odwodzenie",
+      "Przywodzenie"
+     ],
+     1,
+     "Wyprost — Powrót łokcia ze zgięcia do pozycji anatomicznej."
+    ],
+    [
+     "Co najlepiej pasuje do opisu „Unoszenie ramienia bokiem od tułowia”?",
+     [
+      "Zgięcie",
+      "Wyprost",
+      "Odwodzenie",
+      "Przywodzenie"
+     ],
+     2,
+     "Odwodzenie — Unoszenie ramienia bokiem od tułowia."
+    ],
+    [
+     "Co najlepiej pasuje do opisu „Powrót odwiedzionego ramienia do tułowia”?",
+     [
+      "Zgięcie",
+      "Wyprost",
+      "Odwodzenie",
+      "Przywodzenie"
+     ],
+     3,
+     "Przywodzenie — Powrót odwiedzionego ramienia do tułowia."
+    ],
+    [
+     "Co najlepiej pasuje do opisu „Leżenie na plecach”?",
+     [
+      "Pozycja na wznak",
+      "Pozycja pronacyjna ciała",
+      "Pozycja boczna",
+      "Siad"
+     ],
+     0,
+     "Pozycja na wznak — Leżenie na plecach."
+    ],
+    [
+     "Co najlepiej pasuje do opisu „Leżenie na brzuchu”?",
+     [
+      "Pozycja na wznak",
+      "Pozycja pronacyjna ciała",
+      "Pozycja boczna",
+      "Siad"
+     ],
+     1,
+     "Pozycja pronacyjna ciała — Leżenie na brzuchu."
+    ],
+    [
+     "Co najlepiej pasuje do opisu „Leżenie na boku”?",
+     [
+      "Pozycja na wznak",
+      "Pozycja pronacyjna ciała",
+      "Pozycja boczna",
+      "Siad"
+     ],
+     2,
+     "Pozycja boczna — Leżenie na boku."
+    ],
+    [
+     "Co najlepiej pasuje do opisu „Pozycja z ciężarem ciała opartym na guzach kulszowych”?",
+     [
+      "Pozycja na wznak",
+      "Pozycja pronacyjna ciała",
+      "Pozycja boczna",
+      "Siad"
+     ],
+     3,
+     "Siad — Pozycja z ciężarem ciała opartym na guzach kulszowych."
+    ],
+    [
+     "Co najlepiej pasuje do opisu „Delikatne ruchy skóry wspomagające odpływ chłonki”?",
+     [
+      "Drenaż limfatyczny",
+      "Podejrzenie ostrej zakrzepicy",
+      "Osteoporoza",
+      "Gorączka"
+     ],
+     0,
+     "Drenaż limfatyczny — Delikatne ruchy skóry wspomagające odpływ chłonki."
+    ],
+    [
+     "Co najlepiej pasuje do opisu „Pilna ocena lekarska z powodu nowego jednostronnego obrzęku i bólu łydki”?",
+     [
+      "Drenaż limfatyczny",
+      "Podejrzenie ostrej zakrzepicy",
+      "Osteoporoza",
+      "Gorączka"
+     ],
+     1,
+     "Podejrzenie ostrej zakrzepicy — Pilna ocena lekarska z powodu nowego jednostronnego obrzęku i bólu łydki."
+    ],
+    [
+     "Co najlepiej pasuje do opisu „Zwiększona kruchość kości”?",
+     [
+      "Drenaż limfatyczny",
+      "Podejrzenie ostrej zakrzepicy",
+      "Osteoporoza",
+      "Gorączka"
+     ],
+     2,
+     "Osteoporoza — Zwiększona kruchość kości."
+    ],
+    [
+     "Co najlepiej pasuje do opisu „Ogólnoustrojowa reakcja z podwyższeniem temperatury ciała”?",
+     [
+      "Drenaż limfatyczny",
+      "Podejrzenie ostrej zakrzepicy",
+      "Osteoporoza",
+      "Gorączka"
+     ],
+     3,
+     "Gorączka — Ogólnoustrojowa reakcja z podwyższeniem temperatury ciała."
+    ],
+    [
+     "Co najlepiej pasuje do opisu „Dostosowanie stanowiska do możliwości wykonawcy”?",
+     [
+      "Ergonomia",
+      "Intymność",
+      "Świadoma zgoda",
+      "Ewaluacja"
+     ],
+     0,
+     "Ergonomia — Dostosowanie stanowiska do możliwości wykonawcy."
+    ],
+    [
+     "Co najlepiej pasuje do opisu „Osłonięcie okolic poza polem zabiegowym”?",
+     [
+      "Ergonomia",
+      "Intymność",
+      "Świadoma zgoda",
+      "Ewaluacja"
+     ],
+     1,
+     "Intymność — Osłonięcie okolic poza polem zabiegowym."
+    ],
+    [
+     "Co najlepiej pasuje do opisu „Dobrowolna akceptacja po uzyskaniu informacji”?",
+     [
+      "Ergonomia",
+      "Intymność",
+      "Świadoma zgoda",
+      "Ewaluacja"
+     ],
+     2,
+     "Świadoma zgoda — Dobrowolna akceptacja po uzyskaniu informacji."
+    ],
+    [
+     "Co najlepiej pasuje do opisu „Porównanie odczuwanej bolesności przed i po zabiegu”?",
+     [
+      "Ergonomia",
+      "Intymność",
+      "Świadoma zgoda",
+      "Ewaluacja"
+     ],
+     3,
+     "Ewaluacja — Porównanie odczuwanej bolesności przed i po zabiegu."
+    ]
+   ]
+  },
+  {
+   "title": "Arkusz próbny 1: Anatomia palpacyjna i techniki chwytów",
+   "questions": [
+    [
+     "Który mięsień jest głównym rotatorem i stabilizatorem głowy, wymagającym ostrożności przy palpacji ze względu na przebieg naczyń szyjnych?",
+     [
+      "Mięsień naramienny",
+      "Mięsień MOS (mostkowo-obojczykowo-sutkowy)",
+      "Mięsień czworoboczny",
+      "Mięsień piersiowy większy"
+     ],
+     1,
+     "Mięsień MOS (mostkowo-obojczykowo-sutkowy) dzieli szyję na trójkąty i sąsiaduje z powrózkiem naczyniowo-nerwowym."
+    ],
+    [
+     "Główny cel stosowania techniki ugniatania (petrissage) to:",
+     [
+      "Jedynie powierzchniowe rozgrzanie skóry",
+      "Poprawa trofiki mięśni i wymiany metabolicznej",
+      "Złuszczanie naskórka",
+      "Zamknięcie porów skórnych"
+     ],
+     1,
+     "Ugniatanie to głęboka technika wpływająca na metabolizm i odżywienie włókien mięśniowych."
+    ],
+    [
+     "Podczas masażu twarzy, w okolicy łuku jarzmowego, palpacyjnie opracowujemy przyczepy mięśnia:",
+     [
+      "Pochyłego przedniego",
+      "Żwacza (m. masseter)",
+      "Dwugłowego uda",
+      "Najszerszego grzbietu"
+     ],
+     1,
+     "Żwacz przyczepia się m.in. do łuku jarzmowego."
+    ],
+    [
+     "Który z wymienionych czynników jest bezwzględnym przeciwwskazaniem do wykonania klasycznego masażu?",
+     [
+      "Łagodne zmęczenie fizyczne",
+      "Przewlekłe napięcie mięśniowe",
+      "Ostre zapalenie i gorączka",
+      "Zalecenie lekarza"
+     ],
+     2,
+     "W stanach ostrych zapalnych oraz przy gorączce zabieg jest bezwzględnie przeciwwskazany."
+    ],
+    [
+     "Technika drenażu limfatycznego wymaga:",
+     [
+      "Dużej siły nacisku w kierunku dosercowym",
+      "Delikatnych, rytmicznych ruchów w indywidualnie dobranym kierunku",
+      "Szybkiego oklepywania tkanek",
+      "Rozcierania poprzecznego z użyciem dużej ilości maści kapsaicynowej"
+     ],
+     1,
+     "Drenaż opiera się na delikatnych, rytmicznych chwytach przesuwających chłonkę."
+    ]
+   ]
+  },
+  {
+   "title": "Arkusz próbny 2: Fizjologia, biomechanika i BHP",
+   "questions": [
+    [
+     "Nadwrażliwe miejsce w obrębie pasma mięśniowo-powięziowego, dające ból rzutowany przy ucisku, to:",
+     [
+      "Wysepka kostna",
+      "Punkt spustowy (Trigger Point)",
+      "Bruzda międzytkankowa",
+      "Węzeł chłonny"
+     ],
+     1,
+     "Definicja punktu spustowego obejmuje obecność pasma napięciowego oraz ból rzutowany."
+    ],
+    [
+     "Jaka jest podstawowa zasada ergonomii masażysty podczas pracy?",
+     [
+      "Praca wyłącznie siłą rąk i nadgarstków",
+      "Wykorzystywanie ciężaru własnego ciała i stabilna postawa",
+      "Praca w pozycji siedzącej bez kontaktu z pacjentem",
+      "Trzymanie kończyn górnych w pełnym wyproście"
+     ],
+     1,
+     "Ergonomia nakazuje przenoszenie obciążeń na duże grupy mięśniowe i wykorzystywanie masy ciała masażysty."
+    ],
+    [
+     "W jakim kierunku wykonuje się powierzchowne głaskanie w masażu klasycznym kończyny?",
+     [
+      "Rozpoczynamy od obwodu w kierunku dosercowym",
+      "Wyłącznie poprzecznie do przebiegu włókien",
+      "Odśrodkowo, bez względu na układ naczyń",
+      "Rozpoczynamy od dołu podkolanowego do stopy"
+     ],
+     0,
+     "Głaskanie oraz masaż klasyczny podążają zgodnie z przebiegiem naczyń krwionośnych i limfatycznych w kierunku dosercowym."
+    ],
+    [
+     "Który mięsień grzbietu jest największym powierzchownym mięśniem tej okolicy?",
+     [
+      "Mięsień czworoboczny lędźwi",
+      "Mięsień najszerszy grzbietu",
+      "Mięsień podgrzebieniowy",
+      "Mięsień naramienny"
+     ],
+     1,
+     "Najszerszy grzbietu zajmuje znaczną część dolnej i bocznej partii pleców."
+    ],
+    [
+     "Działanie drenażu limfatycznego opiera się na:",
+     [
+      "Stymulacji receptorów bólowych",
+      "Resorpcji płynu tkankowego i stymulacji angiogenezy",
+      "Wspomaganiu odpływu do sprawnych obszarów układu chłonnego",
+      "Głębokim rozbijaniu zrostów mięśniowych"
+     ],
+     2,
+     "Celem jest usprawnienie odpływu chłonki z uwzględnieniem dostępnych dróg odpływu."
+    ]
+   ]
+  }
+ ],
+ "scenarios": [
+  {
+   "title": "Masaż w bruksizmie",
+   "desc": "Omówienie anatomii mięśni żucia i oceny bólu. Praca wewnątrzustna wymaga osobnego sprawdzenia uprawnień, przygotowania, zgody i zasad higieny. Cel: rozluźnienie nadaktywnych mięśni żucia, redukcja bólu skroni.",
+   "options": []
+  },
+  {
+   "title": "Odcinek lędźwiowo-krzyżowy",
+   "desc": "Rozluźnienie prostowników grzbietu, czworobocznego lędźwi i pośladkowego wielkiego. Cel: zniesienie bólu pochodzenia mięśniowego, poprawa ruchomości.",
+   "options": []
+  },
+  {
+   "title": "Drenaż kończyny dolnej",
+   "desc": "Analiza lokalizacji obrzęku i dobór drogi odpływu przez przeszkolonego specjalistę po kwalifikacji. Nowy jednostronny obrzęk wymaga wyjaśnienia przed zabiegiem.",
+   "options": []
+  },
+  {
+   "title": "Masaż potreningowy (regeneracyjny)",
+   "desc": "Cel to ocena komfortu i ewentualne zmniejszenie odczuwanej bolesności. Porównaj stan przed i po zabiegu.",
+   "options": []
+  }
+ ],
+ "checklist": [
+  "Przeprowadzenie wywiadu przedzabiegowego i wykluczenie przeciwwskazań",
+  "Ocena palpacyjna napięcia mięśniowego i zakresu ruchu",
+  "Zastosowanie chwytów głaskania i rozcierania (etap rozgrzewki)",
+  "Wykonanie chwytów ugniatania i wibracji zgodnie z anatomią mięśnia",
+  "Zastosowanie ergonomicznej postawy i ochrona własnych stawów",
+  "Ukończenie zabiegu chwytami wyciszającymi i instruktażem po-zabiegowym"
+ ],
+ "sources": [
+  [
+   "CKE MED.10",
+   "https://bip.cke.gov.pl/attachments/download/8560#page=5"
+  ],
+  [
+   "CKE • egzamin",
+   "https://bip.cke.gov.pl/attachments/download/9076#page=9"
+  ],
+  [
+   "OpenStax • anatomia",
+   "https://openstax.org/books/anatomy-and-physiology/pages/11-3-axial-muscles-of-the-head-neck-and-back"
+  ],
+  [
+   "OpenStax • anatomia",
+   "https://openstax.org/books/anatomy-and-physiology/pages/11-3-axial-muscles-of-the-head-neck-and-back"
+  ],
+  [
+   "CKE MED.10",
+   "https://bip.cke.gov.pl/attachments/download/8560#page=5"
+  ],
+  [
+   "Masaż po wysiłku • badanie",
+   "https://pubmed.ncbi.nlm.nih.gov/19997015/"
+  ],
+  [
+   "NHS • drenaż",
+   "https://doclibrary-rcht.cornwall.nhs.uk/DocumentsLibrary/RoyalCornwallHospitalsTrust/PatientInformation/Therapies/RCHT1536ManualLymphaticDrainage.pdf#page=1"
+  ],
+  [
+   "Masaż po wysiłku • badanie",
+   "https://pubmed.ncbi.nlm.nih.gov/19997015/"
+  ],
+  [
+   "Macmillan • onkologia",
+   "https://www.macmillan.org.uk/cancer-information-and-support/treatment/coping-with-treatment/complementary-therapies/massage-or-other-touch-therapies"
+  ],
+  [
+   "Minister Zdrowia • zakres czynności",
+   "https://eli.gov.pl/eli/DU/2025/626/ogl"
+  ]
+ ]
+}
