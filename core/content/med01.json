@@ -1,0 +1,758 @@
+{
+ "version": 1,
+ "source": "91ea13848d1472ebdf66f7eda2c892f263fd986a",
+ "sections": [
+  {
+   "title": "Przygotowanie gabinetu i unitu",
+   "items": [
+    [
+     "Wiedza",
+     "Sprawdź unit, lampę, ssak i ślinociąg. Przewody wodne obsługuj według instrukcji urządzenia i planu kontroli wody. Zdejmowane końcówki wielorazowe po każdym pacjencie oczyść i sterylizuj termicznie według instrukcji producenta. Płukanie nie zastępuje sterylizacji. Przygotuj powierzchnie dotykowe zgodnie z procedurą."
+    ],
+    [
+     "Wskazówka",
+     "Zawsze przygotuj jednorazowy kubeczek, śliniak z łańcuszkiem, ssak/ślinociąg oraz sterylny zestaw diagnostyczny (lusterko, zgłębnik, pęseta)."
+    ]
+   ],
+   "links": [
+    [
+     "CDC • końcówki",
+     "https://www.cdc.gov/dental-infection-control/hcp/dental-ipc-faqs/dental-handpieces.html"
+    ],
+    [
+     "CDC • gabinet",
+     "https://www.cdc.gov/dental-infection-control/hcp/summary/"
+    ]
+   ]
+  },
+  {
+   "title": "Dezynfekcja i sterylizacja (autoklaw)",
+   "items": [
+    [
+     "Wiedza",
+     "Zabezpiecz transport użytych narzędzi. Dobierz mycie, dezynfekcję i sterylizację do rodzaju wyrobu oraz instrukcji producenta. Po myciu i dezynfekcji sprawdź czystość, wysuszenie i sprawność. Dobierz opakowanie i zwalidowany cykl do wsadu. Przed zwolnieniem wsadu sprawdź wyniki kontroli i stan pakietów."
+    ],
+    [
+     "Wskazówka",
+     "Oznakuj pakiety zgodnie z procedurą, zapewnij identyfikowalność cyklu i sprawdź warunki przechowywania."
+    ]
+   ],
+   "links": [
+    [
+     "CDC • sterylizacja",
+     "https://www.cdc.gov/infection-control/hcp/disinfection-sterilization/steam-sterilization.html"
+    ],
+    [
+     "CDC • końcówki",
+     "https://www.cdc.gov/dental-infection-control/hcp/dental-ipc-faqs/dental-handpieces.html"
+    ]
+   ]
+  },
+  {
+   "title": "Praca na cztery ręce (ergonomia)",
+   "items": [
+    [
+     "Wiedza",
+     "Metoda pracy na cztery ręce minimalizuje ruchy lekarza i asystentki. Narzędzia przekazuje się uchwytem do dłoni lekarza w strefie wymiany, nigdy ponad oczami pacjenta."
+    ],
+    [
+     "Wskazówka",
+     "Ssak trzymaj pewnie i odciągaj policzek/język pacjenta, utrzymując czyste pole widzenia."
+    ]
+   ],
+   "links": [
+    [
+     "CKE MED.01",
+     "https://bip.cke.gov.pl/attachments/download/8414#page=5"
+    ],
+    [
+     "CDC • gabinet",
+     "https://www.cdc.gov/dental-infection-control/hcp/summary/"
+    ]
+   ]
+  },
+  {
+   "title": "Materiały stomatologiczne i masy",
+   "items": [
+    [
+     "Wiedza",
+     "Masy alginatowe zarabia się w misce gumowej szpatułką zgodnie z proporcjami producenta, wycisk należy wypłukać i zdezynfekować przed wysłaniem do laboratorium. Kompozyty przechowuje się z dala od światła."
+    ],
+    [
+     "Wskazówka",
+     "Cementy fosforanowe i szkłojonomerowe zarabia się na odpowiednich płytkach/bloczkach do jednolitej konsystencji."
+    ]
+   ],
+   "links": [
+    [
+     "CKE MED.01",
+     "https://bip.cke.gov.pl/attachments/download/8414#page=5"
+    ],
+    [
+     "CDC • gabinet",
+     "https://www.cdc.gov/dental-infection-control/hcp/summary/"
+    ]
+   ]
+  },
+  {
+   "title": "Dokumentacja i zapis diagramu (FDI)",
+   "items": [
+    [
+     "Wiedza",
+     "W systemie FDI (dwucyfrowym) pierwsza cyfra oznacza kwadrant (1–4 zęby stałe, 5–8 mleczne), a druga pozycję od linii pośrodkowej (1–8 w uzębieniu stałym, 1–5 w mlecznym). Np. 16 to górna prawa pierwsza trzonowa."
+    ],
+    [
+     "Wskazówka",
+     "Zapisuj wszystko czytelnie i na bieżąco – dyktowanie przez lekarza wymaga szybkiej reakcji."
+    ]
+   ],
+   "links": [
+    [
+     "FDI • diagram",
+     "https://www.ihacpa.gov.au/sites/default/files/2022-08/Clinical%20update%20-%20Dental%20services.pdf#page=4"
+    ]
+   ]
+  },
+  {
+   "title": "BHP, odpady medyczne i nagłe stany",
+   "items": [
+    [
+     "Wiedza",
+     "Kolor opakowania zależy od klasyfikacji odpadu. Zakaźne odpady miękkie umieszcza się w czerwonych workach, zakaźne ostre w czerwonych sztywnych pojemnikach odpornych na przekłucie. Nie każda rękawiczka jest zakaźna. Worki i pojemniki napełniaj najwyżej do 2/3 objętości."
+    ],
+    [
+     "Wskazówka",
+     "Po zakłuciu umyj miejsce wodą z mydłem, nie wyciskaj krwi. Natychmiast zgłoś ekspozycję i pilnie uzyskaj ocenę ryzyka HIV, HBV i HCV zgodnie z procedurą. Nie czekaj do końca dyżuru."
+    ]
+   ],
+   "links": [
+    [
+     "Odpady medyczne",
+     "https://eli.gov.pl/api/acts/DU/2017/1975/text.html"
+    ],
+    [
+     "Postępowanie po ekspozycji",
+     "https://www.gov.pl/attachment/3bd23c7a-e64a-485b-8122-6a0be4f91103#page=2"
+    ],
+    [
+     "RCUK • BLS dorosłych",
+     "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/adult-basic-life-support-guidelines"
+    ]
+   ]
+  }
+ ],
+ "cards": [
+  [
+   "FDI: Kwadrant 1",
+   "Górna prawa ćwiartka (zęby stałe)"
+  ],
+  [
+   "FDI: Kwadrant 3",
+   "Dolna lewa ćwiartka (zęby stałe)"
+  ],
+  [
+   "Zestaw diagnostyczny",
+   "Lusterko, zgłębnik, pęseta"
+  ],
+  [
+   "Czerwony sztywny pojemnik",
+   "Zakaźne odpady medyczne ostre (igły, skalpele)"
+  ],
+  [
+   "Do jakiej objętości zapełnia się worki z odpadami?",
+   "Maksymalnie do 2/3 objętości"
+  ],
+  [
+   "Czy samo osiągnięcie 134°C potwierdza sterylność?",
+   "Nie. Potrzebny jest właściwy zwalidowany cykl oraz ocena wyników kontroli i stanu pakietów."
+  ]
+ ],
+ "tests": [
+  {
+   "title": "MED.01",
+   "questions": [
+    [
+     "Co najlepiej pasuje do opisu „Widzenie pośrednie pola pracy”?",
+     [
+      "Lusterko",
+      "Pęseta",
+      "Ssak",
+      "Ślinociąg"
+     ],
+     0,
+     "Lusterko — Widzenie pośrednie pola pracy."
+    ],
+    [
+     "Co najlepiej pasuje do opisu „Przenoszenie drobnych elementów chwytem szczęk”?",
+     [
+      "Lusterko",
+      "Pęseta",
+      "Ssak",
+      "Ślinociąg"
+     ],
+     1,
+     "Pęseta — Przenoszenie drobnych elementów chwytem szczęk."
+    ],
+    [
+     "Co najlepiej pasuje do opisu „Odprowadzanie większej ilości płynu”?",
+     [
+      "Lusterko",
+      "Pęseta",
+      "Ssak",
+      "Ślinociąg"
+     ],
+     2,
+     "Ssak — Odprowadzanie większej ilości płynu."
+    ],
+    [
+     "Co najlepiej pasuje do opisu „Odprowadzanie śliny przy małym przepływie”?",
+     [
+      "Lusterko",
+      "Pęseta",
+      "Ssak",
+      "Ślinociąg"
+     ],
+     3,
+     "Ślinociąg — Odprowadzanie śliny przy małym przepływie."
+    ],
+    [
+     "Co najlepiej pasuje do opisu „Stały pierwszy trzonowiec górny prawy”?",
+     [
+      "16",
+      "26",
+      "36",
+      "46"
+     ],
+     0,
+     "16 — Stały pierwszy trzonowiec górny prawy."
+    ],
+    [
+     "Co najlepiej pasuje do opisu „Stały pierwszy trzonowiec górny lewy”?",
+     [
+      "16",
+      "26",
+      "36",
+      "46"
+     ],
+     1,
+     "26 — Stały pierwszy trzonowiec górny lewy."
+    ],
+    [
+     "Co najlepiej pasuje do opisu „Stały pierwszy trzonowiec dolny lewy”?",
+     [
+      "16",
+      "26",
+      "36",
+      "46"
+     ],
+     2,
+     "36 — Stały pierwszy trzonowiec dolny lewy."
+    ],
+    [
+     "Co najlepiej pasuje do opisu „Stały pierwszy trzonowiec dolny prawy”?",
+     [
+      "16",
+      "26",
+      "36",
+      "46"
+     ],
+     3,
+     "46 — Stały pierwszy trzonowiec dolny prawy."
+    ],
+    [
+     "Co najlepiej pasuje do opisu „Mleczny przyśrodkowy siekacz górny prawy”?",
+     [
+      "51",
+      "61",
+      "71",
+      "81"
+     ],
+     0,
+     "51 — Mleczny przyśrodkowy siekacz górny prawy."
+    ],
+    [
+     "Co najlepiej pasuje do opisu „Mleczny przyśrodkowy siekacz górny lewy”?",
+     [
+      "51",
+      "61",
+      "71",
+      "81"
+     ],
+     1,
+     "61 — Mleczny przyśrodkowy siekacz górny lewy."
+    ],
+    [
+     "Co najlepiej pasuje do opisu „Mleczny przyśrodkowy siekacz dolny lewy”?",
+     [
+      "51",
+      "61",
+      "71",
+      "81"
+     ],
+     2,
+     "71 — Mleczny przyśrodkowy siekacz dolny lewy."
+    ],
+    [
+     "Co najlepiej pasuje do opisu „Mleczny przyśrodkowy siekacz dolny prawy”?",
+     [
+      "51",
+      "61",
+      "71",
+      "81"
+     ],
+     3,
+     "81 — Mleczny przyśrodkowy siekacz dolny prawy."
+    ],
+    [
+     "Co najlepiej pasuje do opisu „Stały przyśrodkowy siekacz górny lewy”?",
+     [
+      "21",
+      "13",
+      "34",
+      "48"
+     ],
+     0,
+     "21 — Stały przyśrodkowy siekacz górny lewy."
+    ],
+    [
+     "Co najlepiej pasuje do opisu „Stały kieł górny prawy”?",
+     [
+      "21",
+      "13",
+      "34",
+      "48"
+     ],
+     1,
+     "13 — Stały kieł górny prawy."
+    ],
+    [
+     "Co najlepiej pasuje do opisu „Stały pierwszy przedtrzonowiec dolny lewy”?",
+     [
+      "21",
+      "13",
+      "34",
+      "48"
+     ],
+     2,
+     "34 — Stały pierwszy przedtrzonowiec dolny lewy."
+    ],
+    [
+     "Co najlepiej pasuje do opisu „Stały trzeci trzonowiec dolny prawy”?",
+     [
+      "21",
+      "13",
+      "34",
+      "48"
+     ],
+     3,
+     "48 — Stały trzeci trzonowiec dolny prawy."
+    ],
+    [
+     "Co najlepiej pasuje do opisu „Usuwanie zanieczyszczeń z narzędzi”?",
+     [
+      "Mycie",
+      "Pakowanie",
+      "Sterylizacja parowa",
+      "Kontrola wizualna"
+     ],
+     0,
+     "Mycie — Usuwanie zanieczyszczeń z narzędzi."
+    ],
+    [
+     "Co najlepiej pasuje do opisu „Utworzenie bariery sterylnej przed cyklem”?",
+     [
+      "Mycie",
+      "Pakowanie",
+      "Sterylizacja parowa",
+      "Kontrola wizualna"
+     ],
+     1,
+     "Pakowanie — Utworzenie bariery sterylnej przed cyklem."
+    ],
+    [
+     "Co najlepiej pasuje do opisu „Zwalidowany proces z użyciem pary nasyconej”?",
+     [
+      "Mycie",
+      "Pakowanie",
+      "Sterylizacja parowa",
+      "Kontrola wizualna"
+     ],
+     2,
+     "Sterylizacja parowa — Zwalidowany proces z użyciem pary nasyconej."
+    ],
+    [
+     "Co najlepiej pasuje do opisu „Sprawdzenie czystości i uszkodzeń wzrokiem”?",
+     [
+      "Mycie",
+      "Pakowanie",
+      "Sterylizacja parowa",
+      "Kontrola wizualna"
+     ],
+     3,
+     "Kontrola wizualna — Sprawdzenie czystości i uszkodzeń wzrokiem."
+    ],
+    [
+     "Co najlepiej pasuje do opisu „Maksymalna część wypełnienia worka na odpady medyczne”?",
+     [
+      "2/3",
+      "1–5",
+      "1–8",
+      "5–8"
+     ],
+     0,
+     "2/3 — Maksymalna część wypełnienia worka na odpady medyczne."
+    ],
+    [
+     "Co najlepiej pasuje do opisu „Zakres drugiej cyfry FDI dla zębów mlecznych”?",
+     [
+      "2/3",
+      "1–5",
+      "1–8",
+      "5–8"
+     ],
+     1,
+     "1–5 — Zakres drugiej cyfry FDI dla zębów mlecznych."
+    ],
+    [
+     "Co najlepiej pasuje do opisu „Zakres drugiej cyfry FDI dla zębów stałych”?",
+     [
+      "2/3",
+      "1–5",
+      "1–8",
+      "5–8"
+     ],
+     2,
+     "1–8 — Zakres drugiej cyfry FDI dla zębów stałych."
+    ],
+    [
+     "Co najlepiej pasuje do opisu „Numery ćwiartek uzębienia mlecznego”?",
+     [
+      "2/3",
+      "1–5",
+      "1–8",
+      "5–8"
+     ],
+     3,
+     "5–8 — Numery ćwiartek uzębienia mlecznego."
+    ],
+    [
+     "Co najlepiej pasuje do opisu „Miękkie odpady zakwalifikowane jako zakaźne”?",
+     [
+      "Czerwony worek",
+      "Sztywny czerwony pojemnik",
+      "Pakiet sterylizacyjny",
+      "Pojemnik transportowy na wyciski"
+     ],
+     0,
+     "Czerwony worek — Miękkie odpady zakwalifikowane jako zakaźne."
+    ],
+    [
+     "Co najlepiej pasuje do opisu „Zakaźne odpady ostre”?",
+     [
+      "Czerwony worek",
+      "Sztywny czerwony pojemnik",
+      "Pakiet sterylizacyjny",
+      "Pojemnik transportowy na wyciski"
+     ],
+     1,
+     "Sztywny czerwony pojemnik — Zakaźne odpady ostre."
+    ],
+    [
+     "Co najlepiej pasuje do opisu „Opakowanie czystego narzędzia do sterylizacji”?",
+     [
+      "Czerwony worek",
+      "Sztywny czerwony pojemnik",
+      "Pakiet sterylizacyjny",
+      "Pojemnik transportowy na wyciski"
+     ],
+     2,
+     "Pakiet sterylizacyjny — Opakowanie czystego narzędzia do sterylizacji."
+    ],
+    [
+     "Co najlepiej pasuje do opisu „Transport zabezpieczonego wycisku do pracowni”?",
+     [
+      "Czerwony worek",
+      "Sztywny czerwony pojemnik",
+      "Pakiet sterylizacyjny",
+      "Pojemnik transportowy na wyciski"
+     ],
+     3,
+     "Pojemnik transportowy na wyciski — Transport zabezpieczonego wycisku do pracowni."
+    ],
+    [
+     "Co najlepiej pasuje do opisu „Materiał wyciskowy na bazie soli kwasu alginowego”?",
+     [
+      "Alginat",
+      "Łyżka wyciskowa",
+      "Szpatułka",
+      "Miska gumowa"
+     ],
+     0,
+     "Alginat — Materiał wyciskowy na bazie soli kwasu alginowego."
+    ],
+    [
+     "Co najlepiej pasuje do opisu „Nośnik masy podczas pobierania wycisku”?",
+     [
+      "Alginat",
+      "Łyżka wyciskowa",
+      "Szpatułka",
+      "Miska gumowa"
+     ],
+     1,
+     "Łyżka wyciskowa — Nośnik masy podczas pobierania wycisku."
+    ],
+    [
+     "Co najlepiej pasuje do opisu „Narzędzie do ręcznego mieszania masy”?",
+     [
+      "Alginat",
+      "Łyżka wyciskowa",
+      "Szpatułka",
+      "Miska gumowa"
+     ],
+     2,
+     "Szpatułka — Narzędzie do ręcznego mieszania masy."
+    ],
+    [
+     "Co najlepiej pasuje do opisu „Elastyczne naczynie do mieszania alginatu”?",
+     [
+      "Alginat",
+      "Łyżka wyciskowa",
+      "Szpatułka",
+      "Miska gumowa"
+     ],
+     3,
+     "Miska gumowa — Elastyczne naczynie do mieszania alginatu."
+    ],
+    [
+     "Co najlepiej pasuje do opisu „Współpraca operatora i jednej asysty”?",
+     [
+      "Praca na cztery ręce",
+      "Strefa transferu",
+      "Pole zabiegowe",
+      "Dokumentacja"
+     ],
+     0,
+     "Praca na cztery ręce — Współpraca operatora i jednej asysty."
+    ],
+    [
+     "Co najlepiej pasuje do opisu „Obszar przekazywania narzędzi poza oczami pacjenta”?",
+     [
+      "Praca na cztery ręce",
+      "Strefa transferu",
+      "Pole zabiegowe",
+      "Dokumentacja"
+     ],
+     1,
+     "Strefa transferu — Obszar przekazywania narzędzi poza oczami pacjenta."
+    ],
+    [
+     "Co najlepiej pasuje do opisu „Obszar w jamie ustnej poddawany zabiegowi”?",
+     [
+      "Praca na cztery ręce",
+      "Strefa transferu",
+      "Pole zabiegowe",
+      "Dokumentacja"
+     ],
+     2,
+     "Pole zabiegowe — Obszar w jamie ustnej poddawany zabiegowi."
+    ],
+    [
+     "Co najlepiej pasuje do opisu „Utrwalanie przebiegu wizyty”?",
+     [
+      "Praca na cztery ręce",
+      "Strefa transferu",
+      "Pole zabiegowe",
+      "Dokumentacja"
+     ],
+     3,
+     "Dokumentacja — Utrwalanie przebiegu wizyty."
+    ],
+    [
+     "Co najlepiej pasuje do opisu „Urządzenie do automatycznej analizy rytmu i defibrylacji”?",
+     [
+      "AED",
+      "RKO",
+      "112",
+      "Ekspozycja zawodowa"
+     ],
+     0,
+     "AED — Urządzenie do automatycznej analizy rytmu i defibrylacji."
+    ],
+    [
+     "Co najlepiej pasuje do opisu „Resuscytacja krążeniowo-oddechowa”?",
+     [
+      "AED",
+      "RKO",
+      "112",
+      "Ekspozycja zawodowa"
+     ],
+     1,
+     "RKO — Resuscytacja krążeniowo-oddechowa."
+    ],
+    [
+     "Co najlepiej pasuje do opisu „Ogólny europejski numer alarmowy”?",
+     [
+      "AED",
+      "RKO",
+      "112",
+      "Ekspozycja zawodowa"
+     ],
+     2,
+     "112 — Ogólny europejski numer alarmowy."
+    ],
+    [
+     "Co najlepiej pasuje do opisu „Zakłucie igłą po pacjencie”?",
+     [
+      "AED",
+      "RKO",
+      "112",
+      "Ekspozycja zawodowa"
+     ],
+     3,
+     "Ekspozycja zawodowa — Zakłucie igłą po pacjencie."
+    ]
+   ]
+  }
+ ],
+ "scenarios": [
+  {
+   "title": "Utrata przytomności na fotelu",
+   "desc": "Podczas znieczulenia pacjent staje się blady, poci się i traci przytomność.",
+   "options": [
+    [
+     "Przerwij zabieg, wezwij zespół i pomoc 112/999, udrożnij drogi oddechowe i oceń oddech przez maksymalnie 10 sekund.",
+     true,
+     "Jeśli oddech nie jest prawidłowy, natychmiast rozpocznij RKO i użyj AED, gdy będzie dostępny. Przy prawidłowym oddechu zapewnij drożność dróg oddechowych i stale monitoruj oddech. Nie zakładaj, że to zwykłe omdlenie."
+    ],
+    [
+     "Posadzić pacjenta pionowo i kazać mu pić wodę.",
+     false,
+     "Błąd – pozycja pionowa pogarsza niedokrwienie mózgu, a pojenie nieprzytomnego grozi zachłyśnięciem."
+    ]
+   ]
+  },
+  {
+   "title": "Zakłucie używaną igłą",
+   "desc": "Podczas porządkowania tacki doszło do zakłucia palca igłą po pacjencie.",
+   "options": [
+    [
+     "Zakleić plastrem i dokończyć dzień pracy bez zgłaszania.",
+     false,
+     "Błąd krytyczny – wymaga to protokołu poekspozycyjnego!"
+    ],
+    [
+     "Umyć ranę wodą z mydłem, zabezpieczyć, natychmiast zgłosić i pilnie uzyskać pomoc poekspozycyjną.",
+     true,
+     "Wzorowe postępowanie BHP! (+25 XP)"
+    ]
+   ]
+  },
+  {
+   "title": "Awaria autoklawu (nieprawidłowy test)",
+   "desc": "Pasek wskaźnikowy po cyklu sterylizacji nie zmienił koloru na prawidłowy.",
+   "options": [
+    [
+     "Uznać pakiet za niesterylny, nie używać narzędzi, powtórzyć procedurę i zgłosić usterkę.",
+     true,
+     "Bezpieczeństwo pacjenta jest najważniejsze! (+25 XP)"
+    ],
+    [
+     "Użyć narzędzi, bo przecież było słychać, że autoklaw pracował.",
+     false,
+     "Błąd krytyczny – brak gwarancji sterylności grozi zakażeniem krzyżowym."
+    ]
+   ]
+  },
+  {
+   "title": "Segregacja odpadów po ekstrakcji",
+   "desc": "Na tacy zostały skrwawione gaziki i zużyta igła.",
+   "options": [
+    [
+     "Wszystko wrzucić razem do czarnego worka.",
+     false,
+     "Błąd – to odpady medyczne zakaźne i ostre."
+    ],
+    [
+     "Gaziki do czerwonego worka (zakaźne), a igłę do sztywnego czerwonego pojemnika (ostre).",
+     true,
+     "Idealna segregacja zgodna z przepisami! (+25 XP)"
+    ]
+   ]
+  },
+  {
+   "title": "Zapis zęba w karcie",
+   "desc": "Lekarz dyktuje: „próchnica na dolnej prawej szóstce stałej”. Jaki symbol FDI wpisujesz?",
+   "options": [
+    [
+     "46",
+     true,
+     "Zgadza się! Kwadrant 4 to dół prawy, 6 to pierwsza trzonowa. (+25 XP)"
+    ],
+    [
+     "16",
+     false,
+     "Błąd – 16 to górna prawa szóstka."
+    ]
+   ]
+  }
+ ],
+ "checklist": [],
+ "sources": [
+  [
+   "CKE MED.01",
+   "https://bip.cke.gov.pl/attachments/download/8414#page=5"
+  ],
+  [
+   "CKE • egzamin",
+   "https://bip.cke.gov.pl/attachments/download/9076#page=9"
+  ],
+  [
+   "CDC • końcówki",
+   "https://www.cdc.gov/dental-infection-control/hcp/dental-ipc-faqs/dental-handpieces.html"
+  ],
+  [
+   "CDC • gabinet",
+   "https://www.cdc.gov/dental-infection-control/hcp/summary/"
+  ],
+  [
+   "CDC • sterylizacja",
+   "https://www.cdc.gov/infection-control/hcp/disinfection-sterilization/steam-sterilization.html"
+  ],
+  [
+   "CDC • końcówki",
+   "https://www.cdc.gov/dental-infection-control/hcp/dental-ipc-faqs/dental-handpieces.html"
+  ],
+  [
+   "CKE MED.01",
+   "https://bip.cke.gov.pl/attachments/download/8414#page=5"
+  ],
+  [
+   "CDC • gabinet",
+   "https://www.cdc.gov/dental-infection-control/hcp/summary/"
+  ],
+  [
+   "CKE MED.01",
+   "https://bip.cke.gov.pl/attachments/download/8414#page=5"
+  ],
+  [
+   "CDC • gabinet",
+   "https://www.cdc.gov/dental-infection-control/hcp/summary/"
+  ],
+  [
+   "FDI • diagram",
+   "https://www.ihacpa.gov.au/sites/default/files/2022-08/Clinical%20update%20-%20Dental%20services.pdf#page=4"
+  ],
+  [
+   "Odpady medyczne",
+   "https://eli.gov.pl/api/acts/DU/2017/1975/text.html"
+  ],
+  [
+   "Postępowanie po ekspozycji",
+   "https://www.gov.pl/attachment/3bd23c7a-e64a-485b-8122-6a0be4f91103#page=2"
+  ],
+  [
+   "RCUK • BLS dorosłych",
+   "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/adult-basic-life-support-guidelines"
+  ]
+ ]
+}
