@@ -1,0 +1,38 @@
+[
+  {
+    "id": "med14",
+    "title": "Opiekun medyczny",
+    "code": "MED.14",
+    "original": "https://hgrzyb01-oss.github.io/Opiekun-med-14/"
+  },
+  {
+    "id": "med13",
+    "title": "Terapeuta zajęciowy",
+    "code": "MED.13",
+    "original": "https://hgrzyb01-oss.github.io/Terapeuta-Zaj-ciowy-/"
+  },
+  {
+    "id": "med01",
+    "title": "Asystentka stomatologiczna",
+    "code": "MED.01",
+    "original": "https://hgrzyb01-oss.github.io/Asystenrka-Stomatologiczna-/"
+  },
+  {
+    "id": "med10",
+    "title": "Technik masażysta",
+    "code": "MED.10",
+    "original": "https://hgrzyb01-oss.github.io/Technik-masazysta-you-/"
+  },
+  {
+    "id": "spo04",
+    "title": "Opiekunka dziecięca",
+    "code": "SPO.04",
+    "original": "https://hgrzyb01-oss.github.io/Opiekun-dzieciecy-/"
+  },
+  {
+    "id": "it",
+    "title": "Technik informatyk i programista",
+    "code": "INF.02 / 03 / 04",
+    "original": "https://hgrzyb01-oss.github.io/programista-informatyk/"
+  }
+]
