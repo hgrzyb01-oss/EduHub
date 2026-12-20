@@ -1,0 +1,12 @@
+{
+  "name": "EduHub – Akademia Zawodowa",
+  "short_name": "EduHub",
+  "description": "Platforma edukacyjna, fiszki, egzaminy i symulatory zawodowe (m.in. MED.14).",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F8FAFC",
+  "theme_color": "#2563EB",
+  "lang": "pl",
+  "orientation": "portrait-primary"
+}
