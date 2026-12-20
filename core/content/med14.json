@@ -1,0 +1,729 @@
+{
+ "version": 1,
+ "source": "42ebf18e95cdf773bf733ca7f9194a2923a49d9f",
+ "sections": [
+  {
+   "title": "Podstawy opieki",
+   "items": [
+    [
+     "Pacjent i jego prawa",
+     "Pacjentem jest osoba, która zwraca się o świadczenie zdrowotne lub z niego korzysta u podmiotu udzielającego świadczeń zdrowotnych albo osoby wykonującej zawód medyczny. Może być zdrowa, np. przyjść na szczepienie."
+    ],
+    [
+     "Godność i zgoda",
+     "Przed czynnością wyjaśnij jej cel, zapytaj o zgodę i osłoń pacjenta. Przy odmowie rutynowej czynności przerwij, zapytaj o przyczynę bez nacisku i przekaż informację zespołowi. Szczególne sytuacje dotyczące zgody rozstrzyga się zgodnie z prawem. Traktuj relację o bólu poważnie i zgłoś jego nasilenie."
+    ],
+    [
+     "Gdzie udziela się pomocy?",
+     "POZ to podstawowa opieka zdrowotna, AOS to ambulatoryjna opieka specjalistyczna. Do systemu ochrony zdrowia należą też szpitale, opieka długoterminowa i hospicja. MOPS to miejski ośrodek pomocy społecznej, DPS to dom pomocy społecznej."
+    ],
+    [
+     "Samoopieka",
+     "Ustal, co osoba może bezpiecznie wykonać sama. Pomagaj w pozostałych czynnościach i ponownie oceniaj potrzeby. Określenie „e-pacjent” potocznie opisuje osobę korzystającą z cyfrowych narzędzi zdrowotnych."
+    ],
+    [
+     "Jak przebiega pięcioetapowy model procesu pielęgnowania?",
+     "Ocena stanu → rozpoznanie problemów → planowanie celów i działań → realizacja → ocena wyników. Gdy stan się zmienia, ponów ocenę. To model dydaktyczny. Opiekun rozpoznaje potrzeby w granicach kwalifikacji."
+    ],
+    [
+     "Jak wspierać podmiotowość pacjenta?",
+     "Zapytaj o preferencje i zgodę, zapewnij intymność, słuchaj relacji o bólu i wspieraj samodzielność."
+    ],
+    [
+     "Czym różnią się trzy poziomy profilaktyki?",
+     "Pierwotna zapobiega chorobie, np. przez szczepienia. Wtórna służy wczesnemu wykryciu i interwencji. Przykładem jest mammografia przesiewowa u osób bez objawów z grupy docelowej. Trzeciorzędowa ogranicza następstwa choroby, np. poprzez rehabilitację po udarze."
+    ],
+    [
+     "Badania przesiewowe",
+     "Test HPV HR, cytologia i kolonoskopia mogą służyć profilaktyce zgodnie z programem i wskazaniami. Badanie z powodu objawów jest diagnostyczne. Nie czekaj z objawami na kolejny termin przesiewu."
+    ]
+   ],
+   "links": [
+    [
+     "Prawa pacjenta • art. 3, 9, 13–18, 20–22",
+     "https://eli.gov.pl/eli/DU/2024/581/ogl"
+    ],
+    [
+     "NCBI • proces pielęgnowania",
+     "https://www.ncbi.nlm.nih.gov/books/NBK499937/"
+    ],
+    [
+     "WHO Europa • poziomy profilaktyki",
+     "https://iris.who.int/handle/10665/382855"
+    ],
+    [
+     "CKE • informator dla zawodu",
+     "https://bip.cke.gov.pl/attachments/download/9260"
+    ],
+    [
+     "NFZ • profilaktyka raka szyjki macicy",
+     "https://www.nfz.gov.pl/aktualnosci/aktualnosci-centrali/wczesniej-niedostepny-teraz-zrobisz-go-na-nfz-test-hpv-hr-skuteczniejsza-profilaktyka-raka-szyjki-macicy%2C8841.html"
+    ]
+   ],
+   "table": [
+    [
+     "Poziom",
+     "Cel",
+     "Przykład"
+    ],
+    [
+     "Pierwotna",
+     "Zapobiec zachorowaniu",
+     "Szczepienie"
+    ],
+    [
+     "Wtórna",
+     "Wykryć chorobę wcześnie",
+     "Mammografia przesiewowa"
+    ],
+    [
+     "Trzeciorzędowa",
+     "Ograniczyć następstwa",
+     "Rehabilitacja po udarze"
+    ]
+   ]
+  },
+  {
+   "title": "Adaptacja i plan opieki",
+   "items": [
+    [
+     "Czym jest syndrom poszpitalny?",
+     "To opisywany w literaturze przejściowy okres zwiększonej podatności na problemy zdrowotne po wypisie. Może dojść do ponownego przyjęcia z innego powodu. Czas trwania jest zmienny. Okres obserwacji w badaniu nie wyznacza granicy objawów."
+    ],
+    [
+     "Obciążenia podczas pobytu",
+     "Choroba, bezruch, niedostateczne żywienie, zakłócony sen i stres mogą pogarszać sprawność. Obserwuj spożycie i tolerancję posiłków. Potrzeby energetyczne i białkowe są indywidualne. Ćwiczenia, także izometryczne (napięcie bez wyraźnego ruchu w stawie), dostosuj do zaleceń i swoich uprawnień."
+    ],
+    [
+     "Po co pomagać pacjentowi w adaptacji?",
+     "Aby zmniejszyć lęk i ułatwić współpracę. Przedstaw się, pokaż dzwonek i toaletę, omów rytm oddziału. Sprawdź, czy pacjent słyszy i rozumie wyjaśnienia."
+    ],
+    [
+     "Nagła dezorientacja wymaga pilnej reakcji",
+     "Nowe splątanie, wahania uwagi, wycofanie lub nietypowa senność w ciągu godzin lub dni mogą oznaczać majaczenie. Zapewnij bezpieczeństwo, zgłoś zmianę natychmiast pielęgniarce lub lekarzowi i podaj czas początku. Pomóż w orientacji, zapewnij okulary i aparat słuchowy, jeśli pacjent ich używa."
+    ],
+    [
+     "Jak zapobiegać odleżynom?",
+     "Obserwuj skórę, odciążaj pięty i zmieniaj pozycję według indywidualnego planu. Chroń przed wilgocią i tarciem. Nie masuj zaczerwienień. Odciąż i zgłoś nieblednącą zmianę. Materac wspiera profilaktykę. Uwzględnij zalecone żywienie i ograniczenia płynów."
+    ],
+    [
+     "Co zawiera indywidualny plan opieki?",
+     "Potrzeby i zasoby pacjenta, cel, działania, odpowiedzialne osoby, termin i ocenę efektu. Poniższe siedem sytuacji to przykłady. Dobór problemów zależy od pacjenta."
+    ],
+    [
+     "Kaszel lub mokry głos podczas karmienia",
+     "Przerwij podawanie jedzenia i płynów, oceń oddychanie i pilnie powiadom personel. Nie próbuj przepajać. Jeśli pacjent nie może mówić, skutecznie kaszleć lub oddychać, natychmiast wezwij pomoc i rozpocznij pierwszą pomoc przy zadławieniu. Nie czekaj na raport."
+    ]
+   ],
+   "links": [
+    [
+     "Krumholz • oryginalny opis syndromu",
+     "https://pmc.ncbi.nlm.nih.gov/articles/PMC3688067/"
+    ],
+    [
+     "NICE CG103 • majaczenie",
+     "https://www.nice.org.uk/guidance/cg103/chapter/Recommendations"
+    ],
+    [
+     "NICE CG179 • odleżyny",
+     "https://www.nice.org.uk/guidance/cg179/chapter/Recommendations"
+    ],
+    [
+     "NHS • zaburzenia połykania",
+     "https://www.nhs.uk/symptoms/swallowing-problems-dysphagia/"
+    ],
+    [
+     "Pierwsza pomoc • zadławienie",
+     "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/first-aid-guidelines"
+    ]
+   ],
+   "table": [
+    [
+     "Problem",
+     "Działanie",
+     "Jak sprawdzić efekt?"
+    ],
+    [
+     "Lęk",
+     "Wysłuchaj obaw, ustal sposób wezwania pomocy.",
+     "Pacjent pokazuje, jak wezwie pomoc."
+    ],
+    [
+     "Higiena",
+     "Zapewnij prywatność, pomóż w myciu, pielęgnacji jamy ustnej i zmianie bielizny.",
+     "Oceń komfort i stan skóry po toalecie."
+    ],
+    [
+     "Ryzyko odleżyn",
+     "Odciąż miejsca ucisku zgodnie z planem.",
+     "Sprawdź skórę po zmianie pozycji i zgłoś zmiany."
+    ],
+    [
+     "Jedzenie i picie",
+     "Sprawdź możliwość karmienia doustnego, pozycję i zaleconą konsystencję.",
+     "Odnotuj spożycie oraz objawy trudności z połykaniem."
+    ],
+    [
+     "Ryzyko upadku",
+     "Usuń przeszkody, zablokuj koła łóżka, dobierz wysokość i pomoc przy transferze.",
+     "Sprawdź dostęp do dzwonka i potrzebę asekuracji."
+    ],
+    [
+     "Osamotnienie",
+     "Zaproponuj rozmowę i kontakt z wybraną osobą za zgodą pacjenta.",
+     "Zapytaj, czy potrzebuje dalszego wsparcia."
+    ],
+    [
+     "Nieznajomość oddziału",
+     "Omów plan dnia, posiłki i badania w zakresie swojej roli.",
+     "Poproś o opisanie planu własnymi słowami."
+    ]
+   ]
+  },
+  {
+   "title": "Kompetencje i komunikacja",
+   "items": [
+    [
+     "Zakres czynności",
+     "Sprawdź kwalifikacje oraz właściwą część załącznika nr 5 do rozporządzenia Ministra Zdrowia z 22 kwietnia 2025 r. Dla każdej czynności sprawdź wymóg zlecenia i warunki wykonania. Procedura placówki nie rozszerza uprawnień. Pytania o rozpoznanie choroby i decyzje terapeutyczne przekaż osobie uprawnionej."
+    ],
+    [
+     "Jak sprawdzić swoje postępowanie po dyżurze?",
+     "Co zrobiłem, czego zaniechałem i komu przekazałem ważne informacje? To pomoc do samooceny. Ustawa reguluje odpowiedzialność zawodową za zawinione naruszenie przepisów związanych z wykonywaniem zawodu. Zależnie od okoliczności możliwa jest też odpowiedzialność pracownicza, cywilna lub karna."
+    ],
+    [
+     "Jak zastosować schemat FAKT – DZIAŁANIE – DALEJ?",
+     "„O 12.10 pacjent zaczął kaszleć przy piciu. Przerwałem podawanie płynu. Proszę o pilną ocenę połykania”. To przykład skrótu pamięciowego. Wskaż pacjenta, adresata i pilność. Stosuj zasady dokumentacji placówki."
+    ],
+    [
+     "Co zrobić z pilną sprawą poza kompetencjami?",
+     "Zadbaj o bezpieczeństwo, wezwij właściwą osobę i upewnij się, że przejęła zgłoszenie. Przy zagrożeniu życia uruchom alarm i udziel pierwszej pomocy. W razie braku reakcji wezwij dalszą pomoc."
+    ],
+    [
+     "Priorytety i błędy",
+     "Najpierw reaguj na bezpośrednie zagrożenia. Zaplanuj pozostałe zadania. Zgłaszaj pomyłki, odmowę, niejasne polecenia i opóźnienia wpływające na opiekę. Przy kolizji zadań wskaż ryzyko i poproś konkretną osobę o przejęcie zadania."
+    ],
+    [
+     "Rodzina i tajemnica",
+     "„Widzę, że się Pan martwi. Sprawdzę, kto może udzielić informacji”. Zweryfikuj uprawnienie rozmówcy. Samo pokrewieństwo nie daje automatycznie dostępu do wszystkich danych. Istotne ryzyko przekaż uprawnionym członkom zespołu w niezbędnym zakresie, nawet gdy rodzina prosi o przemilczenie."
+    ]
+   ],
+   "links": [
+    [
+     "Minister Zdrowia • Dz.U. 2025 poz. 626, załącznik 5",
+     "https://eli.gov.pl/eli/DU/2025/626/ogl"
+    ],
+    [
+     "Ustawa o niektórych zawodach medycznych",
+     "https://eli.gov.pl/eli/DU/2025/1730/ogl"
+    ],
+    [
+     "Prawa pacjenta i poufność",
+     "https://eli.gov.pl/eli/DU/2024/581/ogl"
+    ]
+   ]
+  },
+  {
+   "title": "Stres i wypalenie",
+   "items": [
+    [
+     "Jak odróżnić eustres od dystresu?",
+     "Eustres opisuje stres odbierany jako mobilizujący, dystres wiąże się z przeciążeniem. Ta sama sytuacja może być różnie odbierana. Silne napięcie może zawęzić uwagę i zwiększyć ryzyko przeoczeń."
+    ],
+    [
+     "Jak WHO opisuje wypalenie w ICD-11?",
+     "Przewlekły stres w pracy, z którym nie udało się skutecznie poradzić, może prowadzić do wyczerpania, dystansu psychicznego wobec pracy lub cynizmu oraz obniżonej skuteczności zawodowej. WHO klasyfikuje wypalenie jako zjawisko zawodowe, poza kategorią chorób."
+    ],
+    [
+     "Jak wykorzystać trzy kręgi wpływu?",
+     "To ćwiczenie organizacyjne. Sam mogę zgłosić ryzyko. Z zespołem mogę uzgodnić podział zadań. Decyzje kadrowe należą do kierownictwa, któremu mogę zgłosić problem."
+    ],
+    [
+     "Kiedy szukać wsparcia?",
+     "Zmęczenie po jednym dyżurze nie przesądza o wypaleniu. Utrzymujące się dolegliwości skonsultuj ze specjalistą. Zagrożenia organizacyjne zgłoś przełożonemu."
+    ]
+   ],
+   "links": [
+    [
+     "WHO • wypalenie zawodowe w ICD-11",
+     "https://www.who.int/standards/classifications/frequently-asked-questions/burn-out-an-occupational-phenomenon"
+    ]
+   ]
+  },
+  {
+   "title": "BHP i ppoż.",
+   "items": [
+    [
+     "Kiedy pomieszczenie pracy jest pomieszczeniem stałej pracy?",
+     "Gdy ten sam pracownik przebywa w nim łącznie ponad 4 godziny w ciągu doby. Dokładnie 4 godziny nie przekraczają progu."
+    ],
+    [
+     "Organizacja pracy",
+     "Teren zakładu obejmuje przestrzeń i obiekty w dyspozycji pracodawcy. Miejsce pracy to wyznaczona przez pracodawcę przestrzeń, do której pracownik ma dostęp w związku z pracą. Liczą się powierzchnia, wysokość, oświetlenie, wentylacja, temperatura i drogi ewakuacji. Zaplecze higienicznosanitarne obejmuje m.in. szatnie, umywalnie, natryski, ustępy i jadalnie."
+    ],
+    [
+     "Czynniki środowiska pracy",
+     "Według skutku wyróżnia się czynniki niebezpieczne (uraz), szkodliwe (pogorszenie zdrowia) i uciążliwe (dyskomfort, zmęczenie). Według charakteru można rozróżnić m.in. fizyczne, chemiczne, biologiczne i psychofizyczne. Przykłady to hałas, środki chemiczne, drobnoustroje i obciążenie psychiczne."
+    ],
+    [
+     "Wypadek przy pracy",
+     "Oceń bezpieczeństwo, zaalarmuj otoczenie, wezwij potrzebną pomoc (112 lub 999) i udziel pierwszej pomocy bez zwłoki. Powiadom przełożonego niezwłocznie. Pracodawca zabezpiecza miejsce do wyjaśnienia przyczyn. Ratowanie osób lub mienia i zapobieganie zagrożeniu ma pierwszeństwo przed zachowaniem układu przedmiotów."
+    ],
+    [
+     "Pożar w placówce",
+     "Ostrzeż zagrożonych, uruchom alarm zgodnie z instrukcją i wezwij straż przez 112. Stosuj plan ewakuacji oddziału i polecenia kierującego. Pomóż osobom niesamodzielnym zgodnie z przydziałem. Nie wchodź w dym, nie używaj zwykłej windy i nie wracaj po rzeczy. Zgłoś się we wskazanym bezpiecznym miejscu."
+    ],
+    [
+     "Jak rozpoznać znaki bezpieczeństwa?",
+     "Biały symbol na zielonym tle wskazuje m.in. drogę ewakuacji lub wyjście. Biały symbol na czerwonym tle wskazuje sprzęt przeciwpożarowy, np. gaśnicę lub hydrant."
+    ],
+    [
+     "Co oznaczają grupy pożarów?",
+     "A – stałe materiały zwykle tworzące żar, B – ciecze i topiące się ciała stałe, C – gazy, D – metale, F – tłuszcze i oleje w urządzeniach kuchennych. Napięcie elektryczne to dodatkowe zagrożenie."
+    ],
+    [
+     "Zapłon i gaszenie",
+     "Źródłem zapłonu może być płomień, iskra, żar lub gorąca powierzchnia. Gaszenie podejmuj wyłącznie przy małym pożarze, odpowiednim przeszkoleniu i bezpiecznej drodze odwrotu. Sprawdź oznaczenia gaśnicy i ograniczenia dla urządzeń pod napięciem."
+    ],
+    [
+     "Czym różnią się dwa podejścia do ergonomii?",
+     "Koncepcyjna uwzględnia potrzeby człowieka podczas projektowania. Korekcyjna ulepsza istniejące stanowisko, np. przez zastąpienie stałego łóżka regulowanym."
+    ],
+    [
+     "Zmęczenie i środowisko",
+     "Senność, spowolnienie reakcji, bóle mięśni, rozdrażnienie i błędy mogą sygnalizować zmęczenie. Zgłoś ryzyko i poproś o wsparcie. Oszczędzaj zasoby z zachowaniem higieny i segreguj odpady według procedury placówki."
+    ]
+   ],
+   "links": [
+    [
+     "Ogólne przepisy BHP • § 2 i załączniki",
+     "https://eli.gov.pl/eli/DU/2003/1650/ogl"
+    ],
+    [
+     "PIP • wypadek przy pracy",
+     "https://www.pip.gov.pl/dla-pracodawcow/porady-prawne/wypadek-przy-pracy"
+    ],
+    [
+     "PSP • grupy pożarów",
+     "https://www.gov.pl/web/kgpsp/gasnice---zasady-rozmieszczania"
+    ],
+    [
+     "P377 • płonący wyciek gazu",
+     "https://www.gov.pl/attachment/69a75b3b-ffb2-40e8-a76c-3611ba0a55bb"
+    ],
+    [
+     "Poradnik bezpieczeństwa • pożar",
+     "https://www.gov.pl/web/poradnikbezpieczenstwa/pozar"
+    ]
+   ],
+   "table": [
+    [
+     "Grupa",
+     "Przykład",
+     "Zasada"
+    ],
+    [
+     "A",
+     "Drewno, papier",
+     "Użyj sprzętu oznaczonego A."
+    ],
+    [
+     "B",
+     "Benzyna, parafina",
+     "Sprawdź oznaczenie B. Nie rozpryskuj cieczy strumieniem wody."
+    ],
+    [
+     "C",
+     "Propan, metan",
+     "Nie gaś płonącego wycieku, jeśli nie można bezpiecznie zatrzymać wypływu. Oddal się i wezwij straż. Nie zakładaj, że gaśnica CO₂ nadaje się do gazów."
+    ],
+    [
+     "D",
+     "Magnez",
+     "Potrzebny jest specjalny środek dobrany do metalu."
+    ],
+    [
+     "F",
+     "Olej we frytownicy",
+     "Nie zalewaj wodą. Wymagany jest środek do grupy F."
+    ]
+   ]
+  },
+  {
+   "title": "Organizacja nauki",
+   "items": [
+    [
+     "Wskazówki do wypróbowania",
+     "Dopasuj naukę do czasu i sił. Zacznij od kilku fiszek, spróbuj odpowiedzieć z pamięci i sprawdź wynik. Wróć do błędów po przerwie. Wykorzystaj własne notatki. Po gorszym dniu zmniejsz porcję materiału. To propozycje organizacji nauki, bez gwarancji ochrony przed wypaleniem."
+    ]
+   ],
+   "links": []
+  }
+ ],
+ "cards": [
+  [
+   "Jak przebiega pięcioetapowy model procesu pielęgnowania?",
+   "Ocena stanu → rozpoznanie problemów → planowanie celów i działań → realizacja → ocena wyników. Gdy stan się zmienia, ponów ocenę. To model dydaktyczny. Opiekun rozpoznaje potrzeby w granicach kwalifikacji."
+  ],
+  [
+   "Jak wspierać podmiotowość pacjenta?",
+   "Zapytaj o preferencje i zgodę, zapewnij intymność, słuchaj relacji o bólu i wspieraj samodzielność."
+  ],
+  [
+   "Czym różnią się trzy poziomy profilaktyki?",
+   "Pierwotna zapobiega chorobie, np. przez szczepienia. Wtórna służy wczesnemu wykryciu i interwencji. Przykładem jest mammografia przesiewowa u osób bez objawów z grupy docelowej. Trzeciorzędowa ogranicza następstwa choroby, np. poprzez rehabilitację po udarze."
+  ],
+  [
+   "Czym jest syndrom poszpitalny?",
+   "To opisywany w literaturze przejściowy okres zwiększonej podatności na problemy zdrowotne po wypisie. Może dojść do ponownego przyjęcia z innego powodu. Czas trwania jest zmienny. Okres obserwacji w badaniu nie wyznacza granicy objawów."
+  ],
+  [
+   "Po co pomagać pacjentowi w adaptacji?",
+   "Aby zmniejszyć lęk i ułatwić współpracę. Przedstaw się, pokaż dzwonek i toaletę, omów rytm oddziału. Sprawdź, czy pacjent słyszy i rozumie wyjaśnienia."
+  ],
+  [
+   "Jak zapobiegać odleżynom?",
+   "Obserwuj skórę, odciążaj pięty i zmieniaj pozycję według indywidualnego planu. Chroń przed wilgocią i tarciem. Nie masuj zaczerwienień. Odciąż i zgłoś nieblednącą zmianę. Materac wspiera profilaktykę. Uwzględnij zalecone żywienie i ograniczenia płynów."
+  ],
+  [
+   "Co zawiera indywidualny plan opieki?",
+   "Potrzeby i zasoby pacjenta, cel, działania, odpowiedzialne osoby, termin i ocenę efektu. Poniższe siedem sytuacji to przykłady. Dobór problemów zależy od pacjenta."
+  ],
+  [
+   "Jak sprawdzić swoje postępowanie po dyżurze?",
+   "Co zrobiłem, czego zaniechałem i komu przekazałem ważne informacje? To pomoc do samooceny. Ustawa reguluje odpowiedzialność zawodową za zawinione naruszenie przepisów związanych z wykonywaniem zawodu. Zależnie od okoliczności możliwa jest też odpowiedzialność pracownicza, cywilna lub karna."
+  ],
+  [
+   "Jak zastosować schemat FAKT – DZIAŁANIE – DALEJ?",
+   "„O 12.10 pacjent zaczął kaszleć przy piciu. Przerwałem podawanie płynu. Proszę o pilną ocenę połykania”. To przykład skrótu pamięciowego. Wskaż pacjenta, adresata i pilność. Stosuj zasady dokumentacji placówki."
+  ],
+  [
+   "Co zrobić z pilną sprawą poza kompetencjami?",
+   "Zadbaj o bezpieczeństwo, wezwij właściwą osobę i upewnij się, że przejęła zgłoszenie. Przy zagrożeniu życia uruchom alarm i udziel pierwszej pomocy. W razie braku reakcji wezwij dalszą pomoc."
+  ],
+  [
+   "Jak odróżnić eustres od dystresu?",
+   "Eustres opisuje stres odbierany jako mobilizujący, dystres wiąże się z przeciążeniem. Ta sama sytuacja może być różnie odbierana. Silne napięcie może zawęzić uwagę i zwiększyć ryzyko przeoczeń."
+  ],
+  [
+   "Jak WHO opisuje wypalenie w ICD-11?",
+   "Przewlekły stres w pracy, z którym nie udało się skutecznie poradzić, może prowadzić do wyczerpania, dystansu psychicznego wobec pracy lub cynizmu oraz obniżonej skuteczności zawodowej. WHO klasyfikuje wypalenie jako zjawisko zawodowe, poza kategorią chorób."
+  ],
+  [
+   "Jak wykorzystać trzy kręgi wpływu?",
+   "To ćwiczenie organizacyjne. Sam mogę zgłosić ryzyko. Z zespołem mogę uzgodnić podział zadań. Decyzje kadrowe należą do kierownictwa, któremu mogę zgłosić problem."
+  ],
+  [
+   "Kiedy pomieszczenie pracy jest pomieszczeniem stałej pracy?",
+   "Gdy ten sam pracownik przebywa w nim łącznie ponad 4 godziny w ciągu doby. Dokładnie 4 godziny nie przekraczają progu."
+  ],
+  [
+   "Jak rozpoznać znaki bezpieczeństwa?",
+   "Biały symbol na zielonym tle wskazuje m.in. drogę ewakuacji lub wyjście. Biały symbol na czerwonym tle wskazuje sprzęt przeciwpożarowy, np. gaśnicę lub hydrant."
+  ],
+  [
+   "Co oznaczają grupy pożarów?",
+   "A – stałe materiały zwykle tworzące żar, B – ciecze i topiące się ciała stałe, C – gazy, D – metale, F – tłuszcze i oleje w urządzeniach kuchennych. Napięcie elektryczne to dodatkowe zagrożenie."
+  ],
+  [
+   "Czym różnią się dwa podejścia do ergonomii?",
+   "Koncepcyjna uwzględnia potrzeby człowieka podczas projektowania. Korekcyjna ulepsza istniejące stanowisko, np. przez zastąpienie stałego łóżka regulowanym."
+  ]
+ ],
+ "tests": [
+  {
+   "title": "MED.14 • krótki quiz",
+   "questions": [
+    [
+     "Które działanie należy do profilaktyki wtórnej?",
+     [
+      "Szczepienia ochronne",
+      "Badania przesiewowe (screening)",
+      "Rehabilitacja po udarze"
+     ],
+     1,
+     "Profilaktyka wtórna to wczesne wykrywanie choroby zanim da objawy."
+    ],
+    [
+     "Jaki jest pierwszy etap procesu pielęgnowania?",
+     [
+      "Planowanie opieki",
+      "Ocena stanu pacjenta",
+      "Ocena wyników"
+     ],
+     1,
+     "Proces pielęgnowania zawsze zaczynamy od zebrania danych i oceny stanu pacjenta."
+    ],
+    [
+     "Jaką barwę mają znaki ewakuacyjne w BHP?",
+     [
+      "Czerwoną z białym symbolem",
+      "Zieloną z białym symbolem",
+      "Żółtą z czarnym symbolem"
+     ],
+     1,
+     "Znaki ewakuacyjne są zielone z białym symbolem."
+    ],
+    [
+     "Co oznacza standard SBAR w komunikacji w zespole medycznym?",
+     [
+      "Schemat resuscytacji",
+      "Sytuacja, Tło, Ocena, Rekomendacja",
+      "Zasadę zmiany opatrunku"
+     ],
+     1,
+     "SBAR (Situation, Background, Assessment, Recommendation) to uznany schemat jasnego przekazywania informacji o stanie pacjenta."
+    ]
+   ]
+  }
+ ],
+ "scenarios": [
+  {
+   "title": "07:00 – Przekazanie dyżuru",
+   "desc": "• Pan Jan – silna duszność.\n• Pani Maria – poranna toaleta.\n• Pan Marek – nie chce śniadania.\n\nDo kogo idziesz najpierw?",
+   "options": [
+    [
+     "Do pana Jana – pozycja półwysoka i wezwanie pielęgniarki/lekarza.",
+     true,
+     "Idealny priorytet (ABC)!"
+    ],
+    [
+     "Do pani Marii – toaleta jest w planie.",
+     false,
+     "Higiena czeka, gdy ktoś ma duszność."
+    ],
+    [
+     "Do pana Marka – śniadanie nie może wystygnąć.",
+     false,
+     "Odmowa posiłku nie zagraża życiu w ciągu minut."
+    ]
+   ]
+  },
+  {
+   "title": "07:45 – Profilaktyka odleżyn",
+   "desc": "Zaczerwienienie nieblednące po ucisku (I stopień). Co robisz?",
+   "options": [
+    [
+     "Masuję oliwką.",
+     false,
+     "Błąd! Masowanie odleżyny I stopnia pogłębia uszkodzenie."
+    ],
+    [
+     "Odciążam miejsce, osuszam skórę i zgłaszam pielęgniarce.",
+     true,
+     "Świetnie! Odciążenie i zgłoszenie zatrzymują odleżynę."
+    ],
+    [
+     "Zaklejam zwykłym plastrem.",
+     false,
+     "Plaster odcina dostęp powietrza."
+    ]
+   ]
+  },
+  {
+   "title": "08:30 – Bezpieczny transfer",
+   "desc": "Pacjent z niedowładem prawostronnym. Jak ustawiasz wózek?",
+   "options": [
+    [
+     "Po chorej stronie i ciągnę za pachy.",
+     false,
+     "Grozi uszkodzeniem stawu barkowego."
+    ],
+    [
+     "Hamulce zablokowane, wózek po zdrowej (lewej) stronie pod kątem 30–45°.",
+     true,
+     "Wzorowo! Bezpieczna ergonomia."
+    ],
+    [
+     "Podnoszę samodzielnie siłą pleców.",
+     false,
+     "Ryzyko urazu kręgosłupa."
+    ]
+   ]
+  },
+  {
+   "title": "09:15 – Odmowa posiłku",
+   "desc": "Pani Maria mówi: „Nie będę jadła tej zupy”.",
+   "options": [
+    [
+     "Przypominam, że regulamin wymaga jedzenia.",
+     false,
+     "Autorytarny ton buduje opór."
+    ],
+    [
+     "Siadam na wysokości wzroku i spokojnie pytam, co się dzieje.",
+     true,
+     "Brawo! Empatia buduje zaufanie."
+    ],
+    [
+     "Zabieram tacę bez słowa.",
+     false,
+     "Pomijasz ważny sygnał."
+    ]
+   ]
+  },
+  {
+   "title": "10:00 – Kontrola parametrów",
+   "desc": "Ciśnienie 165/95 mmHg, tętno 102/min. Co robisz?",
+   "options": [
+    [
+     "Czekam do wieczora.",
+     false,
+     "Wynik wymaga szybkiej reakcji."
+    ],
+    [
+     "Zapisuję wynik i godzinę, od razu informuję pielęgniarkę.",
+     true,
+     "Działanie zgodne z kompetencjami!"
+    ],
+    [
+     "Podaję podwójną dawkę leku.",
+     false,
+     "Opiekun nie decyduje o dawkach leków."
+    ]
+   ]
+  },
+  {
+   "title": "10:30 – Ryzyko upadku",
+   "desc": "Pacjent z zawrotami głowy chce sam wstać po mokrej podłodze.",
+   "options": [
+    [
+     "Pozwalam iść samemu.",
+     false,
+     "Bardzo wysokie ryzyko upadku."
+    ],
+    [
+     "Wycieram podłogę, zabezpieczam otoczenie i asekuruję.",
+     true,
+     "Świetnie! Usunąłeś zagrożenie."
+    ],
+    [
+     "Daję krzesło na kółkach.",
+     false,
+     "Niestabilny sprzęt grozi urazem."
+    ]
+   ]
+  },
+  {
+   "title": "11:00 – Higiena jamy ustnej",
+   "desc": "Pacjent nieprzytomny. Jaka pozycja głowy?",
+   "options": [
+    [
+     "Na boku, aby zabezpieczyć przed zachłyśnięciem.",
+     true,
+     "Pozycja boczna chroni drogi oddechowe."
+    ],
+    [
+     "Płasko na wznak.",
+     false,
+     "Ryzyko zachłyśnięcia."
+    ],
+    [
+     "Pomijam higienę.",
+     false,
+     "Higiena jamy ustnej zapobiega infekcjom."
+    ]
+   ]
+  },
+  {
+   "title": "11:45 – Raportowanie (SBAR)",
+   "desc": "Przekazujesz informację o mniejszej ilości płynów u pani Marii.",
+   "options": [
+    [
+     "„Pani Maria dziś marudzi”.",
+     false,
+     "To etykieta, nie fakt."
+    ],
+    [
+     "Podaję fakty: ile wypiła, kiedy ostatnio i co mnie niepokoi (SBAR).",
+     true,
+     "Raport oparty na faktach zgodnie ze schematem SBAR!"
+    ],
+    [
+     "Nic nie mówię.",
+     false,
+     "Błąd zaniechania."
+    ]
+   ]
+  }
+ ],
+ "checklist": [],
+ "sources": [
+  [
+   "Prawa pacjenta • art. 3, 9, 13–18, 20–22",
+   "https://eli.gov.pl/eli/DU/2024/581/ogl"
+  ],
+  [
+   "NCBI • proces pielęgnowania",
+   "https://www.ncbi.nlm.nih.gov/books/NBK499937/"
+  ],
+  [
+   "WHO Europa • poziomy profilaktyki",
+   "https://iris.who.int/handle/10665/382855"
+  ],
+  [
+   "CKE • informator dla zawodu",
+   "https://bip.cke.gov.pl/attachments/download/9260"
+  ],
+  [
+   "NFZ • profilaktyka raka szyjki macicy",
+   "https://www.nfz.gov.pl/aktualnosci/aktualnosci-centrali/wczesniej-niedostepny-teraz-zrobisz-go-na-nfz-test-hpv-hr-skuteczniejsza-profilaktyka-raka-szyjki-macicy%2C8841.html"
+  ],
+  [
+   "Krumholz • oryginalny opis syndromu",
+   "https://pmc.ncbi.nlm.nih.gov/articles/PMC3688067/"
+  ],
+  [
+   "NICE CG103 • majaczenie",
+   "https://www.nice.org.uk/guidance/cg103/chapter/Recommendations"
+  ],
+  [
+   "NICE CG179 • odleżyny",
+   "https://www.nice.org.uk/guidance/cg179/chapter/Recommendations"
+  ],
+  [
+   "NHS • zaburzenia połykania",
+   "https://www.nhs.uk/symptoms/swallowing-problems-dysphagia/"
+  ],
+  [
+   "Pierwsza pomoc • zadławienie",
+   "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/first-aid-guidelines"
+  ],
+  [
+   "Minister Zdrowia • Dz.U. 2025 poz. 626, załącznik 5",
+   "https://eli.gov.pl/eli/DU/2025/626/ogl"
+  ],
+  [
+   "Ustawa o niektórych zawodach medycznych",
+   "https://eli.gov.pl/eli/DU/2025/1730/ogl"
+  ],
+  [
+   "Prawa pacjenta i poufność",
+   "https://eli.gov.pl/eli/DU/2024/581/ogl"
+  ],
+  [
+   "WHO • wypalenie zawodowe w ICD-11",
+   "https://www.who.int/standards/classifications/frequently-asked-questions/burn-out-an-occupational-phenomenon"
+  ],
+  [
+   "Ogólne przepisy BHP • § 2 i załączniki",
+   "https://eli.gov.pl/eli/DU/2003/1650/ogl"
+  ],
+  [
+   "PIP • wypadek przy pracy",
+   "https://www.pip.gov.pl/dla-pracodawcow/porady-prawne/wypadek-przy-pracy"
+  ],
+  [
+   "PSP • grupy pożarów",
+   "https://www.gov.pl/web/kgpsp/gasnice---zasady-rozmieszczania"
+  ],
+  [
+   "P377 • płonący wyciek gazu",
+   "https://www.gov.pl/attachment/69a75b3b-ffb2-40e8-a76c-3611ba0a55bb"
+  ],
+  [
+   "Poradnik bezpieczeństwa • pożar",
+   "https://www.gov.pl/web/poradnikbezpieczenstwa/pozar"
+  ]
+ ]
+}
