@@ -1,0 +1,97 @@
+<!doctype html><html lang="pl"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EduHub · Szkoły i licencje</title>
+<link rel="stylesheet" href="../assets/styles/tokens.css">
+<style>
+*{box-sizing:border-box}body{max-width:1040px;margin:auto;padding:20px;background:#f5f8fc;color:#122743;font:16px/1.5 system-ui;overflow-wrap:anywhere}
+header,.row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}header{padding:10px 0 24px}a{color:#174bb1;text-decoration:none;font-weight:650}header>a{font-size:23px;letter-spacing:-1px}
+button,input,select,.link{background:white;border:1px solid #d5dfeb;border-radius:12px;padding:11px 14px;min-height:44px;color:#183252;font:inherit;max-width:100%;min-width:0}button,.link{cursor:pointer;font-size:14px;font-weight:650}button:hover,.link:hover{border-color:#2159c8}.primary{background:#2159c8;color:white;border-color:#2159c8}button:disabled{opacity:.6}
+article,section{background:white;border:1px solid #dfe7ef;border-radius:20px;padding:clamp(16px,3vw,26px);box-shadow:0 3px 14px #153d6606;margin-bottom:16px}.hero{background:linear-gradient(112deg,#e1f4ef,#edf2ff);border:none}h1,h2,h3{letter-spacing:-.03em;line-height:1.2;margin:8px 0 14px}h1{font-size:clamp(28px,5vw,40px)}p{color:#475971;margin:8px 0 14px}small{font-weight:750;color:#00695c;letter-spacing:.04em}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(204px,100%),1fr));gap:12px;margin:12px 0}.grid article{margin:0}.metric{font-size:30px;font-weight:760}label{display:block;font-weight:600;font-size:14px}label input,label select{display:block;width:100%;margin-top:5px;font-weight:400;font-size:16px}
+.tag{display:inline-block;font-size:13px;border-radius:24px;padding:6px 12px;background:#fff0d6;color:#815119;font-weight:700}.ok{background:#dcf6ec;color:#066354}progress{width:100%;accent-color:#088572}#notice{position:sticky;bottom:12px;color:white;background:#193151;border-radius:12px;padding:12px}#notice:empty{display:none}[hidden]{display:none!important}
+@media print{header,button,.link,#notice,.actions{display:none}article,section{break-inside:avoid;box-shadow:none}}
+</style>
+<header><a href="../">‹ EduHub</a><div class="row"><a href="pilot.html#teacher">Panel nauczyciela</a><button id="mode"></button></div></header>
+<section class="hero"><small id="badge"></small><h1>Szkoły i licencje</h1><p id="info"></p></section>
+<main></main><div role="status" id="notice"></div>
+<script>
+const $=q=>document.querySelector(q),main=$('main'),cloud=location.search==='?registry',key='eh.schools.v1'
+const today=()=>new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Warsaw'}).format(new Date())
+const add=(date,n)=>new Date(Date.parse(date)+n*86400000).toISOString().slice(0,10)
+const day=d=>d.split('-').reverse().join('.')
+const esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+const levels=['Pilotaż','Szkoła','Placówka'],states=['Aktywna','Zaplanowana','Wygasła','Wstrzymana']
+const status=(s,d=today())=>s.paused?3:d<s.start?1:d>s.end?2:0
+const fresh=()=>({name:'',plan:0,start:today(),end:add(today(),29),students:30,teachers:2,used:0,staff:0,paused:false,version:0})
+let list=[],write,query='',filter='',message,busy=false
+function note(t){clearTimeout(message);$('#notice').textContent=t;message=setTimeout(()=>$('#notice').textContent='',6000)}
+$('#badge').textContent=cloud?'SUPERADMIN · FIREBASE':'SUPERADMIN · DEMONSTRACJA'
+$('#info').textContent=cloud?'Weryfikuję uprawnienia…':'Dane przykładowe zapisują się w tej przeglądarce. Używaj fikcyjnych nazw. Zmiany nie przyznają dostępu ani nie uruchamiają opłat.'
+$('#mode').textContent=cloud?'Wróć do demonstracji':'Rejestr administratora'
+$('#mode').onclick=()=>location.href=cloud?'schools.html':'schools.html?registry'
+function tag(s){return '<span class="tag '+(status(s)===0?'ok':'')+'">'+states[status(s)]+'</span>'}
+function metric(k,v){return '<article><small>'+k+'</small><div class="metric">'+v+'</div></article>'}
+function dashboard(){
+ const active=list.filter(s=>status(s)===0)
+ main.innerHTML='<div class="grid">'+metric('Organizacje',list.length)+metric('Aktywne licencje',active.length)+metric('Wygasną w ciągu 7 dni',active.filter(s=>s.end<=add(today(),7)).length)+'</div><section><div class="row"><h2>Organizacje</h2><button class="primary" onclick="edit(-1)">+ Dodaj organizację</button></div><div class="grid"><label>Szukaj<input type="search" id="search" placeholder="Nazwa szkoły lub placówki"></label><label>Status<select id="filter"><option value="">Wszystkie</option>'+states.map((t,i)=>'<option value="'+i+'">'+t+'</option>').join('')+'</select></label></div></section><div id="rows"></div>'
+ $('#search').value=query;$('#filter').value=filter
+ $('#search').oninput=e=>{query=e.target.value;rows()};$('#filter').onchange=e=>{filter=e.target.value;rows()};rows()
+}
+function rows(){
+ $('#rows').innerHTML=list.map((s,i)=>s.name.toLowerCase().includes(query.trim().toLowerCase())&&(!filter||status(s)===+filter)?'<article><div class="row"><small>'+levels[s.plan]+'</small>'+tag(s)+'</div><h2>'+esc(s.name)+'</h2><p>'+day(s.start)+' – '+day(s.end)+' · Uczniowie '+s.used+'/'+s.students+' · Kadra '+s.staff+'/'+s.teachers+'</p><div class="row"><button class="primary" onclick="director('+i+')">Widok dyrekcji</button><button onclick="edit('+i+')">Edytuj licencję</button></div></article>':'').join('')||'<section>Brak organizacji w tym widoku.</section>'
+}
+function director(i){
+ const s=list[i]
+ main.innerHTML='<button onclick="dashboard()">‹ Organizacje</button><section style="margin-top:14px"><div class="row"><small>PODGLĄD DYREKCJI · '+levels[s.plan]+'</small>'+tag(s)+'</div><h2>'+esc(s.name)+'</h2><p>Okres dostępu od '+day(s.start)+' do '+day(s.end)+' włącznie.</p><div class="grid">'+[['Uczniowie',s.used,s.students],['Kadra',s.staff,s.teachers]].map(([k,u,l])=>metric(k,u+' / '+l+'<progress aria-label="'+k+'" value="'+u+'" max="'+l+'"></progress>')).join('')+'</div><p>Liczby miejsc wpisano ręcznie. Widok pokazuje plan wykorzystania licencji.</p></section><section><h2>Propozycja zajęć MED.14</h2><ol><li>Nauczyciel sprawdza treść zadania „Przyjęcie na oddział”.</li><li>Grupa wykonuje ćwiczenie i przekazuje kody samooceny.</li><li>Nauczyciel omawia z grupą najtrudniejsze kryterium.</li></ol><div class="row"><a class="link" href="pilot.html#teacher">Pokaż narzędzia nauczyciela →</a><button onclick="print()">Drukuj / PDF</button></div></section>'
+}
+function edit(i){
+ const s=list[i]||fresh()
+ main.innerHTML='<section><h2>'+(i<0?'Nowa organizacja':'Edycja licencji')+'</h2><form><label>Nazwa organizacji<input required maxlength="90" id="org" value="'+esc(s.name)+'"></label><div class="grid"><label>Pakiet<select id="plan">'+levels.map((n,k)=>'<option value="'+k+'">'+n+'</option>').join('')+'</select></label><label>Stan<select id="paused"><option value="0">Według dat</option><option value="1">Wstrzymana</option></select></label></div><div class="grid"><label>Od<input type="date" required id="start" min="2020-01-01" max="2099-12-31"></label><label>Do włącznie<input type="date" required id="end" min="2020-01-01" max="2100-12-31"></label></div><div class="row"><button type="button" id="trial">30 dni od początku</button><button type="button" id="renew">Przedłuż o 365 dni</button></div><div class="grid">'+[['students','Limit uczniów'],['used','Zajęte przez uczniów'],['teachers','Limit kadry'],['staff','Zajęte przez kadrę']].map(([k,t])=>'<label>'+t+'<input type="number" id="'+k+'" required min="'+(['students','teachers'].includes(k)?1:0)+'" max="100000" value="'+Number(s[k])+'"></label>').join('')+'</div><p>Podaj tylko łączne liczby. Nie wpisuj nazwisk ani danych kontaktowych.</p><div class="row"><button type="button" onclick="dashboard()">Anuluj</button><button id="submit" class="primary">Zapisz licencję</button></div></form></section>'
+ for(const k of ['start','end','plan'])$('#'+k).value=s[k]
+ $('#paused').value=+s.paused
+ $('#trial').onclick=()=>{if($('#start').value)$('#end').value=add($('#start').value,29)}
+ $('#renew').onclick=()=>{$('#end').value=add($('#end').value>=today()?$('#end').value: add(today(),-1),365)}
+ $('form').onsubmit=async e=>{
+ e.preventDefault();if(busy)return
+ const x={name:$('#org').value.trim(),paused:$('#paused').value==='1',start:$('#start').value,end:$('#end').value,version:s.version+1}
+ for(const k of ['students','teachers','used','staff','plan'])x[k]=+$('#'+k).value
+ if(!x.name||x.end<x.start)return note('Sprawdź nazwę i kolejność dat.')
+ if(x.used>x.students||x.staff>x.teachers)return note('Zajęte miejsca przekraczają limit.')
+ busy=true;$('#submit').disabled=true
+ try{const id=s.id||crypto.randomUUID();await write(id,x);const record={...x,id};if(i<0)list.unshift(record);else list[i]=record
+ query=filter='';dashboard();note(cloud?'Zapisano w rejestrze':'Zapisano lokalnie w demonstracji')}
+ catch{note('Nie zapisano. Sprawdź dostęp i odśwież rejestr przed kolejną zmianą.')}
+ finally{busy=false;if($('#submit'))$('#submit').disabled=false}
+ }
+}
+async function registry(){
+ try{
+ const base='https://www.gstatic.com/firebasejs/13.5.1/firebase-'
+ const [config,app,auth,fs]=await Promise.all([import('./core/config.js'),...['app','auth','firestore'].map(n=>import(base+n+'.js'))])
+ const client=app.initializeApp(config.FIREBASE_CONFIG),session=auth.getAuth(client)
+ await session.authStateReady()
+ const user=session.currentUser
+ if(!user||(await user.getIdTokenResult(true)).claims.role!=='superadmin'){
+ $('#info').textContent='Rejestr wymaga roli SuperAdmin. Zaloguj się na uprawnione konto w EduHub i wróć tutaj.';return
+ }
+ const db=fs.getFirestore(client),ref=fs.collection(db,'schoolLicenses')
+ auth.onAuthStateChanged(session,u=>{if(u?.uid!==user.uid){main.replaceChildren();location.reload()}})
+ const snap=await fs.getDocsFromServer(ref)
+ list=snap.docs.map(d=>({...d.data(),id:d.id}))
+ write=(id,x)=>fs.runTransaction(db,async tx=>{
+ const target=fs.doc(ref,id),doc=await tx.get(target)
+ if((doc.exists()?doc.data().version:0)!==x.version-1)throw Error('conflict')
+ tx.set(target,x)
+ })
+ $('#info').textContent='Rejestr administratora · wpisy w Firebase. Statusy służą do planowania. Nie zmieniają uprawnień użytkowników ani płatności.'
+ dashboard()
+ }catch{main.replaceChildren();$('#info').textContent='Rejestr niedostępny. Sprawdź połączenie oraz reguły Firestore. Nie zapisano żadnych zmian.'}
+}
+if(cloud)registry()
+else{
+ const demo={...fresh(),name:'Akademia Pomorska · szkoła przykładowa',used:18,staff:1,id:'demo'}
+ list=[demo]
+ try{const saved=JSON.parse(localStorage.getItem(key));if(Array.isArray(saved))list=saved}catch{}
+ write=async(id,x)=>localStorage.setItem(key,JSON.stringify([{...x,id},...list.filter(v=>v.id!==id)]))
+ dashboard()
+}
+</script></html>
