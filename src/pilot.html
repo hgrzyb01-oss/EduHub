@@ -1,0 +1,115 @@
+<!doctype html><html lang="pl"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EduHub • Pracownia zawodowa</title>
+<link rel="stylesheet" href="../assets/styles/tokens.css">
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:980px;background:var(--bg);color:var(--text);padding:16px;font:16px/1.55 system-ui;overflow-wrap:anywhere}
+header,nav,.row{display:flex;flex-wrap:wrap;align-items:center;gap:8px}header{justify-content:space-between;padding:10px 0 24px}a{color:#174cb8;text-decoration:none}header>a{font-weight:850;font-size:23px;letter-spacing:-1px}nav a,button,select,input,textarea,.link{font:inherit;border:1px solid var(--border);background:white;color:var(--text);border-radius:12px;padding:10px 14px;max-width:100%;min-height:44px}
+nav a,button,.link{font-size:14px;font-weight:650;cursor:pointer}button:hover,a:hover{border-color:var(--primary);text-decoration:underline}nav [aria-current],.primary{background:#2157cb;color:white;border-color:#2157cb}
+section,article{padding:clamp(16px,3vw,30px);margin:14px 0;background:white;box-shadow:var(--shadow-card);border-radius:20px;border:1px solid var(--border)}
+.hero{background:linear-gradient(115deg,#eef5ff,#e2f8f2);border:none}h1,h2,h3{line-height:1.2;letter-spacing:-.03em;margin:8px 0 14px}h1{font-size:clamp(28px,5vw,43px)}h2{font-size:23px}
+p,footer{color:var(--muted)}small,strong{color:#076961;font-weight:750}small{letter-spacing:.06em;text-transform:uppercase}label{display:block;margin:12px 0}textarea,select{width:100%;margin-top:5px}input[type=checkbox]{min-height:0;width:20px;height:20px;vertical-align:middle;accent-color:#087768}progress{width:100%;accent-color:#087768}code{display:block;font-size:17px;padding:12px;background:#eff5ff;border-radius:12px;margin:12px 0;user-select:all}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(255px,100%),1fr));gap:12px}.grid article{margin:0}footer{font-size:14px;margin:25px 0}#note{position:sticky;bottom:10px;background:#173465;color:white;padding:12px;border-radius:12px}#note:empty{display:none}
+@media print{header,button,nav,#note,footer,.noPrint{display:none}section,article{break-inside:avoid;box-shadow:none}}
+</style>
+<header><a href="../">‹ EduHub</a><nav><a href="#practice">Praktyka</a><a href="#teacher">Panel nauczyciela</a><a href="#plans">Pakiety</a></nav></header>
+<main></main><footer>Autorskie ćwiczenia pisemne do omówienia z nauczycielem. Wymagają recenzji przed użyciem do oceniania. Nie są arkuszami CKE. Używaj wyłącznie fikcyjnych danych.</footer><div id="note" role="status"></div>
+<script>
+const tasks=[
+['MED.14','Przyjęcie na oddział','Pan Jan po raz pierwszy jest na oddziale. Nie wie, jak poprosić o pomoc. Słabo słyszy w hałasie i prosi, by córka nie uczestniczyła w rozmowie. Przygotuj plan pierwszej rozmowy i krótką notatkę dla zespołu.',
+['Przedstawiasz siebie i cel spotkania','Uwzględniasz prośbę o rozmowę bez córki','Proponujesz spokojne miejsce i krótkie komunikaty','Pytasz, jak pacjent wezwie pomoc','W notatce oddzielasz wypowiedź od obserwacji'],
+'Przykład pytania kontrolnego — „Jak poprosi Pan o pomoc, gdy zostanie Pan sam?” W notatce przytocz prośbę pacjenta i opisz, co udało się ustalić.'],
+['MED.14','Raport po dyżurze','O 9.00 pani Ewa odmówiła udziału w zajęciach grupowych. Powiedziała „Wolę porozmawiać w ciszy”. O 11.00 wybrała czytanie. Kolega proponuje wpisać „nie współpracuje”. Napisz raport i zaproponuj pytanie na kolejny dyżur.',
+['Zachowujesz kolejność i obie godziny','Zapisujesz odmowę bez etykiet','Przytaczasz preferencję pacjentki','Wskazujesz wybraną aktywność','Pytasz o preferencje na kolejny dzień'],
+'Przykład — „O 9.00 odmówiła zajęć grupowych. Poprosiła o rozmowę w ciszy. O 11.00 wybrała czytanie”. Zapisz propozycję następnej rozmowy osobno.'],
+['MED.14','Samodzielność i wybór','Pan Leon chce sam wybrać ubranie. Prosi o pomoc tylko w odczytaniu oznaczeń. Rodzina nalega, by zdecydować za niego. Zapisz dialog i plan uzgodnienia zakresu wsparcia.',
+['Rozmowę kierujesz do pana Leona','Nazywasz zachowaną umiejętność','Pytasz o zgodę na pomoc','Pozostawiasz wybór rozmówcy','Ustalasz, jak sprawdzicie satysfakcję'],
+'Zapytaj, które oznaczenia odczytać. Zapisz zakres uzgodnionej pomocy i to, czy odpowiadał rozmówcy.'],
+['MED.02','Czytelna karta edukacji','Pacjentka prosi o krótkie podsumowanie spotkania dużym drukiem. W projekcie są skróty, długi akapit oraz numer telefonu innej osoby. Przygotuj plan korekty i pytanie o zrozumienie.',
+['Usuwasz cudze dane z projektu','Uwzględniasz większy druk','Rozwijasz skróty','Dzielisz tekst na krótkie punkty','Zadajesz otwarte pytanie sprawdzające'],
+'W projekcie zostaw tylko potrzebne informacje. Zapytaj, które punkty odbiorczyni chciałaby omówić własnymi słowami.'],
+['MED.12','Spójność dokumentacji','W rejestrze figurują wpisy R17 i R18. Oba wskazują dokument D4, lecz w D4 występuje wyłącznie R17. Przygotuj zgłoszenie rozbieżności dla osoby odpowiedzialnej za dokumentację.',
+['Wymieniasz trzy identyfikatory','Wskazujesz zgodność R17','Opisujesz brak potwierdzenia R18','Nie dopisujesz brakujących faktów','Ustalasz adresata i miejsce odnotowania odpowiedzi'],
+'Wniosek — brak potwierdzenia R18 w D4. Poproś o weryfikację powiązania i odnotowanie wyniku.'],
+['SPO.02','Plan aktywności','Pani Irena interesuje się fotografią. Chce poznać sąsiadkę, ale nie lubi dużych grup. Dysponuje albumem i wolnym wtorkiem. Przygotuj propozycję spotkania i sposób oceny.',
+['Wskazujesz zainteresowanie','Wykorzystujesz dostępny album','Proponujesz spotkanie w małym gronie','Pytasz o zgodę i termin','Planujesz pytanie o ocenę spotkania'],
+'Zaproponuj wspólne przeglądanie zdjęć we wtorek. Ustal, czy i kogo zaprosić, a potem zapytaj o chęć powtórzenia spotkania.']]
+const $=q=>document.querySelector(q),main=$('main'),key='edu.pilot.1',random=()=>crypto.randomUUID().slice(0,8).toUpperCase()
+let db={groups:[],history:[]},timer,msg,active=false
+try{db=JSON.parse(localStorage.getItem(key))||db}catch{}
+function note(t){clearTimeout(msg);$('#note').textContent=t;msg=setTimeout(()=>$('#note').textContent='',4500)}
+function save(){try{localStorage.setItem(key,JSON.stringify(db))}catch{note('Zapis niedostępny. Zostaw kartę otwartą.')}}
+async function copy(t){try{await navigator.clipboard.writeText(t);note('Skopiowano')}catch{prompt('Skopiuj tekst',t)}}
+const choice=()=>'<label>Zadanie<select id="task">'+tasks.map(([c,t],i)=>'<option value="'+i+'">'+c+' · '+t+'</option>').join('')+'</select></label><label>Czas ćwiczenia<select id="minutes">'+[10,20,30].map(m=>'<option value="'+m+'">'+m+' minut</option>').join('')+'</select></label>'
+const hero=(tag,title,body)=>'<section class="hero"><small>'+tag+'</small><h1>'+title+'</h1><p>'+body+'</p></section>'
+function practice(){
+ main.innerHTML=hero('6 zadań · 4 kwalifikacje','Próba praktyczna','Przeczytaj opis, napisz odpowiedź i oceń ją według pięciu kryteriów. Czas jest orientacyjny. Odpowiedź znika po wyjściu.')+'<section>'+choice()+'<button class="primary" id="start">Zacznij próbę</button></section><section><h2>Ostatnie samooceny</h2><p>Na tym urządzeniu · maksymalnie 20 prób</p>'+db.history.map(h=>'<p>'+tasks[h.i][1]+' · '+points(h.bits)+'/5'+(h.code?'<code>'+h.code+'</code>':'')+'</p>').join('')+'<button onclick="clearHistory()">Wyczyść historię</button></section>'
+ $('#start').onclick=()=>run(+$('#task').value,+$('#minutes').value)
+}
+function clearHistory(){if(confirm('Usunąć historię prób z tej przeglądarki?')){db.history=[];save();practice()}}
+const points=bits=>bits.split('1').length-1
+function run(i,m,g){
+ const [c,t,q,r,example]=tasks[i]
+ active=true
+ main.innerHTML=hero(c,t,q)+'<section><strong id="clock"></strong><label>Twoja odpowiedź<textarea rows="9" maxlength="4000" placeholder="Bez nazwisk i danych pacjentów"></textarea></label><button class="primary" id="review">Przejdź do samooceny</button><div id="criteria"></div></section>'
+ const end=Date.now()+m*60000
+ function tick(){const s=Math.ceil((end-Date.now())/1000);$('#clock').textContent=s>0?'Pozostało '+Math.floor(s/60)+' min '+s%60+' s':'Czas minął. Możesz dokończyć odpowiedź.'}
+ tick();timer=setInterval(tick,1000)
+ $('#review').onclick=()=>{
+ if(!$('textarea').value.trim())return note('Najpierw wpisz odpowiedź.')
+ clearInterval(timer);$('#clock').textContent='Samoocena';$('#review').hidden=true
+ $('#criteria').innerHTML='<p>'+example+'</p>'+r.map(x=>'<label><input type="checkbox"> '+x+'</label>').join('')+'<button id="finish" class="primary">Zapisz wynik</button>'
+ $('#finish').onclick=()=>{
+ const bits=Array.from(document.querySelectorAll('input'),e=>+e.checked).join(''),code=g?g+'-'+random()+'-'+bits:''
+ db.history.unshift({i,bits,code});db.history.length=Math.min(20,db.history.length);save();active=false
+ $('#criteria').innerHTML='<h2>Samoocena · '+points(bits)+'/5</h2>'+(points(bits)<5?'Do poprawy<ul>'+r.filter((_,k)=>bits[k]==='0').map(x=>'<li>'+x+'</li>').join('')+'</ul>':'Omów odpowiedź z nauczycielem.')+(g?'<p>Przekaż nauczycielowi tylko kod samooceny. Zawiera identyfikator zadania, losowy numer próby i pięć ocen.</p><code>'+code+'</code><button id="copy">Kopiuj kod</button>':'')+' <button onclick="print()">Drukuj pracę</button> <button onclick="location.hash=\'practice\';practice()">Wróć do ćwiczeń</button>'
+ if(g)$('#copy').onclick=()=>copy(code)
+ }
+ }
+}
+const matchCode=/^([A-F0-9]{8})-([A-F0-9]{8})-([01]{5})$/
+function teacher(){
+ main.innerHTML=hero('Pilotaż · narzędzia lokalne','Panel nauczyciela','Utwórz link dla grupy i zbierz kody samooceny. Zestawienia są dostępne w tej przeglądarce dla każdego, kto ma do niej dostęp. Uczniowie nie muszą zakładać kont.')+'<section><h2>Nowe zajęcia</h2>'+choice()+'<div class="row"><button id="create" class="primary">Utwórz zadanie</button><button onclick="group(-1)">Zobacz przykładowy raport</button></div></section><section><h2>Moje zajęcia</h2>'+ (db.groups.map((g,j)=>'<p><button onclick="group('+j+')">'+tasks[g.i][1]+' · '+g.id+' · prób '+g.rows.length+'</button></p>').join('')||'Tutaj pojawią się utworzone zadania.')+'</section>'
+ $('#create').onclick=()=>{db.groups.unshift({i:+$('#task').value,m:+$('#minutes').value,id:random(),rows:[]});save();group(0)}
+}
+function append(g,t){
+ const a=t.trim().toUpperCase().match(matchCode)
+ if(!a||a[1]!==g.id)return 'Sprawdź kod i numer zajęć.'
+ if(g.rows.some(x=>x[0]===a[2]))return 'Ta próba jest już w raporcie.'
+ g.rows.push([a[2],a[3]])
+}
+function group(j){
+ const demo=j===-1,g=demo?{i:0,m:10,id:'DEMO',rows:['11101','11011','11101','11111','11001'].map((x,i)=>[i,x])}:db.groups[j]
+ const [c,t,q,r]=tasks[g.i],n=g.rows.length,counts=r.map((_,k)=>g.rows.filter(x=>x[1][k]==='1').length)
+ const link=location.origin+location.pathname+'#work/'+g.i+'/'+g.m+'/'+g.id
+ main.innerHTML='<button onclick="teacher()">‹ Moje zajęcia</button>'+hero(demo?'Dane przykładowe · 5 prób':c+' · '+g.id,t,q)+(demo?'':'<section class="noPrint"><h2>1. Udostępnij zadanie · '+g.m+' min</h2><code id="url"></code><button id="share">Kopiuj link</button> <a id="open" class="link" target="_blank" rel="noopener">Otwórz jak uczeń</a><h2 style="margin-top:24px">2. Zbierz samooceny</h2><label>Kod od ucznia <input id="entry" autocomplete="off" maxlength="23" placeholder="XXXXXXXX-XXXXXXXX-11101"></label><button class="primary" id="add">Dodaj do raportu</button></section>')+'<section><h2>Raport grupy · '+n+' prób</h2><p>Kody są deklaracjami uczniów. Jedna osoba może wykonać kilka prób. Wyniki służą do dyskusji na zajęciach.</p>'+(n?'<strong>Średnia '+(counts.reduce((a,b)=>a+b)/n).toFixed(1)+' / 5</strong>'+r.map((text,k)=>'<label>'+text+' · '+counts[k]+'/'+n+'<progress max="'+n+'" value="'+counts[k]+'"></progress></label>').join('')+'<p>'+(Math.min(...counts)<n?'Do omówienia — '+r[counts.indexOf(Math.min(...counts))]:'Grupa zaznaczyła wszystkie kryteria.')+'</p><button onclick="print()">Drukuj raport / PDF</button>':'Czekam na pierwszą samoocenę.')+'</section>'
+ if(demo)return
+ $('#url').textContent=link;$('#open').href=link;$('#share').onclick=()=>copy(link)
+ $('#add').onclick=()=>{const e=append(g,$('#entry').value);if(e)return note(e);save();group(j);note('Dodano próbę')}
+ const del=document.createElement('button');del.textContent='Usuń zajęcia i raport z urządzenia';del.onclick=()=>{if(confirm('Usunąć lokalny raport? Udostępniony link nadal otworzy ćwiczenie.')){db.groups.splice(j,1);save();teacher()}};main.append(del)
+}
+function plans(){
+ main.innerHTML=hero('Oferta w przygotowaniu','Wybierz sposób nauki','Darmowa baza pozostaje otwarta. Podgląd pakietów nie uruchamia subskrypcji ani płatności.')+'<div class="grid"><article><small>Dostępne teraz</small><h2>Bezpłatny</h2><strong>0 zł</strong><p>Lekcje, fiszki, quizy, praktyka i śledzenie postępów.</p><a href="#practice">Ćwicz za darmo →</a></article><article><small>Planowany abonament</small><h2>AI Premium</h2><p>Wyspecjalizowany nauczyciel dla danego kierunku, objaśnienia błędów i ćwiczenia dopasowane do wyników.</p><label>Okres<select id="cycle"><option>Miesiąc</option><option>Rok</option></select></label><button id="preview">Podgląd pakietu</button><p id="summary"></p></article><article><small>Osobna licencja B2B</small><h2>Szkoły i placówki</h2><p>Planowane konta kadry, grupy i wspólne raporty. W pilotażu można przetestować lokalny panel.</p><a href="#teacher">Otwórz panel →</a></article></div><section><h2>Propozycja pilotażu · 14 dni</h2><p>Jeden nauczyciel i jedna grupa. Nauczyciel sprawdza treść, wybiera dwa zadania i przesyła linki. Po każdym ćwiczeniu omawia z grupą najtrudniejsze kryterium.</p><p>Po dwóch tygodniach porównajcie liczbę prób i czas przygotowania zajęć. Zapytajcie uczniów, co pomogło i co przeszkadzało. Udział bez opłat.</p><button onclick="print()">Drukuj propozycję</button></section>'
+ $('#preview').onclick=()=>$('#summary').textContent='AI Premium · '+$('#cycle').value+'. Cena do ustalenia. Sprzedaż nieaktywna.'
+ $('#cycle').onchange=()=>$('#summary').textContent=''
+}
+function route(){
+ clearInterval(timer);active=false
+ const path=location.hash.slice(1),job=path.match(/^work\/([0-5])\/(10|20|30)\/([A-F0-9]{8})$/)
+ document.querySelectorAll('nav a').forEach(a=>a.toggleAttribute('aria-current',a.hash==='#'+(job?'practice':path||'practice')))
+ if(job){
+ const [,i,m,id]=job
+ main.innerHTML=hero(tasks[i][0]+' · '+id,tasks[i][1],'Czas orientacyjny — '+m+' minut. Na koniec przekaż kod samooceny prowadzącemu. Treść odpowiedzi zniknie po wyjściu.')+'<button id="begin" class="primary">Rozpocznij</button>'
+ $('#begin').onclick=()=>run(+i,+m,id)
+ }else if(path==='teacher')teacher()
+ else if(path==='plans')plans()
+ else practice()
+ scrollTo(0,0)
+}
+window.onhashchange=route
+window.onbeforeunload=e=>{if(active){e.preventDefault();e.returnValue=''}}
+try{
+ db.groups=db.groups.filter(g=>Number.isInteger(g.i)&&tasks[g.i]&&[10,20,30].includes(g.m)&&typeof g.id==='string'&&/^[A-F0-9]{8}$/.test(g.id)&&Array.isArray(g.rows)&&g.rows.every(x=>matchCode.test([g.id,...x].join('-'))))
+ db.history=db.history.filter(h=>Number.isInteger(h.i)&&tasks[h.i]&&typeof h.bits==='string'&&/^[01]{5}$/.test(h.bits)&&(!h.code||matchCode.test(h.code)))
+}catch{db={groups:[],history:[]}}
+route()
+</script></html>
