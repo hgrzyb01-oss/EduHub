@@ -3,7 +3,7 @@
 <style>
 *{box-sizing:border-box}body{max-width:950px;margin:auto;padding:20px;background:var(--bg);color:var(--text);font:16px/1.6 system-ui;overflow-wrap:anywhere}header,section,nav{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}a,summary{color:var(--primary);cursor:pointer;font-weight:650}summary{padding:9px 0}article,details,aside{background:var(--surface);border:1px solid var(--border);padding:18px;border-radius:17px;margin:12px 0}aside{background:var(--primary-soft);margin:18px 0}h1,h2,h3,p{line-height:1.45;margin:7px 0 14px}h1{font-size:clamp(23px,4vw,32px)}small,footer{font-size:14px;color:var(--muted)}nav{justify-content:start;gap:6px}button,input,select,textarea{font:600 15px system-ui;min-height:44px;background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:11px;padding:10px 13px;max-width:100%}button,select{cursor:pointer}button:hover{border-color:var(--primary)}.on{background:#6045d2;color:white}.correct{background:#d2f6e8;color:#085b42}.wrong{background:#ffe5e5;color:#902538}.choice{width:100%;margin:5px 0;text-align:left;font-size:16px}progress,input,textarea{width:100%;accent-color:#6045d2;font-size:16px;font-weight:400}footer{margin:28px 0}b{font-variant-numeric:tabular-nums}li{margin:6px 0}select{font-size:16px}button:disabled{cursor:default}#warn{color:var(--red)}@media(max-width:580px){body{padding:13px}nav button{flex:auto;font-size:14px;padding:9px}article,details,aside{padding:13px}h2{font-size:21px}}
 </style>
-<header><a href="../">EduHub · Katalog</a><a href="?course=common">Biblioteka wspólna</a></header><aside id="intro"></aside><div id="warn" role="status"></div><nav></nav><main></main><footer></footer>
+<header><a href="../">EduHub · Katalog</a><a href="?course=common">Biblioteka wspólna</a></header><button id="sync" aria-live="polite">Sprawdzam konto…</button><div id="courseBar" inert><aside id="intro"></aside><div id="warn" role="status"></div><nav></nav><main></main></div><footer></footer>
 <script type="module">
 import {units,library,cases} from './atlas.js'
 const $=q=>document.querySelector(q), main=$('main'),nav=$('nav'),configs={med02:['Higienistka stomatologiczna',4,8436],med12:['Technik sterylizacji medycznej',2,8599],common:['Biblioteka wspólna',1,0]}
@@ -11,7 +11,7 @@ const param=new URLSearchParams(location.search).get('course'),id=Object.hasOwn(
 document.title=name+' • EduHub'
 let data={done:[],cards:[],errors:[],scores:[],draft:{},checked:[],sem:0,pace:2,checks:[]}
 try{Object.assign(data,JSON.parse(localStorage.getItem(key)));document.documentElement.dataset.theme=localStorage.getItem('eduhub_theme')||'light'}catch{}
-const save=()=>{try{localStorage.setItem(key,JSON.stringify(data))}catch{$('#warn').textContent='Zapis lokalny niedostępny. Zmiany pozostaną tylko do zamknięcia strony.'}}
+let persist;const save=()=>{if(persist)return persist();saveLocal()};const saveLocal=()=>{try{localStorage.setItem(key,JSON.stringify(data))}catch{$('#warn').textContent='Zapis lokalny niedostępny. Zmiany pozostaną tylko do zamknięcia strony.'}}
 const btn=(label,action,on=false)=>'<button class="'+(on?'on':'')+'" onclick="'+action+'">'+label+'</button>'
 const shuffle=list=>{let a=list.slice();for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 const mods=units(id),lessons=mods.flatMap((m,j)=>m.lessons.map((l,k)=>({...l,j,n:4*j+k,sem:1+Math.floor(j*N/mods.length)})))
@@ -25,7 +25,7 @@ function intro(){
  const done=scope().filter(l=>data.done.includes(l.n)).length
  $('#intro').innerHTML=doc?'<small>'+title+' · Szkoła policealna</small><h1>'+name+'</h1><section><select aria-label="Zakres materiału" onchange="semester(this)">'+options(['Wszystkie semestry',...Array.from({length:N},(_,i)=>'Semestr '+(i+1))],data.sem)+'</select><b>'+done+' / '+scope().length+' lekcji</b></section><progress max="'+scope().length+'" value="'+done+'"></progress><small>Proponowany podział EduHub. Egzaminy i sytuacje obejmują cały kurs.</small>':'<h1>'+name+'</h1>7 krótkich powtórek dla różnych zawodów · '+data.checked.length+' / 7 zaliczonych'
 }
-$('footer').innerHTML='Materiały autorskie do powtórek. Postęp i notatki pozostają w tej przeglądarce. Nie podawaj danych pacjentów. '+(doc?'<a target="_blank" rel="noopener" href="https://bip.cke.gov.pl/attachments/download/'+doc+'">Informator CKE</a> · '+(id==='med02'?'<a href="https://www.who.int/news-room/fact-sheets/detail/sugars-and-dental-caries">WHO • próchnica</a>':'Zakres teoretyczny. Kurs nie zastępuje zajęć w pracowni ani instrukcji producenta.'):'<a href="https://pacjent.gov.pl/aktualnosc/mojeikp-ratunek-po-wypadku">Pacjent.gov.pl</a>')
+$('footer').innerHTML='Materiały autorskie do powtórek. Po zalogowaniu synchronizujemy postępy i 100 ostatnich wyników. Szkice pozostają w tej przeglądarce. Nie podawaj danych pacjentów. '+(doc?'<a target="_blank" rel="noopener" href="https://bip.cke.gov.pl/attachments/download/'+doc+'">Informator CKE</a> · '+(id==='med02'?'<a href="https://www.who.int/news-room/fact-sheets/detail/sugars-and-dental-caries">WHO • próchnica</a>':'Zakres teoretyczny. Kurs nie zastępuje zajęć w pracowni ani instrukcji producenta.'):'<a href="https://pacjent.gov.pl/aktualnosc/mojeikp-ratunek-po-wypadku">Pacjent.gov.pl</a>')
 function common(){
  intro();main.innerHTML=library.map(([t,d,q,a,b],i)=>'<details><summary>'+(data.checked.includes(i)?'✓ ':'')+t+'</summary><p>'+d+'</p><b>'+q+'</b>'+shuffle([a,b]).map(x=>btn(x,'verify('+i+','+(x===a)+',this)')).join('')+'<p role="status"></p></details>').join('')+'<section><a href="?course=med02">MED.02 · Higienistka</a><a href="?course=med12">MED.12 · Sterylizacja</a></section>'
 }
@@ -33,7 +33,7 @@ function verify(i,ok,b){
  b.parentElement.lastElementChild.textContent=ok?'Dobrze!':'Wróć do opisu i spróbuj ponownie.'
  if(ok&&!data.checked.includes(i)){data.checked.push(i);b.parentElement.firstElementChild.prepend('✓ ');save();intro()}
 }
-const tabs=['Lekcje','Mój plan','Fiszki','Quiz','Egzaminy','Sytuacje','Słownik','Wyniki']
+const tabs=['Lekcje','Mój plan','Fiszki','Quiz','Egzaminy','Praktyka','Słownik','Wyniki']
 function semester(s){if(test&&!confirm('Przerwać test?')){intro();return}test=null;data.sem=Number(s.value);save();go(0)}
 function go(n){
  if(test&&!confirm('Przerwać test bez zapisu wyniku?'))return
@@ -94,18 +94,37 @@ function finish(){
  clearInterval(timer);const {list,mode}=test;test=null
  const bad=list.filter(x=>x.choice!==x.a),score=(list.length-bad.length)+'/'+list.length
  data.errors=[...data.errors.filter(i=>!list.some(x=>x.i===i)),...bad.map(x=>x.i)]
- data.scores.unshift({title:mode>0?'Zestaw '+mode:mode<0?'Powtórka':'Quiz',score,date:new Date().toLocaleString('pl-PL')});save()
+ data.scores.unshift({uid:crypto.randomUUID(),title:mode>0?'Zestaw '+mode:mode<0?'Powtórka':'Quiz',score,date:new Date().toLocaleString('pl-PL')});save()
  main.innerHTML='<h2>Wynik • '+score+'</h2>'+btn('Historia','go(7)')+list.map(x=>'<details '+(x.choice!==x.a?'open':'')+'><summary>'+(x.choice===x.a?'✓ ':'✗ ')+x.q+'</summary>Twój wybór: '+(x.choice||'brak')+'<p><b>'+x.a+'</b></p>'+x.t.pair.join(' — ')+'</details>').join('')
 }
 const safe=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;')
 function historyView(){main.innerHTML=(data.errors.length?btn('Popraw błędy ('+data.errors.length+')','start(-1)',true):'')+(data.scores.map(s=>'<article><b>'+safe(s.title)+' · '+safe(s.score)+'</b> '+safe(s.date)+'</article>').join('')||'<p>Ukończ pierwszy quiz lub egzamin.</p>')}
 function dict(){main.innerHTML='<article><input aria-label="Szukaj w słowniku" placeholder="Wpisz pojęcie…" oninput="lookup(this.value)"><div id="words"></div></article>';lookup('')}
 function lookup(q){$('#words').innerHTML=pool().map(t=>t.pair).sort((a,b)=>a[0].localeCompare(b[0],'pl')).filter(t=>t.join(' ').toLowerCase().includes(q.toLowerCase())).map(t=>'<p><b>'+t[0]+'</b> — '+t[1]+'</p>').join('')||'Brak wyników w tym zakresie.'}
+function assignment(){
+ const tasks=id==='med02'?[
+ ['Karta edukacji','Osoba po wizycie mówi, że zapomina o regularnej higienie. Chce wykorzystać telefon. Przygotuj krótką kartę edukacji.',['Opisz trudność bez oceniania','Zaproponuj przypomnienie uzgodnione z rozmówcą','Ustal mierzalny cel na tydzień','Zapisz pytanie sprawdzające zrozumienie']],
+ ['Korekta dokumentacji','W karcie szkoleniowej zapisano 23, a w opisie podano prawy górny kieł. Sporządź notatkę o rozbieżności.',['Przytocz oba zapisy','Wyjaśnij znaczenie cyfry 2 w tym kodzie FDI','Zaproś autora do weryfikacji bez zgadywania','Uwzględnij datę i autora korekty']]
+ ]:[
+ ['Raport rozbieżności','W dostawie D17 wykazano 4 pozycje, odebrano 3. Zredaguj zgłoszenie do osoby odpowiedzialnej.',['Wskaż numer dostawy','Wpisz stan oczekiwany i faktyczny','Oddziel fakty od przypuszczeń','Wskaż adresata, datę i autora zgłoszenia']],
+ ['Audyt rejestru','Dwa wpisy mają numer katalogowy K8. Pierwszy zawiera numer seryjny S1, drugi ma to pole puste. Przygotuj notatkę do weryfikacji.',['Wskaż wpis wymagający uzupełnienia','Odróżnij numer katalogowy od seryjnego','Nie przypisuj S1 drugiemu wpisowi','Wskaż, komu przekazujesz sprawę i jak odnotujesz wynik']]
+ ]
+ return '<h2>Próba praktyczna</h2><p>Autorskie ćwiczenia pisemne. Po odpowiedzi sprawdź każdy punkt. Wynik to samoocena.</p>'+tasks.map(([t,q,criteria],j)=>'<details><summary>'+t+'</summary><p>'+q+'</p><textarea aria-label="Odpowiedź do zadania" rows="6"></textarea><details><summary>Oceń pracę</summary>'+criteria.map((c,k)=>'<p><label><input type="checkbox" data-point="'+(j*4+k)+'"> '+c+'</label></p>').join('')+'<output></output></details></details>').join('')
+}
 function practice(){
  main.innerHTML=cases[id].map(([q,a],i)=>'<details><summary>'+q+'</summary><textarea rows="4" placeholder="Zapisz odpowiedź bez danych osobowych" aria-label="Twoja odpowiedź"></textarea><details><summary>Porównaj z przykładem</summary>'+a+'</details>'+btn(data.checks.includes(i)?'✓ Przećwiczone':'Oznacz jako przećwiczone','checkCase('+i+',this)')+'</details>').join('')
- main.querySelectorAll('textarea').forEach((el,i)=>{el.value=data.draft[i]||'';el.oninput=()=>{data.draft[i]=el.value;save()}})
+ main.innerHTML=assignment()+'<h2>Sytuacje zawodowe</h2>'+main.innerHTML
+ main.querySelectorAll('[data-point]').forEach(el=>{
+  const k='point'+el.dataset.point
+  const group=el.closest('details')
+  const count=()=>group.querySelector('output').textContent='Spełnione kryteria: '+group.querySelectorAll('input:checked').length+'/4'
+  el.checked=!!data.draft[k];el.onchange=()=>{data.draft[k]=el.checked;save();count()};count()
+ })
+ main.querySelectorAll('textarea').forEach((el,n)=>{const i=n<2?'work'+n:n-2;el.value=data.draft[i]||'';el.oninput=()=>{data.draft[i]=el.value;save()}})
 }
 function checkCase(i,b){data.checks=toggle(data.checks,i);save();b.textContent=data.checks.includes(i)?'✓ Przećwiczone':'Oznacz jako przećwiczone'}
 Object.assign(window,{semester,verify,go,lesson,complete,pace,cards,card,mark,start,pick,move,endTest,lookup,checkCase})
-if(doc)go(0);else common()
+function renderCourse(){if(doc)go(0);else common()}
+renderCourse()
+import('./core/course.js').then(async mod=>{persist=await mod.connect(id,key,data,renderCourse)}).catch(()=>{$('#courseBar').inert=false;$('#sync').textContent='Tryb lokalny'})
 </script></html>
