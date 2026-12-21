@@ -20,7 +20,7 @@
           <label class="search-box"><svg width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0M16 16l6 6"/></svg><input type="search" id="catalogSearch" class="search-input" placeholder="Zawód lub kwalifikacja, np. INF.03" oninput="searchCatalog()" aria-label="Szukaj kierunku" /></label>
 </div><img src="./assets/books.svg" alt=""></div>
 <div id="recentCourse"></div>
-<a class="btn btn-soft" href="./src/learn.html?course=common">Biblioteka wspólna · 7 tematów</a>
+<div style="display:flex;flex-wrap:wrap;gap:8px"><a class="btn btn-soft" href="./src/learn.html?course=common">Biblioteka wspólna · 7 tematów</a><a class="btn btn-soft" href="./src/pilot.html#practice">Próba praktyczna</a><a class="btn btn-soft" href="./src/pilot.html#teacher">Panel nauczyciela</a><a class="btn btn-soft" href="./src/pilot.html#plans">Pakiety</a></div>
 <div class="row heading"><h2>Katalog kierunków <span id="results" role="status"></span></h2>
 <button class="pill" id="favorites"></button></div>
 <div class="row filters"><div class="pill-bar" id="pillBar" role="group" aria-label="Branża"></div>
@@ -31,7 +31,7 @@
 
       <!-- WIDOK 2: STREFA NAUKI -->
       <section id="view-study" class="view">
-        <h2 class="section-heading">Nauka • Opiekun medyczny MED.14</h2>
+        <h2 class="section-heading">Nauka • Opiekun medyczny MED.14</h2><a class="btn btn-soft" href="./src/pilot.html#practice">Praktyka MED.14 · 3 zadania</a>
         <div class="pill-bar" style="margin-bottom:14px;">
           <button type="button" class="pill active" id="stab-flashcards" onclick="switchStudyTab('flashcards')">🗂️ Inteligentne fiszki</button>
           <button type="button" class="pill" id="stab-quiz" onclick="switchStudyTab('quiz')">📝 Test tematyczny</button>
