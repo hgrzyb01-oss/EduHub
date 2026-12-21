@@ -101,3 +101,55 @@ body{padding-bottom:85px}
 nav .main-tab svg{flex:none}
 @media(max-width:980px){nav .main-tab{min-width:0}nav{z-index:125}body{padding-bottom:calc(85px + env(safe-area-inset-bottom))}}
 @media(max-width:365px){nav .main-tab{font-size:12px}.topbar-inner{padding-inline:10px}.mark{font-size:19px}}
+
+/* Pilotaż i katalog */
+:root{--primary:#5032b6;--dock-h:calc(85px + env(safe-area-inset-bottom))}
+[data-theme=dark]{--primary:#c6bbff}
+.welcome{padding:24px 32px}
+.welcome img{max-height:174px}
+.welcome .search-box{margin:14px 0 0}
+.welcome .search-input::placeholder{color:#62627c;opacity:1}
+#pilotCall{display:flex;align-items:center;justify-content:space-between;max-width:535px;gap:6px;margin-top:8px;font-size:14px;color:#484267;font-weight:600}
+#openOpinion{flex:none;padding:0 12px;min-height:44px;background:transparent;color:#4f32ad;border:1px solid #8572c8;border-radius:12px;font:inherit}
+#openOpinion:hover{background:#fff}
+#mobileBranch{display:none}
+#recentCourse a{color:var(--primary);padding:10px 12px}
+.study-links{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(175px,100%),1fr));gap:8px;margin-bottom:16px}
+.study-links .btn,.tpl-actions .btn{min-height:44px;text-align:center}
+.btn.btn-primary,.btn.btn-primary:hover,.pill.active,.pill.active:hover{background:#5434bd;color:#fff}
+.tpl-actions .btn-soft,.study-links .btn-soft{color:var(--primary);background:var(--primary-soft)}
+.tpl-actions .btn-soft:hover,.study-links .btn-soft:hover{background:#45269f;color:white}
+.save-course{min-width:44px;min-height:44px;flex:0 0 44px}
+@media(max-width:980px){
+ body{padding-bottom:calc(var(--dock-h) + 12px)}
+ html{scroll-padding-bottom:calc(var(--dock-h) + 12px)}
+ .toast-wrap{bottom:calc(var(--dock-h) + 10px)}
+}
+@media(max-width:660px){
+ .layout{padding-top:8px}
+ .welcome{padding:14px 14px 6px;border-radius:18px}
+ .welcome img,.filters #pillBar{display:none}
+ .welcome h1{width:100%;font-size:clamp(21px,6.1vw,28px)}
+ .welcome .search-box{margin-top:10px}
+ #pilotCall{font-size:13px;margin-top:5px}
+ #openOpinion{padding:0 9px}
+ .heading{margin:10px 0 6px}
+ .filters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:10px}
+ .filters select{min-width:0;min-height:44px;padding:8px;font-size:14px;text-overflow:ellipsis}
+ #mobileBranch{display:block}
+ #recentCourse:not(:empty){margin-top:8px}
+ .tpl-preview{padding-top:10px}
+ .tpl-body{padding-top:7px}
+}
+@media(max-width:660px){
+ .catalog-tools{display:flex;align-items:center;gap:6px;margin:10px 0}
+ .catalog-tools .heading{margin:0;order:2}
+ .catalog-tools h2{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ #favorites{min-height:44px;min-width:52px;white-space:nowrap;display:flex;justify-content:center;align-items:center;gap:4px}
+ #favorites span:first-child{font-size:20px;line-height:1}
+ .saved-label{display:none}
+ .catalog-tools .filters{flex:1;min-width:0;margin:0;gap:6px}
+ .welcome{padding:10px 12px 4px}
+ .welcome .search-box{margin-top:7px}
+ #pilotCall{margin-top:3px}
+}
