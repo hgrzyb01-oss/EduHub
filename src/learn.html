@@ -1,0 +1,111 @@
+<!doctype html><html lang="pl"><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>EduHub • Nauka</title>
+<link rel="stylesheet" href="../assets/styles/tokens.css">
+<style>
+*{box-sizing:border-box}body{max-width:950px;margin:auto;padding:20px;background:var(--bg);color:var(--text);font:16px/1.6 system-ui;overflow-wrap:anywhere}header,section,nav{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}a,summary{color:var(--primary);cursor:pointer;font-weight:650}summary{padding:9px 0}article,details,aside{background:var(--surface);border:1px solid var(--border);padding:18px;border-radius:17px;margin:12px 0}aside{background:var(--primary-soft);margin:18px 0}h1,h2,h3,p{line-height:1.45;margin:7px 0 14px}h1{font-size:clamp(23px,4vw,32px)}small,footer{font-size:14px;color:var(--muted)}nav{justify-content:start;gap:6px}button,input,select,textarea{font:600 15px system-ui;min-height:44px;background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:11px;padding:10px 13px;max-width:100%}button,select{cursor:pointer}button:hover{border-color:var(--primary)}.on{background:#6045d2;color:white}.correct{background:#d2f6e8;color:#085b42}.wrong{background:#ffe5e5;color:#902538}.choice{width:100%;margin:5px 0;text-align:left;font-size:16px}progress,input,textarea{width:100%;accent-color:#6045d2;font-size:16px;font-weight:400}footer{margin:28px 0}b{font-variant-numeric:tabular-nums}li{margin:6px 0}select{font-size:16px}button:disabled{cursor:default}#warn{color:var(--red)}@media(max-width:580px){body{padding:13px}nav button{flex:auto;font-size:14px;padding:9px}article,details,aside{padding:13px}h2{font-size:21px}}
+</style>
+<header><a href="../">EduHub · Katalog</a><a href="?course=common">Biblioteka wspólna</a></header><aside id="intro"></aside><div id="warn" role="status"></div><nav></nav><main></main><footer></footer>
+<script type="module">
+import {units,library,cases} from './atlas.js'
+const $=q=>document.querySelector(q), main=$('main'),nav=$('nav'),configs={med02:['Higienistka stomatologiczna',4,8436],med12:['Technik sterylizacji medycznej',2,8599],common:['Biblioteka wspólna',1,0]}
+const param=new URLSearchParams(location.search).get('course'),id=Object.hasOwn(configs,param)?param:'common',[name,N,doc]=configs[id],key='eh.atlas.v1.'+id
+document.title=name+' • EduHub'
+let data={done:[],cards:[],errors:[],scores:[],draft:{},checked:[],sem:0,pace:2,checks:[]}
+try{Object.assign(data,JSON.parse(localStorage.getItem(key)));document.documentElement.dataset.theme=localStorage.getItem('eduhub_theme')||'light'}catch{}
+const save=()=>{try{localStorage.setItem(key,JSON.stringify(data))}catch{$('#warn').textContent='Zapis lokalny niedostępny. Zmiany pozostaną tylko do zamknięcia strony.'}}
+const btn=(label,action,on=false)=>'<button class="'+(on?'on':'')+'" onclick="'+action+'">'+label+'</button>'
+const shuffle=list=>{let a=list.slice();for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+const mods=units(id),lessons=mods.flatMap((m,j)=>m.lessons.map((l,k)=>({...l,j,n:4*j+k,sem:1+Math.floor(j*N/mods.length)})))
+const terms=lessons.flatMap(l=>l.terms.map(pair=>({pair,l}))).map((x,i)=>({...x,i}))
+const inScope=l=>!data.sem||l.sem===data.sem,scope=()=>lessons.filter(inScope),pool=()=>terms.filter(t=>inScope(t.l))
+const options=(a,n)=>a.map((v,i)=>'<option value="'+i+'" '+(n===i?'selected':'')+'>'+v+'</option>').join('')
+const toggle=(a,v)=>a.includes(v)?a.filter(x=>x!==v):[...a,v]
+const title=id==='med02'?'MED.02':'MED.12'
+let tab=0,test=null,timer,deck,pos=0
+function intro(){
+ const done=scope().filter(l=>data.done.includes(l.n)).length
+ $('#intro').innerHTML=doc?'<small>'+title+' · Szkoła policealna</small><h1>'+name+'</h1><section><select aria-label="Zakres materiału" onchange="semester(this)">'+options(['Wszystkie semestry',...Array.from({length:N},(_,i)=>'Semestr '+(i+1))],data.sem)+'</select><b>'+done+' / '+scope().length+' lekcji</b></section><progress max="'+scope().length+'" value="'+done+'"></progress><small>Proponowany podział EduHub. Egzaminy i sytuacje obejmują cały kurs.</small>':'<h1>'+name+'</h1>7 krótkich powtórek dla różnych zawodów · '+data.checked.length+' / 7 zaliczonych'
+}
+$('footer').innerHTML='Materiały autorskie do powtórek. Postęp i notatki pozostają w tej przeglądarce. Nie podawaj danych pacjentów. '+(doc?'<a target="_blank" rel="noopener" href="https://bip.cke.gov.pl/attachments/download/'+doc+'">Informator CKE</a> · '+(id==='med02'?'<a href="https://www.who.int/news-room/fact-sheets/detail/sugars-and-dental-caries">WHO • próchnica</a>':'Zakres teoretyczny. Kurs nie zastępuje zajęć w pracowni ani instrukcji producenta.'):'<a href="https://pacjent.gov.pl/aktualnosc/mojeikp-ratunek-po-wypadku">Pacjent.gov.pl</a>')
+function common(){
+ intro();main.innerHTML=library.map(([t,d,q,a,b],i)=>'<details><summary>'+(data.checked.includes(i)?'✓ ':'')+t+'</summary><p>'+d+'</p><b>'+q+'</b>'+shuffle([a,b]).map(x=>btn(x,'verify('+i+','+(x===a)+',this)')).join('')+'<p role="status"></p></details>').join('')+'<section><a href="?course=med02">MED.02 · Higienistka</a><a href="?course=med12">MED.12 · Sterylizacja</a></section>'
+}
+function verify(i,ok,b){
+ b.parentElement.lastElementChild.textContent=ok?'Dobrze!':'Wróć do opisu i spróbuj ponownie.'
+ if(ok&&!data.checked.includes(i)){data.checked.push(i);b.parentElement.firstElementChild.prepend('✓ ');save();intro()}
+}
+const tabs=['Lekcje','Mój plan','Fiszki','Quiz','Egzaminy','Sytuacje','Słownik','Wyniki']
+function semester(s){if(test&&!confirm('Przerwać test?')){intro();return}test=null;data.sem=Number(s.value);save();go(0)}
+function go(n){
+ if(test&&!confirm('Przerwać test bez zapisu wyniku?'))return
+ clearInterval(timer);test=null;tab=n;intro();nav.innerHTML=tabs.map((t,i)=>btn(t,'go('+i+')',n===i)).join('')
+ ;[study,plan,()=>cards(false),quiz,exams,practice,dict,historyView][n]()
+}
+function study(){
+ main.innerHTML=scope().filter(l=>l.n%4===0).map(l=>'<details><summary>'+mods[l.j].name+' · '+lessons.filter(t=>t.j===l.j&&data.done.includes(t.n)).length+'/4</summary>'+mods[l.j].lessons.map((x,k)=>btn(x.title+(data.done.includes(l.n+k)?' ✓':''),'lesson('+(l.n+k)+')')).join('')+'</details>').join('')
+}
+function lesson(n){
+ const l=lessons[n],x=l.terms[0]
+ main.innerHTML='<article><small>Semestr '+l.sem+' · '+mods[l.j].name+'</small><h2>'+l.title+'</h2>'+l.terms.map(([a,b])=>'<p><b>'+a+'</b> — '+b+'.</p>').join('')+'<details><summary>Sprawdź się • '+x[0]+'</summary>Wyjaśnij pojęcie własnymi słowami, a potem porównaj z opisem. Wskaż jedną różnicę względem pojęcia „'+l.terms[1][0]+'”.</details><section>'+btn('Wróć','go('+tab+')')+btn(data.done.includes(n)?'Cofnij zaliczenie':'Zalicz lekcję','complete('+n+')',true)+'</section></article>'
+}
+const today=()=>new Date().toLocaleDateString('sv-SE')
+function complete(n){data.days??={};data.days[n]=today();data.done=toggle(data.done,n);save();go(tab)}
+function plan(){
+ const left=scope().filter(l=>!data.done.includes(l.n)),daily=left.slice(0,Math.max(0,data.pace-scope().filter(l=>data.done.includes(l.n)&&data.days?.[l.n]===today()).length))
+ main.innerHTML='<article><h2>Twój plan</h2><label>Lekcje na dzień <select onchange="pace(this)">'+[1,2,3,4].map(v=>'<option '+(data.pace===v?'selected':'')+'>'+v+'</option>').join('')+'</select></label><p>Do końca zakresu: '+Math.ceil(left.length/data.pace)+' dni nauki przy tym tempie.</p>'+ (daily.length?daily.map(l=>btn(l.title,'lesson('+l.n+')')).join(''):left.length?'Cel na dziś osiągnięty!':'Zakres ukończony. Czas na powtórkę.')+'</article><article><h3>Powtórka</h3>'+btn('Fiszki do opanowania','cards(true)')+(data.errors.length?btn('Popraw błędy z całego kursu','start(-1)'):'')+'</article>'
+}
+function pace(s){data.pace=Number(s.value);save();plan()}
+function question(i){
+ const t=terms[i%terms.length],f=Number(i>=terms.length),k=1-f
+ const others=shuffle(terms.filter(y=>y.l.j===t.l.j&&y.i!==t.i)).slice(0,3)
+ return {i,t,q:(f?'Wskaż pojęcie pasujące do opisu: ':'Co oznacza „')+t.pair[f]+(f?'':'”?'),a:t.pair[k],opts:shuffle([t,...others].map(y=>y.pair[k]))}
+}
+function cards(only){
+ deck=shuffle(pool().flatMap(t=>t.i%2?[t.i]:[t.i,t.i+100]).filter(i=>!only||!data.cards.includes(i)))
+ pos=0;card(false)
+}
+function card(open){
+ const i=deck[pos],x=i===undefined?null:question(i)
+ main.innerHTML='<section>'+btn('Cały zakres','cards(false)')+btn('Do powtórki','cards(true)')+'</section><article>'+(x?'<small>'+(pos+1)+' / '+deck.length+' · '+x.t.l.title+'</small><h2>'+x.q+'</h2>'+(open?'<p>'+x.a+'</p><section>'+btn('Jeszcze raz','mark(false)')+btn('Umiem','mark(true)',true)+'</section>':btn('Odkryj odpowiedź','card(true)',true)):'Koniec zestawu. Wybierz kolejną powtórkę.')+'</article>'
+}
+function mark(ok){const i=deck[pos++];data.cards=data.cards.filter(x=>x!==i);if(ok)data.cards.push(i);save();card(false)}
+function quiz(){main.innerHTML='<article><h2>Quiz pojęciowy</h2>10 losowych pytań z wybranego zakresu z odpowiedzią po każdym pytaniu.<p></p>'+btn('Rozpocznij quiz','start(0)',true)+'</article>'}
+function exams(){
+ main.innerHTML='<article><h2>Trening egzaminacyjny</h2><p>5 zestawów po 40 pytań • 60 minut na zestaw. Wybierz jedną odpowiedź. Możesz wracać do pytań. Odświeżenie przerywa próbę.</p><p>Autorskie ćwiczenia terminologiczne w formacie części pisemnej. 100 pojęć sprawdzanych w obie strony. Nie są to oficjalne arkusze ani pełna symulacja egzaminu zawodowego.</p>'+[1,2,3,4,5].map(i=>btn('Zestaw '+i,'start('+i+')')).join('')+'</article>'
+}
+function start(mode){
+ const ids=mode>0?Array.from({length:200},(_,i)=>i).filter(i=>(i%100+2*Math.floor(i/100))%5===mode-1):mode<0?data.errors:shuffle(pool().map(t=>t.i+(Math.random()<.5?100:0))).slice(0,10)
+ if(!ids.length)return
+ test={mode,list:shuffle(ids).map(question),end:Date.now()+3600000,n:0}
+ if(mode>0)timer=setInterval(tick,500)
+ draw()
+}
+function tick(){if(!test||test.mode<=0)return;const sec=Math.ceil((test.end-Date.now())/1000);if(sec<=0)return finish();$('#timer').textContent=Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0')}
+function pick(j){
+ if(test.mode>0&&Date.now()>=test.end)return finish()
+ const x=test.list[test.n];x.choice=x.opts[j];draw()
+}
+function move(d){test.n+=d;draw()}
+function draw(){
+ const {list,n,mode}=test,x=list[n],exam=mode>0,reveal=!exam&&x.choice
+ main.innerHTML='<article><section><small>Pytanie '+(n+1)+' z '+list.length+'</small><b id="timer"></b></section><progress max="'+list.length+'" value="'+list.filter(y=>y.choice).length+'"></progress><h2>'+x.q+'</h2>'+x.opts.map((a,j)=>'<button class="choice '+(reveal&&a===x.a?'correct':a===x.choice?reveal?'wrong':'on':'')+'" '+(reveal?'disabled':'')+' onclick="pick('+j+')">'+'ABCD'[j]+'. '+a+'</button>').join('')+(reveal?'<p><b>'+(x.choice===x.a?'Dobrze!':'Sprawdź odpowiedź')+'</b> '+x.t.pair.join(' — ')+'</p>':'')+'<section>'+(exam&&n?btn('Wstecz','move(-1)'):'')+((exam||reveal)&&n<list.length-1?btn('Dalej','move(1)',true):'')+(exam||reveal&&n===list.length-1?btn('Zakończ','endTest()'):'')+'</section></article>';tick()
+}
+function endTest(){const empty=test.list.filter(x=>!x.choice).length;if(!empty||confirm('Pozostało bez odpowiedzi: '+empty+'. Zakończyć?'))finish()}
+function finish(){
+ clearInterval(timer);const {list,mode}=test;test=null
+ const bad=list.filter(x=>x.choice!==x.a),score=(list.length-bad.length)+'/'+list.length
+ data.errors=[...data.errors.filter(i=>!list.some(x=>x.i===i)),...bad.map(x=>x.i)]
+ data.scores.unshift({title:mode>0?'Zestaw '+mode:mode<0?'Powtórka':'Quiz',score,date:new Date().toLocaleString('pl-PL')});save()
+ main.innerHTML='<h2>Wynik • '+score+'</h2>'+btn('Historia','go(7)')+list.map(x=>'<details '+(x.choice!==x.a?'open':'')+'><summary>'+(x.choice===x.a?'✓ ':'✗ ')+x.q+'</summary>Twój wybór: '+(x.choice||'brak')+'<p><b>'+x.a+'</b></p>'+x.t.pair.join(' — ')+'</details>').join('')
+}
+const safe=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;')
+function historyView(){main.innerHTML=(data.errors.length?btn('Popraw błędy ('+data.errors.length+')','start(-1)',true):'')+(data.scores.map(s=>'<article><b>'+safe(s.title)+' · '+safe(s.score)+'</b> '+safe(s.date)+'</article>').join('')||'<p>Ukończ pierwszy quiz lub egzamin.</p>')}
+function dict(){main.innerHTML='<article><input aria-label="Szukaj w słowniku" placeholder="Wpisz pojęcie…" oninput="lookup(this.value)"><div id="words"></div></article>';lookup('')}
+function lookup(q){$('#words').innerHTML=pool().map(t=>t.pair).sort((a,b)=>a[0].localeCompare(b[0],'pl')).filter(t=>t.join(' ').toLowerCase().includes(q.toLowerCase())).map(t=>'<p><b>'+t[0]+'</b> — '+t[1]+'</p>').join('')||'Brak wyników w tym zakresie.'}
+function practice(){
+ main.innerHTML=cases[id].map(([q,a],i)=>'<details><summary>'+q+'</summary><textarea rows="4" placeholder="Zapisz odpowiedź bez danych osobowych" aria-label="Twoja odpowiedź"></textarea><details><summary>Porównaj z przykładem</summary>'+a+'</details>'+btn(data.checks.includes(i)?'✓ Przećwiczone':'Oznacz jako przećwiczone','checkCase('+i+',this)')+'</details>').join('')
+ main.querySelectorAll('textarea').forEach((el,i)=>{el.value=data.draft[i]||'';el.oninput=()=>{data.draft[i]=el.value;save()}})
+}
+function checkCase(i,b){data.checks=toggle(data.checks,i);save();b.textContent=data.checks.includes(i)?'✓ Przećwiczone':'Oznacz jako przećwiczone'}
+Object.assign(window,{semester,verify,go,lesson,complete,pace,cards,card,mark,start,pick,move,endTest,lookup,checkCase})
+if(doc)go(0);else common()
+</script></html>
