@@ -7,80 +7,37 @@
   <title>EduHub 3.0 – Akademia zawodowa</title>
   <link rel="stylesheet" href="./assets/styles/tokens.css" />
   <link rel="stylesheet" href="./assets/styles/layout.css?v=4" />
-</head>
-<body>
-
-  <!-- PASEK U GÓRY -->
-  <header class="topbar">
-    <div class="topbar-inner">
-      <div style="display:flex;align-items:center;gap:10px;">
-        <a href="#katalog" class="brand" onclick="switchView('catalog');return false;">
-          <div class="logo">EH</div>
-          <span>EduHub</span>
-        </a>
-      </div>
-
-      <div class="topbar-actions">
-        <button type="button" id="themeToggle" class="icon-btn" onclick="toggleTheme()" aria-label="Przełącz na tryb ciemny" title="Zmień motyw">🌙</button>
-        
-        <button type="button" id="authBtn" class="auth-btn" onclick="handleAuthClick()">🔐 Zaloguj</button>
-      </div>
-    </div>
-  </header>
-
-  <!-- TYTUŁ I ZAKŁADKI -->
-  <div class="hero-tabs-bar">
-    <h1 id="pageHeroTitle">Wybierz swój kierunek</h1>
-    <nav class="main-tabs" aria-label="Menu główne">
-      <button type="button" class="main-tab active" aria-current="page" data-view="catalog" onclick="switchView('catalog')">Kierunki</button>
-      <button type="button" class="main-tab" data-view="study" onclick="switchView('study')">Nauka MED.14</button>
-      <button type="button" class="main-tab" data-view="simulator" onclick="switchView('simulator')">Symulator</button>
-      <button type="button" class="main-tab" data-view="progress" onclick="switchView('progress')">Postępy</button>
-      <button type="button" class="main-tab" data-view="tips" onclick="switchView('tips')">Wskazówki</button>
-      <button type="button" class="main-tab" data-view="profile" onclick="switchView('profile')">Profil</button>
-    </nav>
-  </div>
-
-  <div class="layout">
-
-    <main>
-      <div id="localBanner" class="local-banner">
-        <svg width="22" height="22" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0M12 11v5M12 7h.01"/></svg><span>Postępy zapisują się na tym urządzeniu.</span>
-        <div class="local-banner-actions">
-          <button type="button" class="auth-btn" onclick="handleAuthClick()">Zaloguj</button>
-          <button type="button" class="icon-btn" onclick="dismissLocalBanner()" aria-label="Zamknij komunikat">✕</button>
-        </div>
-      </div>
-
+<link rel="stylesheet" href="./assets/styles/catalog-b.css"></head><body>
+<header class="topbar"><div class="topbar-inner">
+<button class="mark" onclick="switchView('catalog');document.getElementById('resetCatalog').click()"><svg width="37" height="37" viewBox="0 0 40 40"><rect width="40" height="40" rx="12" fill="#6248db"/><path fill="white" d="M7 11Q12 10 19 14V30Q13 26 7 27ZM33 11Q27 10 21 14V30Q27 26 33 27Z"/><circle cx="20" cy="8" r="3" fill="#ffca64"/></svg>EduHub</button>
+<nav aria-label="Menu główne"><button class="main-tab active" data-view="catalog" onclick="switchView('catalog')"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Kierunki</button><button class="main-tab " data-view="study" onclick="switchView('study')"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6Q7 3 2 5v15q5-2 10 1 5-3 10-1V5q-5-2-10 1v15"/></svg>Nauka</button><button class="main-tab " data-view="progress" onclick="switchView('progress')"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20v-6m8 6V4m8 16V9"/></svg>Postępy</button><button class="main-tab " data-view="tips" onclick="switchView('tips')"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18c0-4-4-4-4-9a7 7 0 1 1 14 0c0 5-4 5-4 9zM10 22h4"/></svg>Porady</button><button class="main-tab " data-view="profile" onclick="switchView('profile')"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0M4 21a8 7 0 0 1 16 0"/></svg>Profil</button></nav><div class="actions"><button id="themeToggle" onclick="toggleTheme()"></button><button type="button" class="live" id="authBtn" onclick="handleAuthClick()">Zaloguj</button></div>
+</div></header>
+<div class="layout"><main>
       <!-- WIDOK 1: KATALOG KIERUNKÓW -->
       <section id="view-catalog" class="view active">
         
-        <div class="catalog-controls">
-
+<div class="welcome"><div><h1>Czego chcesz się <em>uczyć?</em></h1><p>Wybierz kierunek i przygotuj się do egzaminu zawodowego.</p>
           <label class="search-box"><svg width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0M16 16l6 6"/></svg><input type="search" id="catalogSearch" class="search-input" placeholder="Zawód lub kwalifikacja, np. INF.03" oninput="searchCatalog()" aria-label="Szukaj kierunku" /></label>
-        </div>
-        <div id="recentCourse"></div>
-        <div id="schools" class="school-grid" role="group" aria-label="Ścieżka edukacyjna"></div>
-        <div class="catalog-row">
-          <div class="pill-bar" id="pillBar" role="group" aria-label="Branża"></div>
-          <button type="button" class="pill" id="favorites">Moje kierunki</button>
-        </div>
-        <div class="catalog-row"><span id="results" role="status"></span>
-          <button type="button" id="resetCatalog" class="pill" hidden>Wyczyść filtry</button>
-        </div>
+</div><img src="./assets/books.svg" alt=""></div>
+<div id="recentCourse"></div>
+<div class="row heading"><h2>Katalog kierunków <span id="results" role="status"></span></h2>
+<button class="pill" id="favorites"></button></div>
+<div class="row filters"><div class="pill-bar" id="pillBar" role="group" aria-label="Branża"></div>
+<select id="schools" aria-label="Typ szkoły"></select></div>
+<button id="resetCatalog" class="pill" hidden>Wyczyść filtry</button>
         <div class="cards-grid" id="professionGrid"></div>
       </section>
 
       <!-- WIDOK 2: STREFA NAUKI -->
       <section id="view-study" class="view">
-        <h2 class="section-heading">Ćwicz przed egzaminem</h2>
+        <h2 class="section-heading">Nauka • Opiekun medyczny MED.14</h2>
         <div class="pill-bar" style="margin-bottom:14px;">
           <button type="button" class="pill active" id="stab-flashcards" onclick="switchStudyTab('flashcards')">🗂️ Inteligentne fiszki</button>
           <button type="button" class="pill" id="stab-quiz" onclick="switchStudyTab('quiz')">📝 Test tematyczny</button>
           <button type="button" class="pill" id="stab-exam" onclick="switchStudyTab('exam')">⏱️ Egzamin próbny</button>
           <button type="button" class="pill" id="stab-mistakes" onclick="switchStudyTab('mistakes')">🔁 Moje błędy (<span id="mistakesTabCount">0</span>)</button>
         </div>
-        <div class="panel" id="studyPanel"></div>
+        <button class="pill" style="margin-bottom:16px" onclick="switchView('simulator')">Symulator dyżuru MED.14</button><div class="panel" id="studyPanel"></div>
       </section>
 
       <!-- WIDOK 3: SYMULATOR MED.14 -->
@@ -122,7 +79,7 @@
 
       <!-- WIDOK 4: POSTĘPY I PLAN -->
       <section id="view-progress" class="view">
-        <h2 class="section-heading">Twój postęp</h2>
+        <h2 class="section-heading">Twój postęp • MED.14</h2>
         <div class="stats-grid">
           <div class="stat-box"><div class="val" id="statLevel">Poz. 1</div><div class="lbl" id="statXP">0 XP</div></div>
           <div class="stat-box"><div class="val" id="statStreak">0 dni</div><div class="lbl">Seria nauki 🔥</div></div>
@@ -170,10 +127,10 @@
             <div id="profileAvatar" style="width:64px;height:64px;border-radius:999px;background:linear-gradient(135deg,#2563EB,#0D9488);color:#fff;display:grid;place-items:center;font-size:1.5rem;font-weight:800;overflow:hidden;flex-shrink:0;">G</div>
             <div style="flex:1;min-width:180px;">
               <h2 id="profileName" style="margin-bottom:2px;">Gość</h2>
-              <p class="sub" id="profileEmail" style="margin-bottom:6px;">Tryb lokalny (zaloguj się, aby synchronizować postępy)</p>
+              <p class="sub" id="profileEmail" style="margin-bottom:6px;">Tryb lokalny • Zaloguj się, aby synchronizować MED.14</p>
               <span id="profilePlanBadge" style="display:inline-block;padding:3px 10px;border-radius:999px;background:var(--primary-soft);color:var(--primary);font-size:0.75rem;font-weight:800;">WERSJA DARMOWA</span>
             </div>
-            <button type="button" class="btn btn-primary" style="flex:0;" id="profileAuthBtn" onclick="handleAuthClick()">🔐 Zaloguj się</button>
+            <button type="button" class="btn btn-primary" style="flex:0;" id="profileAuthBtn" onclick="handleAuthClick()">Zaloguj się</button>
           </div>
           <div class="stats-grid" style="margin-bottom:0;">
             <div class="stat-box"><div class="val" id="profLevel">Poz. 1</div><div class="lbl" id="profXP">0 XP</div></div>
@@ -184,7 +141,7 @@
         </div>
         <div class="panel">
           <h2>Zarządzanie danymi</h2>
-          <p class="sub">Twoje postępy zapisują się automatycznie w przeglądarce oraz łączą z chmurą po zalogowaniu.</p>
+          <p class="sub">Po zalogowaniu EduHub synchronizuje postępy MED.14. Zapisane kierunki i ostatni kurs pozostają w tej przeglądarce.</p>
           <div style="display:flex;gap:10px;flex-wrap:wrap;">
             <button type="button" class="btn btn-soft" style="flex:0;" onclick="switchView('progress')">Zobacz pełne postępy</button>
             <button type="button" class="btn btn-amber" style="flex:0;" onclick="resetLocalProgress()">🗑️ Wyzeruj lokalne dane</button>
@@ -240,7 +197,7 @@
       document.documentElement.setAttribute("data-theme", theme);
       const btn = $("themeToggle"), meta = $("themeColorMeta");
       if (btn) btn.setAttribute("aria-label", theme === "dark" ? "Przełącz na tryb jasny" : "Przełącz na tryb ciemny");
-      if (btn) btn.textContent = theme === "dark" ? "☀️" : "🌙";
+      if (btn) btn.innerHTML = theme === "dark" ? '<svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 12a5 5 0 1 1-10 0 5 5 0 0 1 10 0M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"/></svg>' : '<svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/></svg>';
       if (meta) meta.setAttribute("content", theme === "dark" ? "#0B1120" : "#FFFFFF");
     }
     applyTheme(localStorage.getItem("eduhub_theme") || "light");
@@ -251,12 +208,13 @@
       applyTheme(next);
     };
     window.showToast = showToast;
-    window.dismissLocalBanner = () => { sessionStorage.setItem("eduhub_hide_local_banner", "1"); $("localBanner").classList.add("hidden"); };
+
 
     window.switchView = (view) => {
       document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
       $("view-" + view).classList.add("active");
-      document.querySelectorAll(".main-tab").forEach(t => { t.classList.toggle("active", t.dataset.view === view); t.setAttribute("aria-current", t.dataset.view === view ? "page" : "false"); });
+      const current=view==="simulator"?"study":view;
+      document.querySelectorAll(".main-tab").forEach(t => { t.classList.toggle("active", t.dataset.view === current); t.setAttribute("aria-current", t.dataset.view === current ? "page" : "false"); });
       const selected = document.querySelector(".main-tab.active");
       if (selected) selected.parentElement.scrollLeft = selected.getBoundingClientRect().left - selected.parentElement.getBoundingClientRect().left + selected.parentElement.scrollLeft - 12;
       if ($("pageHeroTitle") && PLATFORM_CONFIG.viewTitles[view]) $("pageHeroTitle").textContent = PLATFORM_CONFIG.viewTitles[view];
@@ -282,7 +240,7 @@
     const branchFor = p => p.industry || (p.id==="it" ? "Informatyka" : p.cat) || "Inne";
     const normalize = v => String(v).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/ł/g,"l").replace(/[^a-z0-9]/g,"");
     const courses = () => PROFESSIONS.filter(p => p && [p.id,p.title,p.code,p.desc].every(v => typeof v==="string"));
-    let school="", favoritesOnly=false, limit=6;
+    let school="", favoritesOnly=false, limit=9;
     let saved=new Set(), last="";
     try {
       last=localStorage.getItem("eh.last") || "";
@@ -297,15 +255,14 @@
     function recent(){
       const p=courses().find(x=>x.id===last);
       const url=p && courseURL(p.url);
-      $("recentCourse").innerHTML=url ? `<a href="${cardText(url)}" target="_blank" rel="noopener noreferrer">Ostatnio otwierane · ${cardText(p.title)}</a>` : "";
+      $("recentCourse").innerHTML=url ? `<a href="${cardText(url)}" target="_blank" rel="noopener noreferrer">Kontynuuj naukę · ${cardText(p.title)}</a>` : "";
     }
     function refreshCatalog(){
-      limit=6;
+      limit=9;
       renderPills();
       window.renderGrid();
     }
     window.searchCatalog=()=>{
-      if($("catalogSearch").value.trim()){school="";activeCat="Wszystkie";favoritesOnly=false}
       refreshCatalog();
     };
     $("resetCatalog").onclick=()=>{
@@ -324,14 +281,14 @@
         el.type="button";el.dataset.filterKey=key;el.className="pill"+(on?" active":"");
         el.setAttribute("aria-pressed",String(on));el.textContent=label;el.onclick=click;parent.append(el);return el;
       }
-      for(const [id,title,path] of schools){
-        const n=all.filter(p=>routesFor(p).includes(id)).length;
-        const el=choice(host,id,title,school===id,()=>{
-          school=school===id?"":id;activeCat="Wszystkie";refreshCatalog();
-        });
-        el.disabled=!n;
-        el.innerHTML=`<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="${path}"/></svg><strong>${title}</strong><span>${n?countLabel(n,"kurs","kursy","kursów"):"W przygotowaniu"}</span>`;
+      host.add(new Option("Wszystkie szkoły",""));
+      for(const [id,title] of schools){
+        const enabled=all.some(p=>routesFor(p).includes(id));
+        const opt=new Option(title+(enabled?"":" – wkrótce"),id);
+        opt.disabled=!enabled;host.add(opt);
       }
+      host.value=school;
+      host.onchange=()=>{school=host.value;activeCat="Wszystkie";refreshCatalog()};
       const cats=[...new Set(all.filter(p=>!school||routesFor(p).includes(school)).map(branchFor))];
       if(!cats.includes(activeCat)) activeCat="Wszystkie";
       ["Wszystkie",...cats].forEach(c=>choice(pills,"cat-"+c,c,activeCat===c,()=>{activeCat=c;refreshCatalog()}));
@@ -379,13 +336,13 @@
         (activeCat === "Wszystkie" || branchFor(p) === activeCat) &&
         (!favoritesOnly || saved.has(p.id)) &&
         (!query || [p.title,p.code,p.desc,branchFor(p)].some(v=>normalize(v).includes(query))));
-      $("favorites").textContent="★ Moje kierunki ("+saved.size+")";
+      $("favorites").textContent="♡ Zapisane ("+saved.size+")";
       $("favorites").classList.toggle("active",favoritesOnly);
       $("favorites").setAttribute("aria-pressed",String(favoritesOnly));
-      $("results").textContent="Widoczne kursy: "+Math.min(list.length,limit)+" z "+list.length;
+      $("results").textContent=String(list.length);
       $("resetCatalog").hidden=!(school||favoritesOnly||activeCat!=="Wszystkie"||$("catalogSearch").value);
       if (!list.length) {
-        $("professionGrid").innerHTML = `<div class="panel empty-state" style="grid-column:1/-1;"><span>${favoritesOnly&&!saved.size?"Dodaj kierunek gwiazdką na karcie kursu.":"Brak wyników. Zmień filtry lub wpisz inną nazwę."}</span></div>`;
+        $("professionGrid").innerHTML = `<div class="panel empty-state" style="grid-column:1/-1;"><span>${favoritesOnly&&!saved.size?"Dodaj kierunek serduszkiem na karcie kursu.":"Brak wyników. Zmień filtry lub wpisz inną nazwę."}</span></div>`;
         return;
       }
       const m14 = getMed14Progress();
@@ -395,20 +352,19 @@
         const category = p.cat === "IT i Biznes" ? "it" : p.cat === "Opiekuńcze" ? "care" : "medical";
         const icon = icons.get(p.id) || icons.get("med14");
         const url = courseURL(p.url);
-        const practice = isMed14 ? `<button type="button" class="btn btn-primary" onclick="switchView('study')">${m14.pct > 0 ? "Kontynuuj" : "Ćwicz"}</button>` : "";
-        const external = url ? `<a href="${cardText(url)}" target="_blank" rel="noopener noreferrer" class="btn ${isMed14 ? 'btn-soft' : 'btn-primary'}" aria-label="Otwórz kurs ${cardText(p.title)} w nowej karcie">Otwórz kurs ↗</a>` : "";
-        return `<article class="tpl-card ${category}">
+        const external = url ? `<a href="${cardText(url)}" target="_blank" rel="noopener noreferrer" class="btn btn-soft" aria-label="Otwórz kurs ${cardText(p.title)} w nowej karcie">Otwórz kurs</a>` : "";
+        return `<article class="tpl-card ${category}" data-key="${cardText(p.id)}">
           <div class="tpl-preview">
             <span class="code-tag" title="Kod kwalifikacji zawodowej">${cardText(p.code)}</span>
-            <button type="button" class="save-course" aria-pressed="${saved.has(p.id)}" aria-label="Ulubione: ${cardText(p.title)}">${saved.has(p.id)?"★":"☆"}</button>
+            <button type="button" class="save-course" aria-pressed="${saved.has(p.id)}" aria-label="Ulubione: ${cardText(p.title)}"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 5.5a5 5 0 0 0-7.5 0l-1 1-1-1a5 5 0 0 0-7.5 7L12 21l8.5-8.5a5 5 0 0 0 0-7Z"/></svg></button>
             <span class="big-icon" aria-hidden="true"><svg width="29" height="29" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${icon}"/></svg></span>
           </div>
           <div class="tpl-body">
             <h3>${cardText(p.title)}</h3><p>${cardText(p.desc)}</p>
             ${school==="technikum" && p.code==="MED.10" ? "<p>W technikum ścieżka dla osób niewidomych lub słabowidzących.</p>" : ""}
-            ${progressHtml}
+            ${m14.pct>0 ? progressHtml : ""}
             <div class="tpl-meta">${countLabel(p.modules,'moduł','moduły','modułów')} • ${countLabel(p.lessons,'lekcja','lekcje','lekcji')}</div>
-            <div class="tpl-actions">${practice}${external}</div>
+            <div class="tpl-actions">${external}</div>
           </div>
         </article>`;
       }).join("");
@@ -426,7 +382,7 @@
       if(list.length>limit){
         const more=document.createElement("button");
         more.className="btn btn-soft more-courses";more.textContent="Pokaż więcej kierunków";
-        more.onclick=()=>{const start=limit;limit+=6;renderGrid();grid.querySelectorAll(".save-course")[start]?.focus()};
+        more.onclick=()=>{const start=limit;limit+=9;renderGrid();grid.querySelectorAll(".save-course")[start]?.focus()};
         grid.append(more);
       }
     };
@@ -460,8 +416,8 @@
       $("levelProgressBar").style.width = `${pct}%`;
       $("mistakesTabCount").textContent = state.wrongAnswers.length;
       $("recentHistoryList").innerHTML = state.historyLog.length
-        ? state.historyLog.slice(0, 5).map(h => `<li class="list-item"><span>${h.label}</span><small style="color:var(--muted);">${h.time}</small></li>`).join("")
-        : `<li class="empty-state"><span>Zacznij od 3 fiszek – zajmie to tylko 2 minuty!</span><button type="button" class="btn btn-primary" style="flex:0;" onclick="switchView('study');switchStudyTab('flashcards')">Rozpocznij fiszki →</button></li>`;
+        ? state.historyLog.slice(0, 5).map(h => `<li class="list-item"><span>${cardText(h.label)}</span><small style="color:var(--muted);">${h.time}</small></li>`).join("")
+        : `<li class="empty-state"><span>Zacznij od 3 fiszek – zajmie to tylko 2 minuty!</span><button type="button" class="btn btn-primary" style="flex:0;" onclick="switchView('study');switchStudyTab('flashcards')">Rozpocznij fiszki</button></li>`;
       updateProfileUI();
       window.renderGrid();
     }
@@ -613,37 +569,42 @@
     DataStore.syncToCloud = () => {
       if (!currentUser) return;
       clearTimeout(syncTimeout);
+      const uid = currentUser.uid;
+      $("statSync").textContent = "Zapisywanie…";
       syncTimeout = setTimeout(() => {
-        setDoc(doc(db, "users", currentUser.uid), { ...state, updatedAt: Date.now() }, { merge: true }).catch(() => {});
+        if (currentUser?.uid !== uid) return;
+        setDoc(doc(db, "users", uid), { ...state, updatedAt: Date.now() }, { merge: true })
+          .then(() => { if (currentUser?.uid === uid) $("statSync").textContent = "Zsynchronizowano"; })
+          .catch(() => { if (currentUser?.uid === uid) $("statSync").textContent = "Błąd zapisu"; });
       }, 600);
     };
 
     onAuthStateChanged(auth, async (user) => {
+      clearTimeout(syncTimeout);
       currentUser = user;
-      const btn = $("authBtn"), st = $("statSync"), badge = $("syncBadge"), banner = $("localBanner");
+      const btn = $("authBtn"), st = $("statSync"), badge = $("syncBadge");
       const pName = $("profileName"), pEmail = $("profileEmail"), pAvatar = $("profileAvatar"), pAuthBtn = $("profileAuthBtn");
       if (user) {
-        if (banner) banner.classList.add("hidden");
-        if (btn) btn.textContent = "👤 Wyloguj";
-        if (st) st.textContent = "Zsynchronizowano";
+        if (btn) btn.textContent = "Wyloguj";
+        if (st) st.textContent = "Łączenie…";
         if (badge) badge.textContent = user.displayName || user.email;
         if (pName) pName.textContent = user.displayName || "Użytkownik EduHub";
         if (pEmail) pEmail.textContent = user.email || "";
-        if (pAuthBtn) pAuthBtn.textContent = "👤 Wyloguj się";
+        if (pAuthBtn) pAuthBtn.textContent = "Wyloguj się";
         if (pAvatar) pAvatar.innerHTML = user.photoURL ? `<img src="${user.photoURL}" alt="Avatar" style="width:100%;height:100%;object-fit:cover;" />` : (user.displayName || user.email || "U").charAt(0).toUpperCase();
         try {
           const snap = await getDoc(doc(db, "users", user.uid));
+          if (currentUser?.uid !== user.uid) return;
           if (snap.exists()) state = mergeCloudProgress(state, snap.data());
           updateUI(); renderDailyPlan(); DataStore.syncToCloud();
-        } catch { showToast("Nie udało się połączyć postępów z chmurą", "err"); }
+        } catch { if(st) st.textContent="Błąd odczytu"; showToast("Nie udało się połączyć postępów z chmurą", "err"); }
       } else {
-        if (banner && sessionStorage.getItem("eduhub_hide_local_banner") !== "1") banner.classList.remove("hidden");
-        if (btn) btn.textContent = "🔐 Zaloguj";
+        if (btn) btn.textContent = "Zaloguj";
         if (st) st.textContent = "Lokalnie";
         if (badge) badge.textContent = "Tylko w tej przeglądarce";
         if (pName) pName.textContent = "Gość";
-        if (pEmail) pEmail.textContent = "Tryb lokalny (zaloguj się, aby synchronizować postępy)";
-        if (pAuthBtn) pAuthBtn.textContent = "🔐 Zaloguj się";
+        if (pEmail) pEmail.textContent = "Tryb lokalny • Zaloguj się, aby synchronizować MED.14";
+        if (pAuthBtn) pAuthBtn.textContent = "Zaloguj się";
         if (pAvatar) pAvatar.textContent = "G";
       }
     });
@@ -651,12 +612,12 @@
     window.handleAuthClick = async () => {
       try {
         if (currentUser) { await signOut(auth); showToast("Wylogowano"); }
-        else { await signInWithPopup(auth, provider); showToast("Zalogowano i zsynchronizowano!", "ok"); }
+        else { await signInWithPopup(auth, provider); showToast("Zalogowano", "ok"); }
       } catch { showToast("Logowanie anulowane", "err"); }
     };
 
-    if (sessionStorage.getItem("eduhub_hide_local_banner") === "1") $("localBanner").classList.add("hidden");
     buildFlashcardQueue(); renderPills(); renderDailyPlan(); updateUI();
   </script>
 </body>
 </html>
+
