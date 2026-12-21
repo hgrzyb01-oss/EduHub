@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="pl"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EduHub • Pracownia nauki</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f7fb;color:#142e44;font:16px/1.6 system-ui,sans-serif}
+main,header{width:min(960px,94%);margin:auto}header,nav,.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header{padding:18px 0;justify-content:space-between}a{color:#075e74;text-underline-offset:3px}
+h1,h2,h3,p{margin:0 0 12px}h1{font-size:clamp(23px,4vw,34px);line-height:1.2}h2{font-size:21px}h3{font-size:17px}
+.hero{background:#12354c;color:white;border-radius:22px;padding:24px}.hero small{color:#9eead6;letter-spacing:1px}
+button,input,select{font:inherit;border:1px solid #c9d6df;background:white;color:#193850;border-radius:12px;padding:10px 14px;max-width:100%;min-height:46px}
+button,summary,select{cursor:pointer}button{font-weight:600}button:hover,button[aria-pressed=true],.primary{background:#08665f;color:white;border-color:#08665f}
+nav{flex-wrap:nowrap;overflow-x:auto;padding:14px 2px}nav button{white-space:nowrap;flex:none}
+article,details{margin:12px 0;padding:20px;background:white;border:1px solid #dfe7ed;border-radius:16px;overflow-wrap:anywhere}
+summary{font-weight:700}details[open] summary{margin-bottom:16px}article p{white-space:pre-line}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:10px}.grid button{text-align:left;padding:20px}
+small,.muted{color:#475f72}progress{width:100%;accent-color:#07998e}.answer{display:block;width:100%;margin:9px 0;text-align:left}
+pre,.table{overflow:auto}pre{padding:16px;background:#102e42;color:#c5f8ea;border-radius:12px}table{border-collapse:collapse;min-width:540px}td,th{border:1px solid #dce5eb;padding:10px;text-align:left;vertical-align:top}
+#notice{color:#902d14}footer{margin:24px 0 60px}.card{width:100%;padding:28px;min-height:200px;font-size:19px}
+:focus-visible{outline:3px solid #bc7100;outline-offset:2px}
+</style></head>
+<body><header><a href="../">← EduHub</a><select id="course" aria-label="Wybierz kurs"><option value="">Wszystkie kierunki</option></select></header>
+<main><div class="hero"><small id="code">EDUHUB CORE</small><h1 id="title">Wybierz kierunek</h1><div id="stats"></div></div>
+<nav aria-label="Tryb nauki"></nav><div id="notice" role="status"></div><section id="view">Ładowanie katalogu…</section>
+<footer class="muted">Postępy Core są lokalne i oddzielone od starszych aplikacji. Materiały autorskie do powtórek oczekują na recenzję specjalisty. <a id="legacy" hidden target="_blank" rel="noopener noreferrer">Poprzednia aplikacja ↗</a></footer>
+</main><script type="module" src="./app.js"></script></body></html>
