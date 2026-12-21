@@ -47,6 +47,7 @@
   <div class="layout">
 
     <main>
+      <a class="btn btn-soft" href="./core/" style="margin-bottom:14px">EduHub Core · wspólna nauka dla 6 kierunków →</a>
       <div id="localBanner" class="local-banner">
         <span>Postępy zapisujesz w tej przeglądarce. Zaloguj się, by synchronizować je między urządzeniami.</span>
         <div class="local-banner-actions">
@@ -288,8 +289,9 @@
       const m14 = getMed14Progress();
       $("professionGrid").innerHTML = list.map(p => {
         const isMed14 = p.id === "med14";
+        const coreId = new Map([["med14","med14"],["med22","med10"],["med10","med10"],["med13","med13"],["med01","med01"],["dzieciecy","spo04"],["it","it"]]).get(p.id);
         const progressHtml = isMed14 ? `<div class="card-progress"><div class="card-progress-top"><span>Postęp: ${m14.pct}%</span><span>Symulacje ${m14.uniqueSims}/${SIM_STEPS.length} • Fiszki ${m14.knownCards}/${FLASHCARDS.length}</span></div><div class="progress-track"><div class="progress-fill" style="width:${m14.pct}%"></div></div></div>` : "";
-        return `<article class="tpl-card"><div class="tpl-preview" ><span class="code-tag" title="Kod kwalifikacji zawodowej">${p.code}</span><span class="big-icon" aria-hidden="true">${p.icon}</span></div><div class="tpl-body"><h3>${p.title}</h3><p>${p.desc}</p><div class="tpl-meta">${p.modules} modułów • ${p.lessons} lekcji</div>${progressHtml}<div class="tpl-actions"><a href="${p.url}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Otwórz →</a>${isMed14 ? `<button type="button" class="btn btn-soft" onclick="switchView('study')">${m14.pct > 0 ? "Kontynuuj" : "Ćwicz"}</button>` : ""}</div></div></article>`;
+        return `<article class="tpl-card"><div class="tpl-preview" ><span class="code-tag" title="Kod kwalifikacji zawodowej">${p.code}</span><span class="big-icon" aria-hidden="true">${p.icon}</span></div><div class="tpl-body"><h3>${p.title}</h3><p>${p.desc}</p><div class="tpl-meta">${p.modules} modułów • ${p.lessons} lekcji</div>${progressHtml}<div class="tpl-actions" style="flex-wrap:wrap">${coreId ? `<a class="btn btn-soft" href="./core/?kurs=${coreId}">Nauka w Core</a>` : ""}<a href="${p.url}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Otwórz →</a>${isMed14 ? `<button type="button" class="btn btn-soft" onclick="switchView('study')">${m14.pct > 0 ? "Kontynuuj" : "Ćwicz"}</button>` : ""}</div></div></article>`;
       }).join("");
     };
 
