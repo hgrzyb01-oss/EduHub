@@ -279,6 +279,7 @@
     }
 
     const icons = new Map(Object.entries({
+      "spo02": "M9 10a4 4 0 1 0 0-8 4 4 0 1 0 0 8ZM2 21v-2a7 7 0 0 1 13-4M18 21v-8a2 2 0 0 1 4 0v1",
       "med14": "M12 21S2 15 2 8a5 5 0 0 1 10-1 5 5 0 0 1 10 1c0 7-10 13-10 13ZM5 12h4l2-3 2 6 2-3h4",
       "med22": "M3 16h18v4H3zM6 20v2M18 20v2M5 12c-3-3 3-5 0-8M12 12c-3-3 3-5 0-8M19 12c-3-3 3-5 0-8",
       "med13": "M3 21l2-6L17 3a3 3 0 0 1 4 4L9 19zM14 6l4 4M5 15l4 4",
@@ -502,7 +503,12 @@
     let currentUser = null, syncTimeout = null;
 
     getDocs(collection(db, "professions")).then(snap => {
-      if (!snap.empty) { PROFESSIONS = snap.docs.map(d => ({ id: d.id, ...d.data() })); renderPills(); window.renderGrid(); }
+      if (!snap.empty) {
+        PROFESSIONS = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+        const senior = DEFAULT_PROFESSIONS.find(p => p.id === "spo02");
+        if (senior && !PROFESSIONS.some(p => p.id === senior.id || p.code === senior.code)) PROFESSIONS.push(senior);
+        renderPills(); window.renderGrid();
+      }
     }).catch(() => {});
 
     DataStore.cloudEnabled = true;
