@@ -1,6 +1,7 @@
+import {result,summary,assignment} from './path.mjs';
 import {check,quiz,loadProgress,saveProgress,mark,shuffle} from './engine.mjs';
 const $=s=>document.querySelector(s),view=$('#view'),nav=$('nav'),pick=$('#course');
-const modes=['Lekcje','Fiszki','Testy','Sytuacje','Postępy','Źródła'];
+const modes=['Lekcje','Fiszki','Testy','Sytuacje','Postępy','Źródła','Plan kursu','Zadania'];
 const memory=new Map();
 let courses=[],course,data,p,mode=0,request=0,clock,active=false;
 function el(tag,text,parent=view,cls=''){
@@ -54,29 +55,32 @@ async function openCourse(id){
     if(ticket!==request)return;
     data=check(next);p=memory.get(id)||loadProgress(id);memory.set(id,p);
     link($('#legacy'),course.original);$('#legacy').hidden=false;
-    stats();show(0);
+    p.read=Array.isArray(p.read)?p.read:[];
+    p.best=Array.isArray(p.best)?p.best:[];
+    remember();
+    stats();show(new URLSearchParams(location.search).has('zadanie')?7:6);
   }catch{
     if(ticket!==request)return;
     view.textContent='Nie udało się otworzyć kursu. ';button('Ponów',()=>openCourse(id));
   }
 }
-function show(index){
+function show(index,target){
   if(!leave())return;
   mode=index;nav.replaceChildren();view.replaceChildren();
   modes.forEach((name,i)=>{
     const b=button(name,()=>show(i),nav);b.setAttribute('aria-pressed',String(i===index));
     if(i===index)b.scrollIntoView({block:'nearest',inline:'nearest'});
   });
-  [lessons,cards,tests,scenarios,progress,sources][index]();
+  [lessons,cards,tests,scenarios,progress,sources,plan,tasks][index](target);
 }
-function lessons(){
+function lessons(target){
   const input=el('input');input.type='search';input.placeholder='Szukaj w lekcjach';input.setAttribute('aria-label',input.placeholder);
   const box=el('div');
   input.oninput=()=>{
     box.replaceChildren();const q=input.value.trim().toLowerCase();
     for(const m of data.sections){
       if(q&&!JSON.stringify(m).toLowerCase().includes(q))continue;
-      const d=el('details',null,box);d.open=!!q;el('summary',m.title,d);
+      const d=el('details',null,box);d.open=!!q||target===m;el('summary',m.title,d);
       for(const [name,value,code] of m.items){
         el('h3',name,d);el('p',value,d);if(code)el('pre',code,d);
       }
@@ -85,6 +89,12 @@ function lessons(){
         m.table.forEach((row,i)=>{const tr=el('tr',null,t);row.forEach(x=>el(i?'td':'th',x,tr))});
       }
       refs(m.links,d);
+      const toggle=button('',()=>{
+        mark(p,'read',m.title,!p.read.includes(m.title));save();label();
+      },d);
+      function label(){toggle.textContent=p.read.includes(m.title)?'✓ Przeczytano · cofnij':'Oznacz jako przeczytane'}
+      label();
+      if(target===m)requestAnimationFrame(()=>d.scrollIntoView({block:'start'}));
     }
     if(!box.children.length)el('p','Brak wyników w tym kursie.',box);
   };input.oninput();
@@ -123,7 +133,7 @@ function start(t,min){
     if(!active)return;
     active=false;clearInterval(clock);errors.push(...pool.slice(i));
     p.history.unshift({title:t.title,score,total:pool.length,date:new Date().toLocaleString('pl-PL')});
-    p.history=p.history.slice(0,30);save();
+    remember();p.history=p.history.slice(0,30);save();
     view.replaceChildren();el('h2','Wynik '+score+' / '+pool.length);
     button('Wybierz kolejny test',()=>show(2));
     if(errors.length)el('h3','Błędy i pominięte pytania');
@@ -154,6 +164,52 @@ function scenarios(){
       if(ok){mark(p,'passed',x.title,true);save()}
     },d,'answer');
   })
+}
+function remember(){
+  p.best=data.tests.flatMap(t=>{
+    const candidates=[...p.history,...p.best];
+    const top=result(t,candidates);
+    return top<0?[]:[candidates.find(h=>result(t,[h])===top)];
+  });
+}
+function plan(){
+  const {done,total}=summary(data,p);
+  el('h2',done===total?'Plan ukończony ✓':'Twój plan nauki');
+  const meter=el('progress');meter.max=total;meter.value=done;meter.setAttribute('aria-label','Postęp kursu');
+  el('p',done+' z '+total+' kroków · Przeczytaj działy i uzyskaj po 70% w każdym teście. To cel treningowy EduHub.');
+  const next=data.sections.find(m=>!p.read.includes(m.title));
+  if(next)button('Kontynuuj · '+next.title,()=>show(0,next),view,'primary');
+  else button(done===total?'Powtórz fiszki':'Przejdź do testów',()=>show(done===total?1:2),view,'primary');
+  const box=el('article');el('h3','Działy',box);
+  for(const m of data.sections)button((p.read.includes(m.title)?'✓ ':'')+m.title,()=>show(0,m),box,'answer');
+  el('h2','Testy do zaliczenia');
+  data.tests.forEach(t=>task(t));
+}
+function task(t){
+  const box=el('article'),score=result(t,p.best);
+  el('h3',t.title,box);
+  el('p',score<0?'Brak prób':(score>=70?'Zaliczono':'Do poprawy')+' · najlepszy wynik '+Math.floor(score)+'%',box);
+  button('Rozpocznij test',()=>start(t,t.questions.length===40?60:t.questions.length===4?2:10),box,'primary');
+}
+function tasks(){
+  const params=new URLSearchParams(location.search),t=assignment(data,params);
+  if(t){el('h2','Zadanie z linku');task(t)}
+  else if(params.has('zadanie'))el('p','Nie znaleziono zadania w tym kursie. Poproś o aktualny link.');
+  el('h2','Udostępnij test grupie');
+  el('p','Wybierz test i wyślij link. Uczeń zobaczy własny najlepszy wynik na urządzeniu. Prowadzący nie otrzymuje wyników automatycznie.');
+  const select=el('select');select.style.maxWidth='100%';select.setAttribute('aria-label','Test dla grupy');
+  for(const x of data.tests)el('option',x.title,select).value=x.title;
+  const field=el('input');field.readOnly=true;field.setAttribute('aria-label','Link do zadania');
+  select.onchange=()=>{
+    const url=new URL(location.pathname,location.origin);
+    url.searchParams.set('kurs',course.id);url.searchParams.set('zadanie',select.value);
+    field.value=url.href;
+  };select.onchange();
+  const status=el('p');status.role='status';
+  button('Kopiuj link',async()=>{
+    try{await navigator.clipboard.writeText(field.value);status.textContent='Skopiowano link.'}
+    catch{field.select();status.textContent='Skopiuj zaznaczony adres ręcznie.'}
+  },view,'primary');
 }
 function progress(){
   el('h2','Opanowane fiszki');const meter=el('progress');meter.max=data.cards.length;meter.value=p.known.length;
