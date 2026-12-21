@@ -1,0 +1,1191 @@
+{
+ "version": 1,
+ "source": "143b7277de83f9b9a5de065820838cc0d6c088c8",
+ "sections": [
+  {
+   "title": "Podstawy opieki nad dzieckiem",
+   "items": [
+    [
+     "Rola i obowiązki opiekuna",
+     "Opiekunka dziecięca zapewnia bezpieczną opiekę, wspiera rozwój psychofizyczny dziecka, dba o higienę, żywienie i codzienną rutynę oraz współpracuje z rodzicami. Działa w granicach swoich kompetencji zawodowych.",
+     ""
+    ],
+    [
+     "Potrzeby fizyczne, psychiczne i społeczne",
+     "Oprócz snu, jedzenia i ciepła dziecko potrzebuje poczucia bezpieczeństwa, akceptacji, stałej obecności życzliwego dorosłego oraz możliwości kontaktu z rówieśnikami.",
+     ""
+    ],
+    [
+     "Prawa, godność i etyka zawodowa",
+     "Każde dziecko ma prawo do szacunku, prywatności, ochrony przed przemocą, wysłuchania i rozwoju we własnym tempie. Opiekun zachowuje poufność informacji o rodzinie.",
+     ""
+    ],
+    [
+     "Współpraca z rodzicami",
+     "Opiera się na partnerstwie, codziennym przekazywaniu rzetelnych informacji o dniu dziecka (sen, posiłki, nastrój) i szacunku dla wyborów wychowawczych rodziców, o ile nie zagrażają dobru dziecka.",
+     ""
+    ],
+    [
+     "Podmiotowość dziecka",
+     "Traktowanie dziecka jako osoby mającej własne prawa, emocje i głos."
+    ],
+    [
+     "Tajemnica zawodowa",
+     "Obowiązek nieujawniania danych i spraw rodzinnych osobom nieuprawnionym."
+    ],
+    [
+     "Przykład",
+     "Podczas przewijania 2-latka opiekun uprzedza dziecko („teraz zmienimy pieluszkę”), dba o intymność i nie komentuje wyglądu dziecka przy innych rodzicach."
+    ],
+    [
+     "Ćwiczenie",
+     "Wypisz 3 sposoby, jak okażesz szacunek 18-miesięcznemu dziecku podczas porannego przyjęcia w żłobku."
+    ]
+   ],
+   "links": [
+    [
+     "Konwencja ONZ",
+     "https://eli.gov.pl/eli/DU/1991/526/ogl/pol"
+    ],
+    [
+     "Standardy opieki",
+     "https://www.gov.pl/web/rodzina/nowoczesne-i-przyjazne-zlobki-nowe-standardy-opieki-wchodza-w-zycie"
+    ]
+   ]
+  },
+  {
+   "title": "Rozwój dziecka",
+   "items": [
+    [
+     "Od noworodka do przedszkolaka",
+     "Noworodek (do 28. dnia) przystosowuje się do życia poza łonem matki. Niemowlę (do 1 r.ż.) uczy się kontroli głowy, siadania, raczkowania i gaworzenia. Małe dziecko (1–3 l.) rozwija mowę, chodzenie i autonomię. Przedszkolak (3–6 l.) doskonali sprawność ruchową, wyobraźnię i zabawę w grupie.",
+     ""
+    ],
+    [
+     "Sfery rozwoju i kamienie milowe",
+     "Rozwój przebiega równolegle w sferze fizycznej (motoryka duża i mała), poznawczej (uwaga, pamięć, mowa), emocjonalnej i społecznej. Kamienie milowe to orientacyjne umiejętności w danym przedziale wieku.",
+     ""
+    ],
+    [
+     "Indywidualne tempo rozwoju",
+     "Każde dziecko rozwija się w swoim tempie. Nie porównuj dzieci między sobą, ale uważnie obserwuj wyraźne opóźnienia lub nagły regres i informuj o nich rodziców.",
+     ""
+    ],
+    [
+     "Kamień milowy",
+     "Kluczowa umiejętność osiągana zazwyczaj w określonym przedziale wiekowym."
+    ],
+    [
+     "Regres rozwojowy",
+     "Utrata wcześniej opanowanych umiejętności – wymaga konsultacji."
+    ],
+    [
+     "Przykład",
+     "Dwoje 13-miesięcznych dzieci: jedno już chodzi samodzielnie, drugie pewnie stoi przy meblach. Obie sytuacje mieszczą się w normie rozwojowej."
+    ],
+    [
+     "Ćwiczenie",
+     "Wymień po 1 przykładzie aktywności wspierającej motorykę małą i dużą dla dziecka w wieku 2 lat."
+    ]
+   ],
+   "links": [
+    [
+     "CDC • rozwój",
+     "https://www.cdc.gov/act-early/milestones/6-months.html"
+    ]
+   ]
+  },
+  {
+   "title": "Higiena i pielęgnacja",
+   "items": [
+    [
+     "Przewijanie i pielęgnacja skóry",
+     "Przewijaj dziecko regularnie i po każdym wypróżnieniu. Myj okolicę pieluszkową od przodu do tyłu (szczególnie u dziewczynek), delikatnie osuszaj przez przykładanie ręcznika i stosuj krem ochronny w razie potrzeby. Nigdy nie zostawiaj dziecka bez opieki na przewijaku!",
+     ""
+    ],
+    [
+     "Kąpiel i ubieranie",
+     "Temperatura wody do kąpieli niemowlęcia to ok. 37°C (sprawdzaj termometrem lub łokciem). Ubieraj dziecko stosownie do temperatury otoczenia (na cebulkę), unikając przegrzania – kark powinien być ciepły i suchy.",
+     ""
+    ],
+    [
+     "Higiena jamy ustnej i profilaktyka zakażeń",
+     "Dziąsła czyści się już przed wyrznięciem zębów, a pierwsze zęby myje się miękką szczoteczką. Najważniejszą metodą zapobiegania zakażeniom jest prawidłowa higiena rąk, dezynfekcja przewijaka po każdym użyciu oraz regularne mycie zabawek.",
+     ""
+    ],
+    [
+     "Dezynfekcja",
+     "Niszczenie drobnoustrojów chorobotwórczych na powierzchniach."
+    ],
+    [
+     "Przegrzanie",
+     "Zbyt grube ubranie dziecka prowadzące do pocenia i gorszej termoregulacji."
+    ],
+    [
+     "Przykład",
+     "Po każdej zmianie pieluszki opiekun dezynfekuje matę do przewijania, zdejmuje rękawiczki jednorazowe i dokładnie myje ręce wodą z mydłem."
+    ],
+    [
+     "Ćwiczenie",
+     "Opisz kolejność czynności higienicznych podczas przewijania niemowlęcia z zachowaniem bezpieczeństwa."
+    ]
+   ],
+   "links": [
+    [
+     "CDC • przewijanie",
+     "https://www.cdc.gov/hygiene/about/healthy-habits-diaper-hygiene.html?CDC_AA_refVal=https%3A%2F%2Fwww.cdc.gov%2Fhealthywater%2Fhygiene%2Fdiapering%2Fchildcare.html"
+    ]
+   ]
+  },
+  {
+   "title": "Żywienie dziecka",
+   "items": [
+    [
+     "Podstawy żywienia i rozszerzanie diety",
+     "Przez pierwsze 6 miesięcy życia podstawą jest mleko mamy (lub mleko modyfikowane). Rozszerzanie diety zaczyna się według WHO około 6. miesiąca życia. Uwzględnij oznaki gotowości, w tym kontrolę głowy, stabilną pozycję z podparciem i zdolność połykania pokarmu. Dziecko decyduje, czy i ile zje – dorosły odpowiada za to, co i kiedy podaje.",
+     ""
+    ],
+    [
+     "Alergie, nietolerancje i higiena żywienia",
+     "Alergia pokarmowa to reakcja układu odpornościowego (np. wysypka, obrzęk, duszność), a nietolerancja dotyczy zwykle trawienia (np. laktozy). Przestrzegaj jadłospisu alergika i nie mieszaj sztućców.",
+     ""
+    ],
+    [
+     "Nawodnienie i profilaktyka zadławień",
+     "Od ok. 6. miesiąca podawaj wodę do posiłków. Podczas jedzenia dziecko musi siedzieć prosto pod stałym nadzorem. Twarde, okrągłe pokarmy (winogrona, pomidorki koktajlowe, parówki) krój wzdłuż na ćwiartki; nie podawaj całych orzechów małym dzieciom.",
+     ""
+    ],
+    [
+     "Alergia pokarmowa",
+     "Nieprawidłowa reakcja układu odpornościowego na składnik pokarmu."
+    ],
+    [
+     "Zasada podziału odpowiedzialności",
+     "Dorosły decyduje co, kiedy i gdzie; dziecko czy i ile zje."
+    ],
+    [
+     "Przykład",
+     "Opiekun kroi winogrona wzdłuż na ćwiartki i sadza dziecko stabilnie przy stoliku – nigdy nie karmi w biegu ani w pozycji półleżącej."
+    ],
+    [
+     "Ćwiczenie",
+     "Wskaż 3 produkty wysokiego ryzyka zadławienia u 2-latka i napisz, jak je bezpiecznie przygotować."
+    ]
+   ],
+   "links": [
+    [
+     "WHO • żywienie",
+     "https://www.who.int/news-room/fact-sheets/detail/infant-and-young-child-feeding"
+    ]
+   ]
+  },
+  {
+   "title": "Bezpieczeństwo dziecka",
+   "items": [
+    [
+     "Bezpieczny sen niemowlęcia",
+     "Niemowlę układaj do snu na plecach, na twardym, płaskim materacu bez poduszek, luźnych kocyków, ochraniaczy na szczebelki i pluszaków. Ogranicza to ryzyko uduszenia i zmniejsza ryzyko SIDS.",
+     ""
+    ],
+    [
+     "Otoczenie, zabawa i spacer",
+     "Zabezpiecz gniazdka, ostre kanty, środki czystości i drobne elementy (ryzyko połknięcia). Na spacerze dobierz trasę z dala od ruchu ulicznego i stale licz dzieci w grupie.",
+     ""
+    ],
+    [
+     "Ochrona dziecka przed krzywdzeniem",
+     "Opiekun reaguje na niewyjaśnione urazy, zaniedbanie, lękliwość lub niepokojące zachowania. Zgodnie ze Standardami Ochrony Małoletnich dokumentuje obserwacje i zgłasza je kierownictwu placówki / odpowiednim służbom.",
+     ""
+    ],
+    [
+     "SIDS",
+     "Zespół nagłej śmierci łóżeczkowej – ryzyko zmniejsza sen na plecach w pustym łóżeczku."
+    ],
+    [
+     "Standardy Ochrony Małoletnich",
+     "Procedury obowiązujące placówki w zakresie ochrony dzieci przed krzywdzeniem."
+    ],
+    [
+     "Przykład",
+     "Przed ułożeniem 5-miesięcznego dziecka do snu opiekun sprawdza, czy w łóżeczku nie ma pieluszki tetrowej ani miękkiej zabawki, i kładzie je na plecach."
+    ],
+    [
+     "Ćwiczenie",
+     "Przeprowadź krótki „audyt bezpieczeństwa” pokoju dziecięcego – wskaż 5 potencjalnych zagrożeń."
+    ]
+   ],
+   "links": [
+    [
+     "CDC • bezpieczny sen",
+     "https://www.cdc.gov/sudden-infant-death/sleep-safely/"
+    ],
+    [
+     "Standardy opieki",
+     "https://www.gov.pl/web/rodzina/nowoczesne-i-przyjazne-zlobki-nowe-standardy-opieki-wchodza-w-zycie"
+    ]
+   ]
+  },
+  {
+   "title": "Pierwsza pomoc (edukacja)",
+   "items": [
+    [
+     "Bezpieczeństwo i wezwanie pomocy",
+     "Sprawdź bezpieczeństwo i reakcję. Przy braku reakcji wezwij pomoc 112/999 na głośniku, poproś o AED. Udrożnij drogi oddechowe i oceń oddech przez najwyżej 10 sekund. Wykonuj polecenia dyspozytora.",
+     ""
+    ],
+    [
+     "RKO niemowląt i dzieci poza sytuacją porodu",
+     "Jeżeli dziecko nie reaguje i nie oddycha prawidłowo, wykonaj 5 początkowych oddechów ratowniczych. Następnie uciskaj klatkę i wykonuj oddechy w stosunku 15:2 po przeszkoleniu w pediatrycznym BLS, w pozostałych przypadkach 30:2. Gdy nie możesz wentylować, prowadź uciski. Użyj AED, gdy będzie dostępny. Przećwicz na fantomie.",
+     ""
+    ],
+    [
+     "Zadławienie",
+     "Przy skutecznym kaszlu zachęcaj do kaszlu i obserwuj. Przy nieskutecznym wezwij pomoc 112/999. U przytomnego wykonaj do 5 uderzeń między łopatki, następnie w razie potrzeby do 5 uciśnięć klatki u niemowlęcia lub nadbrzusza u dziecka po ukończeniu 1. roku życia. Powtarzaj naprzemiennie, przerwij po usunięciu przeszkody. Po utracie przytomności rozpocznij RKO od 5 oddechów. Usuń tylko widoczne, łatwo dostępne ciało obce. Po uciśnięciach konieczna jest ocena medyczna.",
+     ""
+    ],
+    [
+     "Anafilaksja",
+     "Przy podejrzeniu anafilaksji natychmiast podaj adrenalinę z dostępnego autowstrzykiwacza dziecka w zewnętrzną część uda według instrukcji i równolegle wezwij 112/999. Ułóż dziecko, przy nasilonej duszności pozwól mu usiąść z wyprostowanymi nogami. Nie pozwól chodzić ani wstawać. Jeśli objawy utrzymują się po 5 minutach, użyj drugiego dostępnego autowstrzykiwacza. Kontroluj oddech i w razie potrzeby rozpocznij RKO.",
+     ""
+    ],
+    [
+     "Urazy i drgawki",
+     "Przy silnym krwawieniu wezwij pomoc i zastosuj bezpośredni ucisk rany, jeśli nie tkwi w niej ciało obce. Oparzenie termiczne chłodź chłodną bieżącą wodą przez ok. 20 minut, bez lodu, chroniąc resztę ciała przed wychłodzeniem. Przy drgawkach chroń głowę, mierz czas, niczego nie wkładaj do ust, nie krępuj ruchów. Wezwij 112 m.in. przy pierwszym napadzie, napadzie trwającym 5 minut lub dłużej albo problemach z oddychaniem. Po napadzie oceń oddech.",
+     ""
+    ],
+    [
+     "RKO",
+     "Resuscytacja krążeniowo-oddechowa."
+    ],
+    [
+     "Anafilaksja",
+     "Ciężka, nagła reakcja alergiczna zagrażająca życiu."
+    ],
+    [
+     "Przykład",
+     "Dziecko podczas jedzenia kaszle głośno i skutecznie, może mówić i swobodnie nabiera powietrza. Opiekun nie uderza w plecy – spokojnie nadzoruje i zachęca do dalszego kaszlu."
+    ],
+    [
+     "Ćwiczenie",
+     "Przećwicz w myślach schemat rozmowy z dyspozytorem 112: gdzie jesteś, co się stało, ile lat ma dziecko, czy oddycha."
+    ]
+   ],
+   "links": [
+    [
+     "RCUK • pierwsza pomoc",
+     "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/first-aid-guidelines?googsrc=ai-uk"
+    ],
+    [
+     "RCUK • dzieci",
+     "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/paediatric-basic-life-support-guidelines"
+    ]
+   ]
+  },
+  {
+   "title": "Psychologia i pedagogika",
+   "items": [
+    [
+     "Przywiązanie, adaptacja i lęk separacyjny",
+     "Bezpieczna więź daje dziecku odwagę do poznawania świata. Adaptacja w żłobku powinna być stopniowa, z krótkim, przewidywalnym pożegnaniem (bez wymykania się po cichu).",
+     ""
+    ],
+    [
+     "Komunikacja, granice i samodzielność",
+     "Mów krótko, spokojnie i na wysokości wzroku dziecka. Stawiaj jasne, spokojne granice („nie bijemy, możemy tupnąć nogą”). Chwal wysiłek, a nie tylko efekt – to buduje samodzielność.",
+     ""
+    ],
+    [
+     "Konflikty między dziećmi",
+     "Małe dzieci dopiero uczą się dzielenia i regulacji emocji. Zamiast natychmiast karać, nazwij emocje obu stron i pomóż znaleźć rozwiązanie (np. kolejność zabawy).",
+     ""
+    ],
+    [
+     "Lęk separacyjny",
+     "Naturalny lęk dziecka przed rozłąką z bliskim opiekunem."
+    ],
+    [
+     "Pozytywne wzmacnianie",
+     "Wzmacnianie pożądanych zachowań poprzez zauważenie wysiłku i życzliwą uwagę."
+    ],
+    [
+     "Przykład",
+     "Kiedy 2-latek płacze po wyjściu mamy, opiekun mówi: „Wiem, że tęsknisz za mamą. Jestem tutaj, możemy razem popatrzeć przez okno, aż się uspokoisz”."
+    ],
+    [
+     "Ćwiczenie",
+     "Napisz 2 zdania, którymi uspokoisz dziecko w sytuacji lęku separacyjnego, bez mówienia „nie płacz”."
+    ]
+   ],
+   "links": [
+    [
+     "Standardy opieki",
+     "https://www.gov.pl/web/rodzina/nowoczesne-i-przyjazne-zlobki-nowe-standardy-opieki-wchodza-w-zycie"
+    ]
+   ]
+  },
+  {
+   "title": "Zabawa i aktywizacja",
+   "items": [
+    [
+     "Zabawy sensoryczne i ruchowe",
+     "Stymulują zmysły (dotyk, wzrok, słuch, równowagę) i wspierają rozwój mózgu. Zawsze dostosuj materiały do wieku – małe dzieci poznają świat przez wkładanie przedmiotów do buzi.",
+     ""
+    ],
+    [
+     "Czytanie, muzyka i kreatywność",
+     "Wspólne czytanie rozwija słownictwo i koncentrację. Piosenki z pokazywaniem i rytmem uczą koordynacji, a swobodna twórczość (bez narzucania szablonu) rozwija kreatywność.",
+     ""
+    ],
+    [
+     "Zabawa sensoryczna",
+     "Aktywność angażująca zmysły dziecka w bezpiecznych warunkach."
+    ],
+    [
+     "Motoryka mała",
+     "Precyzyjne ruchy dłoni i palców."
+    ],
+    [
+     "Przykład",
+     "Zamiast dawać gotową kolorowankę 2-latkom, opiekun rozkłada duży arkusz papieru i bezpieczne farby do malowania palcami."
+    ],
+    [
+     "Ćwiczenie",
+     "Zaprojektuj 15-minutową zabawę muzyczno-ruchową dla dzieci w wieku 1,5–2 lat."
+    ]
+   ],
+   "links": [
+    [
+     "CDC • rozwój",
+     "https://www.cdc.gov/act-early/milestones/6-months.html"
+    ],
+    [
+     "Standardy opieki",
+     "https://www.gov.pl/web/rodzina/nowoczesne-i-przyjazne-zlobki-nowe-standardy-opieki-wchodza-w-zycie"
+    ]
+   ]
+  },
+  {
+   "title": "Dokumentacja i organizacja pracy",
+   "items": [
+    [
+     "Plan dnia i obserwacja",
+     "Powtarzalny rytm dnia (posiłki, sen, zabawa, spacer) daje dzieciom poczucie bezpieczeństwa. Obserwacja dziecka powinna być obiektywna – zapisuj fakty („nie zjadł zupy, bawił się klockami”), nie etykiety („niegrzeczny”).",
+     ""
+    ],
+    [
+     "Ochrona danych osobowych (RODO)",
+     "Dokumentacja dzieci, zdjęcia i informacje zdrowotne są chronione. Nie udostępniaj ich osobom trzecim ani w mediach społecznościowych bez wymaganych zgód i podstaw prawnych.",
+     ""
+    ],
+    [
+     "RODO",
+     "Przepisy chroniące dane osobowe dzieci i rodziców."
+    ],
+    [
+     "Obserwacja obiektywna",
+     "Opis konkretnych faktów i zachowań bez oceniania."
+    ],
+    [
+     "Przykład",
+     "W karcie obserwacji opiekun pisze: „O godz. 11:30 zasnęła samodzielnie, spała 1h 20 min”, zamiast „była dziś grzeczna”."
+    ],
+    [
+     "Ćwiczenie",
+     "Przekształć zdanie „Kacper był dziś marudny” na 2 zdania obiektywnej obserwacji."
+    ]
+   ],
+   "links": [
+    [
+     "RODO",
+     "https://eur-lex.europa.eu/eli/reg/2016/679/oj?locale=PL"
+    ]
+   ]
+  },
+  {
+   "title": "Praktyka zawodowa",
+   "items": [
+    [
+     "Przyjmowanie i wydawanie dziecka",
+     "Dziecko wydaje się wyłącznie rodzicom lub osobom pisemnie upoważnionym (po weryfikacji tożsamości). W razie wątpliwości co do trzeźwości lub stanu osoby odbierającej obowiązują procedury bezpieczeństwa placówki.",
+     ""
+    ],
+    [
+     "Praca w zespole i sytuacje trudne",
+     "Od 1 stycznia 2026 r. obowiązują standardy opieki nad dziećmi do lat 3. Obejmują m.in. organizację pracy i współpracę z rodzicami. Odrębnie przestrzegaj standardów ochrony małoletnich. Przy zmianie dyżuru przekazuj jasne komunikaty. W trudnych rozmowach z rodzicem zachowaj spokój, opieraj się na faktach i w razie potrzeby zaproś dyrektora.",
+     ""
+    ],
+    [
+     "Upoważnienie do odbioru",
+     "Pisemna zgoda rodzica określająca, kto może odebrać dziecko."
+    ],
+    [
+     "Przykład",
+     "Po dziecko przychodzi nieznajoma ciocia bez pisemnego upoważnienia. Opiekun grzecznie odmawia wydania dziecka do czasu kontaktu z rodzicem."
+    ],
+    [
+     "Ćwiczenie",
+     "Opisz krok po kroku, jak reagujesz, gdy po dziecko przychodzi osoba bez upoważnienia."
+    ]
+   ],
+   "links": [
+    [
+     "Ustawa o opiece",
+     "https://eli.gov.pl/api/acts/DU/2025/798/text/U/D20250798Lj.pdf#page=1"
+    ],
+    [
+     "Standardy opieki",
+     "https://www.gov.pl/web/rodzina/nowoczesne-i-przyjazne-zlobki-nowe-standardy-opieki-wchodza-w-zycie"
+    ]
+   ]
+  }
+ ],
+ "cards": [
+  [
+   "Podmiotowość dziecka",
+   "Traktowanie dziecka jako osoby mającej własne prawa, emocje i głos."
+  ],
+  [
+   "Kluczowa zasada: Podstawy opieki nad dzieckiem",
+   "Opiekunka dziecięca zapewnia bezpieczną opiekę, wspiera rozwój psychofizyczny dziecka, dba o higienę, żywienie i codzienną rutynę oraz współpracuje z rodzicami. Działa w granicach swoich kompetencji zawodowych."
+  ],
+  [
+   "Kamień milowy",
+   "Kluczowa umiejętność osiągana zazwyczaj w określonym przedziale wiekowym."
+  ],
+  [
+   "Kluczowa zasada: Rozwój dziecka",
+   "Noworodek (do 28. dnia) przystosowuje się do życia poza łonem matki. Niemowlę (do 1 r.ż.) uczy się kontroli głowy, siadania, raczkowania i gaworzenia. Małe dziecko (1–3 l.) rozwija mowę, chodzenie i autonomię. Przedszkolak (3–6 l.) doskonali sprawność ruchową, wyobraźnię i zabawę w grupie."
+  ],
+  [
+   "Dezynfekcja",
+   "Niszczenie drobnoustrojów chorobotwórczych na powierzchniach."
+  ],
+  [
+   "Kluczowa zasada: Higiena i pielęgnacja",
+   "Przewijaj dziecko regularnie i po każdym wypróżnieniu. Myj okolicę pieluszkową od przodu do tyłu (szczególnie u dziewczynek), delikatnie osuszaj przez przykładanie ręcznika i stosuj krem ochronny w razie potrzeby. Nigdy nie zostawiaj dziecka bez opieki na przewijaku!"
+  ],
+  [
+   "Alergia pokarmowa",
+   "Nieprawidłowa reakcja układu odpornościowego na składnik pokarmu."
+  ],
+  [
+   "Kluczowa zasada: Żywienie dziecka",
+   "Przez pierwsze 6 miesięcy życia podstawą jest mleko mamy (lub mleko modyfikowane). Rozszerzanie diety zaczyna się według WHO około 6. miesiąca życia. Uwzględnij oznaki gotowości, w tym kontrolę głowy, stabilną pozycję z podparciem i zdolność połykania pokarmu. Dziecko decyduje, czy i ile zje – dorosły odpowiada za to, co i kiedy podaje."
+  ],
+  [
+   "SIDS",
+   "Zespół nagłej śmierci łóżeczkowej – ryzyko zmniejsza sen na plecach w pustym łóżeczku."
+  ],
+  [
+   "Kluczowa zasada: Bezpieczeństwo dziecka",
+   "Niemowlę układaj do snu na plecach, na twardym, płaskim materacu bez poduszek, luźnych kocyków, ochraniaczy na szczebelki i pluszaków. Ogranicza to ryzyko uduszenia i zmniejsza ryzyko SIDS."
+  ],
+  [
+   "RKO",
+   "Resuscytacja krążeniowo-oddechowa."
+  ],
+  [
+   "Kluczowa zasada: Pierwsza pomoc (edukacja)",
+   "Sprawdź bezpieczeństwo i reakcję. Przy braku reakcji wezwij pomoc 112/999 na głośniku, poproś o AED. Udrożnij drogi oddechowe i oceń oddech przez najwyżej 10 sekund. Wykonuj polecenia dyspozytora."
+  ],
+  [
+   "Lęk separacyjny",
+   "Naturalny lęk dziecka przed rozłąką z bliskim opiekunem."
+  ],
+  [
+   "Kluczowa zasada: Psychologia i pedagogika",
+   "Bezpieczna więź daje dziecku odwagę do poznawania świata. Adaptacja w żłobku powinna być stopniowa, z krótkim, przewidywalnym pożegnaniem (bez wymykania się po cichu)."
+  ],
+  [
+   "Zabawa sensoryczna",
+   "Aktywność angażująca zmysły dziecka w bezpiecznych warunkach."
+  ],
+  [
+   "Kluczowa zasada: Zabawa i aktywizacja",
+   "Stymulują zmysły (dotyk, wzrok, słuch, równowagę) i wspierają rozwój mózgu. Zawsze dostosuj materiały do wieku – małe dzieci poznają świat przez wkładanie przedmiotów do buzi."
+  ],
+  [
+   "RODO",
+   "Przepisy chroniące dane osobowe dzieci i rodziców."
+  ],
+  [
+   "Kluczowa zasada: Dokumentacja i organizacja pracy",
+   "Powtarzalny rytm dnia (posiłki, sen, zabawa, spacer) daje dzieciom poczucie bezpieczeństwa. Obserwacja dziecka powinna być obiektywna – zapisuj fakty („nie zjadł zupy, bawił się klockami”), nie etykiety („niegrzeczny”)."
+  ],
+  [
+   "Upoważnienie do odbioru",
+   "Pisemna zgoda rodzica określająca, kto może odebrać dziecko."
+  ],
+  [
+   "Kluczowa zasada: Praktyka zawodowa",
+   "Dziecko wydaje się wyłącznie rodzicom lub osobom pisemnie upoważnionym (po weryfikacji tożsamości). W razie wątpliwości co do trzeźwości lub stanu osoby odbierającej obowiązują procedury bezpieczeństwa placówki."
+  ]
+ ],
+ "tests": [
+  {
+   "title": "SPO.04",
+   "questions": [
+    [
+     "Co oznacza poszanowanie podmiotowości dziecka w żłobku?",
+     [
+      "Dziecko samo ustala cały plan dnia grupy",
+      "Traktowanie dziecka z godnością, uprzedzanie o czynnościach i respektowanie jego emocji",
+      "Unikanie jakichkolwiek zasad",
+      "Wyręczanie przy każdej czynności"
+     ],
+     1,
+     "Podmiotowość to szacunek dla dziecka jako człowieka przy jednoczesnym zapewnieniu mu bezpiecznych ram."
+    ],
+    [
+     "Która praktyka sprzyja współpracy z rodziną?",
+     [
+      "Poufna, rzeczowa wymiana informacji",
+      "Porównywanie rodzin",
+      "Rozmowa o dziecku na forum grupy",
+      "Ocenianie rodzica"
+     ],
+     0,
+     "Rzetelna komunikacja i poufność budują zaufanie między opiekunem a rodzicem."
+    ],
+    [
+     "Jak prawidłowo podchodzić do kamieni milowych rozwoju?",
+     [
+      "Jako do sztywnej daty, której przekroczenie zawsze oznacza chorobę",
+      "Jako do orientacyjnego zakresu z poszanowaniem indywidualnego tempa",
+      "Jako do kryterium porównywania dzieci w grupie",
+      "Pomijać obserwację rozwoju"
+     ],
+     1,
+     "Tempo rozwoju jest indywidualne; niepokoić powinny duże opóźnienia lub regres."
+    ],
+    [
+     "Jaki okres obejmuje wiek noworodkowy?",
+     [
+      "Okres pierwszych 28 dni życia",
+      "Okres do ukończenia 1. roku życia",
+      "Okres od 1 do 3 lat",
+      "Pierwsze 6 miesięcy"
+     ],
+     0,
+     "Okres noworodkowy trwa do ukończenia 28. dnia życia."
+    ],
+    [
+     "Jaka jest orientacyjna prawidłowa temperatura wody do kąpieli niemowlęcia?",
+     [
+      "Ok. 30°C",
+      "Ok. 37°C",
+      "Ok. 43°C",
+      "20°C"
+     ],
+     1,
+     "Woda o temperaturze ok. 37°C jest bezpieczna i komfortowa dla skóry niemowlęcia."
+    ],
+    [
+     "Jak ograniczyć przenoszenie zakażeń przy przewijaniu?",
+     [
+      "Higiena rąk i dezynfekcja maty po każdym dziecku",
+      "Jedna para rękawic na grupę",
+      "Dezynfekcja tylko rano",
+      "Pominięcie mycia rąk po zdjęciu rękawic"
+     ],
+     0,
+     "Kierunek przód–tył, zmiana rękawiczek, dezynfekcja maty i mycie rąk to podstawa."
+    ],
+    [
+     "Jak bezpiecznie podawać winogrona małemu dziecku?",
+     [
+      "W całości, żeby uczyło się gryźć",
+      "Przekrojone wzdłuż na ćwiartki",
+      "W czasie zabawy na dywanie",
+      "W całości podczas spaceru"
+     ],
+     1,
+     "Krojenie wzdłuż na ćwiartki drastycznie zmniejsza ryzyko zablokowania dróg oddechowych."
+    ],
+    [
+     "Jak podawać stałe pokarmy małemu dziecku?",
+     [
+      "Stabilnie posadzić i stale nadzorować",
+      "Podawać w biegu",
+      "Karmić na siłę",
+      "Zostawić samemu przy stole"
+     ],
+     0,
+     "Pozycja siedząca i nadzór to fundament profilaktyki zadławień."
+    ],
+    [
+     "Jaka jest najbezpieczniejsza pozycja do snu dla zdrowego niemowlęcia?",
+     [
+      "Na brzuchu",
+      "Na boku z poduszką",
+      "Na plecach, na płaskim, twardym materacu bez luźnych przedmiotów",
+      "W bujaku bez opieki"
+     ],
+     2,
+     "Sen na plecach w pustym łóżeczku jest standardem profilaktyki SIDS."
+    ],
+    [
+     "Co może znajdować się na prawidłowym materacu niemowlęcia?",
+     [
+      "Dopasowane prześcieradło",
+      "Miękka poduszka",
+      "Luźny koc",
+      "Pluszowy miś"
+     ],
+     0,
+     "Luźne i miękkie przedmioty zwiększają ryzyko uduszenia."
+    ],
+    [
+     "Co robisz jako pierwsze po zauważeniu wypadku?",
+     [
+      "Biegniesz od razu do dziecka bez rozglądania się",
+      "Oceniasz bezpieczeństwo miejsca zdarzenia",
+      "Szukasz telefonu w innej sali",
+      "Zacząć od wpisu do dziennika"
+     ],
+     1,
+     "Bezpieczeństwo ratownika i dziecka jest zawsze na pierwszym miejscu."
+    ],
+    [
+     "Jak chronić dziecko przy drgawkach?",
+     [
+      "Zabezpieczyć głowę i mierzyć czas",
+      "Unieruchomić kończyny",
+      "Włożyć łyżeczkę do ust",
+      "Podawać wodę podczas napadu"
+     ],
+     0,
+     "Podczas drgawek chronimy głowę i czekamy na ustąpienie napadu, wzywając pomoc wg wskazań."
+    ],
+    [
+     "Jak powinien zachować się rodzic przy pożegnaniu w żłobku?",
+     [
+      "Wymknąć się po cichu, gdy dziecko nie patrzy",
+      "Krótko, spokojnie się pożegnać i zapewnić o powrocie",
+      "Przedłużać pożegnanie przez 30 minut",
+      "Wyjść bez pożegnania"
+     ],
+     1,
+     "Uczciwe i krótkie pożegnanie buduje zaufanie dziecka."
+    ],
+    [
+     "Jak reagować na złość dziecka?",
+     [
+      "Nazwać emocję i zapewnić bezpieczną obecność",
+      "Wyśmiać zachowanie",
+      "Zostawić dziecko samo w zamkniętym pokoju",
+      "Ośmieszyć reakcję"
+     ],
+     0,
+     "Akceptujemy emocje dziecka, stawiając granice nieakceptowanym zachowaniom (np. biciu)."
+    ],
+    [
+     "Co jest najważniejsze przy doborze materiałów do zabawy dla niemowląt?",
+     [
+      "Wysoka cena zabawki",
+      "Bezpieczeństwo (brak małych elementów) i dostosowanie do wieku",
+      "Głośne dźwięki i migające światła",
+      "Wyłącznie kolor opakowania"
+     ],
+     1,
+     "Bezpieczeństwo i adekwatność do wieku zawsze mają priorytet."
+    ],
+    [
+     "Jak powinien wyglądać wpis w dokumentacji dziecka?",
+     [
+      "Krótka ocena charakteru",
+      "Obiektywny opis faktów i zachowań",
+      "Prywatne opinie opiekuna",
+      "Przypuszczenia o intencjach"
+     ],
+     1,
+     "Dokumentacja zawodowa opiera się wyłącznie na faktach."
+    ],
+    [
+     "Komu wolno wydać dziecko ze żłobka?",
+     [
+      "Każdemu członkowi rodziny",
+      "Rodzicom lub osobie pisemnie upoważnionej po weryfikacji",
+      "Sąsiadce, jeśli dziecko ją zna",
+      "Osobie wskazanej przez inne dziecko"
+     ],
+     1,
+     "Bez pisemnego upoważnienia i weryfikacji nie wolno wydać dziecka."
+    ],
+    [
+     "Kto ponosi główną odpowiedzialność za przekazanie informacji o dniu dziecka rodzicowi?",
+     [
+      "Starsze dzieci z grupy",
+      "Opiekun sprawujący opiekę",
+      "Wyłącznie dyrektor",
+      "Przypadkowy gość"
+     ],
+     1,
+     "Opiekun codziennie przekazuje rzetelną informację rodzicowi."
+    ],
+    [
+     "Motoryka mała obejmuje przede wszystkim:",
+     [
+      "Bieganie i skakanie",
+      "Precyzyjne ruchy dłoni i palców",
+      "Równowagę podczas jazdy na rowerku",
+      "Tylko słuch"
+     ],
+     1,
+     "Motoryka mała to chwyt, rysowanie, manipulacja drobnymi przedmiotami."
+    ],
+    [
+     "Które działanie najlepiej sprawdza, czy niemowlęciu jest ciepło?",
+     [
+      "Dotknięcie chłodnych rączek",
+      "Sprawdzenie skóry na karku",
+      "Liczenie oddechów",
+      "Ocenianie po kolorze ubrania"
+     ],
+     1,
+     "Kark powinien być ciepły i suchy; dłonie bywają fizjologicznie chłodniejsze."
+    ],
+    [
+     "Kiedy najczęściej rozpoczyna się rozszerzanie diety niemowlęcia?",
+     [
+      "Od 1. miesiąca życia",
+      "Około 6. miesiąca życia według WHO",
+      "Dopiero po 2. roku życia",
+      "Dopiero po pierwszych urodzinach"
+     ],
+     1,
+     "Zgodnie z zaleceniami WHO około 6. miesiąca."
+    ],
+    [
+     "Jakie powinno być podłoże do snu niemowlęcia?",
+     [
+      "Miękka poduszka",
+      "Płaski, twardy materac",
+      "Rozłożony fotelik samochodowy na noc",
+      "Miękki worek do siedzenia"
+     ],
+     1,
+     "Płaski i twardy materac zmniejsza ryzyko SIDS."
+    ],
+    [
+     "Jak długo orientacyjnie chłodzimy oparzenie termiczne bieżącą wodą?",
+     [
+      "1 minutę",
+      "Ok. 20 minut letnią/chłodną wodą",
+      "Przykrywamy lodem na 1 godzinę",
+      "Kilka sekund"
+     ],
+     1,
+     "Chłodzenie bieżącą wodą (nie lodem!) łagodzi uraz i ogranicza głębokość oparzenia."
+    ],
+    [
+     "Pozytywne wzmacnianie polega na:",
+     [
+      "Chwaleniu wysiłku i pożądanych zachowań",
+      "Porównywaniu dziecka z lepszym kolegą",
+      "Dawaniu kar za każdy błąd",
+      "Ignorowaniu postępów"
+     ],
+     0,
+     "Wzmacniamy konkretny wysiłek, nie etykietujemy dziecka."
+    ],
+    [
+     "Zabawy sensoryczne wspierają głównie:",
+     [
+      "Tylko szybkość biegu",
+      "Integrację zmysłów i poznawanie świata",
+      "Umiejętność pisania liter u roczniaka",
+      "Wyłącznie liczenie"
+     ],
+     1,
+     "Zmysły są podstawowym kanałem uczenia się małego dziecka."
+    ],
+    [
+     "Zdjęcia dzieci w mediach społecznościowych placówki wymagają:",
+     [
+      "Braku jakichkolwiek zgód",
+      "Wymaganej zgody opiekunów prawnych",
+      "Tylko zgody innego pracownika",
+      "Wyłącznie podpisu fotografa"
+     ],
+     1,
+     "Wizerunek dziecka jest chroniony przez RODO i przepisy prawa."
+    ],
+    [
+     "Przy podejrzeniu, że osoba odbierająca dziecko jest nietrzeźwa:",
+     [
+      "Wydajemy dziecko jak zawsze",
+      "Stosujemy procedurę bezpieczeństwa placówki i informujemy przełożonego/służby",
+      "Ignorujemy sprawę",
+      "Pozwolić dziecku wyjść samemu"
+     ],
+     1,
+     "Priorytetem jest bezpieczeństwo dziecka."
+    ],
+    [
+     "Jaki lek jest pierwszym wyborem przy anafilaksji?",
+     [
+      "Adrenalina domięśniowo",
+      "Syrop na kaszel",
+      "Sam lek przeciwhistaminowy",
+      "Antybiotyk"
+     ],
+     0,
+     "Adrenalina domięśniowo"
+    ],
+    [
+     "Gdzie wykonuje się uciśnięcia przy ciężkim zadławieniu przytomnego niemowlęcia po nieskutecznych uderzeniach?",
+     [
+      "Na klatce piersiowej",
+      "Na nadbrzuszu",
+      "Na szyi",
+      "Na czole"
+     ],
+     0,
+     "Na klatce piersiowej"
+    ],
+    [
+     "Kiedy przerwać serię uderzeń między łopatki?",
+     [
+      "Po usunięciu przeszkody",
+      "Zawsze dopiero po piątym uderzeniu",
+      "Po 10 minutach",
+      "Po przybyciu rodzica"
+     ],
+     0,
+     "Po usunięciu przeszkody"
+    ],
+    [
+     "Ile początkowych oddechów wykonuje się w pediatrycznym BLS przy braku reakcji, gdy dziecko nie oddycha prawidłowo?",
+     [
+      "5",
+      "2",
+      "10",
+      "15"
+     ],
+     0,
+     "5"
+    ],
+    [
+     "Co robić przy skutecznym kaszlu dziecka w trakcie zadławienia?",
+     [
+      "Zachęcać do kaszlu i obserwować",
+      "Wykonywać uciśnięcia brzucha",
+      "Przepajać wodą",
+      "Na ślepo przeszukiwać usta"
+     ],
+     0,
+     "Zachęcać do kaszlu i obserwować"
+    ],
+    [
+     "Od kiedy obowiązują nowe standardy opieki nad dziećmi do lat 3 w polskich żłobkach?",
+     [
+      "1 stycznia 2026",
+      "1 maja 2004",
+      "1 stycznia 2010",
+      "1 marca 2020"
+     ],
+     0,
+     "1 stycznia 2026"
+    ],
+    [
+     "Kto przyjął Konwencję o prawach dziecka?",
+     [
+      "Zgromadzenie Ogólne ONZ",
+      "Rada Europejska",
+      "UNICEF",
+      "WHO"
+     ],
+     0,
+     "Zgromadzenie Ogólne ONZ"
+    ],
+    [
+     "Co jest przykładem motoryki dużej?",
+     [
+      "Samodzielny chód",
+      "Chwyt pęsetowy",
+      "Nawlekanie korali",
+      "Zapinanie guzika"
+     ],
+     0,
+     "Samodzielny chód"
+    ],
+    [
+     "Jak postąpić, gdy w czasie kąpieli zabraknie ręcznika?",
+     [
+      "Pozostać przy dziecku i poprosić drugą osobę o pomoc",
+      "Wyjść na chwilę",
+      "Powierzyć nadzór innemu maluchowi",
+      "Obserwować z korytarza"
+     ],
+     0,
+     "Pozostać przy dziecku i poprosić drugą osobę o pomoc"
+    ],
+    [
+     "Co pomaga dziecku odnaleźć się w nowej rutynie?",
+     [
+      "Przewidywalność czynności",
+      "Ciągłe zmiany planu bez zapowiedzi",
+      "Zawstydzanie",
+      "Ignorowanie płaczu"
+     ],
+     0,
+     "Przewidywalność czynności"
+    ],
+    [
+     "Komu przekazać poufną informację o stanie dziecka?",
+     [
+      "Uprawnionemu odbiorcy po weryfikacji",
+      "Wszystkim rodzicom",
+      "Dowolnej osobie podającej imię dziecka",
+      "Otwartej grupie internetowej"
+     ],
+     0,
+     "Uprawnionemu odbiorcy po weryfikacji"
+    ],
+    [
+     "Co zrobić z zabawką, z której odpadł drobny element?",
+     [
+      "Wycofać ją i zabezpieczyć fragment",
+      "Pozostawić w grupie",
+      "Oddać najmłodszemu dziecku",
+      "Schować fragment w pudełku z klockami"
+     ],
+     0,
+     "Wycofać ją i zabezpieczyć fragment"
+    ],
+    [
+     "Co zrobić przy odmowie dalszego jedzenia przez syte dziecko?",
+     [
+      "Uszanować sygnał sytości",
+      "Wymusić ostatnie trzy łyżki",
+      "Uzależnić zabawę od opróżnienia talerza",
+      "Karmić wbrew protestowi"
+     ],
+     0,
+     "Uszanować sygnał sytości"
+    ]
+   ]
+  }
+ ],
+ "scenarios": [
+  {
+   "title": "Scenariusz A: Niemowlę płacze i nie chce jeść",
+   "desc": "7-miesięczne niemowlę płacze, odwraca głowę od butelki i jest niespokojne. Wybierz najlepsze pierwsze działanie:",
+   "options": [
+    [
+     "Zmusić do wypicia porcji, żeby nie było głodne.",
+     false,
+     "Błąd – zmuszanie do jedzenia nasila stres i grozi zachłyśnięciem."
+    ],
+    [
+     "Sprawdzić podstawowe przyczyny (pieluszka, temperatura ciała/pokarmu, zmęczenie), uspokoić dziecko, obserwować i w razie utrzymywania się objawów poinformować rodzica.",
+     true,
+     "Brawo! Spokojna ocena przyczyn, brak przymusu i obserwacja są właściwym postępowaniem (+25 XP)."
+    ],
+    [
+     "Zostawić je samo w łóżeczku, żeby się wypłakało.",
+     false,
+     "Błąd – płacz jest jedyną formą komunikacji niemowlęcia i wymaga reakcji opiekuna."
+    ]
+   ]
+  },
+  {
+   "title": "Scenariusz B: Dziecko krztusi się podczas zabawy",
+   "desc": "2-letnie dziecko bawiło się, nagle przestało wydawać dźwięki, nie może kaszleć i ma szeroko otwarte oczy.",
+   "options": [
+    [
+     "Podać mu szybko szklankę wody do popicia.",
+     false,
+     "Błąd krytyczny – przy niedrożności woda nie pomaga i zwiększa ryzyko zachłyśnięcia."
+    ],
+    [
+     "Wezwij 112/999. U przytomnego dwulatka wykonaj do 5 uderzeń między łopatki, następnie w razie potrzeby do 5 uciśnięć nadbrzusza.",
+     true,
+     "Powtarzaj naprzemiennie do udrożnienia lub utraty przytomności. Przy utracie przytomności rozpocznij RKO od 5 oddechów. Po uciśnięciach potrzebna jest ocena medyczna."
+    ],
+    [
+     "Czekać 2 minuty, aż samo przejdzie.",
+     false,
+     "Błąd krytyczny – ciężkie zadławienie to bezpośrednie zagrożenie życia."
+    ]
+   ]
+  },
+  {
+   "title": "Scenariusz C: Dziecko ma podwyższoną temperaturę",
+   "desc": "Po drzemce 1,5-roczne dziecko jest rozpalone, senne, a termometr pokazuje 38,4°C.",
+   "options": [
+    [
+     "Podać na własną rękę lek przeciwgorączkowy z apteczki grupowej.",
+     false,
+     "Błąd – opiekun nie podaje leków bez zgody/zlecenia zgodnie z procedurą placówki."
+    ],
+    [
+     "Odizolować dziecko w spokojnym miejscu pod stałym nadzorem, zapewnić przewiewne ubranie i wodę do picia oraz niezwłocznie zawiadomić rodziców (112 przy objawach alarmowych).",
+     true,
+     "Prawidłowo! Bezpieczna obserwacja, nawadnianie i pilny kontakt z rodzicami to właściwy standard (+25 XP)."
+    ],
+    [
+     "Przykryć je grubym kocem i poczekać do końca dnia.",
+     false,
+     "Błąd – przegrzewanie pogarsza stan dziecka z gorączką."
+    ]
+   ]
+  },
+  {
+   "title": "Scenariusz D: Płacz podczas rozstania z rodzicem",
+   "desc": "Nowe dziecko w grupie kurczowo trzyma się mamy i głośno płacze przy drzwiach sali.",
+   "options": [
+    [
+     "Powiedzieć głośno: „Duże dzieci nie płaczą, przestań”.",
+     false,
+     "Błąd – zawstydzanie zwiększa lęk i obniża poczucie bezpieczeństwa."
+    ],
+    [
+     "Pomóc rodzicowi w krótkim, czułym pożegnaniu, usiąść na wysokości dziecka, nazwać jego emocje i spokojnie towarzyszyć do wyciszenia.",
+     true,
+     "Świetnie! Krótkie pożegnanie i empatyczne wsparcie ułatwiają adaptację (+25 XP)."
+    ],
+    [
+     "Zaproponować mamie, żeby wymknęła się bez słowa.",
+     false,
+     "Błąd – nagłe zniknięcie rodzica burzy zaufanie dziecka."
+    ]
+   ]
+  },
+  {
+   "title": "Scenariusz E: Kłótnia dwojga dzieci o zabawkę",
+   "desc": "Dwoje 2,5-latków szarpie się o jeden samochód i zaczyna krzyczeć.",
+   "options": [
+    [
+     "Zabrać zabawkę na półkę i wysłać oboje do kąta.",
+     false,
+     "Błąd – kara nie uczy dzieci rozwiązywania konfliktów."
+    ],
+    [
+     "Spokojnie podejść, zatrzymać szarpanie, nazwać emocje obu dzieci i zaproponować rozwiązanie (np. zamianę lub kolejność z minutnikiem).",
+     true,
+     "Brawo! Uczy to dzieci regulacji emocji i współdziałania (+25 XP)."
+    ],
+    [
+     "Ignorować sytuację, aż same się pogodzą.",
+     false,
+     "Błąd – przy ryzyku uderzenia opiekun musi spokojnie zareagować."
+    ]
+   ]
+  },
+  {
+   "title": "Scenariusz F: Rodzic zgłasza niepokojące zmiany w zachowaniu",
+   "desc": "Mama mówi, że dziecko od tygodnia źle śpi, jest rozdrażnione i boi się wchodzić do sali.",
+   "options": [
+    [
+     "Zapewnić ją, że „wszystkie dzieci tak mają” i zakończyć rozmowę.",
+     false,
+     "Błąd – lekceważenie obaw rodzica utrudnia wczesne wykrycie problemu."
+    ],
+    [
+     "Uważnie wysłuchać, przejrzeć obiektywne notatki z obserwacji, wspólnie poszukać możliwych zmian w otoczeniu i zaplanować dalszą obserwację.",
+     true,
+     "Profesjonalne podejście! Partnerstwo i rzetelna obserwacja są tu kluczowe (+25 XP)."
+    ],
+    [
+     "Postawić diagnozę psychologiczną na miejscu.",
+     false,
+     "Błąd – diagnozowanie wykracza poza kompetencje opiekuna dziecięcego."
+    ]
+   ]
+  },
+  {
+   "title": "Scenariusz G: Możliwe objawy krzywdzenia dziecka",
+   "desc": "Podczas przebierania zauważasz na ciele dziecka liczne, nietypowe zasinienia w różnych fazach gojenia, a dziecko wycofuje się przed dotykiem.",
+   "options": [
+    [
+     "Nic nie mówić, żeby nie robić kłopotu rodzinie.",
+     false,
+     "Błąd krytyczny – bezpieczeństwo i ochrona dziecka są absolutnym priorytetem."
+    ],
+    [
+     "Zachować spokój, nie przesłuchiwać dziecka sugerującymi pytaniami, dokładnie i obiektywnie udokumentować obserwacje oraz niezwłocznie uruchomić procedurę zgłoszenia (Standardy Ochrony Małoletnich / kierownictwo).",
+     true,
+     "Wzorowa, odpowiedzialna postawa zgodna z procedurami ochrony dziecka (+25 XP)."
+    ],
+    [
+     "Zadzwonić do innych rodziców z grupy i zapytać o opinię.",
+     false,
+     "Błąd – narusza poufność i nie jest właściwą procedurą."
+    ]
+   ]
+  }
+ ],
+ "checklist": [],
+ "sources": [
+  [
+   "CKE SPO.04",
+   "https://bip.cke.gov.pl/attachments/download/8489#page=5"
+  ],
+  [
+   "CKE • egzamin",
+   "https://bip.cke.gov.pl/attachments/download/9076#page=9"
+  ],
+  [
+   "Konwencja ONZ",
+   "https://eli.gov.pl/eli/DU/1991/526/ogl/pol"
+  ],
+  [
+   "Standardy opieki",
+   "https://www.gov.pl/web/rodzina/nowoczesne-i-przyjazne-zlobki-nowe-standardy-opieki-wchodza-w-zycie"
+  ],
+  [
+   "CDC • rozwój",
+   "https://www.cdc.gov/act-early/milestones/6-months.html"
+  ],
+  [
+   "CDC • przewijanie",
+   "https://www.cdc.gov/hygiene/about/healthy-habits-diaper-hygiene.html?CDC_AA_refVal=https%3A%2F%2Fwww.cdc.gov%2Fhealthywater%2Fhygiene%2Fdiapering%2Fchildcare.html"
+  ],
+  [
+   "WHO • żywienie",
+   "https://www.who.int/news-room/fact-sheets/detail/infant-and-young-child-feeding"
+  ],
+  [
+   "CDC • bezpieczny sen",
+   "https://www.cdc.gov/sudden-infant-death/sleep-safely/"
+  ],
+  [
+   "Standardy opieki",
+   "https://www.gov.pl/web/rodzina/nowoczesne-i-przyjazne-zlobki-nowe-standardy-opieki-wchodza-w-zycie"
+  ],
+  [
+   "RCUK • pierwsza pomoc",
+   "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/first-aid-guidelines?googsrc=ai-uk"
+  ],
+  [
+   "RCUK • dzieci",
+   "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/paediatric-basic-life-support-guidelines"
+  ],
+  [
+   "Standardy opieki",
+   "https://www.gov.pl/web/rodzina/nowoczesne-i-przyjazne-zlobki-nowe-standardy-opieki-wchodza-w-zycie"
+  ],
+  [
+   "CDC • rozwój",
+   "https://www.cdc.gov/act-early/milestones/6-months.html"
+  ],
+  [
+   "Standardy opieki",
+   "https://www.gov.pl/web/rodzina/nowoczesne-i-przyjazne-zlobki-nowe-standardy-opieki-wchodza-w-zycie"
+  ],
+  [
+   "RODO",
+   "https://eur-lex.europa.eu/eli/reg/2016/679/oj?locale=PL"
+  ],
+  [
+   "Ustawa o opiece",
+   "https://eli.gov.pl/api/acts/DU/2025/798/text/U/D20250798Lj.pdf#page=1"
+  ],
+  [
+   "Standardy opieki",
+   "https://www.gov.pl/web/rodzina/nowoczesne-i-przyjazne-zlobki-nowe-standardy-opieki-wchodza-w-zycie"
+  ]
+ ]
+}
