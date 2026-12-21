@@ -128,7 +128,7 @@
             <div id="profileAvatar" style="width:64px;height:64px;border-radius:999px;background:linear-gradient(135deg,#2563EB,#0D9488);color:#fff;display:grid;place-items:center;font-size:1.5rem;font-weight:800;overflow:hidden;flex-shrink:0;">G</div>
             <div style="flex:1;min-width:180px;">
               <h2 id="profileName" style="margin-bottom:2px;">Gość</h2>
-              <p class="sub" id="profileEmail" style="margin-bottom:6px;">Tryb lokalny • Zaloguj się, aby synchronizować MED.14</p>
+              <p class="sub" id="profileEmail" style="margin-bottom:6px;">Tryb lokalny • Zaloguj się, aby synchronizować postępy</p>
               <span id="profilePlanBadge" style="display:inline-block;padding:3px 10px;border-radius:999px;background:var(--primary-soft);color:var(--primary);font-size:0.75rem;font-weight:800;">WERSJA DARMOWA</span>
             </div>
             <button type="button" class="btn btn-primary" style="flex:0;" id="profileAuthBtn" onclick="handleAuthClick()">Zaloguj się</button>
@@ -142,7 +142,7 @@
         </div>
         <div class="panel">
           <h2>Zarządzanie danymi</h2>
-          <p class="sub">Po zalogowaniu EduHub synchronizuje postępy MED.14. Zapisane kierunki i ostatni kurs pozostają w tej przeglądarce.</p>
+          <p class="sub">Po zalogowaniu EduHub synchronizuje MED.14, MED.02, MED.12, SPO.02 i bibliotekę. Szkice pozostają lokalnie. Zapisane kierunki i ostatni kurs pozostają w tej przeglądarce.</p>
           <div style="display:flex;gap:10px;flex-wrap:wrap;">
             <button type="button" class="btn btn-soft" style="flex:0;" onclick="switchView('progress')">Zobacz pełne postępy</button>
             <button type="button" class="btn btn-amber" style="flex:0;" onclick="resetLocalProgress()">🗑️ Wyzeruj lokalne dane</button>
@@ -173,6 +173,7 @@
     import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
     import { getFirestore, doc, getDoc, setDoc, collection, getDocs } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 
+    let courseStats = {};
     const additionalCourses = [
       {id:"med02",code:"MED.02",title:"Higienistka stomatologiczna",desc:"Profilaktyka, edukacja pacjenta i dokumentacja stomatologiczna."},
       {id:"med12",code:"MED.12",title:"Technik sterylizacji medycznej",desc:"Terminologia, dokumentacja i kontrola jakości."}
@@ -355,7 +356,9 @@
       const m14 = getMed14Progress();
       $("professionGrid").innerHTML = list.slice(0,limit).map(p => {
         const isMed14 = p.id === "med14";
-        const progressHtml = isMed14 ? `<div class="card-progress"><div class="card-progress-top"><span>Postęp: ${m14.pct}%</span><span>Symulacje ${m14.uniqueSims}/${SIM_STEPS.length} • Fiszki ${m14.knownCards}/${FLASHCARDS.length}</span></div><div class="progress-track"><div class="progress-fill" style="width:${m14.pct}%"></div></div></div>` : "";
+        const total={med02:32,med12:32,spo02:18}[p.id]
+        const done=courseStats[p.id]?.done
+        const progressHtml = total && Array.isArray(done) ? '<p class="card-progress">Zaliczone lekcje · '+Math.min(done.length,total)+' / '+total+'</p>' : isMed14 ? `<div class="card-progress"><div class="card-progress-top"><span>Postęp: ${m14.pct}%</span><span>Symulacje ${m14.uniqueSims}/${SIM_STEPS.length} • Fiszki ${m14.knownCards}/${FLASHCARDS.length}</span></div><div class="progress-track"><div class="progress-fill" style="width:${m14.pct}%"></div></div></div>` : "";
         const category = p.cat === "IT i Biznes" ? "it" : p.cat === "Opiekuńcze" ? "care" : "medical";
         const icon = icons.get(p.id) || icons.get("med14");
         const url = courseURL(p.url);
@@ -561,6 +564,7 @@
     // ============== FIREBASE ==============
     const app = initializeApp(FIREBASE_CONFIG);
     const auth = getAuth(app), db = getFirestore(app), provider = new GoogleAuthProvider();
+
     let currentUser = null, syncTimeout = null;
 
     getDocs(collection(db, "professions")).then(snap => {
@@ -589,7 +593,7 @@
 
     onAuthStateChanged(auth, async (user) => {
       clearTimeout(syncTimeout);
-      currentUser = user;
+      currentUser = user;courseStats={};
       const btn = $("authBtn"), st = $("statSync"), badge = $("syncBadge");
       const pName = $("profileName"), pEmail = $("profileEmail"), pAvatar = $("profileAvatar"), pAuthBtn = $("profileAuthBtn");
       if (user) {
@@ -603,15 +607,17 @@
         try {
           const snap = await getDoc(doc(db, "users", user.uid));
           if (currentUser?.uid !== user.uid) return;
+          courseStats=snap.data?.()?.courses||{};
           if (snap.exists()) state = mergeCloudProgress(state, snap.data());
           updateUI(); renderDailyPlan(); DataStore.syncToCloud();
         } catch { if(st) st.textContent="Błąd odczytu"; showToast("Nie udało się połączyć postępów z chmurą", "err"); }
       } else {
+        courseStats={};window.renderGrid();
         if (btn) btn.textContent = "Zaloguj";
         if (st) st.textContent = "Lokalnie";
         if (badge) badge.textContent = "Tylko w tej przeglądarce";
         if (pName) pName.textContent = "Gość";
-        if (pEmail) pEmail.textContent = "Tryb lokalny • Zaloguj się, aby synchronizować MED.14";
+        if (pEmail) pEmail.textContent = "Tryb lokalny • Zaloguj się, aby synchronizować postępy";
         if (pAuthBtn) pAuthBtn.textContent = "Zaloguj się";
         if (pAvatar) pAvatar.textContent = "G";
       }
