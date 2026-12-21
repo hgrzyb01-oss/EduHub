@@ -4,9 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#FFFFFF" id="themeColorMeta" />
-  <title>EduHub 2.2 – Akademia zawodowa</title>
+  <title>EduHub 3.0 – Akademia zawodowa</title>
   <link rel="stylesheet" href="./assets/styles/tokens.css" />
-  <link rel="stylesheet" href="./assets/styles/layout.css?v=3" />
+  <link rel="stylesheet" href="./assets/styles/layout.css?v=4" />
 </head>
 <body>
 
@@ -56,8 +56,17 @@
       <section id="view-catalog" class="view active">
         
         <div class="catalog-controls">
-          <div class="pill-bar" id="pillBar"></div>
-          <label class="search-box"><svg width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0M16 16l6 6"/></svg><input type="search" id="catalogSearch" class="search-input" placeholder="Szukaj kierunku lub kodu..." oninput="renderGrid()" aria-label="Szukaj kierunku" /></label>
+
+          <label class="search-box"><svg width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0M16 16l6 6"/></svg><input type="search" id="catalogSearch" class="search-input" placeholder="Zawód lub kwalifikacja, np. INF.03" oninput="searchCatalog()" aria-label="Szukaj kierunku" /></label>
+        </div>
+        <div id="recentCourse"></div>
+        <div id="schools" class="school-grid" role="group" aria-label="Ścieżka edukacyjna"></div>
+        <div class="catalog-row">
+          <div class="pill-bar" id="pillBar" role="group" aria-label="Branża"></div>
+          <button type="button" class="pill" id="favorites">Moje kierunki</button>
+        </div>
+        <div class="catalog-row"><span id="results" role="status"></span>
+          <button type="button" id="resetCatalog" class="pill" hidden>Wyczyść filtry</button>
         </div>
         <div class="cards-grid" id="professionGrid"></div>
       </section>
@@ -258,16 +267,76 @@
       window.scrollTo({ top: 0, behavior: "smooth" });
     };
 
-    window.selectSideCategory = (cat) => {
-      activeCat = cat;
-      window.switchView("catalog");
-      renderPills();
-      renderGrid();
+    const schools = [
+      ["policealna","Szkoły policealne","M3 9l9-5 9 5-9 5zM6 11v6q6 5 12 0v-6M21 9v7"],
+      ["technikum","Technika","M3 4h18v13H3zM8 21h8M12 17v4M9 8l-3 3 3 3M15 8l3 3-3 3"],
+      ["branzowa","Szkoły branżowe","M4 20a2 2 0 0 1 0-3l8-8A6 6 0 0 1 20 3l-4 4 2 2 4-4a6 6 0 0 1-8 8l-7 7a2 2 0 0 1-3 0Z"],
+      ["kkz","Kursy zawodowe","M4 3h16v18H4zM8 8h8M8 12h8M8 16h4"]
+    ];
+    const paths = {
+      "MED.14":["policealna"],"MED.10":["policealna","technikum"],"MED.13":["policealna"],
+      "MED.01":["policealna"],"SPO.04":["policealna"],"SPO.02":["policealna","kkz"],
+      "INF.02/03/04":["technikum","kkz"]
     };
-
-    function renderPills() {
-      const cats = ["Wszystkie", "Medyczne", "Opiekuńcze", "IT i Biznes"];
-      $("pillBar").innerHTML = cats.map(c => `<button type="button" aria-pressed="${c === activeCat}" class="pill ${c === activeCat ? "active" : ""}" onclick="selectSideCategory('${c}')">${c}</button>`).join("");
+    const routesFor = p => Array.isArray(p.paths) ? p.paths : paths[p.code] || [];
+    const branchFor = p => p.industry || (p.id==="it" ? "Informatyka" : p.cat) || "Inne";
+    const normalize = v => String(v).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/ł/g,"l").replace(/[^a-z0-9]/g,"");
+    const courses = () => PROFESSIONS.filter(p => p && [p.id,p.title,p.code,p.desc].every(v => typeof v==="string"));
+    let school="", favoritesOnly=false, limit=6;
+    let saved=new Set(), last="";
+    try {
+      last=localStorage.getItem("eh.last") || "";
+      const ids=JSON.parse(localStorage.getItem("eh.saved") || "[]");
+      if(Array.isArray(ids)) saved=new Set(ids);
+    } catch {}
+    function remember(p) {
+      last=p.id;
+      try {localStorage.setItem("eh.last",last)} catch {}
+      recent();
+    }
+    function recent(){
+      const p=courses().find(x=>x.id===last);
+      const url=p && courseURL(p.url);
+      $("recentCourse").innerHTML=url ? `<a href="${cardText(url)}" target="_blank" rel="noopener noreferrer">Ostatnio otwierane · ${cardText(p.title)}</a>` : "";
+    }
+    function refreshCatalog(){
+      limit=6;
+      renderPills();
+      window.renderGrid();
+    }
+    window.searchCatalog=()=>{
+      if($("catalogSearch").value.trim()){school="";activeCat="Wszystkie";favoritesOnly=false}
+      refreshCatalog();
+    };
+    $("resetCatalog").onclick=()=>{
+      $("catalogSearch").value="";school="";activeCat="Wszystkie";favoritesOnly=false;
+      refreshCatalog(); $("catalogSearch").focus();
+    };
+    $("favorites").onclick=()=>{favoritesOnly=!favoritesOnly;refreshCatalog()};
+    function renderPills(){
+      const all=courses();
+      const host=$("schools"), pills=$("pillBar");
+      const focus=document.activeElement;
+      const key=focus?.dataset.filterKey;
+      host.replaceChildren(); pills.replaceChildren();
+      function choice(parent,key,label,on,click){
+        const el=document.createElement("button");
+        el.type="button";el.dataset.filterKey=key;el.className="pill"+(on?" active":"");
+        el.setAttribute("aria-pressed",String(on));el.textContent=label;el.onclick=click;parent.append(el);return el;
+      }
+      for(const [id,title,path] of schools){
+        const n=all.filter(p=>routesFor(p).includes(id)).length;
+        const el=choice(host,id,title,school===id,()=>{
+          school=school===id?"":id;activeCat="Wszystkie";refreshCatalog();
+        });
+        el.disabled=!n;
+        el.innerHTML=`<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="${path}"/></svg><strong>${title}</strong><span>${n?countLabel(n,"kurs","kursy","kursów"):"W przygotowaniu"}</span>`;
+      }
+      const cats=[...new Set(all.filter(p=>!school||routesFor(p).includes(school)).map(branchFor))];
+      if(!cats.includes(activeCat)) activeCat="Wszystkie";
+      ["Wszystkie",...cats].forEach(c=>choice(pills,"cat-"+c,c,activeCat===c,()=>{activeCat=c;refreshCatalog()}));
+      if(key) [...host.children,...pills.children].find(el=>el.dataset.filterKey===key)?.focus({preventScroll:true});
+      recent();
     }
 
 
@@ -292,6 +361,7 @@
     const cardText = value => String(value ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
     function courseURL(raw) {
       try {
+        if (raw === "https://hgrzyb01-oss.github.io/EduHub/spo02.html") return new URL("./spo02.html",location.href).href;
         const u = new URL(raw);
         if (u.protocol === "https:" && !u.username && !u.password) return u.href;
       } catch {}
@@ -303,14 +373,23 @@
       return n+" "+(n===1 ? one : n%10>=2 && n%10<=4 && !(n%100>=12 && n%100<=14) ? few : many);
     }
     window.renderGrid = () => {
-      const query = ($("catalogSearch")?.value || "").trim().toLowerCase();
-      const list = PROFESSIONS.filter(p => p && [p.title,p.code,p.desc].every(v => typeof v === "string") && (activeCat === "Wszystkie" || p.cat === activeCat) && (!query || p.title.toLowerCase().includes(query) || p.code.toLowerCase().includes(query) || p.desc.toLowerCase().includes(query)));
+      const query = normalize($("catalogSearch").value);
+      const list = courses().filter(p =>
+        (!school || routesFor(p).includes(school)) &&
+        (activeCat === "Wszystkie" || branchFor(p) === activeCat) &&
+        (!favoritesOnly || saved.has(p.id)) &&
+        (!query || [p.title,p.code,p.desc,branchFor(p)].some(v=>normalize(v).includes(query))));
+      $("favorites").textContent="★ Moje kierunki ("+saved.size+")";
+      $("favorites").classList.toggle("active",favoritesOnly);
+      $("favorites").setAttribute("aria-pressed",String(favoritesOnly));
+      $("results").textContent="Widoczne kursy: "+Math.min(list.length,limit)+" z "+list.length;
+      $("resetCatalog").hidden=!(school||favoritesOnly||activeCat!=="Wszystkie"||$("catalogSearch").value);
       if (!list.length) {
-        $("professionGrid").innerHTML = `<div class="panel empty-state" style="grid-column:1/-1;"><span>Brak wyników. Zmień kategorię lub wpisz inną nazwę.</span></div>`;
+        $("professionGrid").innerHTML = `<div class="panel empty-state" style="grid-column:1/-1;"><span>${favoritesOnly&&!saved.size?"Dodaj kierunek gwiazdką na karcie kursu.":"Brak wyników. Zmień filtry lub wpisz inną nazwę."}</span></div>`;
         return;
       }
       const m14 = getMed14Progress();
-      $("professionGrid").innerHTML = list.map(p => {
+      $("professionGrid").innerHTML = list.slice(0,limit).map(p => {
         const isMed14 = p.id === "med14";
         const progressHtml = isMed14 ? `<div class="card-progress"><div class="card-progress-top"><span>Postęp: ${m14.pct}%</span><span>Symulacje ${m14.uniqueSims}/${SIM_STEPS.length} • Fiszki ${m14.knownCards}/${FLASHCARDS.length}</span></div><div class="progress-track"><div class="progress-fill" style="width:${m14.pct}%"></div></div></div>` : "";
         const category = p.cat === "IT i Biznes" ? "it" : p.cat === "Opiekuńcze" ? "care" : "medical";
@@ -321,16 +400,35 @@
         return `<article class="tpl-card ${category}">
           <div class="tpl-preview">
             <span class="code-tag" title="Kod kwalifikacji zawodowej">${cardText(p.code)}</span>
+            <button type="button" class="save-course" aria-pressed="${saved.has(p.id)}" aria-label="Ulubione: ${cardText(p.title)}">${saved.has(p.id)?"★":"☆"}</button>
             <span class="big-icon" aria-hidden="true"><svg width="29" height="29" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${icon}"/></svg></span>
           </div>
           <div class="tpl-body">
             <h3>${cardText(p.title)}</h3><p>${cardText(p.desc)}</p>
+            ${school==="technikum" && p.code==="MED.10" ? "<p>W technikum ścieżka dla osób niewidomych lub słabowidzących.</p>" : ""}
             ${progressHtml}
             <div class="tpl-meta">${countLabel(p.modules,'moduł','moduły','modułów')} • ${countLabel(p.lessons,'lekcja','lekcje','lekcji')}</div>
             <div class="tpl-actions">${practice}${external}</div>
           </div>
         </article>`;
       }).join("");
+      const grid=$("professionGrid");
+      grid.querySelectorAll(".tpl-card").forEach((el,i)=>{
+        const p=list[i];
+        el.querySelector("a")?.addEventListener("click",()=>remember(p));
+        el.querySelector(".save-course").onclick=()=>{
+          if(saved.has(p.id))saved.delete(p.id);else saved.add(p.id);
+          try { localStorage.setItem("eh.saved",JSON.stringify([...saved])) } catch {showToast("Zmiana tylko na czas sesji")}
+          renderGrid();
+          (grid.querySelectorAll(".save-course")[i]||$("favorites")).focus({preventScroll:true});
+        };
+      });
+      if(list.length>limit){
+        const more=document.createElement("button");
+        more.className="btn btn-soft more-courses";more.textContent="Pokaż więcej kierunków";
+        more.onclick=()=>{const start=limit;limit+=6;renderGrid();grid.querySelectorAll(".save-course")[start]?.focus()};
+        grid.append(more);
+      }
     };
 
     function addXP(val, reason) {
