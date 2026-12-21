@@ -22,18 +22,15 @@
 
       <div class="topbar-actions">
         <button type="button" id="themeToggle" class="icon-btn" onclick="toggleTheme()" aria-label="Przełącz na tryb ciemny" title="Zmień motyw">🌙</button>
-        <a href="https://buycoffee.to/grynakibelek" target="_blank" rel="noopener noreferrer" class="coffee-btn" aria-label="Postaw kawę na BuyCoffee">☕ <span>BuyCoffee</span></a>
+        
         <button type="button" id="authBtn" class="auth-btn" onclick="handleAuthClick()">🔐 Zaloguj</button>
       </div>
     </div>
   </header>
 
-  <!-- TYTUŁ + GŁÓWNE CTA + ZAKŁADKI -->
+  <!-- TYTUŁ I ZAKŁADKI -->
   <div class="hero-tabs-bar">
     <h1 id="pageHeroTitle">Wybierz swój kierunek</h1>
-    <div class="hero-cta-wrap">
-      <button type="button" id="heroCtaBtn" class="hero-cta" onclick="switchView('study')">Zacznij naukę (MED.14) →</button>
-    </div>
     <nav class="main-tabs" aria-label="Menu główne">
       <button type="button" class="main-tab active" aria-current="page" data-view="catalog" onclick="switchView('catalog')">Kierunki</button>
       <button type="button" class="main-tab" data-view="study" onclick="switchView('study')">Nauka MED.14</button>
@@ -49,9 +46,10 @@
     <main>
       <a class="btn btn-soft" href="./core/" style="margin-bottom:14px">EduHub Core · wspólna nauka dla 6 kierunków →</a>
       <div id="localBanner" class="local-banner">
-        <span>Postępy zapisujesz w tej przeglądarce. Zaloguj się, by synchronizować je między urządzeniami.</span>
+        <svg width="22" height="22" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0M12 11v5M12 7h.01"/></svg><span>Postępy zapisują się na tym urządzeniu.</span>
         <div class="local-banner-actions">
-          <button type="button" class="icon-btn" style="width:28px;height:28px;font-size:0.8rem;" onclick="dismissLocalBanner()" aria-label="Zamknij komunikat">✕</button>
+          <button type="button" class="auth-btn" onclick="handleAuthClick()">Zaloguj</button>
+          <button type="button" class="icon-btn" onclick="dismissLocalBanner()" aria-label="Zamknij komunikat">✕</button>
         </div>
       </div>
 
@@ -60,7 +58,7 @@
         
         <div class="catalog-controls">
           <div class="pill-bar" id="pillBar"></div>
-          <input type="search" id="catalogSearch" class="search-input" placeholder="Szukaj kierunku lub kodu..." oninput="renderGrid()" aria-label="Szukaj kierunku" />
+          <label class="search-box"><svg width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0M16 16l6 6"/></svg><input type="search" id="catalogSearch" class="search-input" placeholder="Szukaj kierunku lub kodu..." oninput="renderGrid()" aria-label="Szukaj kierunku" /></label>
         </div>
         <div class="cards-grid" id="professionGrid"></div>
       </section>
@@ -189,8 +187,9 @@
   </div>
 
   <footer class="site-footer">
-    <div>EduHub v2.2 • Materiały mają charakter wyłącznie pomocniczy i edukacyjny (nie stanowią oficjalnych wytycznych medycznych ani arkuszy egzaminacyjnych CKE).</div>
+    <p class="footer-note">Materiały EduHub służą do nauki. Nie zastępują wytycznych medycznych ani oficjalnych arkuszy egzaminacyjnych CKE.</p>
     <div class="footer-links">
+      <a href="https://buycoffee.to/grynakibelek" target="_blank" rel="noopener noreferrer" class="coffee-btn" aria-label="Postaw kawę na BuyCoffee">☕ <span>BuyCoffee</span></a>
       <a href="#katalog" onclick="showToast('Regulamin korzystania: materiały edukacyjne udostępniane bezpłatnie.');return false;">Regulamin</a>
       <a href="#katalog" onclick="showToast('Prywatność: dane logowania Google służą wyłącznie do zapisu Twoich postępów.');return false;">Polityka prywatności</a>
     </div>
@@ -232,6 +231,7 @@
     function applyTheme(theme) {
       document.documentElement.setAttribute("data-theme", theme);
       const btn = $("themeToggle"), meta = $("themeColorMeta");
+      if (btn) btn.setAttribute("aria-label", theme === "dark" ? "Przełącz na tryb jasny" : "Przełącz na tryb ciemny");
       if (btn) btn.textContent = theme === "dark" ? "☀️" : "🌙";
       if (meta) meta.setAttribute("content", theme === "dark" ? "#0B1120" : "#FFFFFF");
     }
@@ -249,9 +249,9 @@
       document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
       $("view-" + view).classList.add("active");
       document.querySelectorAll(".main-tab").forEach(t => { t.classList.toggle("active", t.dataset.view === view); t.setAttribute("aria-current", t.dataset.view === view ? "page" : "false"); });
+      const selected = document.querySelector(".main-tab.active");
+      if (selected) selected.parentElement.scrollLeft = selected.getBoundingClientRect().left - selected.parentElement.getBoundingClientRect().left + selected.parentElement.scrollLeft - 12;
       if ($("pageHeroTitle") && PLATFORM_CONFIG.viewTitles[view]) $("pageHeroTitle").textContent = PLATFORM_CONFIG.viewTitles[view];
-      const ctaWrap = document.querySelector(".hero-cta-wrap");
-      if (ctaWrap) ctaWrap.style.display = (view === "catalog") ? "flex" : "none";
       if (view === "study") { if (studyTab === "flashcards" && !fcQueue.length) buildFlashcardQueue(); renderStudyPanel(); }
       if (view === "progress") { updateUI(); renderDailyPlan(); }
       if (view === "profile") updateProfileUI();
@@ -279,9 +279,32 @@
       return { uniqueSims, knownCards, pct: total ? Math.round(((uniqueSims + knownCards) / total) * 100) : 0 };
     }
 
+    const icons = new Map(Object.entries({
+      "med14": "M12 21S2 15 2 8a5 5 0 0 1 10-1 5 5 0 0 1 10 1c0 7-10 13-10 13ZM5 12h4l2-3 2 6 2-3h4",
+      "med22": "M3 16h18v4H3zM6 20v2M18 20v2M5 12c-3-3 3-5 0-8M12 12c-3-3 3-5 0-8M19 12c-3-3 3-5 0-8",
+      "med13": "M3 21l2-6L17 3a3 3 0 0 1 4 4L9 19zM14 6l4 4M5 15l4 4",
+      "med01": "M12 5C5 0 1 6 4 12c1 3 1 9 4 9s1-8 4-8 1 8 4 8 3-6 4-9c3-6-1-12-8-7Z",
+      "dzieciecy": "M21 13a9 9 0 1 1-18 0 9 9 0 1 1 18 0M9 12h.01M15 12h.01M9 16q3 3 6 0M12 4c-4-4-6 4-1 4",
+      "it": "M2 4h20v14H2zM8 22h8M12 18v4M9 8l-3 3 3 3M15 8l3 3-3 3"
+}));
+    icons.set("med10", icons.get("med22"));
+    icons.set("spo04", icons.get("dzieciecy"));
+    const cardText = value => String(value ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+    function courseURL(raw) {
+      try {
+        const u = new URL(raw);
+        if (u.protocol === "https:" && !u.username && !u.password) return u.href;
+      } catch {}
+      return "";
+    }
+    function countLabel(value,one,few,many) {
+      const n = Number(value);
+      if (!Number.isSafeInteger(n) || n < 0) return "—";
+      return n+" "+(n===1 ? one : n%10>=2 && n%10<=4 && !(n%100>=12 && n%100<=14) ? few : many);
+    }
     window.renderGrid = () => {
       const query = ($("catalogSearch")?.value || "").trim().toLowerCase();
-      const list = PROFESSIONS.filter(p => (activeCat === "Wszystkie" || p.cat === activeCat) && (!query || p.title.toLowerCase().includes(query) || p.code.toLowerCase().includes(query) || p.desc.toLowerCase().includes(query)));
+      const list = PROFESSIONS.filter(p => p && [p.title,p.code,p.desc].every(v => typeof v === "string") && (activeCat === "Wszystkie" || p.cat === activeCat) && (!query || p.title.toLowerCase().includes(query) || p.code.toLowerCase().includes(query) || p.desc.toLowerCase().includes(query)));
       if (!list.length) {
         $("professionGrid").innerHTML = `<div class="panel empty-state" style="grid-column:1/-1;"><span>Brak wyników. Zmień kategorię lub wpisz inną nazwę.</span></div>`;
         return;
@@ -291,7 +314,23 @@
         const isMed14 = p.id === "med14";
         const coreId = new Map([["med14","med14"],["med22","med10"],["med10","med10"],["med13","med13"],["med01","med01"],["dzieciecy","spo04"],["it","it"]]).get(p.id);
         const progressHtml = isMed14 ? `<div class="card-progress"><div class="card-progress-top"><span>Postęp: ${m14.pct}%</span><span>Symulacje ${m14.uniqueSims}/${SIM_STEPS.length} • Fiszki ${m14.knownCards}/${FLASHCARDS.length}</span></div><div class="progress-track"><div class="progress-fill" style="width:${m14.pct}%"></div></div></div>` : "";
-        return `<article class="tpl-card"><div class="tpl-preview" ><span class="code-tag" title="Kod kwalifikacji zawodowej">${p.code}</span><span class="big-icon" aria-hidden="true">${p.icon}</span></div><div class="tpl-body"><h3>${p.title}</h3><p>${p.desc}</p><div class="tpl-meta">${p.modules} modułów • ${p.lessons} lekcji</div>${progressHtml}<div class="tpl-actions" style="flex-wrap:wrap">${coreId ? `<a class="btn btn-soft" href="./core/?kurs=${coreId}">Nauka w Core</a>` : ""}<a href="${p.url}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Otwórz →</a>${isMed14 ? `<button type="button" class="btn btn-soft" onclick="switchView('study')">${m14.pct > 0 ? "Kontynuuj" : "Ćwicz"}</button>` : ""}</div></div></article>`;
+        const category = p.cat === "IT i Biznes" ? "it" : p.cat === "Opiekuńcze" ? "care" : "medical";
+        const icon = icons.get(p.id) || icons.get("med14");
+        const url = courseURL(p.url);
+        const practice = isMed14 ? `<button type="button" class="btn btn-primary" onclick="switchView('study')">${m14.pct > 0 ? "Kontynuuj" : "Ćwicz"}</button>` : "";
+        const external = url ? `<a href="${cardText(url)}" target="_blank" rel="noopener noreferrer" class="btn ${isMed14 ? 'btn-soft' : 'btn-primary'}" aria-label="Otwórz kurs ${cardText(p.title)} w nowej karcie">Otwórz kurs ↗</a>` : "";
+        return `<article class="tpl-card ${category}">
+          <div class="tpl-preview">
+            <span class="code-tag" title="Kod kwalifikacji zawodowej">${cardText(p.code)}</span>
+            <span class="big-icon" aria-hidden="true"><svg width="29" height="29" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${icon}"/></svg></span>
+          </div>
+          <div class="tpl-body">
+            <h3>${cardText(p.title)}</h3><p>${cardText(p.desc)}</p>
+            ${progressHtml}
+            <div class="tpl-meta">${countLabel(p.modules,'moduł','moduły','modułów')} • ${countLabel(p.lessons,'lekcja','lekcje','lekcji')}</div>
+            <div class="tpl-actions">${practice}${external}${coreId ? `<a class="btn btn-soft" href="./core/?kurs=${coreId}">Nauka w Core</a>` : ""}</div>
+          </div>
+        </article>`;
       }).join("");
     };
 
@@ -323,7 +362,6 @@
       $("overallPctLabel").textContent = `${pct}%`;
       $("levelProgressBar").style.width = `${pct}%`;
       $("mistakesTabCount").textContent = state.wrongAnswers.length;
-      if ($("heroCtaBtn")) $("heroCtaBtn").textContent = state.xp > 0 ? "Kontynuuj naukę (MED.14) →" : "Zacznij naukę (MED.14) →";
       $("recentHistoryList").innerHTML = state.historyLog.length
         ? state.historyLog.slice(0, 5).map(h => `<li class="list-item"><span>${h.label}</span><small style="color:var(--muted);">${h.time}</small></li>`).join("")
         : `<li class="empty-state"><span>Zacznij od 3 fiszek – zajmie to tylko 2 minuty!</span><button type="button" class="btn btn-primary" style="flex:0;" onclick="switchView('study');switchStudyTab('flashcards')">Rozpocznij fiszki →</button></li>`;
