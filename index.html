@@ -20,6 +20,7 @@
           <label class="search-box"><svg width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0M16 16l6 6"/></svg><input type="search" id="catalogSearch" class="search-input" placeholder="Zawód lub kwalifikacja, np. INF.03" oninput="searchCatalog()" aria-label="Szukaj kierunku" /></label>
 </div><img src="./assets/books.svg" alt=""></div>
 <div id="recentCourse"></div>
+<a class="btn btn-soft" href="./src/learn.html?course=common">Biblioteka wspólna · 7 tematów</a>
 <div class="row heading"><h2>Katalog kierunków <span id="results" role="status"></span></h2>
 <button class="pill" id="favorites"></button></div>
 <div class="row filters"><div class="pill-bar" id="pillBar" role="group" aria-label="Branża"></div>
@@ -172,7 +173,11 @@
     import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
     import { getFirestore, doc, getDoc, setDoc, collection, getDocs } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 
-    let PROFESSIONS = [...DEFAULT_PROFESSIONS];
+    const additionalCourses = [
+      {id:"med02",code:"MED.02",title:"Higienistka stomatologiczna",desc:"Profilaktyka, edukacja pacjenta i dokumentacja stomatologiczna."},
+      {id:"med12",code:"MED.12",title:"Technik sterylizacji medycznej",desc:"Terminologia, dokumentacja i kontrola jakości."}
+    ].map(p=>({...p,cat:"Medyczne",paths:["policealna"],modules:8,lessons:32,url:new URL("./src/learn.html?course="+p.id,location.href).href}));
+    let PROFESSIONS = [...DEFAULT_PROFESSIONS,...additionalCourses];
     let state = {
       xp: Math.max(0, parseInt(DataStore.get("eduhub_xp", "0"), 10) || 0),
       streakData: DataStore.getJSON("eduhub_streak", { count: 0, lastDate: "" }),
@@ -316,6 +321,8 @@
     icons.set("med10", icons.get("med22"));
     icons.set("spo04", icons.get("dzieciecy"));
     const cardText = value => String(value ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+    icons.set("med02",icons.get("med01"));
+    icons.set("med12","M4 3h16v18H4zM8 8h8M8 13l3 3 5-6");
     function courseURL(raw) {
       try {
         if (raw === "https://hgrzyb01-oss.github.io/EduHub/spo02.html") return new URL("./spo02.html",location.href).href;
@@ -561,6 +568,7 @@
         PROFESSIONS = snap.docs.map(d => ({ id: d.id, ...d.data() }));
         const senior = DEFAULT_PROFESSIONS.find(p => p.id === "spo02");
         if (senior && !PROFESSIONS.some(p => p.id === senior.id || p.code === senior.code)) PROFESSIONS.push(senior);
+        for(const c of additionalCourses) if(!PROFESSIONS.some(p=>p.id===c.id||p.code===c.code)) PROFESSIONS.push(c);
         renderPills(); window.renderGrid();
       }
     }).catch(() => {});
@@ -620,4 +628,5 @@
   </script>
 </body>
 </html>
+
 
