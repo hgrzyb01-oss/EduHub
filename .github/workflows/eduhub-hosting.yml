@@ -2,7 +2,7 @@ name: EduHub Firebase Hosting
 on:
   push:
     branches: [main]
-    paths: ['index.html', 'spo02.html', 'src/**', 'assets/**', 'hosting-build.sh']
+    paths: ['index.html', 'spo02.html', 'src/**', 'assets/**']
   workflow_dispatch:
 permissions:
   contents: read
