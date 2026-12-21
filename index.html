@@ -2,16 +2,13 @@
 <html lang="pl">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#FFFFFF" id="themeColorMeta" />
+  <link rel="icon" type="image/svg+xml" href="./assets/eduhub.svg">
   <title>EduHub 3.0 – Akademia zawodowa</title>
   <link rel="stylesheet" href="./assets/styles/tokens.css" />
   <link rel="stylesheet" href="./assets/styles/layout.css?v=4" />
-<link rel="stylesheet" href="./assets/styles/catalog-b.css"><style>
-#pilotCall{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;padding:14px 18px;margin:12px 0;border-radius:16px;background:linear-gradient(115deg,#e1f8f2,#eaf2ff);border:1px solid #cce6e6;color:#123654}
-#pilotCall strong{display:block;color:#076959;font-size:16px}
-#pilotCall span{font-size:14px}
-#pilotCall button{background:#086a62;color:white;min-height:44px}
+<link rel="stylesheet" href="./assets/styles/catalog-b.css?v=13"><style>
 #opinion{margin:auto;width:min(92vw,470px);padding:22px;border:none;border-radius:20px;background:var(--surface);color:var(--text);max-height:88dvh;overflow:auto}
 #opinion::backdrop{background:#10274685}
 #opinion label{display:block;margin:14px 0;font-weight:600}
@@ -28,30 +25,31 @@
       <!-- WIDOK 1: KATALOG KIERUNKÓW -->
       <section id="view-catalog" class="view active">
         
-<div class="welcome"><div><h1>Czego chcesz się <em>uczyć?</em></h1><p>Wybierz kierunek i przygotuj się do egzaminu zawodowego.</p>
+<div class="welcome"><div><h1>Czego chcesz się <em>uczyć?</em></h1>
           <label class="search-box"><svg width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0M16 16l6 6"/></svg><input type="search" id="catalogSearch" class="search-input" placeholder="Zawód lub kwalifikacja, np. INF.03" oninput="searchCatalog()" aria-label="Szukaj kierunku" /></label>
+<div id="pilotCall"><span>Bezpłatny pilotaż 2027</span><button type="button" id="openOpinion">Zgłoś opinię</button></div>
 </div><img src="./assets/books.svg" alt=""></div>
-<aside id="pilotCall"><div><strong>EduHub · Bezpłatny program pilotażowy 2027</strong><span>Ucz się bez opłat. Powiedz nam, co warto poprawić.</span></div><button class="btn" id="openOpinion">Zgłoś opinię</button></aside>
+
 <div id="recentCourse"></div>
-<div style="display:flex;flex-wrap:wrap;gap:8px"><a class="btn btn-soft" href="./src/learn.html?course=common">Biblioteka wspólna · 7 tematów</a><a class="btn btn-soft" href="./src/pilot.html#practice">Próba praktyczna</a><a class="btn btn-soft" href="./src/pilot.html#teacher">Panel nauczyciela</a><a class="btn btn-soft" href="./src/pilot.html#plans">Pakiety</a></div>
-<div class="row heading"><h2>Katalog kierunków <span id="results" role="status"></span></h2>
+
+<div class="catalog-tools"><div class="row heading"><h2>Katalog kierunków <span id="results" role="status"></span></h2>
 <button class="pill" id="favorites"></button></div>
-<div class="row filters"><div class="pill-bar" id="pillBar" role="group" aria-label="Branża"></div>
-<select id="schools" aria-label="Typ szkoły"></select></div>
+<div class="row filters"><select id="mobileBranch" aria-label="Branża"></select><div class="pill-bar" id="pillBar" role="group" aria-label="Branża"></div>
+<select id="schools" aria-label="Typ szkoły"></select></div></div>
 <button id="resetCatalog" class="pill" hidden>Wyczyść filtry</button>
         <div class="cards-grid" id="professionGrid"></div>
       </section>
 
       <!-- WIDOK 2: STREFA NAUKI -->
       <section id="view-study" class="view">
-        <h2 class="section-heading">Nauka • Opiekun medyczny MED.14</h2><a class="btn btn-soft" href="./src/pilot.html#practice">Praktyka MED.14 · 3 zadania</a>
+        <h2 class="section-heading">Nauka • Opiekun medyczny MED.14</h2><div class="study-links"><button class="btn btn-primary" onclick="switchView('simulator')">Symulator dyżuru</button><a class="btn btn-soft" href="./src/pilot.html#practice">Próba praktyczna</a><a class="btn btn-soft" href="./src/learn.html?course=common">Biblioteka wspólna</a></div>
         <div class="pill-bar" style="margin-bottom:14px;">
           <button type="button" class="pill active" id="stab-flashcards" onclick="switchStudyTab('flashcards')">🗂️ Inteligentne fiszki</button>
           <button type="button" class="pill" id="stab-quiz" onclick="switchStudyTab('quiz')">📝 Test tematyczny</button>
           <button type="button" class="pill" id="stab-exam" onclick="switchStudyTab('exam')">⏱️ Egzamin próbny</button>
           <button type="button" class="pill" id="stab-mistakes" onclick="switchStudyTab('mistakes')">🔁 Moje błędy (<span id="mistakesTabCount">0</span>)</button>
         </div>
-        <button class="pill" style="margin-bottom:16px" onclick="switchView('simulator')">Symulator dyżuru MED.14</button><div class="panel" id="studyPanel"></div>
+        <div class="panel" id="studyPanel"></div>
       </section>
 
       <!-- WIDOK 3: SYMULATOR MED.14 -->
@@ -154,7 +152,7 @@
           </div>
         </div>
         <div class="panel">
-          <div id="opinionAdmin" hidden><h2>Opinie z pilotażu</h2><button class="btn btn-soft" id="loadOpinions">Pokaż 50 najnowszych opinii</button><div id="opinionList" aria-live="polite"></div></div><h2>Szkoły i placówki</h2><p class="sub">Poznaj widok dyrekcji i zasady licencji na przykładzie fikcyjnej szkoły.</p><a class="btn btn-soft" href="./src/schools.html">Demo SuperAdmin</a></div><div class="panel"><h2>Zarządzanie danymi</h2>
+          <div id="opinionAdmin" hidden><h2>Opinie z pilotażu</h2><button class="btn btn-soft" id="loadOpinions">Pokaż 50 najnowszych opinii</button><div id="opinionList" aria-live="polite"></div></div><h2>Szkoły i placówki</h2><a class="btn btn-soft" href="./src/pilot.html#teacher">Panel nauczyciela · pilotaż</a><p class="sub">Poznaj widok dyrekcji i zasady licencji na przykładzie fikcyjnej szkoły.</p><a class="btn btn-soft" href="./src/schools.html">Demo SuperAdmin</a></div><div class="panel"><h2>Zarządzanie danymi</h2>
           <p class="sub">Po zalogowaniu EduHub synchronizuje MED.14, MED.02, MED.12, SPO.02 i bibliotekę. Szkice pozostają lokalnie. Zapisane kierunki i ostatni kurs pozostają w tej przeglądarce.</p>
           <div style="display:flex;gap:10px;flex-wrap:wrap;">
             <button type="button" class="btn btn-soft" style="flex:0;" onclick="switchView('progress')">Zobacz pełne postępy</button>
@@ -284,7 +282,7 @@
     }
     function recent(){
       const p=courses().find(x=>x.id===last);
-      const url=p && courseURL(p.url);
+      const url=p && p.id!=="med14" && courseURL(p.url);
       $("recentCourse").innerHTML=url ? `<a href="${cardText(url)}" target="_blank" rel="noopener noreferrer">Kontynuuj naukę · ${cardText(p.title)}</a>` : "";
     }
     function refreshCatalog(){
@@ -311,7 +309,7 @@
         el.type="button";el.dataset.filterKey=key;el.className="pill"+(on?" active":"");
         el.setAttribute("aria-pressed",String(on));el.textContent=label;el.onclick=click;parent.append(el);return el;
       }
-      host.add(new Option("Wszystkie szkoły",""));
+      host.add(new Option(window.matchMedia?.("(max-width:660px)").matches?"Szkoła":"Wszystkie szkoły",""));
       for(const [id,title] of schools){
         const enabled=all.some(p=>routesFor(p).includes(id));
         const opt=new Option(title+(enabled?"":" – wkrótce"),id);
@@ -321,6 +319,11 @@
       host.onchange=()=>{school=host.value;activeCat="Wszystkie";refreshCatalog()};
       const cats=[...new Set(all.filter(p=>!school||routesFor(p).includes(school)).map(branchFor))];
       if(!cats.includes(activeCat)) activeCat="Wszystkie";
+      const branch=$("mobileBranch");
+      branch.replaceChildren(new Option("Branża","Wszystkie"));
+      for(const c of cats)branch.add(new Option(c,c));
+      branch.value=activeCat;
+      branch.onchange=()=>{activeCat=branch.value;refreshCatalog()};
       ["Wszystkie",...cats].forEach(c=>choice(pills,"cat-"+c,c,activeCat===c,()=>{activeCat=c;refreshCatalog()}));
       if(key) [...host.children,...pills.children].find(el=>el.dataset.filterKey===key)?.focus({preventScroll:true});
       recent();
@@ -368,7 +371,8 @@
         (activeCat === "Wszystkie" || branchFor(p) === activeCat) &&
         (!favoritesOnly || saved.has(p.id)) &&
         (!query || [p.title,p.code,p.desc,branchFor(p)].some(v=>normalize(v).includes(query))));
-      $("favorites").textContent="♡ Zapisane ("+saved.size+")";
+      $("favorites").innerHTML='<span aria-hidden="true">♡</span><span class="saved-label"> Zapisane</span> '+saved.size;
+      $("favorites").setAttribute("aria-label","Zapisane kierunki: "+saved.size);
       $("favorites").classList.toggle("active",favoritesOnly);
       $("favorites").setAttribute("aria-pressed",String(favoritesOnly));
       $("results").textContent=String(list.length);
@@ -386,7 +390,8 @@
         const category = p.cat === "IT i Biznes" ? "it" : p.cat === "Opiekuńcze" ? "care" : "medical";
         const icon = icons.get(p.id) || icons.get("med14");
         const url = courseURL(p.url);
-        const external = url ? `<a href="${cardText(url)}" target="_blank" rel="noopener noreferrer" class="btn btn-soft" aria-label="Otwórz kurs ${cardText(p.title)} w nowej karcie">Otwórz kurs</a>` : "";
+        const medActions = `<button class="btn btn-primary" onclick="switchView('study')">${m14.pct>0?'Kontynuuj':'Zacznij naukę'}</button><button class="btn btn-soft" onclick="switchView('simulator')">Symulator</button>`;
+        const external = isMed14 ? medActions : url ? `<a href="${cardText(url)}" target="_blank" rel="noopener noreferrer" class="btn btn-soft" aria-label="Otwórz kurs ${cardText(p.title)} w nowej karcie">Otwórz kurs</a>` : "";
         return `<article class="tpl-card ${category}" data-key="${cardText(p.id)}">
           <div class="tpl-preview">
             <span class="code-tag" title="Kod kwalifikacji zawodowej">${cardText(p.code)}</span>
@@ -396,7 +401,7 @@
           <div class="tpl-body">
             <h3>${cardText(p.title)}</h3><p>${cardText(p.desc)}</p>
             ${school==="technikum" && p.code==="MED.10" ? "<p>W technikum ścieżka dla osób niewidomych lub słabowidzących.</p>" : ""}
-            ${m14.pct>0 ? progressHtml : ""}
+            ${!isMed14 || m14.pct>0 ? progressHtml : ""}
             <div class="tpl-meta">${countLabel(p.modules,'moduł','moduły','modułów')} • ${countLabel(p.lessons,'lekcja','lekcje','lekcji')}</div>
             <div class="tpl-actions">${external}</div>
           </div>
@@ -702,6 +707,10 @@
         if(!box.childElementCount)box.textContent="Nie ma jeszcze opinii.";
       }catch{if(currentUser===user)box.textContent="Nie udało się pobrać opinii."}
     };
+    if(typeof ResizeObserver!=="undefined"){
+      const bar=document.querySelector(".topbar nav");
+      if(bar)new ResizeObserver(()=>document.documentElement.style.setProperty("--dock-h",Math.ceil(bar.getBoundingClientRect().height)+"px")).observe(bar);
+    }
     buildFlashcardQueue(); renderPills(); renderDailyPlan(); updateUI();
   </script>
 </body>
