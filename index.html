@@ -4,8 +4,15 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#FFFFFF" id="themeColorMeta" />
-  <link rel="icon" type="image/svg+xml" href="./assets/eduhub.svg">
-  <title>EduHub 3.0 – Akademia zawodowa</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/naukapro.svg">
+  <title>NaukaPRO – Akademia zawodowa</title>
+  <meta name="description" content="NaukaPRO – nowoczesna platforma edukacyjna: kursy zawodowe, fiszki, quizy i symulatory egzaminów. Ucz się. Rozwijaj. Zdobywaj kwalifikacje.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="NaukaPRO – Akademia zawodowa">
+  <meta property="og:description" content="Ucz się. Rozwijaj. Zdobywaj kwalifikacje.">
+  <meta property="og:url" content="https://naukapro.edu.pl/">
+  <link rel="canonical" href="https://naukapro.edu.pl/">
+  <link rel="manifest" href="./manifest.json">
   <link rel="stylesheet" href="./assets/styles/tokens.css" />
   <link rel="stylesheet" href="./assets/styles/layout.css?v=4" />
 <link rel="stylesheet" href="./assets/styles/catalog-b.css?v=13"><style>
@@ -18,7 +25,7 @@
 #opinion [hidden],#opinionAdmin[hidden]{display:none!important}
 </style></head><body>
 <header class="topbar"><div class="topbar-inner">
-<button class="mark" onclick="switchView('catalog');document.getElementById('resetCatalog').click()"><svg width="37" height="37" viewBox="0 0 40 40"><rect width="40" height="40" rx="12" fill="#6248db"/><path fill="white" d="M7 11Q12 10 19 14V30Q13 26 7 27ZM33 11Q27 10 21 14V30Q27 26 33 27Z"/><circle cx="20" cy="8" r="3" fill="#ffca64"/></svg>EduHub</button>
+<button class="mark" onclick="switchView('catalog');document.getElementById('resetCatalog').click()"><img src="./assets/naukapro.svg" width="37" height="37" alt="">NaukaPRO</button>
 <nav aria-label="Menu główne"><button class="main-tab active" data-view="catalog" onclick="switchView('catalog')"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Kierunki</button><button class="main-tab " data-view="study" onclick="switchView('study')"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6Q7 3 2 5v15q5-2 10 1 5-3 10-1V5q-5-2-10 1v15"/></svg>Nauka</button><button class="main-tab " data-view="progress" onclick="switchView('progress')"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20v-6m8 6V4m8 16V9"/></svg>Postępy</button><button class="main-tab " data-view="tips" onclick="switchView('tips')"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18c0-4-4-4-4-9a7 7 0 1 1 14 0c0 5-4 5-4 9zM10 22h4"/></svg>Porady</button><button class="main-tab " data-view="profile" onclick="switchView('profile')"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0M4 21a8 7 0 0 1 16 0"/></svg>Profil</button></nav><div class="actions"><button id="themeToggle" onclick="toggleTheme()"></button><button type="button" class="live" id="authBtn" onclick="handleAuthClick()">Zaloguj</button></div>
 </div></header>
 <div class="layout"><main>
@@ -153,7 +160,7 @@
         </div>
         <div class="panel">
           <div id="opinionAdmin" hidden><h2>Opinie z pilotażu</h2><button class="btn btn-soft" id="loadOpinions">Pokaż 50 najnowszych opinii</button><div id="opinionList" aria-live="polite"></div></div><h2>Szkoły i placówki</h2><a class="btn btn-soft" href="./src/pilot.html#teacher">Panel nauczyciela · pilotaż</a><p class="sub">Poznaj widok dyrekcji i zasady licencji na przykładzie fikcyjnej szkoły.</p><a class="btn btn-soft" href="./src/schools.html">Demo SuperAdmin</a></div><div class="panel"><h2>Zarządzanie danymi</h2>
-          <p class="sub">Po zalogowaniu EduHub synchronizuje MED.14, MED.02, MED.12, SPO.02 i bibliotekę. Szkice pozostają lokalnie. Zapisane kierunki i ostatni kurs pozostają w tej przeglądarce.</p>
+          <p class="sub">Po zalogowaniu NaukaPRO synchronizuje MED.14, MED.02, MED.12, SPO.02 i bibliotekę. Szkice pozostają lokalnie. Zapisane kierunki i ostatni kurs pozostają w tej przeglądarce.</p>
           <div style="display:flex;gap:10px;flex-wrap:wrap;">
             <button type="button" class="btn btn-soft" style="flex:0;" onclick="switchView('progress')">Zobacz pełne postępy</button>
             <button type="button" class="btn btn-amber" style="flex:0;" onclick="resetLocalProgress()">🗑️ Wyzeruj lokalne dane</button>
@@ -164,7 +171,7 @@
   </div>
 
   <footer class="site-footer">
-    <p class="footer-note">Materiały EduHub służą do nauki. Nie zastępują wytycznych medycznych ani oficjalnych arkuszy egzaminacyjnych CKE.</p>
+    <p class="footer-note">Materiały NaukaPRO służą do nauki. Nie zastępują wytycznych medycznych ani oficjalnych arkuszy egzaminacyjnych CKE.</p>
     <div class="footer-links">
       <a href="https://buycoffee.to/grynakibelek" target="_blank" rel="noopener noreferrer" class="coffee-btn" aria-label="Postaw kawę na BuyCoffee">☕ <span>BuyCoffee</span></a>
       <a href="#katalog" onclick="showToast('Regulamin korzystania: materiały edukacyjne udostępniane bezpłatnie.');return false;">Regulamin</a>
@@ -177,7 +184,7 @@
   <dialog id="opinion" aria-labelledby="opTitle">
 <form id="opForm">
 <div style="display:flex;align-items:center;justify-content:space-between"><h2 id="opTitle">Twoja opinia</h2><button class="btn btn-soft" type="button" id="closeOpinion" aria-label="Zamknij">✕</button></div>
-<p id="opInfo">Opinia jest powiązana z kontem i dostępna dla administratorów EduHub. Kolejna zastąpi poprzednią.</p>
+<p id="opInfo">Opinia jest powiązana z kontem i dostępna dla administratorów NaukaPRO. Kolejna zastąpi poprzednią.</p>
 <label>Temat<select id="opTopic"><option>Materiały do nauki</option><option>Egzaminy i praktyka</option><option>Obsługa strony</option><option>Problem techniczny</option><option>Pomysł na zmianę</option><option>Inne</option></select></label>
 <label>Co działa dobrze lub wymaga poprawy?<textarea id="opText" rows="5" required maxlength="1000" placeholder="Np. na telefonie trudno znaleźć…"></textarea></label>
 <p>Do 1000 znaków. Pomiń dane osobowe, informacje o zdrowiu i dane pacjentów.</p>
@@ -637,7 +644,7 @@
         if (btn) btn.textContent = "Wyloguj";
         if (st) st.textContent = "Łączenie…";
         if (badge) badge.textContent = user.displayName || user.email;
-        if (pName) pName.textContent = user.displayName || "Użytkownik EduHub";
+        if (pName) pName.textContent = user.displayName || "Użytkownik NaukaPRO";
         if (pEmail) pEmail.textContent = user.email || "";
         if (pAuthBtn) pAuthBtn.textContent = "Wyloguj się";
         if (pAvatar) pAvatar.innerHTML = user.photoURL ? `<img src="${user.photoURL}" alt="Avatar" style="width:100%;height:100%;object-fit:cover;" />` : (user.displayName || user.email || "U").charAt(0).toUpperCase();

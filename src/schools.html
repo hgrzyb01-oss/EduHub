@@ -1,5 +1,5 @@
 <!doctype html><html lang="pl"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>EduHub · Szkoły i licencje</title>
+<title>NaukaPRO · Szkoły i licencje</title>
 <link rel="stylesheet" href="../assets/styles/tokens.css">
 <style>
 *{box-sizing:border-box}body{max-width:1040px;margin:auto;padding:20px;background:#f5f8fc;color:#122743;font:16px/1.5 system-ui;overflow-wrap:anywhere}
@@ -10,7 +10,7 @@ article,section{background:white;border:1px solid #dfe7ef;border-radius:20px;pad
 .tag{display:inline-block;font-size:13px;border-radius:24px;padding:6px 12px;background:#fff0d6;color:#815119;font-weight:700}.ok{background:#dcf6ec;color:#066354}progress{width:100%;accent-color:#088572}#notice{position:sticky;bottom:12px;color:white;background:#193151;border-radius:12px;padding:12px}#notice:empty{display:none}[hidden]{display:none!important}
 @media print{header,button,.link,#notice,.actions{display:none}article,section{break-inside:avoid;box-shadow:none}}
 </style>
-<header><a href="../">‹ EduHub</a><div class="row"><a href="pilot.html#teacher">Panel nauczyciela</a><button id="mode"></button></div></header>
+<header><a href="../">‹ NaukaPRO</a><div class="row"><a href="pilot.html#teacher">Panel nauczyciela</a><button id="mode"></button></div></header>
 <section class="hero"><small id="badge"></small><h1>Szkoły i licencje</h1><p id="info"></p></section>
 <main></main><div role="status" id="notice"></div>
 <script>
@@ -71,7 +71,7 @@ async function registry(){
  await session.authStateReady()
  const user=session.currentUser
  if(!user||(await user.getIdTokenResult(true)).claims.role!=='superadmin'){
- $('#info').textContent='Rejestr wymaga roli SuperAdmin. Zaloguj się na uprawnione konto w EduHub i wróć tutaj.';return
+ $('#info').textContent='Rejestr wymaga roli SuperAdmin. Zaloguj się na uprawnione konto w NaukaPRO i wróć tutaj.';return
  }
  const db=fs.getFirestore(client),ref=fs.collection(db,'schoolLicenses')
  auth.onAuthStateChanged(session,u=>{if(u?.uid!==user.uid){main.replaceChildren();location.reload()}})

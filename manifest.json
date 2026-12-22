@@ -1,12 +1,15 @@
 {
-  "name": "EduHub – Akademia Zawodowa",
-  "short_name": "EduHub",
+  "name": "NaukaPRO – Akademia Zawodowa",
+  "short_name": "NaukaPRO",
   "description": "Platforma edukacyjna, fiszki, egzaminy i symulatory zawodowe (m.in. MED.14).",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "background_color": "#F8FAFC",
-  "theme_color": "#2563EB",
+  "theme_color": "#6248DB",
   "lang": "pl",
-  "orientation": "portrait-primary"
+  "orientation": "portrait-primary",
+  "icons": [
+    {"src": "./assets/naukapro.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable"}
+  ]
 }
