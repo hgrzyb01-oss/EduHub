@@ -3,7 +3,7 @@ set -euo pipefail
 cd "$(dirname "$0")"
 mkdir hosting-output
 mkdir hosting-output/public
-cp -R assets src index.html spo02.html hosting-output/public/
+cp -R assets src index.html spo02.html manifest.json sw.js offline.html hosting-output/public/
 cd hosting-output
 test -s public/assets/styles/layout.css
 test -s public/src/core/config.js

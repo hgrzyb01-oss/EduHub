@@ -1,61 +1,67 @@
-const CACHE_NAME = "naukapro-shell-v1";
+// NaukaPRO PWA: tylko zasoby z tej samej domeny, nigdy Firebase Auth / API.
+const CACHE_NAME = "naukapro-shell-v2";
+const OFFLINE_PAGE = "./offline.html";
 const STATIC_ASSETS = [
-  "./",
-  "./index.html",
-  "./manifest.json",
-  "./assets/naukapro.svg",
-  "./assets/styles/tokens.css",
-  "./assets/styles/layout.css",
-  "./src/core/config.js",
-  "./src/core/utils.js",
-  "./src/core/store.js",
-  "./src/core/logger.js",
-  "./src/core/auth.js",
-  "./src/brands/medical/data.js",
-  "./src/core/src/admin/admin-guard.js",
-  "./src/core/src/admin/src/admin/dashboard.js"
+  "./", "./index.html", OFFLINE_PAGE, "./manifest.json",
+  "./assets/naukapro.svg", "./assets/icon-192.png",
+  "./assets/icon-512.png", "./assets/icon-maskable-512.png",
+  "./assets/apple-touch-icon.png", "./assets/styles/tokens.css",
+  "./assets/styles/layout.css", "./assets/styles/catalog-b.css",
+  "./src/core/config.js", "./src/core/utils.js",
+  "./src/core/store.js", "./src/core/logger.js",
+  "./src/core/auth.js", "./src/brands/medical/data.js"
 ];
 
 self.addEventListener("install", (event) => {
-  event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(STATIC_ASSETS))
-  );
-  self.skipWaiting();
+  event.waitUntil((async () => {
+    const cache = await caches.open(CACHE_NAME);
+    // Jeden niedostępny zasób nie może uniemożliwiać instalacji PWA.
+    await Promise.allSettled(STATIC_ASSETS.map((path) => cache.add(new Request(path, { cache: "reload" }))));
+    await self.skipWaiting();
+  })());
 });
 
 self.addEventListener("activate", (event) => {
-  event.waitUntil(
-    caches.keys().then((keys) =>
-      Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))
-    )
-  );
-  self.clients.claim();
+  event.waitUntil((async () => {
+    const names = await caches.keys();
+    await Promise.all(names.filter((name) =>
+      (name.startsWith("naukapro-") || name.startsWith("eduhub-")) && name !== CACHE_NAME
+    ).map((name) => caches.delete(name)));
+    await self.clients.claim();
+  })());
 });
 
 self.addEventListener("fetch", (event) => {
-  const req = event.request;
-  const url = new URL(req.url);
+  const request = event.request;
+  if (request.method !== "GET") return;
+  const url = new URL(request.url);
+  // Nie przechwytuj zewnętrznych usług, logowania ani Firebase.
+  if (url.origin !== self.location.origin || url.pathname.endsWith("/sw.js")) return;
 
-  // Nie cache'uj zapytań do Firebase, Auth ani zewnętrznych API
-  if (
-    req.method !== "GET" ||
-    url.origin !== self.location.origin
-  ) {
+  if (request.mode === "navigate") {
+    event.respondWith(
+      fetch(request).then(async (response) => {
+        if (response.ok) {
+          const cache = await caches.open(CACHE_NAME);
+          await cache.put(request, response.clone()).catch(() => {});
+        }
+        return response;
+      }).catch(async () =>
+        (await caches.match(request)) ||
+        (await caches.match(OFFLINE_PAGE)) ||
+        Response.error()
+      )
+    );
     return;
   }
 
   event.respondWith(
-    caches.match(req).then((cached) => {
-      const networkFetch = fetch(req)
-        .then((res) => {
-          if (res && res.status === 200) {
-            const copy = res.clone();
-            caches.open(CACHE_NAME).then((cache) => cache.put(req, copy));
-          }
-          return res;
-        })
-        .catch(() => cached);
-      return cached || networkFetch;
-    })
+    fetch(request).then(async (response) => {
+      if (response.ok && response.type === "basic") {
+        const cache = await caches.open(CACHE_NAME);
+        await cache.put(request, response.clone()).catch(() => {});
+      }
+      return response;
+    }).catch(async () => (await caches.match(request)) || Response.error())
   );
 });
