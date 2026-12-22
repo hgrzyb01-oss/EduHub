@@ -12,8 +12,8 @@ const STATIC_ASSETS = [
   "./src/core/logger.js",
   "./src/core/auth.js",
   "./src/brands/medical/data.js",
-  "./src/admin/admin-guard.js",
-  "./src/admin/dashboard.js"
+  "./src/core/src/admin/admin-guard.js",
+  "./src/core/src/admin/src/admin/dashboard.js"
 ];
 
 self.addEventListener("install", (event) => {
