@@ -25,7 +25,7 @@
 #opinion [hidden],#opinionAdmin[hidden]{display:none!important}
 </style></head><body>
 <header class="topbar"><div class="topbar-inner">
-<button class="mark" onclick="switchView('catalog');document.getElementById('resetCatalog').click()"><svg width="37" height="37" viewBox="0 0 40 40"><rect width="40" height="40" rx="12" fill="#6248db"/><path fill="white" d="M7 11Q12 10 19 14V30Q13 26 7 27ZM33 11Q27 10 21 14V30Q27 26 33 27Z"/><circle cx="20" cy="8" r="3" fill="#ffca64"/></svg>NaukaPRO</button>
+<button class="mark" onclick="switchView('catalog');document.getElementById('resetCatalog').click()"><img src="./assets/naukapro.svg" width="37" height="37" alt="">NaukaPRO</button>
 <nav aria-label="Menu główne"><button class="main-tab active" data-view="catalog" onclick="switchView('catalog')"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Kierunki</button><button class="main-tab " data-view="study" onclick="switchView('study')"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6Q7 3 2 5v15q5-2 10 1 5-3 10-1V5q-5-2-10 1v15"/></svg>Nauka</button><button class="main-tab " data-view="progress" onclick="switchView('progress')"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20v-6m8 6V4m8 16V9"/></svg>Postępy</button><button class="main-tab " data-view="tips" onclick="switchView('tips')"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18c0-4-4-4-4-9a7 7 0 1 1 14 0c0 5-4 5-4 9zM10 22h4"/></svg>Porady</button><button class="main-tab " data-view="profile" onclick="switchView('profile')"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0M4 21a8 7 0 0 1 16 0"/></svg>Profil</button></nav><div class="actions"><button id="themeToggle" onclick="toggleTheme()"></button><button type="button" class="live" id="authBtn" onclick="handleAuthClick()">Zaloguj</button></div>
 </div></header>
 <div class="layout"><main>
@@ -360,7 +360,7 @@
     icons.set("med12","M4 3h16v18H4zM8 8h8M8 13l3 3 5-6");
     function courseURL(raw) {
       try {
-        if (raw === "https://hgrzyb01-oss.github.io/NaukaPRO/spo02.html") return new URL("./spo02.html",location.href).href;
+        if (raw === "https://hgrzyb01-oss.github.io/EduHub/spo02.html") return new URL("./spo02.html",location.href).href;
         const u = new URL(raw);
         if (u.protocol === "https:" && !u.username && !u.password) return u.href;
       } catch {}
