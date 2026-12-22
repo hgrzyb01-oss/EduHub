@@ -1,8 +1,9 @@
-const CACHE_NAME = "eduhub-shell-v1";
+const CACHE_NAME = "naukapro-shell-v1";
 const STATIC_ASSETS = [
   "./",
   "./index.html",
   "./manifest.json",
+  "./assets/naukapro.svg",
   "./assets/styles/tokens.css",
   "./assets/styles/layout.css",
   "./src/core/config.js",

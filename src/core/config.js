@@ -1,5 +1,5 @@
 export const PLATFORM_CONFIG = {
-  name: "EduHub",
+  name: "NaukaPRO",
   version: "2.2.0",
   defaultBrand: "medical",
   dailyXpGoal: 60,
@@ -10,11 +10,11 @@ export const PLATFORM_CONFIG = {
     hard: 45
   },
   brands: {
-    medical: { id: "medical", name: "EduHub Medical", active: true },
-    care: { id: "care", name: "EduHub Care", active: false },
-    it: { id: "it", name: "EduHub IT", active: false },
-    business: { id: "business", name: "EduHub Business", active: false },
-    schools: { id: "schools", name: "EduHub Schools", active: false }
+    medical: { id: "medical", name: "NaukaPRO Medical", active: true },
+    care: { id: "care", name: "NaukaPRO Care", active: false },
+    it: { id: "it", name: "NaukaPRO IT", active: false },
+    business: { id: "business", name: "NaukaPRO Business", active: false },
+    schools: { id: "schools", name: "NaukaPRO Schools", active: false }
   },
   viewTitles: {
     catalog: "Wybierz swój kierunek",
