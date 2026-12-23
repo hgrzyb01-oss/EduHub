@@ -629,7 +629,7 @@
       $("statSync").textContent = "Zapisywanie…";
       syncTimeout = setTimeout(() => {
         if (currentUser?.uid !== uid) return;
-        setDoc(doc(db, "users", uid), { ...state, updatedAt: Date.now() }, { merge: true })
+        setDoc(doc(db, "users", uid), { ...state, updatedAt: Date.now(), activityDays: { [new Date().toISOString().slice(0,10)]: true } }, { merge: true })
           .then(() => { if (currentUser?.uid === uid) $("statSync").textContent = "Zsynchronizowano"; })
           .catch(() => { if (currentUser?.uid === uid) $("statSync").textContent = "Błąd zapisu"; });
       }, 600);
