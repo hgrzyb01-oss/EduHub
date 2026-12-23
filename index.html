@@ -201,6 +201,7 @@
 <button class="btn btn-primary" type="button" id="opLogin">Zaloguj się przez Google, aby wysłać</button>
 </form></dialog>
 <script type="module">
+import {activitySlot} from "./src/core/activity.mjs";
     import { PLATFORM_CONFIG, FIREBASE_CONFIG } from "./src/core/config.js";
     import { $, todayStr, yesterdayStr, shuffle, showToast } from "./src/core/utils.js";
     import { DataStore, mergeCloudProgress } from "./src/core/store.js";
@@ -629,7 +630,7 @@
       $("statSync").textContent = "Zapisywanie…";
       syncTimeout = setTimeout(() => {
         if (currentUser?.uid !== uid) return;
-        setDoc(doc(db, "users", uid), { ...state, updatedAt: Date.now(), activityDays: { [new Date().toISOString().slice(0,10)]: true } }, { merge: true })
+        setDoc(doc(db, "users", uid), { ...state, updatedAt: Date.now(), activitySlots: activitySlot(Date.now()) }, { merge: true })
           .then(() => { if (currentUser?.uid === uid) $("statSync").textContent = "Zsynchronizowano"; })
           .catch(() => { if (currentUser?.uid === uid) $("statSync").textContent = "Błąd zapisu"; });
       }, 600);
