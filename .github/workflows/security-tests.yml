@@ -1,0 +1,36 @@
+name: NaukaPRO - Firestore security tests
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened, ready_for_review]
+permissions:
+  contents: read
+concurrency:
+  group: firestore-tests-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+jobs:
+  security:
+    name: Activity and Firestore rules (emulator)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      CI: 'true'
+      FIREBASE_CLI_DISABLE_UPDATE_CHECK: 'true'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+      - name: Install test dependencies
+        run: npm ci --no-audit --no-fund
+      - name: Verify Firebase rules and activity
+        run: npm run test:security
+      - name: Validate hosting build (no deploy)
+        run: bash hosting-build.sh
