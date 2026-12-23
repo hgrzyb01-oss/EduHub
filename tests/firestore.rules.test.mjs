@@ -1,0 +1,22 @@
+import {initializeTestEnvironment,assertSucceeds,assertFails} from '@firebase/rules-unit-testing';
+import {doc,setDoc,getDoc,serverTimestamp} from 'firebase/firestore';
+import {readFileSync} from 'node:fs';
+import {test,before,after} from 'node:test';
+let env;
+before(async()=>{env=await initializeTestEnvironment({projectId:'demo-naukapro',firestore:{rules:readFileSync('firestore.rules','utf8')}});});
+after(async()=>{await env?.cleanup();});
+test('owner, quota, server timestamp and role boundaries',async()=>{
+ const a=env.authenticatedContext('alice').firestore(), b=env.authenticatedContext('bob').firestore(), admin=env.authenticatedContext('root',{role:'superadmin'}).firestore();
+ const ref=doc(a,'users','alice'), key='d'+Math.floor(Date.now()/86400000)%90;
+ await assertFails(setDoc(ref,{aiQuota:999}));
+ await assertSucceeds(setDoc(ref,{xp:1}));
+ await assertFails(setDoc(ref,{aiQuota:999},{merge:true}));
+ await assertFails(setDoc(ref,{activitySlots:{[key]:new Date(0)}},{merge:true}));
+ await assertFails(setDoc(ref,{activitySlots:{fake:serverTimestamp()}},{merge:true}));
+ await assertSucceeds(setDoc(ref,{activitySlots:{[key]:serverTimestamp()}},{merge:true}));
+ const a2=env.authenticatedContext('alice').firestore();
+ await assertSucceeds(setDoc(doc(a2,'users','alice'),{activitySlots:{[key]:serverTimestamp()}},{merge:true}));
+ await assertFails(getDoc(doc(b,'users','alice')));
+ await assertSucceeds(getDoc(doc(admin,'users','alice')));
+ await assertFails(setDoc(ref,{activitySlots:{} }));
+});
