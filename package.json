@@ -1,0 +1,15 @@
+{
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/activity.test.mjs tests/firestore.rules.test.mjs",
+    "test:unit": "node --test tests/activity.test.mjs",
+    "test:security": "firebase emulators:exec --config firebase.emulator.json --only firestore --project demo-naukapro \"npm test\""
+  },
+  "devDependencies": {
+    "@firebase/rules-unit-testing": "^4.0.1",
+    "firebase": "^11.0.0",
+    "firebase-tools": "^14.0.0"
+  },
+  "name": "naukapro-security-tests"
+}

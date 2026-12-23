@@ -1,0 +1,43 @@
+rules_version = '2';
+service cloud.firestore {
+ match /databases/{database}/documents {
+  function isSignedIn(){return request.auth != null;}
+  function isOwner(uid){return isSignedIn() && request.auth.uid == uid;}
+  function isAdmin(){return isSignedIn() && request.auth.token.role in ['superadmin','admin'];}
+  function slotKey(){return 'd' + string(int(request.time.toMillis() / 86400000) % 90);}
+  function validActivity(old, next){
+   let key = slotKey();
+   return next is map && old is map && next.size() <= 90
+     && next.diff(old).affectedKeys().hasOnly([key])
+     && next.get(key,null) == request.time;
+  }
+  match /schoolLicenses/{licenseId} {
+   function isSuperAdmin(){return isSignedIn() && request.auth.token.role == 'superadmin';}
+   allow read: if isSuperAdmin();
+   allow create: if isSuperAdmin() && request.resource.data.version == 1;
+   allow update: if isSuperAdmin() && request.resource.data.version == resource.data.version + 1;
+   allow delete: if false;
+  }
+  match /config/{id} { allow read: if true; allow write: if isAdmin(); }
+  match /brands/{id} { allow read: if true; allow write: if isAdmin(); }
+  match /professions/{id} { allow read: if true; allow write: if isAdmin(); }
+  match /content_sources/{id} { allow read: if true; allow write: if isAdmin(); }
+  match /questions/{id} { allow read: if true; allow write: if isAdmin(); }
+  match /flashcards/{id} { allow read: if true; allow write: if isAdmin(); }
+  match /simulations/{id} { allow read: if true; allow write: if isAdmin(); }
+  match /users/{uid} {
+   allow read: if isOwner(uid) || isAdmin();
+   allow create: if isOwner(uid)
+    && !request.resource.data.keys().hasAny(['role','plan','aiQuota','activitySlots','activityDays']);
+   allow update: if isOwner(uid)
+    && !request.resource.data.diff(resource.data).affectedKeys().hasAny(['role','plan','aiQuota','activityDays'])
+    && (!request.resource.data.diff(resource.data).affectedKeys().hasAny(['activitySlots'])
+      || validActivity(resource.data.get('activitySlots',{}),request.resource.data.get('activitySlots',null)));
+   allow delete: if isAdmin();
+  }
+  match /audit_logs/{logId} {
+   allow read, create: if isAdmin();
+   allow update, delete: if false;
+  }
+ }
+}

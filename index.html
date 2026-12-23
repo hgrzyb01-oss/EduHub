@@ -201,6 +201,7 @@
 <button class="btn btn-primary" type="button" id="opLogin">Zaloguj się przez Google, aby wysłać</button>
 </form></dialog>
 <script type="module">
+import {activitySlot} from "./src/core/activity.mjs";
     import { PLATFORM_CONFIG, FIREBASE_CONFIG } from "./src/core/config.js";
     import { $, todayStr, yesterdayStr, shuffle, showToast } from "./src/core/utils.js";
     import { DataStore, mergeCloudProgress } from "./src/core/store.js";
@@ -630,7 +631,17 @@
       syncTimeout = setTimeout(() => {
         if (currentUser?.uid !== uid) return;
         setDoc(doc(db, "users", uid), { ...state, updatedAt: Date.now() }, { merge: true })
-          .then(() => { if (currentUser?.uid === uid) $("statSync").textContent = "Zsynchronizowano"; })
+          .then(async () => {
+            if (currentUser?.uid !== uid) return;
+            $("statSync").textContent = "Zsynchronizowano";
+            // Best-effort analytics must never report a successful progress save as failed.
+            try {
+              const key = Object.keys(activitySlot(Date.now()))[0];
+              await setDoc(doc(db, "users", uid), { activitySlots: { [key]: serverTimestamp() } }, { merge: true });
+            } catch {
+              console.warn("Activity sync skipped");
+            }
+          })
           .catch(() => { if (currentUser?.uid === uid) $("statSync").textContent = "Błąd zapisu"; });
       }, 600);
     };
