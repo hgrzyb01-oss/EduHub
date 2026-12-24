@@ -1,0 +1,7 @@
+# NaukaPRO 1.2.3 — isolated SuperAdmin release
+
+Only the SuperAdmin page and its presentation helper are added to the main-based release. PR #18 and #19 remain independent; there is no activity-slot write/read, no new permission grant, no email or Authentication lookup. The live client already reads query(users, limit(501)); the new UI reuses this single result. Up to 500 profiles, 25 per page. Times derive from existing client-reported updatedAt and are not logins or learning duration. XP/progress are self-reported, not certified qualification results. No personal row export.
+
+The rule snapshot under tests/superadmin-release is an emulator-only copy of owner-supplied production rules from the conversation, **not** a fresh live read or a deployment configuration. These tests specifically verify the existing read query and role boundaries. The production rules are not edited. Existing admin-role read access is preserved, while the SuperAdmin UI checks the superadmin custom claim. The wider PR #18 retains its separate quota/retention work.
+
+CI checks projected profile data, CSV safety, the baseline rule query with synthetic users, the actual page with mocked Firebase (360/768/1280px, filter/sort/pagination, one read per refresh, denied roles and clear on logout), and the build without deployment. The test-specific config/package are outside public hosting output. No browser fixture uses real user data. Production publication requires owner approval and green checks; only Hosting is updated by the existing main workflow.

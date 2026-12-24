@@ -1,0 +1,35 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isSignedIn() { return request.auth != null; }
+    function isOwner(uid) { return isSignedIn() && request.auth.uid == uid; }
+    function isAdmin() {
+      return isSignedIn() && (request.auth.token.role == 'superadmin' || request.auth.token.role == 'admin');
+    }
+    match /schoolLicenses/{licenseId} {
+      function isSuperAdmin() { return request.auth != null && request.auth.token.role == 'superadmin'; }
+      allow read: if isSuperAdmin();
+      allow create: if isSuperAdmin() && request.resource.data.version == 1;
+      allow update: if isSuperAdmin() && request.resource.data.version == resource.data.version + 1;
+      allow delete: if false;
+    }
+    match /config/{docId} { allow read: if true; allow write: if isAdmin(); }
+    match /brands/{brandId} { allow read: if true; allow write: if isAdmin(); }
+    match /professions/{profId} { allow read: if true; allow write: if isAdmin(); }
+    match /content_sources/{sourceId} { allow read: if true; allow write: if isAdmin(); }
+    match /questions/{qId} { allow read: if true; allow write: if isAdmin(); }
+    match /flashcards/{fcId} { allow read: if true; allow write: if isAdmin(); }
+    match /simulations/{simId} { allow read: if true; allow write: if isAdmin(); }
+    match /users/{uid} {
+      allow read: if isOwner(uid) || isAdmin();
+      allow create: if isOwner(uid) && !('role' in request.resource.data) && !('plan' in request.resource.data);
+      allow update: if isOwner(uid) && (!request.resource.data.diff(resource.data).affectedKeys().hasAny(['role','plan','aiQuota']));
+      allow delete: if isAdmin();
+    }
+    match /audit_logs/{logId} {
+      allow read: if isAdmin();
+      allow create: if isAdmin();
+      allow update, delete: if false;
+    }
+  }
+}

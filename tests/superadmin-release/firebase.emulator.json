@@ -1,0 +1,1 @@
+{"firestore":{"rules":"production-baseline.rules"},"emulators":{"firestore":{"port":8080}}}
