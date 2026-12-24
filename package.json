@@ -2,8 +2,8 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "node --test tests/activity.test.mjs tests/firestore.rules.test.mjs",
-    "test:unit": "node --test tests/activity.test.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "test:unit": "node --test tests/activity.test.mjs tests/admin-profiles.test.mjs",
     "test:security": "firebase emulators:exec --config firebase.emulator.json --only firestore --project demo-naukapro \"npm test\""
   },
   "devDependencies": {

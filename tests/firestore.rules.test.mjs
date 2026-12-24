@@ -1,5 +1,5 @@
 import { initializeTestEnvironment, assertSucceeds, assertFails } from "@firebase/rules-unit-testing";
-import { collection, deleteDoc, deleteField, doc, getDoc, getDocs, serverTimestamp, setDoc, Timestamp, updateDoc } from "firebase/firestore";
+import { collection, deleteDoc, deleteField, doc, getDoc, getDocs, limit, query, serverTimestamp, setDoc, Timestamp, updateDoc } from "firebase/firestore";
 import { readFileSync } from "node:fs";
 import assert from "node:assert/strict";
 import { test, before, beforeEach, after } from "node:test";
@@ -160,4 +160,15 @@ test("public catalog is read-only for guests; audit logs are immutable even for 
   await assertFails(setDoc(audit(root), { event: "modified" }));
   await assertFails(deleteDoc(audit(root)));
   await assertFails(setDoc(doc(root, "unlisted", "example"), { value: 1 }));
+});
+
+test("bounded profile directory query is denied to students and guests; existing admin read access stays intact", async () => {
+  await assertSucceeds(setDoc(profile(context("alice")), { xp: 1 }));
+  await assertSucceeds(setDoc(profile(context("bob"), "bob"), { xp: 2 }));
+  const directory = db => getDocs(query(collection(db, "users"), limit(501)));
+  await assertFails(directory(env.unauthenticatedContext().firestore()));
+  await assertFails(directory(context("alice", { role: "student" })));
+  await assertSucceeds(directory(context("school-admin", { role: "admin" })));
+  const result = await assertSucceeds(directory(context("root", { role: "superadmin" })));
+  assert.equal(result.size, 2);
 });

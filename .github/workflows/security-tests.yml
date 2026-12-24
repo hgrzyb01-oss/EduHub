@@ -1,7 +1,7 @@
 name: NaukaPRO - Firestore security tests
 on:
   pull_request:
-    branches: [main]
+    branches: [main, "feature/analytics-122"]
     types: [opened, synchronize, reopened, ready_for_review]
 permissions:
   contents: read
@@ -10,7 +10,7 @@ concurrency:
   cancel-in-progress: true
 jobs:
   security:
-    name: Activity and Firestore rules (emulator)
+    name: Activity, profile directory and Firestore rules (emulator)
     runs-on: ubuntu-latest
     timeout-minutes: 15
     env:
@@ -32,5 +32,8 @@ jobs:
         run: npm ci --no-audit --no-fund
       - name: Verify Firebase rules and activity
         run: npm run test:security
+      - name: Check SuperAdmin module syntax
+        run: |
+          node --input-type=module -e 'import { readFileSync } from "node:fs"; import { spawnSync } from "node:child_process"; const html = readFileSync("src/superadmin.html", "utf8"); const scripts = [...html.matchAll(/<script type="module">([\s\S]*?)<\/script>/g)]; if (scripts.length !== 1) process.exit(1); const result = spawnSync(process.execPath, ["--input-type=module", "--check"], { input: scripts[0][1], stdio: ["pipe", "inherit", "inherit"] }); process.exit(result.status ?? 1);'
       - name: Validate hosting build (no deploy)
         run: bash hosting-build.sh

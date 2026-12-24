@@ -1,0 +1,10 @@
+# NaukaPRO 1.2.3 — profile directory (test only)
+
+This draft stacks on PR #18 and must not be merged/deployed without the owner's approval. No new collection, write, access grant, Authentication Admin SDK, email, or identity lookup has been added. Existing Firestore reads are reused: the dashboard fetches at most 501 profiles once (500 displayed; the extra record detects truncation); filtering/pagination is local and does not issue extra queries. The UI requires a refreshed superadmin custom claim and clears rendered profile data on sign-out, permission failure or account change. Existing candidate security rules continue to permit admin and superadmin profile reads, as before; the directory UI itself is restricted to superadmin. Do not treat client-side gating as a Firestore access restriction.
+
+- Profile ID is abbreviated for standard Firebase UIDs; no email or user-name mapping. The directory is not an Authentication account list.
+- XP/series come from saved user data and can be client-reported. MED.14 progress is limited to the known unique simulations and flashcards; MED.02, MED.12 and SPO.02 use deduplicated valid lesson indices. Recognized saved course keys are not proof of enrollment or a declared profession.
+- updatedAt is a client-reported last save, not last login, session duration or attendance. An optional history slot within 90 UTC days is derived from the PR #18 activity map. Existing untrusted legacy data remains a concern before deployment; no physical deletion is provided.
+- No per-user CSV export. Existing aggregate report uses CSV formula protection; rendered data is created with textContent.
+- Run the GitHub Actions emulator tests and unit tests. Test manually on mobile, tablet and desktop using synthetic profiles (sorting, search, pagination, sign-out, direct navigation with no role, two admin accounts and offline access). Compare current production rules with the baseline before any future publication. Do not use actual tester data in test fixtures.
+- Publish only after PR #18's outstanding privacy/retention issues, rule rollout, and manual tests are resolved and reviewed.
