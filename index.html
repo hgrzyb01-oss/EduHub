@@ -28,9 +28,9 @@
 </style></head><body>
 <header class="topbar"><div class="topbar-inner">
 <button class="mark" onclick="switchView('catalog');document.getElementById('resetCatalog').click()"><img src="./assets/naukapro.svg" width="37" height="37" alt="">NaukaPRO</button>
-<nav aria-label="Menu główne"><button class="main-tab active" data-view="catalog" onclick="switchView('catalog')"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Kierunki</button><button class="main-tab " data-view="study" onclick="switchView('study')"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6Q7 3 2 5v15q5-2 10 1 5-3 10-1V5q-5-2-10 1v15"/></svg>Nauka</button><button class="main-tab " data-view="progress" onclick="switchView('progress')"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20v-6m8 6V4m8 16V9"/></svg>Postępy</button><button class="main-tab " data-view="tips" onclick="switchView('tips')"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18c0-4-4-4-4-9a7 7 0 1 1 14 0c0 5-4 5-4 9zM10 22h4"/></svg>Porady</button><button class="main-tab " data-view="profile" onclick="switchView('profile')"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0M4 21a8 7 0 0 1 16 0"/></svg>Profil</button></nav><div class="actions"><button id="themeToggle" onclick="toggleTheme()"></button><button type="button" class="live" id="authBtn" onclick="handleAuthClick()">Zaloguj</button></div>
+<nav aria-label="Menu główne"><button class="main-tab active" data-view="catalog" onclick="switchView('catalog')"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Kierunki</button><button class="main-tab " data-view="study" onclick="switchView('study')"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6Q7 3 2 5v15q5-2 10 1 5-3 10-1V5q-5-2-10 1v15"/></svg>Nauka</button><button class="main-tab " data-view="progress" onclick="switchView('progress')"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20v-6m8 6V4m8 16V9"/></svg>Postępy</button><button class="main-tab " data-view="tips" onclick="switchView('tips')"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18c0-4-4-4-4-9a7 7 0 1 1 14 0c0 5-4 5-4 9zM10 22h4"/></svg>Porady</button><button class="main-tab " data-view="profile" onclick="switchView('profile')"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0M4 21a8 7 0 0 1 16 0"/></svg>Profil</button></nav><div class="actions"><button id="themeToggle" onclick="toggleTheme()"></button><button type="button" class="live" id="authBtn" disabled onclick="handleAuthClick()">Zaloguj</button></div>
 </div></header>
-<div class="layout"><main>
+<div id="progressAccess" role="status" style="padding:8px 16px;text-align:center;"><span id="progressAccessText">Sprawdzam konto…</span> <button type="button" class="btn btn-soft" id="retryProgress" hidden>Ponów</button></div><div class="layout"><main inert>
       <!-- WIDOK 1: KATALOG KIERUNKÓW -->
       <section id="view-catalog" class="view active">
         
@@ -162,10 +162,10 @@
         </div>
         <div class="panel">
           <div id="opinionAdmin" hidden><h2>Panel administracyjny</h2><a class="btn btn-soft" href="./src/superadmin.html">SuperAdmin · analityka</a><h2>Opinie z pilotażu</h2><button class="btn btn-soft" id="loadOpinions">Pokaż 50 najnowszych opinii</button><div id="opinionList" aria-live="polite"></div></div><h2>Szkoły i placówki</h2><a class="btn btn-soft" href="./src/pilot.html#teacher">Panel nauczyciela · pilotaż</a><p class="sub">Poznaj widok dyrekcji i zasady licencji na przykładzie fikcyjnej szkoły.</p><a class="btn btn-soft" href="./src/schools.html">Demo SuperAdmin</a></div><div class="panel"><h2>Zarządzanie danymi</h2>
-          <p class="sub">Po zalogowaniu NaukaPRO synchronizuje MED.14, MED.02, MED.12, SPO.02 i bibliotekę. Szkice pozostają lokalnie. Zapisane kierunki i ostatni kurs pozostają w tej przeglądarce.</p>
+          <p class="sub">Po zalogowaniu NaukaPRO synchronizuje MED.14, MED.02, MED.12, SPO.02 i bibliotekę. Szkice pozostają lokalnie. Zapisane kierunki i ostatni kurs pozostają w tej przeglądarce. MED.14 po zalogowaniu zapisuje się w chmurze; do odczytu i resetu potrzebny jest internet. Dane gościa nie są automatycznie dołączane do konta.</p>
           <div style="display:flex;gap:10px;flex-wrap:wrap;">
             <button type="button" class="btn btn-soft" style="flex:0;" onclick="switchView('progress')">Zobacz pełne postępy</button>
-            <button type="button" class="btn btn-amber" style="flex:0;" onclick="resetLocalProgress()">🗑️ Wyzeruj lokalne dane</button>
+            <button type="button" class="btn btn-amber" style="flex:0;" id="resetMed14" onclick="resetLocalProgress()">🗑️ Wyzeruj postępy MED.14</button>
           </div>
         </div>
         <div class="panel" id="appInstallPanel">
@@ -203,12 +203,12 @@
 <script type="module">
     import { PLATFORM_CONFIG, FIREBASE_CONFIG } from "./src/core/config.js";
     import { $, todayStr, yesterdayStr, shuffle, showToast } from "./src/core/utils.js";
-    import { DataStore, mergeCloudProgress } from "./src/core/store.js";
+    import { ProgressSession, normalizeProgress, planProgressWrite, escapeText } from "./src/core/progress-session.mjs";
     import { DEFAULT_PROFESSIONS, FLASHCARDS, QUIZ_QUESTIONS, SIM_STEPS, DEFAULT_PLAN } from "./src/brands/medical/data.js";
 
     import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
     import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
-    import { query, orderBy, limit as feedbackLimit, serverTimestamp, getDocsFromServer, getFirestore, doc, getDoc, setDoc, collection, getDocs } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+    import { query, orderBy, limit as feedbackLimit, serverTimestamp, getDocsFromServer, getFirestore, doc, getDocFromServer, runTransaction, setDoc, collection, getDocs } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 
     let courseStats = {};
     const additionalCourses = [
@@ -216,19 +216,7 @@
       {id:"med12",code:"MED.12",title:"Technik sterylizacji medycznej",desc:"Terminologia, dokumentacja i kontrola jakości."}
     ].map(p=>({...p,cat:"Medyczne",paths:["policealna"],modules:8,lessons:32,url:new URL("./src/learn.html?course="+p.id,location.href).href}));
     let PROFESSIONS = [...DEFAULT_PROFESSIONS,...additionalCourses];
-    let state = {
-      xp: Math.max(0, parseInt(DataStore.get("eduhub_xp", "0"), 10) || 0),
-      streakData: DataStore.getJSON("eduhub_streak", { count: 0, lastDate: "" }),
-      dailyXP: DataStore.getJSON("eduhub_daily_xp", { date: todayStr(), amount: 0 }),
-      historyLog: DataStore.getJSON("eduhub_history", []),
-      completedSims: DataStore.getJSON("eduhub_completed_sims", {}),
-      wrongAnswers: DataStore.getJSON("eduhub_wrong_answers", []),
-      cardMastery: DataStore.getJSON("eduhub_flashcard_mastery", {}),
-      dailyPlan: DataStore.getJSON("eduhub_daily_plan", { date: todayStr(), tasks: DEFAULT_PLAN })
-    };
-
-    if (state.dailyXP.date !== todayStr()) { state.dailyXP = { date: todayStr(), amount: 0 }; DataStore.setJSON("eduhub_daily_xp", state.dailyXP); }
-    if (state.dailyPlan.date !== todayStr()) { state.dailyPlan = { date: todayStr(), tasks: DEFAULT_PLAN.map(t => ({ ...t, done: false })) }; DataStore.setJSON("eduhub_daily_plan", state.dailyPlan); }
+    let state = normalizeProgress({});
 
     let activeCat = "Wszystkie", studyTab = "flashcards";
     let fcQueue = [], fcIdx = 0, fcFlipped = false;
@@ -254,6 +242,7 @@
 
 
     window.switchView = (view) => {
+      if (view !== "study" && examTimer) { clearInterval(examTimer); examTimer = null; examQuestions = []; }
       document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
       $("view-" + view).classList.add("active");
       const current=view==="simulator"?"study":view;
@@ -363,7 +352,7 @@
 }));
     icons.set("med10", icons.get("med22"));
     icons.set("spo04", icons.get("dzieciecy"));
-    const cardText = value => String(value ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+    const cardText = escapeText;
     icons.set("med02",icons.get("med01"));
     icons.set("med12","M4 3h16v18H4zM8 8h8M8 13l3 3 5-6");
     function courseURL(raw) {
@@ -442,19 +431,20 @@
     };
 
     function addXP(val, reason) {
+      if (!progressSession.ready) return;
+      const day = todayStr();
+      if (state.dailyXP.date !== day) state.dailyXP = { date: day, amount: 0 };
+      if (state.dailyPlan.date !== day) state.dailyPlan = normalizeProgress({}, day).dailyPlan;
       state.xp += val;
       state.dailyXP.amount += val;
-      DataStore.set("eduhub_xp", state.xp);
-      DataStore.setJSON("eduhub_daily_xp", state.dailyXP);
       const t = todayStr();
       if (state.streakData.lastDate !== t) {
         state.streakData.count = state.streakData.lastDate === yesterdayStr() ? state.streakData.count + 1 : 1;
         state.streakData.lastDate = t;
-        DataStore.setJSON("eduhub_streak", state.streakData);
       }
       state.historyLog.unshift({ label: `${reason} (+${val} XP)`, time: new Date().toLocaleTimeString("pl-PL", { hour: "2-digit", minute: "2-digit" }) });
       if (state.historyLog.length > 15) state.historyLog = state.historyLog.slice(0, 15);
-      DataStore.setJSON("eduhub_history", state.historyLog);
+      progressSession.changed();
       updateUI();
       showToast(`+${val} XP • ${reason}`, "ok");
     }
@@ -470,7 +460,7 @@
       $("levelProgressBar").style.width = `${pct}%`;
       $("mistakesTabCount").textContent = state.wrongAnswers.length;
       $("recentHistoryList").innerHTML = state.historyLog.length
-        ? state.historyLog.slice(0, 5).map(h => `<li class="list-item"><span>${cardText(h.label)}</span><small style="color:var(--muted);">${h.time}</small></li>`).join("")
+        ? state.historyLog.slice(0, 5).map(h => `<li class="list-item"><span>${cardText(h.label)}</span><small style="color:var(--muted);">${escapeText(h.time)}</small></li>`).join("")
         : `<li class="empty-state"><span>Zacznij od 3 fiszek – zajmie to tylko 2 minuty!</span><button type="button" class="btn btn-primary" style="flex:0;" onclick="switchView('study');switchStudyTab('flashcards')">Rozpocznij fiszki</button></li>`;
       updateProfileUI();
       window.renderGrid();
@@ -485,18 +475,25 @@
       $("profWrong").textContent = state.wrongAnswers.length;
     }
 
-    window.resetLocalProgress = () => {
-      if (!confirm("Czy na pewno chcesz wyzerować wszystkie lokalne postępy?")) return;
-      ["eduhub_xp","eduhub_streak","eduhub_daily_xp","eduhub_history","eduhub_completed_sims","eduhub_wrong_answers","eduhub_flashcard_mastery","eduhub_daily_plan"].forEach(k => localStorage.removeItem(k));
-      location.reload();
+    window.resetLocalProgress = async () => {
+      if (!progressSession.ready) return;
+      const scope = currentUser ? "na koncie i w chmurze" : "gościa w tej przeglądarce";
+      if (!confirm("Nieodwracalnie wyzerować postępy MED.14 "+scope+"? Inne kursy, opinie i licencje pozostaną bez zmian.")) return;
+      const context=progressSession.context;
+      document.querySelector("main").inert=true;
+      cancelLearning();
+      const ok=await progressSession.reset();
+      if(progressSession.context!==context)return;
+      document.querySelector("main").inert=!progressSession.ready;
+      showToast(ok?"Postępy MED.14 wyzerowane":"Nie potwierdzono resetu. Sprawdź połączenie i spróbuj ponownie.",ok?"ok":"err");
     };
 
     function renderDailyPlan() {
       const tasks = Array.isArray(state.dailyPlan.tasks) ? state.dailyPlan.tasks : [];
       if ($("planCounter")) $("planCounter").textContent = `${tasks.filter(t => t.done).length}/${tasks.length} zrobione`;
-      $("dailyPlanList").innerHTML = tasks.map((t, i) => `<li class="list-item ${t.done ? "done" : ""}" style="justify-content:flex-start;cursor:pointer;" onclick="togglePlanTask(${i})"><input type="checkbox" ${t.done ? "checked" : ""} onclick="event.stopPropagation();togglePlanTask(${i})" aria-label="${t.text}" /><span>${t.text}</span></li>`).join("");
+      $("dailyPlanList").innerHTML = tasks.map((t, i) => `<li class="list-item ${t.done ? "done" : ""}" style="justify-content:flex-start;cursor:pointer;" onclick="togglePlanTask(${i})"><input type="checkbox" ${t.done ? "checked" : ""} onclick="event.stopPropagation();togglePlanTask(${i})" aria-label="${escapeText(t.text)}" /><span>${escapeText(t.text)}</span></li>`).join("");
     }
-    window.togglePlanTask = (i) => { state.dailyPlan.tasks[i].done = !state.dailyPlan.tasks[i].done; DataStore.setJSON("eduhub_daily_plan", state.dailyPlan); renderDailyPlan(); };
+    window.togglePlanTask = (i) => { if (!progressSession.ready) return; state.dailyPlan.tasks[i].done = !state.dailyPlan.tasks[i].done; progressSession.changed(); renderDailyPlan(); };
 
     function buildFlashcardQueue() {
       const rank = id => state.cardMastery[id] === "repeat" ? 0 : !state.cardMastery[id] ? 1 : 2;
@@ -511,22 +508,22 @@
       renderStudyPanel();
     };
     window.flipFc = () => { fcFlipped = !fcFlipped; renderStudyPanel(); };
-    window.rateFc = (id, r) => {
+    window.rateFc = (id, r) => { if (!progressSession.ready) return;
       state.cardMastery[id] = r;
-      DataStore.setJSON("eduhub_flashcard_mastery", state.cardMastery);
+      progressSession.changed();
       fcFlipped = false;
       updateUI();
       if (fcIdx + 1 < fcQueue.length) fcIdx++; else { showToast("Koniec sesji fiszek! Układam nową kolejkę.", "ok"); buildFlashcardQueue(); }
       renderStudyPanel();
     };
-    window.removeMistake = (i) => { state.wrongAnswers.splice(i, 1); DataStore.setJSON("eduhub_wrong_answers", state.wrongAnswers); updateUI(); renderStudyPanel(); };
+    window.removeMistake = (i) => { if (!progressSession.ready) return; state.wrongAnswers.splice(i, 1); progressSession.changed(); updateUI(); renderStudyPanel(); };
     window.nextQuiz = () => { quizIdx++; renderStudyPanel(); };
-    window.answerQuiz = (btnEl, isCorrect, qid) => {
+    window.answerQuiz = (btnEl, isCorrect, qid) => { if (!progressSession.ready) return;
       const q = QUIZ_QUESTIONS.find(x => x.id === qid);
       document.querySelectorAll("#quizOpts .opt-btn").forEach(b => b.disabled = true);
       btnEl.classList.add(isCorrect ? "ok" : "err");
       const fb = $("quizFb"); fb.className = "feedback " + (isCorrect ? "ok" : "err"); fb.textContent = (isCorrect ? "Dobrze! " : "Błąd! ") + q.exp;
-      if (!isCorrect && !state.wrongAnswers.some(w => w.q === q.text)) { state.wrongAnswers.unshift({ q: q.text, exp: q.exp }); DataStore.setJSON("eduhub_wrong_answers", state.wrongAnswers); updateUI(); }
+      if (!isCorrect && !state.wrongAnswers.some(w => w.q === q.text)) { state.wrongAnswers.unshift({ q: q.text, exp: q.exp }); progressSession.changed(); updateUI(); }
       $("quizNext").style.display = "inline-flex";
     };
     function renderExamStep() {
@@ -540,8 +537,8 @@
       const shuffledOpts = shuffle(q.opts.map((text, idx) => ({ text, isCorrect: idx === q.ans })));
       $("studyPanel").innerHTML = `<div style="display:flex;justify-content:space-between;margin-bottom:10px;font-weight:700;"><span>Pytanie ${examIdx + 1} / ${examQuestions.length}</span><span id="examTimerEl" style="color:var(--red);">⏱️ ${String(Math.floor(examSeconds/60)).padStart(2,"0")}:${String(examSeconds%60).padStart(2,"0")}</span></div><h2>${q.text}</h2><div>${shuffledOpts.map(o => `<button type="button" class="opt-btn" onclick="examAnswer(${o.isCorrect})">${o.text}</button>`).join("")}</div>`;
     }
-    window.examAnswer = (isCorrect) => { if (isCorrect) examScore++; examIdx++; renderExamStep(); };
-    window.startExam = () => {
+    window.examAnswer = (isCorrect) => { if (!progressSession.ready) return; if (!examTimer || !examQuestions[examIdx]) return; if (isCorrect) examScore++; examIdx++; renderExamStep(); };
+    window.startExam = () => { if (!progressSession.ready) return;
       if (examTimer) { clearInterval(examTimer); examTimer = null; }
       examSeconds = 120; examIdx = 0; examScore = 0; examQuestions = shuffle(QUIZ_QUESTIONS); renderExamStep();
       examTimer = setInterval(() => {
@@ -565,13 +562,13 @@
         p.innerHTML = `<h2>⏱️ Egzamin próbny (MED.14)</h2><p class="sub">${QUIZ_QUESTIONS.length} pytania z limitem 2 minut. Zdobywaj XP za poprawne odpowiedzi.</p><button type="button" class="btn btn-primary" style="flex:0;" onclick="startExam()">Rozpocznij egzamin</button>`;
       } else {
         p.innerHTML = state.wrongAnswers.length
-          ? `<h2 style="margin-bottom:12px;">Moje błędy (${state.wrongAnswers.length})</h2><ul class="list">${state.wrongAnswers.map((w,i) => `<li class="list-item"><div><strong>${w.q}</strong><div style="font-size:0.82rem;color:var(--muted);">${w.exp}</div></div><button type="button" class="btn btn-soft" style="flex:0;" onclick="removeMistake(${i})">Umiem ✓</button></li>`).join("")}</ul>`
+          ? `<h2 style="margin-bottom:12px;">Moje błędy (${state.wrongAnswers.length})</h2><ul class="list">${state.wrongAnswers.map((w,i) => `<li class="list-item"><div><strong>${escapeText(w.q)}</strong><div style="font-size:0.82rem;color:var(--muted);">${escapeText(w.exp)}</div></div><button type="button" class="btn btn-soft" style="flex:0;" onclick="removeMistake(${i})">Umiem ✓</button></li>`).join("")}</ul>`
           : `<h2>Moje błędy</h2><p class="sub">Świetna robota! Lista błędów jest pusta 🎉</p>`;
       }
     }
 
     window.setDifficulty = (d) => { difficulty = d; ["easy","standard","hard"].forEach(k => $("diff-" + k).classList.toggle("active", k === d)); window.startSim(); };
-    window.startSim = () => { simIdx = 0; simMistakes = 0; $("simIntro").style.display = "none"; $("simSummary").style.display = "none"; $("simActive").style.display = "block"; renderSim(); };
+    window.startSim = () => { if (!progressSession.ready) return; simIdx = 0; simMistakes = 0; $("simIntro").style.display = "none"; $("simSummary").style.display = "none"; $("simActive").style.display = "block"; renderSim(); };
     window.restartSim = window.startSim;
     function renderSim() {
       const s = SIM_STEPS[simIdx]; if (!s) return;
@@ -582,7 +579,7 @@
       const shuffledOpts = shuffle(s.opts.map((o, origIdx) => ({ ...o, origIdx })));
       $("simOptions").innerHTML = shuffledOpts.map(o => `<button type="button" class="opt-btn" onclick="answerSim(this, ${o.origIdx})">${o.text}</button>`).join("");
     }
-    window.answerSim = (btnEl, origIdx) => {
+    window.answerSim = (btnEl, origIdx) => { if (!progressSession.ready) return;
       if (simAnswered) return;
       const s = SIM_STEPS[simIdx], opt = s.opts[origIdx];
       simAnswered = true;
@@ -591,7 +588,7 @@
       const fb = $("simFeedback");
       if (opt.ok) {
         const key = `${difficulty}_${s.id}`;
-        if (!state.completedSims[key]) { state.completedSims[key] = true; DataStore.setJSON("eduhub_completed_sims", state.completedSims); addXP(PLATFORM_CONFIG.difficultyXp[difficulty], "Symulator MED.14"); }
+        if (!state.completedSims[key]) { state.completedSims[key] = true; progressSession.changed(); addXP(PLATFORM_CONFIG.difficultyXp[difficulty], "Symulator MED.14"); }
         fb.className = "feedback ok"; fb.textContent = opt.msg;
         $("simNextBtn").style.display = "inline-flex";
       } else {
@@ -600,7 +597,7 @@
         simAnswered = false;
       }
     };
-    window.nextSim = () => {
+    window.nextSim = () => { if (!progressSession.ready) return;
       if (simIdx + 1 < SIM_STEPS.length) { simIdx++; renderSim(); }
       else if (simAnswered) { $("simActive").style.display = "none"; $("simSummaryText").textContent = `Liczba błędów: ${simMistakes}. Łącznie masz ${state.xp} XP.`; $("simSummary").style.display = "block"; }
     };
@@ -609,7 +606,7 @@
     const app = initializeApp(FIREBASE_CONFIG);
     const auth = getAuth(app), db = getFirestore(app), provider = new GoogleAuthProvider();
 
-    let currentUser = null, syncTimeout = null;
+    let currentUser = null;
 
     getDocs(collection(db, "professions")).then(snap => {
       if (!snap.empty) {
@@ -621,65 +618,95 @@
       }
     }).catch(() => {});
 
-    DataStore.cloudEnabled = true;
-    DataStore.syncToCloud = () => {
-      if (!currentUser) return;
-      clearTimeout(syncTimeout);
-      const uid = currentUser.uid;
-      $("statSync").textContent = "Zapisywanie…";
-      syncTimeout = setTimeout(() => {
-        if (currentUser?.uid !== uid) return;
-        setDoc(doc(db, "users", uid), { ...state, updatedAt: Date.now() }, { merge: true })
-          .then(() => { if (currentUser?.uid === uid) $("statSync").textContent = "Zsynchronizowano"; })
-          .catch(() => { if (currentUser?.uid === uid) $("statSync").textContent = "Błąd zapisu"; });
-      }, 600);
+    function cancelLearning() {
+      clearInterval(examTimer); examTimer=null;examQuestions=[];examIdx=0;examScore=0;
+      fcQueue=[];fcIdx=0;fcFlipped=false;quizIdx=0;
+      simIdx=0;simMistakes=0;simAnswered=false;
+      $("simIntro").style.display="block";$("simActive").style.display="none";$("simSummary").style.display="none";
+      $("simOptions").replaceChildren();$("simSummaryText").textContent="";
+      $("simFeedback").textContent="";
+    }
+    const progressSession=new ProgressSession({
+      storage:localStorage,
+      activeUid:()=>auth.currentUser?.uid??null,
+      read:async uid=>(await getDocFromServer(doc(db,"users",uid))).data()??{},
+      commit:(uid,request,isCurrent)=>runTransaction(db,async tx=>{
+        if(!isCurrent())throw Error("Session changed");
+        const ref=doc(db,"users",uid),snap=await tx.get(ref);
+        if(!isCurrent())throw Error("Session changed");
+        const result=planProgressWrite({...request,remote:snap.data()??{}});
+        if(result.write){
+          const payload={...result.state,med14Generation:result.generation,med14WriteAt:serverTimestamp(),updatedAt:Date.now()};
+          // Replace only the named MED.14 fields, even when maps become empty.
+          // Preserve other courses, opinions, roles, plan and quota.
+          tx.set(ref,payload,{mergeFields:Object.keys(payload)});
+        }
+        return result;
+      }),
+      onState:(next,reason)=>{
+        state=next;
+        if(reason!=="saved"){
+          cancelLearning();
+          courseStats=reason==="loaded"?progressSession.context.profile?.courses??{}:reason==="opening"?{}:courseStats;
+          renderStudyPanel();
+          if(reason==="remote-reset")showToast("Postępy zostały odświeżone po resecie na innym urządzeniu.");
+        }
+        updateUI();renderDailyPlan();
+        if(reason==="opening")document.querySelector("main").inert=true;
+        if(reason==="loaded")document.querySelector("main").inert=false;
+      },
+      onStatus:message=>{
+        $("statSync").textContent=message;
+        $("progressAccessText").textContent=message;
+        const problem=/Błąd|Brak|niepotwierdzony|ponów/.test(message);
+        $("progressAccess").hidden=!problem&&message!=="Łączenie…";
+        $("retryProgress").hidden=!problem;
+      }
+    });
+    $("retryProgress").onclick=async()=>{
+      if(progressSession.ready)await progressSession.flush();
+      else if(!progressSession.context?.resetting)await progressSession.open(auth.currentUser?.uid??null);
     };
-
+    window.addEventListener("online",()=>{if(progressSession.ready)void progressSession.flush();});
+    window.addEventListener("beforeunload",e=>{if(progressSession.dirty){e.preventDefault();e.returnValue="";}});
+    let authKnown=false,authBusy=false;
     onAuthStateChanged(auth, async (user) => {
-      clearTimeout(syncTimeout);
-      currentUser = user;courseStats={};
-      $("opinionAdmin").hidden=true;
-      $("opinionList").replaceChildren();
-      $("sendOpinion").hidden=!user;
-      $("opLogin").hidden=!!user;
-      if(!user){$("opText").value="";$("opResult").textContent=""}
+      authKnown=true;currentUser=user;courseStats={};
+      $("opinionAdmin").hidden=true;$("opinionList").replaceChildren();
+      $("opText").value="";$("opResult").textContent="";
+      $("sendOpinion").hidden=!user;$("opLogin").hidden=!!user;
+      if($("opinion").open)$("opinion").close();
       if(user?.getIdTokenResult)user.getIdTokenResult().then(token=>{
         if(currentUser===user && token.claims.role==="superadmin")$("opinionAdmin").hidden=false;
       }).catch(()=>{});
-      const btn = $("authBtn"), st = $("statSync"), badge = $("syncBadge");
-      const pName = $("profileName"), pEmail = $("profileEmail"), pAvatar = $("profileAvatar"), pAuthBtn = $("profileAuthBtn");
-      if (user) {
-        if (btn) btn.textContent = "Wyloguj";
-        if (st) st.textContent = "Łączenie…";
-        if (badge) badge.textContent = user.displayName || user.email;
-        if (pName) pName.textContent = user.displayName || "Użytkownik NaukaPRO";
-        if (pEmail) pEmail.textContent = user.email || "";
-        if (pAuthBtn) pAuthBtn.textContent = "Wyloguj się";
-        if (pAvatar) pAvatar.innerHTML = user.photoURL ? `<img src="${user.photoURL}" alt="Avatar" style="width:100%;height:100%;object-fit:cover;" />` : (user.displayName || user.email || "U").charAt(0).toUpperCase();
-        try {
-          const snap = await getDoc(doc(db, "users", user.uid));
-          if (currentUser?.uid !== user.uid) return;
-          courseStats=snap.data?.()?.courses||{};
-          if (snap.exists()) state = mergeCloudProgress(state, snap.data());
-          updateUI(); renderDailyPlan(); DataStore.syncToCloud();
-        } catch { if(st) st.textContent="Błąd odczytu"; showToast("Nie udało się połączyć postępów z chmurą", "err"); }
-      } else {
-        courseStats={};window.renderGrid();
-        if (btn) btn.textContent = "Zaloguj";
-        if (st) st.textContent = "Lokalnie";
-        if (badge) badge.textContent = "Tylko w tej przeglądarce";
-        if (pName) pName.textContent = "Gość";
-        if (pEmail) pEmail.textContent = "Tryb lokalny • Zaloguj się, aby synchronizować postępy";
-        if (pAuthBtn) pAuthBtn.textContent = "Zaloguj się";
-        if (pAvatar) pAvatar.textContent = "G";
-      }
+      const btn=$("authBtn"), badge=$("syncBadge"),pName=$("profileName"),pEmail=$("profileEmail"),pAvatar=$("profileAvatar"),pAuthBtn=$("profileAuthBtn");
+      btn.disabled=authBusy;btn.textContent=user?"Wyloguj":"Zaloguj";
+      pAuthBtn.textContent=user?"Wyloguj się":"Zaloguj się";
+      badge.textContent=user?(user.displayName||user.email||"Konto"):"Tylko w tej przeglądarce";
+      pName.textContent=user?(user.displayName||"Użytkownik NaukaPRO"):"Gość";
+      pEmail.textContent=user?(user.email||""):"Tryb lokalny • Zaloguj się, aby synchronizować postępy";
+      pAvatar.textContent=(user?.displayName||user?.email||"G").charAt(0).toUpperCase();
+      try{
+        const url=new URL(user?.photoURL||"");
+        if(url.protocol==="https:"){
+          const img=document.createElement("img");img.src=url.href;img.alt="Avatar";img.referrerPolicy="no-referrer";
+          img.style.cssText="width:100%;height:100%;object-fit:cover";pAvatar.replaceChildren(img);
+        }
+      }catch{}
+      await progressSession.open(user?.uid??null);
     });
 
     window.handleAuthClick = async () => {
+      if(!authKnown||authBusy||progressSession.context?.resetting)return;
+      authBusy=true;$("authBtn").disabled=true;
       try {
-        if (currentUser) { await signOut(auth); showToast("Wylogowano"); }
-        else { await signInWithPopup(auth, provider); showToast("Zalogowano", "ok"); }
-      } catch { showToast("Logowanie anulowane", "err"); }
+        if (currentUser) {
+          document.querySelector("main").inert=true;cancelLearning();renderStudyPanel();
+          if(progressSession.dirty && !(await progressSession.flush()) && !confirm("Zapis nie został potwierdzony. Wylogować się mimo ryzyka utraty niezapisanych zmian?"))return;
+          await signOut(auth);showToast("Wylogowano");
+        } else { await signInWithPopup(auth, provider); showToast("Zalogowano", "ok"); }
+      } catch { showToast("Logowanie lub wylogowanie nie powiodło się", "err"); }
+      finally{authBusy=false;$("authBtn").disabled=false;document.querySelector("main").inert=!progressSession.ready;}
     };
 
     $("openOpinion").onclick=()=>{
@@ -782,5 +809,6 @@
   </script>
 </body>
 </html>
+
 
 
