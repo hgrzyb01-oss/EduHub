@@ -32,7 +32,7 @@
 </style></head><body>
 <header class="topbar"><div class="topbar-inner">
 <button class="mark" onclick="switchView('catalog');document.getElementById('resetCatalog').click()"><img src="./assets/naukapro.svg" width="37" height="37" alt="">NaukaPRO</button>
-<nav aria-label="Menu główne"><button class="main-tab active" data-view="catalog" onclick="switchView('catalog')"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Kierunki</button><button class="main-tab " data-view="study" onclick="switchView('study')"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6Q7 3 2 5v15q5-2 10 1 5-3 10-1V5q-5-2-10 1v15"/></svg>Nauka</button><button class="main-tab " data-view="progress" onclick="switchView('progress')"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20v-6m8 6V4m8 16V9"/></svg>Postępy</button><button class="main-tab " data-view="tips" onclick="switchView('tips')"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18c0-4-4-4-4-9a7 7 0 1 1 14 0c0 5-4 5-4 9zM10 22h4"/></svg>Porady</button><button class="main-tab " data-view="profile" onclick="switchView('profile')"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0M4 21a8 7 0 0 1 16 0"/></svg>Profil</button></nav><div class="actions"><a href="https://buycoffee.to/allinny" target="_blank" rel="noopener noreferrer" class="support-link" aria-label="Wsparcie rozwoju NaukaPRO (otwiera się w nowej karcie)">Wsparcie</a><button id="themeToggle" onclick="toggleTheme()"></button><button type="button" class="live" id="authBtn" disabled onclick="handleAuthClick()">Zaloguj</button></div>
+<nav aria-label="Menu główne"><button class="main-tab active" data-view="catalog" onclick="switchView('catalog')"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Kierunki</button><button class="main-tab " data-view="study" onclick="openRecentStudy()"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6Q7 3 2 5v15q5-2 10 1 5-3 10-1V5q-5-2-10 1v15"/></svg>Nauka</button><button class="main-tab " data-view="progress" onclick="switchView('progress')"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20v-6m8 6V4m8 16V9"/></svg>Postępy</button><button class="main-tab " data-view="tips" onclick="switchView('tips')"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18c0-4-4-4-4-9a7 7 0 1 1 14 0c0 5-4 5-4 9zM10 22h4"/></svg>Porady</button><button class="main-tab " data-view="profile" onclick="switchView('profile')"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0M4 21a8 7 0 0 1 16 0"/></svg>Profil</button></nav><div class="actions"><a href="https://buycoffee.to/allinny" target="_blank" rel="noopener noreferrer" class="support-link" aria-label="Wsparcie rozwoju NaukaPRO (otwiera się w nowej karcie)">Wsparcie</a><button id="themeToggle" onclick="toggleTheme()"></button><button type="button" class="live" id="authBtn" disabled onclick="handleAuthClick()">Zaloguj</button></div>
 </div></header>
 <div id="progressAccess" role="status" style="padding:8px 16px;text-align:center;"><span id="progressAccessText">Sprawdzam konto…</span> <button type="button" class="btn btn-soft" id="retryProgress" hidden>Ponów</button></div><div class="layout"><main inert>
       <!-- WIDOK 1: KATALOG KIERUNKÓW -->
@@ -252,6 +252,7 @@
 
 
     window.switchView = (view) => {
+      if (view === "study" || view === "simulator") remember({id:"med14"});
       if (view !== "study" && examTimer) { clearInterval(examTimer); examTimer = null; examQuestions = []; }
       document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
       $("view-" + view).classList.add("active");
@@ -294,6 +295,20 @@
       try {localStorage.setItem("eh.last",last)} catch {}
       recent();
     }
+    window.openRecentStudy = () => {
+      // Kurs mógł zostać otwarty w innej karcie; odczytaj aktualny wybór.
+      try { last=localStorage.getItem("eh.last") || last; } catch {}
+      if (last === "med14") { window.switchView("study"); return; }
+      const p=courses().find(x=>x.id===last);
+      const url=p && courseURL(p.url);
+      if (!url) {
+        window.switchView("catalog");
+        showToast("Wybierz kierunek, aby rozpocząć naukę.");
+        return;
+      }
+      if (new URL(url).origin === location.origin) location.assign(url);
+      else window.open(url,"_blank","noopener,noreferrer");
+    };
     function recent(){
       const p=courses().find(x=>x.id===last);
       const url=p && p.id!=="med14" && courseURL(p.url);
