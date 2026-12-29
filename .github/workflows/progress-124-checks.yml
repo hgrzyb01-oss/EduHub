@@ -1,0 +1,53 @@
+name: NaukaPRO - MED.14 isolation and reset
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened, ready_for_review]
+permissions:
+  contents: read
+concurrency:
+  group: med14-progress-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+jobs:
+  security:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      CI: 'true'
+      FIREBASE_CLI_DISABLE_UPDATE_CHECK: 'true'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: tests/superadmin-release/package-lock.json
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+      - name: Run unit tests (synthetic accounts)
+        run: node --test tests/progress-124/session.test.mjs
+      - name: Install existing locked test dependencies
+        working-directory: tests/superadmin-release
+        run: npm ci --no-audit --no-fund
+      - name: Test candidate rules on isolated emulator only
+        working-directory: tests/progress-124
+        run: |
+          ln -s ../superadmin-release/node_modules node_modules
+          ../superadmin-release/node_modules/.bin/firebase emulators:exec --config firebase.emulator.json --only firestore --project demo-naukapro "node --test firestore.test.mjs"
+      - name: Install browser test runner
+        working-directory: tests/superadmin-release
+        run: |
+          npm install --no-save --package-lock=false --no-audit --no-fund playwright@1.62.1
+          npx playwright install --with-deps chromium
+      - name: Test actual MED.14 UI with synthetic accounts
+        working-directory: tests/progress-124
+        run: node browser-smoke.mjs
+      - name: Validate module and hosting build (no deploy)
+        run: |
+          node --check src/core/progress-session.mjs
+          node --input-type=module -e 'import {readFileSync} from "node:fs";import {spawnSync} from "node:child_process";const s=readFileSync("index.html","utf8").match(/<script type="module">([\s\S]*?)<\/script>/);if(!s)process.exit(1);const c=spawnSync(process.execPath,["--input-type=module","--check"],{input:s[1],stdio:["pipe","inherit","inherit"]});process.exit(c.status??1)'
+          bash hosting-build.sh

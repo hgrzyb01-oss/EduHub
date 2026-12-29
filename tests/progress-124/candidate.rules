@@ -1,0 +1,75 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isSignedIn() { return request.auth != null; }
+    function isOwner(uid) { return isSignedIn() && request.auth.uid == uid; }
+    function isAdmin() {
+      return isSignedIn() && (request.auth.token.role == 'superadmin' || request.auth.token.role == 'admin');
+    }
+    match /schoolLicenses/{licenseId} {
+      function isSuperAdmin() { return request.auth != null && request.auth.token.role == 'superadmin'; }
+      allow read: if isSuperAdmin();
+      allow create: if isSuperAdmin() && request.resource.data.version == 1;
+      allow update: if isSuperAdmin() && request.resource.data.version == resource.data.version + 1;
+      allow delete: if false;
+    }
+    match /config/{docId} { allow read: if true; allow write: if isAdmin(); }
+    match /brands/{brandId} { allow read: if true; allow write: if isAdmin(); }
+    match /professions/{profId} { allow read: if true; allow write: if isAdmin(); }
+    match /content_sources/{sourceId} { allow read: if true; allow write: if isAdmin(); }
+    match /questions/{qId} { allow read: if true; allow write: if isAdmin(); }
+    match /flashcards/{fcId} { allow read: if true; allow write: if isAdmin(); }
+    match /simulations/{simId} { allow read: if true; allow write: if isAdmin(); }
+    // Candidate only: not deployed by Hosting. MED.14 old clients must refresh.
+    function medFields() {
+      return ['xp','streakData','dailyXP','historyLog','completedSims','wrongAnswers','cardMastery','dailyPlan','med14Generation','med14WriteAt'];
+    }
+    function validMed(d) {
+      return d.med14Generation is int && d.med14Generation >= 0
+        && d.med14Generation <= 9007199254740991
+        && d.med14WriteAt == request.time
+        && d.xp is int && d.xp >= 0 && d.xp <= 1000000000
+        && d.streakData is map && d.streakData.count is int && d.streakData.count >= 0
+        && d.streakData.lastDate is string
+        && d.dailyXP is map && d.dailyXP.date is string && d.dailyXP.amount is int && d.dailyXP.amount >= 0
+        && d.historyLog is list && d.historyLog.size() <= 15
+        && d.completedSims is map && d.completedSims.size() <= 24
+        && d.wrongAnswers is list && d.wrongAnswers.size() <= 200
+        && d.cardMastery is map && d.cardMastery.size() <= 5
+        && d.dailyPlan is map && d.dailyPlan.date is string
+        && d.dailyPlan.tasks is list && d.dailyPlan.tasks.size() == 3;
+    }
+    function emptyMed(d) {
+      return d.xp == 0 && d.streakData.count == 0 && d.streakData.lastDate == ''
+        && d.dailyXP.amount == 0 && d.completedSims.size() == 0
+        && d.historyLog.size() == 0 && d.wrongAnswers.size() == 0 && d.cardMastery.size() == 0
+        && d.dailyPlan.tasks[0].done == false && d.dailyPlan.tasks[1].done == false && d.dailyPlan.tasks[2].done == false;
+    }
+    function validMedCreate(d) {
+      return !d.keys().hasAny(medFields())
+        || (validMed(d) && (d.med14Generation == 0 || (d.med14Generation == 1 && emptyMed(d))));
+    }
+    function validMedUpdate() {
+      let d = request.resource.data;
+      let old = resource.data.get('med14Generation', 0);
+      return !d.diff(resource.data).affectedKeys().hasAny(medFields())
+        || (validMed(d) && (d.med14Generation == old || (d.med14Generation == old + 1 && emptyMed(d))));
+    }
+    match /users/{uid} {
+      allow read: if isOwner(uid) || isAdmin();
+      allow create: if isOwner(uid)
+        && !request.resource.data.keys().hasAny(['role','plan','aiQuota'])
+        && validMedCreate(request.resource.data);
+      allow update: if isOwner(uid)
+        && !request.resource.data.diff(resource.data).affectedKeys().hasAny(['role','plan','aiQuota'])
+        && validMedUpdate();
+      allow delete: if isAdmin();
+    }
+    match /audit_logs/{logId} {
+      allow read: if isAdmin();
+      allow create: if isAdmin();
+      allow update, delete: if false;
+    }
+  }
+}
+
