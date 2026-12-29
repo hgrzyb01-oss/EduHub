@@ -218,6 +218,7 @@
       {id:"med02",code:"MED.02",title:"Higienistka stomatologiczna",desc:"Profilaktyka, edukacja pacjenta i dokumentacja stomatologiczna."},
       {id:"med12",code:"MED.12",title:"Technik sterylizacji medycznej",desc:"Terminologia, dokumentacja i kontrola jakości."}
     ].map(p=>({...p,cat:"Medyczne",paths:["policealna"],modules:8,lessons:32,url:new URL("./src/learn.html?course="+p.id,location.href).href}));
+    additionalCourses.push({id:"technik-programista",code:"INF.03 / INF.04",title:"Technik programista",desc:"Strony WWW, bazy danych, programowanie i testowanie aplikacji. Materiały w przygotowaniu.",cat:"IT i Biznes",industry:"Informatyka",paths:["technikum","kkz"],modules:2,lessons:0,url:new URL("./technik-programista.html",location.href).href});
     additionalCourses.push({id:"technik-informatyk",code:"INF.02 / INF.03",title:"Technik informatyk",desc:"Sprzęt, systemy, sieci, strony WWW i bazy danych. Podgląd programu – materiały w przygotowaniu.",cat:"IT i Biznes",industry:"Informatyka",paths:["technikum","kkz"],modules:2,lessons:0,url:new URL("./technik-informatyk.html",location.href).href});
     let PROFESSIONS = [...DEFAULT_PROFESSIONS,...additionalCourses];
     let state = {
@@ -407,7 +408,7 @@
         const done=courseStats[p.id]?.done
         const progressHtml = total && Array.isArray(done) ? '<p class="card-progress">Zaliczone lekcje · '+Math.min(done.length,total)+' / '+total+'</p>' : isMed14 ? `<div class="card-progress"><div class="card-progress-top"><span>Postęp: ${m14.pct}%</span><span>Symulacje ${m14.uniqueSims}/${SIM_STEPS.length} • Fiszki ${m14.knownCards}/${FLASHCARDS.length}</span></div><div class="progress-track"><div class="progress-fill" style="width:${m14.pct}%"></div></div></div>` : "";
         const category = p.cat === "IT i Biznes" ? "it" : p.cat === "Opiekuńcze" ? "care" : "medical";
-        const icon = icons.get(p.id) || icons.get(p.id === "technik-informatyk" ? "it" : "med14");
+        const icon = icons.get(p.id) || icons.get(["technik-informatyk","technik-programista"].includes(p.id) ? "it" : "med14");
         const url = courseURL(p.url);
         const medActions = `<button class="btn btn-primary" onclick="switchView('study')">${m14.pct>0?'Kontynuuj':'Zacznij naukę'}</button><button class="btn btn-soft" onclick="switchView('simulator')">Symulator</button>`;
         const external = isMed14 ? medActions : url ? `<a href="${cardText(url)}" target="_blank" rel="noopener noreferrer" class="btn btn-soft" aria-label="Otwórz kurs ${cardText(p.title)} w nowej karcie">Otwórz kurs</a>` : "";
