@@ -55,13 +55,24 @@ service cloud.firestore {
       return !d.diff(resource.data).affectedKeys().hasAny(medFields())
         || (validMed(d) && (d.med14Generation == old || (d.med14Generation == old + 1 && emptyMed(d))));
     }
+    function validOpinion(d) {
+      let o = d.pilotOpinion;
+      return o is map && o.keys().hasOnly(['topic','text','at'])
+        && o.topic in ['Materiały do nauki','Egzaminy i praktyka','Obsługa strony',
+                       'Problem techniczny','Pomysł na zmianę','Inne']
+        && o.text is string && o.text.size() > 0 && o.text.size() <= 1000
+        && o.at == request.time;
+    }
     match /users/{uid} {
       allow read: if isOwner(uid) || isAdmin();
       allow create: if isOwner(uid)
         && !request.resource.data.keys().hasAny(['role','plan','aiQuota'])
+        && (!request.resource.data.keys().hasAny(['pilotOpinion']) || validOpinion(request.resource.data))
         && validMedCreate(request.resource.data);
       allow update: if isOwner(uid)
         && !request.resource.data.diff(resource.data).affectedKeys().hasAny(['role','plan','aiQuota'])
+        && (!request.resource.data.diff(resource.data).affectedKeys().hasAny(['pilotOpinion'])
+            || validOpinion(request.resource.data))
         && validMedUpdate();
       allow delete: if isAdmin();
     }

@@ -1,0 +1,23 @@
+
+#opinion{margin:auto;width:min(92vw,470px);padding:22px;border:none;border-radius:20px;background:var(--surface);color:var(--text);max-height:88dvh;overflow:auto}
+#opinion::backdrop{background:#10274685}
+#opinion label{display:block;margin:14px 0;font-weight:600}
+#opinion :is(select,textarea){display:block;font:400 16px/1.45 system-ui;width:100%;margin-top:5px;border:1px solid var(--border);background:var(--bg);color:var(--text);border-radius:10px;padding:10px}
+#opinion p,#opinionList{line-height:1.55;font-size:14px;overflow-wrap:anywhere}
+#opinionList section{border-top:1px solid var(--border);padding:12px 0;white-space:pre-wrap}
+#opinion [hidden],#opinionAdmin[hidden]{display:none!important}
+/* Dobrowolne wsparcie – niezależne od dostępu do kursów. */
+.topbar .support-link{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 10px;border:1px solid var(--border);border-radius:12px;color:var(--primary);background:var(--surface);text-decoration:none;font-size:14px;font-weight:650;white-space:nowrap;flex-shrink:0}
+.topbar .support-link:hover{border-color:var(--primary);background:var(--primary-soft)}
+@media(max-width:420px){.topbar-inner{height:auto;min-height:64px;gap:6px;flex-wrap:wrap}.topbar .mark{font-size:19px;gap:4px;padding-inline:0;white-space:nowrap}.topbar .mark img{width:30px;height:30px}.topbar .actions{gap:4px;margin-left:auto}.topbar .support-link{padding-inline:6px;font-size:12px}.topbar #authBtn{padding-inline:8px;font-size:13px;white-space:nowrap}}
+
+.exam-header,.fc-actions {display:flex;gap:10px;justify-content:space-between;margin-block:12px}
+#examTimerEl {color:var(--red)}
+button.flashcard {width:100%;font:inherit;color:inherit;white-space:pre-wrap;overflow-wrap:anywhere}
+.flashcard span {font-weight:700;font-size:1.15rem}
+#dailyPlanList label {display:flex;align-items:center;width:100%;min-height:44px;gap:10px;cursor:pointer}
+.topbar .actions {min-width:0;flex-wrap:wrap}
+#themeToggle {min-width:44px;min-height:44px}
+@media(max-width:360px){.topbar .actions{flex:1 1 100%;justify-content:flex-end}}
+:focus-visible {outline:3px solid var(--primary);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){.flashcard,.progress-fill,.tpl-card{transition:none;animation:none}}

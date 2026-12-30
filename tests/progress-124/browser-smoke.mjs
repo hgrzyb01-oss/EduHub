@@ -50,7 +50,7 @@ const chrome=await chromium.launch({headless:true,args:["--no-sandbox"],...(proc
 try{
  const page=await chrome.newPage({viewport:{width:360,height:800},serviceWorkers:"block"}),errors=[];
  page.on("pageerror",e=>errors.push(e.message));
- await page.addInitScript(()=>localStorage.setItem("eduhub_xp","9999"));
+ await page.addInitScript(()=>{try{localStorage.setItem("eduhub_xp","9999")}catch{}});
  await page.route("**/*",route=>{
   const u=new URL(route.request().url());
   if(u.hostname==="127.0.0.1")return route.continue();
@@ -63,6 +63,21 @@ try{
  await page.goto(url);
  const xp=async n=>page.waitForFunction(v=>!document.querySelector("main").inert&&document.getElementById("profXP").textContent===v+" XP",n);
  await xp(0);
+ await page.evaluate(()=>{window.switchView("study");window.switchView("unknown")});
+ assert.equal(await page.locator("#view-study.active").count(),1);
+ const card=page.locator("button.flashcard");
+ await card.press("Space");
+ assert.equal(await card.getAttribute("aria-pressed"),"true");
+ await page.evaluate(()=>{window.switchStudyTab("exam");window.startExam();window.switchView("study")});
+ assert.equal(await page.locator("#examTimerEl").count(),1);
+ await page.evaluate(()=>{
+   const now=Date.now;
+   Date.now=()=>now()+121000;
+   document.dispatchEvent(new Event("visibilitychange"));
+   Date.now=now;
+ });
+ assert.match(await page.locator("#studyPanel").textContent(),/Egzamin zakończony/);
+ assert.equal(await page.locator("#recentHistoryList small").count(),0);
  await page.evaluate(()=>window.fixture.switch("a"));await xp(80);
  await page.evaluate(()=>{window.switchView("study");window.switchStudyTab("mistakes")});
  assert.equal(await page.locator("#studyPanel img").count(),0);
@@ -80,6 +95,12 @@ try{
  await page.evaluate(()=>window.fixture.switch("b"));await xp(5);
  await page.evaluate(()=>window.fixture.switch("a"));await xp(0);
  assert.deepEqual(await page.evaluate(()=>window.fixture.writes),["a"]);
+ await page.addInitScript(()=>Object.defineProperty(window,"localStorage",{get(){throw new DOMException("blocked","SecurityError")}}));
+ await page.reload();
+ await xp(0);
+ await page.evaluate(()=>{window.toggleTheme();window.switchView("progress")});
+ await page.locator("#dailyPlanList input").first().check();
+ assert.match(await page.locator("#statSync").textContent(),/Brak zapisu/);
  assert.equal(errors.length,0,errors.join("\n"));
  console.log("Browser smoke passed: guest and A/B, XSS rendered as text, exam cancelled on account switch, reset and other course preservation.");
 }finally{await chrome.close();server.close();}

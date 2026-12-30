@@ -53,7 +53,7 @@ test("candidate blocks client clock, generation removal, invalid types; preserve
  await assertFails(setDoc(ref(d,u),{xp:"7",med14WriteAt:serverTimestamp()},{merge:true}));
  await assertFails(setDoc(ref(d,u),{courses:{med02:{done:[1]}}})); // full overwrite removes marker
  await assertSucceeds(setDoc(ref(d,u),{courses:{med02:{done:[1]}}},{mergeFields:["courses.med02"]}));
- await assertSucceeds(setDoc(ref(d,u),{pilotOpinion:{text:"sample"}},{mergeFields:["pilotOpinion"]}));
+ await assertSucceeds(setDoc(ref(d,u),{pilotOpinion:{text:"sample",topic:"Inne",at:serverTimestamp()}},{mergeFields:["pilotOpinion"]}));
  await assertFails(deleteDoc(ref(d,u)));
 });
 test("profile can be created by another course before MED.14; first reset of absent profile works",async()=>{
@@ -69,4 +69,13 @@ test("catalog and admin role permissions unchanged",async()=>{
  await assertSucceeds(getDoc(doc(student,"professions","med14")));
  await assertSucceeds(getDocs(collection(superadmin,"users")));
  await assertFails(write(superadmin,"a",{xp:9},0));
+});
+
+test("opinion requires the expected topic, length, fields and server time",async()=>{
+ const uid="opinion", user=db(uid);
+ const save=patch=>setDoc(ref(user,uid),{pilotOpinion:{text:"ok",topic:"Inne",at:serverTimestamp(),...patch}},{mergeFields:["pilotOpinion"]});
+ await assertFails(save({topic:"invalid"}));
+ await assertSucceeds(save({}));
+ for(const patch of [{text:""},{text:"a".repeat(1001)},{extra:true},{at:new Date(0)}]) await assertFails(save(patch));
+ await assertSucceeds(save({text:"a".repeat(1000)}));
 });
