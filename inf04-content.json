@@ -385,6 +385,246 @@
       ],
       "correct": 2,
       "explanation": "Parametry oddzielają dane od składni SQL."
+    },
+    {
+      "id": "inf04-q33",
+      "topic": "Algorytmy",
+      "question": "Co zwraca funkcja silnia dla argumentu 0?",
+      "options": [
+        "1",
+        "0",
+        "-1"
+      ],
+      "correct": 0,
+      "explanation": "Z definicji 0! = 1."
+    },
+    {
+      "id": "inf04-q34",
+      "topic": "Algorytmy",
+      "question": "Ile elementów ma tablica o indeksach od 0 do 9?",
+      "options": [
+        "9",
+        "10",
+        "11"
+      ],
+      "correct": 1,
+      "explanation": "Liczba indeksów wynosi 9−0+1."
+    },
+    {
+      "id": "inf04-q35",
+      "topic": "Algorytmy",
+      "question": "Jaki jest najgorszy przypadek sortowania bąbelkowego?",
+      "options": [
+        "O(1)",
+        "O(log n)",
+        "O(n²)"
+      ],
+      "correct": 2,
+      "explanation": "Zagnieżdżone przebiegi wykonują kwadratową liczbę porównań."
+    },
+    {
+      "id": "inf04-q36",
+      "topic": "Algorytmy",
+      "question": "Co oznacza stabilne sortowanie?",
+      "options": [
+        "Zachowuje kolejność elementów o równych kluczach",
+        "Nie używa pamięci",
+        "Zawsze działa liniowo"
+      ],
+      "correct": 0,
+      "explanation": "Stabilność dotyczy względnej kolejności równych kluczy."
+    },
+    {
+      "id": "inf04-q37",
+      "topic": "Algorytmy",
+      "question": "Co robi instrukcja break w pętli?",
+      "options": [
+        "Restartuje program",
+        "Kończy najbliższą pętlę",
+        "Pomija tylko bieżącą iterację"
+      ],
+      "correct": 1,
+      "explanation": "Break opuszcza pętlę; continue pomija iterację."
+    },
+    {
+      "id": "inf04-q38",
+      "topic": "Struktury danych",
+      "question": "Która operacja stosu dodaje element?",
+      "options": [
+        "peek",
+        "pop",
+        "push"
+      ],
+      "correct": 2,
+      "explanation": "Push dodaje, pop usuwa, peek odczytuje wierzchołek."
+    },
+    {
+      "id": "inf04-q39",
+      "topic": "OOP",
+      "question": "Czym jest przeciążanie metod w C#?",
+      "options": [
+        "Metody o tej samej nazwie i różnych parametrach",
+        "Usuwanie metod bazowych",
+        "Zmiana nazwy klasy"
+      ],
+      "correct": 0,
+      "explanation": "Kompilator wybiera przeciążenie na podstawie argumentów."
+    },
+    {
+      "id": "inf04-q40",
+      "topic": "OOP",
+      "question": "Co oznacza klasa abstrakcyjna w C#?",
+      "options": [
+        "Nie może zawierać metod",
+        "Nie można bezpośrednio utworzyć jej instancji",
+        "Musi być klasą statyczną"
+      ],
+      "correct": 1,
+      "explanation": "Klasa abstrakcyjna może stanowić podstawę klas pochodnych."
+    },
+    {
+      "id": "inf04-q41",
+      "topic": "OOP",
+      "question": "Co oznacza private w C#?",
+      "options": [
+        "Automatyczne szyfrowanie",
+        "Dostęp z każdego projektu",
+        "Dostęp ograniczony do typu deklarującego"
+      ],
+      "correct": 2,
+      "explanation": "Modyfikator ogranicza dostęp do członka typu."
+    },
+    {
+      "id": "inf04-q42",
+      "topic": "Testowanie",
+      "question": "Co oznacza test negatywny?",
+      "options": [
+        "Sprawdza reakcję na niepoprawne dane",
+        "Zawsze kończy się niepowodzeniem",
+        "Pomija walidację"
+      ],
+      "correct": 0,
+      "explanation": "Oczekiwanym wynikiem może być prawidłowe odrzucenie danych."
+    },
+    {
+      "id": "inf04-q43",
+      "topic": "Testowanie",
+      "question": "Co powinien zawierać raport błędu?",
+      "options": [
+        "Tylko nazwisko autora",
+        "Kroki odtworzenia i oczekiwany oraz rzeczywisty wynik",
+        "Wyłącznie numer wersji"
+      ],
+      "correct": 1,
+      "explanation": "Opis umożliwia odtworzenie i diagnozę problemu."
+    },
+    {
+      "id": "inf04-q44",
+      "topic": "Aplikacje",
+      "question": "Do czego służy format JSON?",
+      "options": [
+        "Szyfrowania haseł",
+        "Kompilowania kodu maszynowego",
+        "Wymiany danych strukturalnych"
+      ],
+      "correct": 2,
+      "explanation": "JSON reprezentuje między innymi obiekty i tablice."
+    },
+    {
+      "id": "inf04-q45",
+      "topic": "Aplikacje",
+      "question": "Co oznacza wyjątek w programie?",
+      "options": [
+        "Zdarzenie zakłócające normalny przebieg wykonania",
+        "Każdy komentarz",
+        "Prawidłowy wynik każdej funkcji"
+      ],
+      "correct": 0,
+      "explanation": "Wyjątki mogą być obsługiwane przez mechanizmy try/catch."
+    },
+    {
+      "id": "inf04-q46",
+      "topic": "Aplikacje",
+      "question": "Co oznacza dostępność interfejsu?",
+      "options": [
+        "Wyłącznie dostęp przez Wi-Fi",
+        "Możliwość korzystania przez osoby o różnych potrzebach",
+        "Brak tekstu na ekranie"
+      ],
+      "correct": 1,
+      "explanation": "Dostępność obejmuje m.in. czytelność i obsługę klawiaturą."
+    },
+    {
+      "id": "inf04-q47",
+      "topic": "Aplikacje",
+      "question": "Co powinno nastąpić po błędzie zapisu danych?",
+      "options": [
+        "Bezwarunkowe usunięcie danych",
+        "Fałszywe potwierdzenie sukcesu",
+        "Informacja o błędzie i możliwość ponowienia"
+      ],
+      "correct": 2,
+      "explanation": "Interfejs nie powinien informować o sukcesie bez potwierdzenia."
+    },
+    {
+      "id": "inf04-q48",
+      "topic": "Narzędzia",
+      "question": "Do czego służy git diff?",
+      "options": [
+        "Wyświetlania różnic między wersjami",
+        "Tworzenia konta GitHub",
+        "Kompilowania aplikacji"
+      ],
+      "correct": 0,
+      "explanation": "Diff pokazuje zmiany w treści plików."
+    },
+    {
+      "id": "inf04-q49",
+      "topic": "Narzędzia",
+      "question": "Co oznacza refaktoryzacja?",
+      "options": [
+        "Dodanie dowolnej funkcji",
+        "Zmiana struktury kodu bez zmiany oczekiwanego zachowania",
+        "Usunięcie wszystkich testów"
+      ],
+      "correct": 1,
+      "explanation": "Refaktoryzacja poprawia jakość wewnętrzną kodu."
+    },
+    {
+      "id": "inf04-q50",
+      "topic": "Bezpieczeństwo",
+      "question": "Jak przechowywać hasła użytkowników?",
+      "options": [
+        "W publicznym pliku JSON",
+        "Jako zwykły tekst",
+        "Z użyciem odpowiedniej funkcji haszującej z solą"
+      ],
+      "correct": 2,
+      "explanation": "Dedykowane funkcje takie jak Argon2id utrudniają odzyskanie haseł."
+    },
+    {
+      "id": "inf04-q51",
+      "topic": "Bezpieczeństwo",
+      "question": "Co oznacza zasada najmniejszych uprawnień?",
+      "options": [
+        "Przyznawanie tylko potrzebnych uprawnień",
+        "Każdy jest administratorem",
+        "Brak kontroli dostępu"
+      ],
+      "correct": 0,
+      "explanation": "Ograniczenie uprawnień zmniejsza skutki błędów i nadużyć."
+    },
+    {
+      "id": "inf04-q52",
+      "topic": "Bezpieczeństwo",
+      "question": "Dlaczego nie umieszcza się tajnych kluczy serwera w kodzie klienta?",
+      "options": [
+        "Klucze blokują CSS",
+        "Użytkownik może odczytać kod klienta",
+        "Przeglądarka nie obsługuje tekstu"
+      ],
+      "correct": 1,
+      "explanation": "Sekrety serwerowe muszą pozostać poza publicznym kodem."
     }
   ],
   "flashcards": [
@@ -579,6 +819,126 @@
       "topic": "Bezpieczeństwo",
       "front": "Jak ograniczyć ryzyko SQL injection?",
       "back": "Stosować zapytania parametryzowane. Parametry oddzielają dane od składni SQL."
+    },
+    {
+      "id": "inf04-f33",
+      "topic": "Algorytmy",
+      "front": "Co zwraca funkcja silnia dla argumentu 0?",
+      "back": "1. Z definicji 0! = 1."
+    },
+    {
+      "id": "inf04-f34",
+      "topic": "Algorytmy",
+      "front": "Ile elementów ma tablica o indeksach od 0 do 9?",
+      "back": "10. Liczba indeksów wynosi 9−0+1."
+    },
+    {
+      "id": "inf04-f35",
+      "topic": "Algorytmy",
+      "front": "Jaki jest najgorszy przypadek sortowania bąbelkowego?",
+      "back": "O(n²). Zagnieżdżone przebiegi wykonują kwadratową liczbę porównań."
+    },
+    {
+      "id": "inf04-f36",
+      "topic": "Algorytmy",
+      "front": "Co oznacza stabilne sortowanie?",
+      "back": "Zachowuje kolejność elementów o równych kluczach. Stabilność dotyczy względnej kolejności równych kluczy."
+    },
+    {
+      "id": "inf04-f37",
+      "topic": "Algorytmy",
+      "front": "Co robi instrukcja break w pętli?",
+      "back": "Kończy najbliższą pętlę. Break opuszcza pętlę; continue pomija iterację."
+    },
+    {
+      "id": "inf04-f38",
+      "topic": "Struktury danych",
+      "front": "Która operacja stosu dodaje element?",
+      "back": "push. Push dodaje, pop usuwa, peek odczytuje wierzchołek."
+    },
+    {
+      "id": "inf04-f39",
+      "topic": "OOP",
+      "front": "Czym jest przeciążanie metod w C#?",
+      "back": "Metody o tej samej nazwie i różnych parametrach. Kompilator wybiera przeciążenie na podstawie argumentów."
+    },
+    {
+      "id": "inf04-f40",
+      "topic": "OOP",
+      "front": "Co oznacza klasa abstrakcyjna w C#?",
+      "back": "Nie można bezpośrednio utworzyć jej instancji. Klasa abstrakcyjna może stanowić podstawę klas pochodnych."
+    },
+    {
+      "id": "inf04-f41",
+      "topic": "OOP",
+      "front": "Co oznacza private w C#?",
+      "back": "Dostęp ograniczony do typu deklarującego. Modyfikator ogranicza dostęp do członka typu."
+    },
+    {
+      "id": "inf04-f42",
+      "topic": "Testowanie",
+      "front": "Co oznacza test negatywny?",
+      "back": "Sprawdza reakcję na niepoprawne dane. Oczekiwanym wynikiem może być prawidłowe odrzucenie danych."
+    },
+    {
+      "id": "inf04-f43",
+      "topic": "Testowanie",
+      "front": "Co powinien zawierać raport błędu?",
+      "back": "Kroki odtworzenia i oczekiwany oraz rzeczywisty wynik. Opis umożliwia odtworzenie i diagnozę problemu."
+    },
+    {
+      "id": "inf04-f44",
+      "topic": "Aplikacje",
+      "front": "Do czego służy format JSON?",
+      "back": "Wymiany danych strukturalnych. JSON reprezentuje między innymi obiekty i tablice."
+    },
+    {
+      "id": "inf04-f45",
+      "topic": "Aplikacje",
+      "front": "Co oznacza wyjątek w programie?",
+      "back": "Zdarzenie zakłócające normalny przebieg wykonania. Wyjątki mogą być obsługiwane przez mechanizmy try/catch."
+    },
+    {
+      "id": "inf04-f46",
+      "topic": "Aplikacje",
+      "front": "Co oznacza dostępność interfejsu?",
+      "back": "Możliwość korzystania przez osoby o różnych potrzebach. Dostępność obejmuje m.in. czytelność i obsługę klawiaturą."
+    },
+    {
+      "id": "inf04-f47",
+      "topic": "Aplikacje",
+      "front": "Co powinno nastąpić po błędzie zapisu danych?",
+      "back": "Informacja o błędzie i możliwość ponowienia. Interfejs nie powinien informować o sukcesie bez potwierdzenia."
+    },
+    {
+      "id": "inf04-f48",
+      "topic": "Narzędzia",
+      "front": "Do czego służy git diff?",
+      "back": "Wyświetlania różnic między wersjami. Diff pokazuje zmiany w treści plików."
+    },
+    {
+      "id": "inf04-f49",
+      "topic": "Narzędzia",
+      "front": "Co oznacza refaktoryzacja?",
+      "back": "Zmiana struktury kodu bez zmiany oczekiwanego zachowania. Refaktoryzacja poprawia jakość wewnętrzną kodu."
+    },
+    {
+      "id": "inf04-f50",
+      "topic": "Bezpieczeństwo",
+      "front": "Jak przechowywać hasła użytkowników?",
+      "back": "Z użyciem odpowiedniej funkcji haszującej z solą. Dedykowane funkcje takie jak Argon2id utrudniają odzyskanie haseł."
+    },
+    {
+      "id": "inf04-f51",
+      "topic": "Bezpieczeństwo",
+      "front": "Co oznacza zasada najmniejszych uprawnień?",
+      "back": "Przyznawanie tylko potrzebnych uprawnień. Ograniczenie uprawnień zmniejsza skutki błędów i nadużyć."
+    },
+    {
+      "id": "inf04-f52",
+      "topic": "Bezpieczeństwo",
+      "front": "Dlaczego nie umieszcza się tajnych kluczy serwera w kodzie klienta?",
+      "back": "Użytkownik może odczytać kod klienta. Sekrety serwerowe muszą pozostać poza publicznym kodem."
     }
   ],
   "exercises": [
@@ -684,6 +1044,111 @@
         }
       ],
       "hint": "Porównaj napis z odwróconym."
+    },
+    {
+      "id": "inf04-e6",
+      "topic": "Algorytmy",
+      "task": "Oblicz sumę liczb parzystych w tablicy.",
+      "cases": [
+        {
+          "input": [
+            1,
+            2,
+            4,
+            5
+          ],
+          "expected": 6
+        },
+        {
+          "input": [],
+          "expected": 0
+        }
+      ],
+      "hint": "Sprawdź resztę z dzielenia przez 2."
+    },
+    {
+      "id": "inf04-e7",
+      "topic": "Algorytmy",
+      "task": "Zwróć indeks pierwszego wystąpienia wartości 5 lub -1.",
+      "cases": [
+        {
+          "input": [
+            2,
+            5,
+            5
+          ],
+          "expected": 1
+        },
+        {
+          "input": [
+            2
+          ],
+          "expected": -1
+        }
+      ],
+      "hint": "Przeglądaj od początku."
+    },
+    {
+      "id": "inf04-e8",
+      "topic": "Testowanie",
+      "task": "Przygotuj przypadki testowe funkcji dzielącej dwie liczby; dla dzielnika zero oczekuj błędu.",
+      "cases": [
+        {
+          "input": [
+            8,
+            2
+          ],
+          "expected": 4
+        },
+        {
+          "input": [
+            8,
+            0
+          ],
+          "expected": "błąd"
+        }
+      ],
+      "hint": "Uwzględnij przypadek niedozwolony."
+    },
+    {
+      "id": "inf04-e9",
+      "topic": "Struktury danych",
+      "task": "Odwróć kolejność elementów tablicy bez zmiany oryginału.",
+      "cases": [
+        {
+          "input": [
+            1,
+            2,
+            3
+          ],
+          "expected": [
+            3,
+            2,
+            1
+          ]
+        },
+        {
+          "input": [],
+          "expected": []
+        }
+      ],
+      "hint": "Utwórz nową tablicę."
+    },
+    {
+      "id": "inf04-e10",
+      "topic": "Algorytmy",
+      "task": "Policz liczbę samogłosek a,e,i,o,u,y w napisie zapisanym małymi literami.",
+      "cases": [
+        {
+          "input": "programista",
+          "expected": 4
+        },
+        {
+          "input": "xyz",
+          "expected": 1
+        }
+      ],
+      "hint": "Sprawdzaj każdy znak."
     }
   ]
 }
