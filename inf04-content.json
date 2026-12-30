@@ -625,6 +625,294 @@
       ],
       "correct": 1,
       "explanation": "Sekrety serwerowe muszą pozostać poza publicznym kodem."
+    },
+    {
+      "id": "inf04-q53",
+      "topic": "Algorytmy",
+      "question": "Co zwraca 9 / 2 przy dzieleniu dwóch int w C#?",
+      "options": [
+        "5",
+        "4.5",
+        "4"
+      ],
+      "correct": 2,
+      "explanation": "Dzielenie całkowite odrzuca część ułamkową."
+    },
+    {
+      "id": "inf04-q54",
+      "topic": "Algorytmy",
+      "question": "Co oznacza operator && w C#?",
+      "options": [
+        "Koniunkcję logiczną",
+        "Alternatywę logiczną",
+        "Negację"
+      ],
+      "correct": 0,
+      "explanation": "Wynik jest prawdziwy, gdy oba warunki są prawdziwe."
+    },
+    {
+      "id": "inf04-q55",
+      "topic": "Algorytmy",
+      "question": "Ile razy wykona się for(int i=0;i<5;i++)?",
+      "options": [
+        "4",
+        "5",
+        "6"
+      ],
+      "correct": 1,
+      "explanation": "Indeksy przebiegu to 0,1,2,3,4."
+    },
+    {
+      "id": "inf04-q56",
+      "topic": "Algorytmy",
+      "question": "Co oznacza O(1)?",
+      "options": [
+        "Jedną zmienną",
+        "Jedną sekundę",
+        "Stały koszt względem rozmiaru wejścia"
+      ],
+      "correct": 2,
+      "explanation": "Koszt asymptotyczny nie zależy od n."
+    },
+    {
+      "id": "inf04-q57",
+      "topic": "Algorytmy",
+      "question": "Jaki jest wynik 2 + 3 * 4?",
+      "options": [
+        "14",
+        "20",
+        "24"
+      ],
+      "correct": 0,
+      "explanation": "Mnożenie ma wyższy priorytet niż dodawanie."
+    },
+    {
+      "id": "inf04-q58",
+      "topic": "Struktury danych",
+      "question": "Co reprezentuje węzeł listy jednokierunkowej?",
+      "options": [
+        "Wyłącznie indeks tablicy",
+        "Dane i odwołanie do następnego węzła",
+        "Całą bazę danych"
+      ],
+      "correct": 1,
+      "explanation": "Odwołania łączą kolejne węzły."
+    },
+    {
+      "id": "inf04-q59",
+      "topic": "Struktury danych",
+      "question": "Co oznacza korzeń drzewa?",
+      "options": [
+        "Ostatni element kolejki",
+        "Każdy liść",
+        "Węzeł bez rodzica"
+      ],
+      "correct": 2,
+      "explanation": "Korzeń jest punktem początkowym drzewa."
+    },
+    {
+      "id": "inf04-q60",
+      "topic": "Struktury danych",
+      "question": "Co oznacza liść drzewa?",
+      "options": [
+        "Węzeł bez dzieci",
+        "Węzeł bez danych",
+        "Każdy korzeń"
+      ],
+      "correct": 0,
+      "explanation": "Liść nie ma potomków bezpośrednich."
+    },
+    {
+      "id": "inf04-q61",
+      "topic": "OOP",
+      "question": "Co oznacza static dla metody C#?",
+      "options": [
+        "Metoda jest prywatna",
+        "Metoda należy do typu",
+        "Metoda zawsze zwraca zero"
+      ],
+      "correct": 1,
+      "explanation": "Nie wymaga instancji typu."
+    },
+    {
+      "id": "inf04-q62",
+      "topic": "OOP",
+      "question": "Co oznacza override w C#?",
+      "options": [
+        "Deklarację stałej",
+        "Przeciążenie konstruktora",
+        "Nadpisanie odziedziczonej metody wirtualnej"
+      ],
+      "correct": 2,
+      "explanation": "Override dostarcza implementację metody bazowej."
+    },
+    {
+      "id": "inf04-q63",
+      "topic": "OOP",
+      "question": "Do czego służy get we właściwości C#?",
+      "options": [
+        "Odczytu wartości",
+        "Usuwania obiektu",
+        "Deklaracji pętli"
+      ],
+      "correct": 0,
+      "explanation": "Accessor get zwraca wartość właściwości."
+    },
+    {
+      "id": "inf04-q64",
+      "topic": "OOP",
+      "question": "Co oznacza dziedziczenie?",
+      "options": [
+        "Kopiowanie pliku projektu",
+        "Tworzenie typu na podstawie typu bazowego",
+        "Sortowanie obiektów"
+      ],
+      "correct": 1,
+      "explanation": "Typ pochodny może rozszerzać zachowanie bazowego."
+    },
+    {
+      "id": "inf04-q65",
+      "topic": "Testowanie",
+      "question": "Co oznacza pokrycie instrukcji?",
+      "options": [
+        "Odsetek poprawnych komentarzy",
+        "Liczbę plików projektu",
+        "Odsetek instrukcji wykonanych przez testy"
+      ],
+      "correct": 2,
+      "explanation": "Pokrycie nie gwarantuje braku błędów."
+    },
+    {
+      "id": "inf04-q66",
+      "topic": "Testowanie",
+      "question": "Co sprawdza test akceptacyjny?",
+      "options": [
+        "Zgodność z wymaganiami użytkownika",
+        "Wyłącznie składnię",
+        "Tylko rozmiar pliku"
+      ],
+      "correct": 0,
+      "explanation": "Test ocenia spełnienie kryteriów akceptacji."
+    },
+    {
+      "id": "inf04-q67",
+      "topic": "Testowanie",
+      "question": "Co oznacza test parametryzowany?",
+      "options": [
+        "Test bez oczekiwań",
+        "Ten sam test z różnymi danymi",
+        "Test wyłącznie ręczny"
+      ],
+      "correct": 1,
+      "explanation": "Zestawy danych pozwalają sprawdzić wiele przypadków."
+    },
+    {
+      "id": "inf04-q68",
+      "topic": "Aplikacje",
+      "question": "Co oznacza MVC?",
+      "options": [
+        "Mapa, wartość, cykl",
+        "Moduł, wersja, kompilator",
+        "Model, widok, kontroler"
+      ],
+      "correct": 2,
+      "explanation": "Wzorzec rozdziela dane, prezentację i sterowanie."
+    },
+    {
+      "id": "inf04-q69",
+      "topic": "Aplikacje",
+      "question": "Do czego służy SQLite?",
+      "options": [
+        "Lokalnej relacyjnej bazy danych",
+        "Renderowania grafiki 3D",
+        "Kompilacji C#"
+      ],
+      "correct": 0,
+      "explanation": "SQLite działa jako osadzony silnik bazodanowy."
+    },
+    {
+      "id": "inf04-q70",
+      "topic": "Aplikacje",
+      "question": "Co oznacza responsywny układ?",
+      "options": [
+        "Stałą szerokość 1920 px",
+        "Dostosowanie do rozmiaru ekranu",
+        "Brak przewijania zawsze"
+      ],
+      "correct": 1,
+      "explanation": "Układ reaguje na dostępną przestrzeń."
+    },
+    {
+      "id": "inf04-q71",
+      "topic": "Aplikacje",
+      "question": "Co oznacza serializacja?",
+      "options": [
+        "Zmiana hasła",
+        "Usunięcie danych",
+        "Przekształcenie danych do formatu zapisu lub przesłania"
+      ],
+      "correct": 2,
+      "explanation": "Serializacja umożliwia zapis i odtworzenie struktury."
+    },
+    {
+      "id": "inf04-q72",
+      "topic": "Narzędzia",
+      "question": "Co robi git status?",
+      "options": [
+        "Pokazuje stan katalogu roboczego",
+        "Publikuje stronę",
+        "Usuwa gałąź"
+      ],
+      "correct": 0,
+      "explanation": "Informuje o zmianach i plikach oczekujących na commit."
+    },
+    {
+      "id": "inf04-q73",
+      "topic": "Narzędzia",
+      "question": "Do czego służy breakpoint?",
+      "options": [
+        "Usunięcia wyjątku",
+        "Zatrzymania wykonania w wybranym miejscu",
+        "Zmiany języka kodu"
+      ],
+      "correct": 1,
+      "explanation": "Punkt przerwania umożliwia analizę stanu programu."
+    },
+    {
+      "id": "inf04-q74",
+      "topic": "Bezpieczeństwo",
+      "question": "Co zapewnia HTTPS w typowym połączeniu?",
+      "options": [
+        "Automatyczne kopie zapasowe",
+        "Brak wszystkich błędów aplikacji",
+        "Szyfrowanie transmisji i uwierzytelnienie serwera"
+      ],
+      "correct": 2,
+      "explanation": "TLS chroni transmisję, ale nie zastępuje zabezpieczeń aplikacji."
+    },
+    {
+      "id": "inf04-q75",
+      "topic": "Bezpieczeństwo",
+      "question": "Co oznacza uwierzytelnianie?",
+      "options": [
+        "Weryfikację tożsamości",
+        "Przydzielanie wszystkich uprawnień",
+        "Kompresję danych"
+      ],
+      "correct": 0,
+      "explanation": "Autoryzacja jest osobnym sprawdzeniem uprawnień."
+    },
+    {
+      "id": "inf04-q76",
+      "topic": "Bezpieczeństwo",
+      "question": "Co należy zrobić z danymi z niezaufanego źródła?",
+      "options": [
+        "Zawsze wykonywać jako kod",
+        "Walidować przed użyciem",
+        "Zapisywać bez sprawdzania"
+      ],
+      "correct": 1,
+      "explanation": "Dane wejściowe mogą być błędne lub złośliwe."
     }
   ],
   "flashcards": [
@@ -939,6 +1227,150 @@
       "topic": "Bezpieczeństwo",
       "front": "Dlaczego nie umieszcza się tajnych kluczy serwera w kodzie klienta?",
       "back": "Użytkownik może odczytać kod klienta. Sekrety serwerowe muszą pozostać poza publicznym kodem."
+    },
+    {
+      "id": "inf04-f53",
+      "topic": "Algorytmy",
+      "front": "Co zwraca 9 / 2 przy dzieleniu dwóch int w C#?",
+      "back": "4. Dzielenie całkowite odrzuca część ułamkową."
+    },
+    {
+      "id": "inf04-f54",
+      "topic": "Algorytmy",
+      "front": "Co oznacza operator && w C#?",
+      "back": "Koniunkcję logiczną. Wynik jest prawdziwy, gdy oba warunki są prawdziwe."
+    },
+    {
+      "id": "inf04-f55",
+      "topic": "Algorytmy",
+      "front": "Ile razy wykona się for(int i=0;i<5;i++)?",
+      "back": "5. Indeksy przebiegu to 0,1,2,3,4."
+    },
+    {
+      "id": "inf04-f56",
+      "topic": "Algorytmy",
+      "front": "Co oznacza O(1)?",
+      "back": "Stały koszt względem rozmiaru wejścia. Koszt asymptotyczny nie zależy od n."
+    },
+    {
+      "id": "inf04-f57",
+      "topic": "Algorytmy",
+      "front": "Jaki jest wynik 2 + 3 * 4?",
+      "back": "14. Mnożenie ma wyższy priorytet niż dodawanie."
+    },
+    {
+      "id": "inf04-f58",
+      "topic": "Struktury danych",
+      "front": "Co reprezentuje węzeł listy jednokierunkowej?",
+      "back": "Dane i odwołanie do następnego węzła. Odwołania łączą kolejne węzły."
+    },
+    {
+      "id": "inf04-f59",
+      "topic": "Struktury danych",
+      "front": "Co oznacza korzeń drzewa?",
+      "back": "Węzeł bez rodzica. Korzeń jest punktem początkowym drzewa."
+    },
+    {
+      "id": "inf04-f60",
+      "topic": "Struktury danych",
+      "front": "Co oznacza liść drzewa?",
+      "back": "Węzeł bez dzieci. Liść nie ma potomków bezpośrednich."
+    },
+    {
+      "id": "inf04-f61",
+      "topic": "OOP",
+      "front": "Co oznacza static dla metody C#?",
+      "back": "Metoda należy do typu. Nie wymaga instancji typu."
+    },
+    {
+      "id": "inf04-f62",
+      "topic": "OOP",
+      "front": "Co oznacza override w C#?",
+      "back": "Nadpisanie odziedziczonej metody wirtualnej. Override dostarcza implementację metody bazowej."
+    },
+    {
+      "id": "inf04-f63",
+      "topic": "OOP",
+      "front": "Do czego służy get we właściwości C#?",
+      "back": "Odczytu wartości. Accessor get zwraca wartość właściwości."
+    },
+    {
+      "id": "inf04-f64",
+      "topic": "OOP",
+      "front": "Co oznacza dziedziczenie?",
+      "back": "Tworzenie typu na podstawie typu bazowego. Typ pochodny może rozszerzać zachowanie bazowego."
+    },
+    {
+      "id": "inf04-f65",
+      "topic": "Testowanie",
+      "front": "Co oznacza pokrycie instrukcji?",
+      "back": "Odsetek instrukcji wykonanych przez testy. Pokrycie nie gwarantuje braku błędów."
+    },
+    {
+      "id": "inf04-f66",
+      "topic": "Testowanie",
+      "front": "Co sprawdza test akceptacyjny?",
+      "back": "Zgodność z wymaganiami użytkownika. Test ocenia spełnienie kryteriów akceptacji."
+    },
+    {
+      "id": "inf04-f67",
+      "topic": "Testowanie",
+      "front": "Co oznacza test parametryzowany?",
+      "back": "Ten sam test z różnymi danymi. Zestawy danych pozwalają sprawdzić wiele przypadków."
+    },
+    {
+      "id": "inf04-f68",
+      "topic": "Aplikacje",
+      "front": "Co oznacza MVC?",
+      "back": "Model, widok, kontroler. Wzorzec rozdziela dane, prezentację i sterowanie."
+    },
+    {
+      "id": "inf04-f69",
+      "topic": "Aplikacje",
+      "front": "Do czego służy SQLite?",
+      "back": "Lokalnej relacyjnej bazy danych. SQLite działa jako osadzony silnik bazodanowy."
+    },
+    {
+      "id": "inf04-f70",
+      "topic": "Aplikacje",
+      "front": "Co oznacza responsywny układ?",
+      "back": "Dostosowanie do rozmiaru ekranu. Układ reaguje na dostępną przestrzeń."
+    },
+    {
+      "id": "inf04-f71",
+      "topic": "Aplikacje",
+      "front": "Co oznacza serializacja?",
+      "back": "Przekształcenie danych do formatu zapisu lub przesłania. Serializacja umożliwia zapis i odtworzenie struktury."
+    },
+    {
+      "id": "inf04-f72",
+      "topic": "Narzędzia",
+      "front": "Co robi git status?",
+      "back": "Pokazuje stan katalogu roboczego. Informuje o zmianach i plikach oczekujących na commit."
+    },
+    {
+      "id": "inf04-f73",
+      "topic": "Narzędzia",
+      "front": "Do czego służy breakpoint?",
+      "back": "Zatrzymania wykonania w wybranym miejscu. Punkt przerwania umożliwia analizę stanu programu."
+    },
+    {
+      "id": "inf04-f74",
+      "topic": "Bezpieczeństwo",
+      "front": "Co zapewnia HTTPS w typowym połączeniu?",
+      "back": "Szyfrowanie transmisji i uwierzytelnienie serwera. TLS chroni transmisję, ale nie zastępuje zabezpieczeń aplikacji."
+    },
+    {
+      "id": "inf04-f75",
+      "topic": "Bezpieczeństwo",
+      "front": "Co oznacza uwierzytelnianie?",
+      "back": "Weryfikację tożsamości. Autoryzacja jest osobnym sprawdzeniem uprawnień."
+    },
+    {
+      "id": "inf04-f76",
+      "topic": "Bezpieczeństwo",
+      "front": "Co należy zrobić z danymi z niezaufanego źródła?",
+      "back": "Walidować przed użyciem. Dane wejściowe mogą być błędne lub złośliwe."
     }
   ],
   "exercises": [
@@ -1149,6 +1581,89 @@
         }
       ],
       "hint": "Sprawdzaj każdy znak."
+    },
+    {
+      "id": "inf04-e11",
+      "topic": "Algorytmy",
+      "task": "Oblicz silnię nieujemnej liczby całkowitej.",
+      "cases": [
+        {
+          "input": 0,
+          "expected": 1
+        },
+        {
+          "input": 5,
+          "expected": 120
+        }
+      ],
+      "hint": "Zacznij od iloczynu 1."
+    },
+    {
+      "id": "inf04-e12",
+      "topic": "Algorytmy",
+      "task": "Zwróć najmniejszą wartość niepustej tablicy.",
+      "cases": [
+        {
+          "input": [
+            3,
+            -1,
+            8
+          ],
+          "expected": -1
+        }
+      ],
+      "hint": "Porównuj z bieżącym minimum."
+    },
+    {
+      "id": "inf04-e13",
+      "topic": "Struktury danych",
+      "task": "Zbuduj histogram wystąpień znaków.",
+      "cases": [
+        {
+          "input": "aba",
+          "expected": {
+            "a": 2,
+            "b": 1
+          }
+        }
+      ],
+      "hint": "Użyj mapy."
+    },
+    {
+      "id": "inf04-e14",
+      "topic": "Testowanie",
+      "task": "Sprawdź walidator długości hasła: minimum 8 znaków.",
+      "cases": [
+        {
+          "input": "1234567",
+          "expected": false
+        },
+        {
+          "input": "12345678",
+          "expected": true
+        }
+      ],
+      "hint": "Sprawdź granicę."
+    },
+    {
+      "id": "inf04-e15",
+      "topic": "Algorytmy",
+      "task": "Zwróć liczby większe od zera.",
+      "cases": [
+        {
+          "input": [
+            -1,
+            0,
+            2,
+            3
+          ],
+          "expected": [
+            2,
+            3
+          ]
+        }
+      ],
+      "hint": "Filtruj według warunku."
     }
   ]
 }
