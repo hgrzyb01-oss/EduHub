@@ -145,6 +145,246 @@
       ],
       "correct": 0,
       "explanation": "Rozdzielenie odpowiedzialności ogranicza zależności."
+    },
+    {
+      "id": "inf04-q13",
+      "topic": "Algorytmy",
+      "question": "Ile porównań potrzeba do znalezienia maksimum w tablicy 8 elementów?",
+      "options": [
+        "8",
+        "7",
+        "16"
+      ],
+      "correct": 1,
+      "explanation": "Pierwszy element jest kandydatem, pozostałe siedem porównujemy."
+    },
+    {
+      "id": "inf04-q14",
+      "topic": "Algorytmy",
+      "question": "Jaka jest typowa złożoność wyszukiwania binarnego?",
+      "options": [
+        "O(n)",
+        "O(n²)",
+        "O(log n)"
+      ],
+      "correct": 2,
+      "explanation": "Każdy krok zmniejsza zakres mniej więcej o połowę."
+    },
+    {
+      "id": "inf04-q15",
+      "topic": "Algorytmy",
+      "question": "Co musi posiadać poprawna rekurencja?",
+      "options": [
+        "Warunek zakończenia",
+        "Globalną tablicę",
+        "Dwie pętle"
+      ],
+      "correct": 0,
+      "explanation": "Warunek bazowy zatrzymuje kolejne wywołania."
+    },
+    {
+      "id": "inf04-q16",
+      "topic": "Algorytmy",
+      "question": "Co zwróci 17 % 5?",
+      "options": [
+        "3",
+        "2",
+        "5"
+      ],
+      "correct": 1,
+      "explanation": "Operator modulo zwraca resztę z dzielenia."
+    },
+    {
+      "id": "inf04-q17",
+      "topic": "Struktury danych",
+      "question": "Jaka struktura przechowuje pary klucz–wartość?",
+      "options": [
+        "Kolejka",
+        "Stos",
+        "Mapa"
+      ],
+      "correct": 2,
+      "explanation": "Mapa umożliwia odczyt wartości według klucza."
+    },
+    {
+      "id": "inf04-q18",
+      "topic": "Struktury danych",
+      "question": "Która struktura przechowuje unikalne wartości?",
+      "options": [
+        "Zbiór",
+        "Lista",
+        "Kolejka"
+      ],
+      "correct": 0,
+      "explanation": "Zbiór nie przechowuje duplikatów."
+    },
+    {
+      "id": "inf04-q19",
+      "topic": "OOP",
+      "question": "Do czego służy konstruktor?",
+      "options": [
+        "Usuwania klasy",
+        "Inicjalizacji obiektu",
+        "Sortowania metod"
+      ],
+      "correct": 1,
+      "explanation": "Konstruktor przygotowuje stan nowej instancji."
+    },
+    {
+      "id": "inf04-q20",
+      "topic": "OOP",
+      "question": "Co opisuje interfejs?",
+      "options": [
+        "Wartość zmiennej",
+        "Adres pliku",
+        "Kontrakt zachowania"
+      ],
+      "correct": 2,
+      "explanation": "Interfejs określa wymagane operacje."
+    },
+    {
+      "id": "inf04-q21",
+      "topic": "OOP",
+      "question": "Co oznacza kompozycja obiektów?",
+      "options": [
+        "Budowanie obiektu z innych obiektów",
+        "Kopiowanie kodu metod",
+        "Usuwanie zależności"
+      ],
+      "correct": 0,
+      "explanation": "Kompozycja modeluje relację posiadania."
+    },
+    {
+      "id": "inf04-q22",
+      "topic": "Testowanie",
+      "question": "Co sprawdza test regresji?",
+      "options": [
+        "Wyłącznie szybkość sieci",
+        "Czy wcześniejsze funkcje nadal działają",
+        "Tylko nowe komentarze"
+      ],
+      "correct": 1,
+      "explanation": "Test regresji wykrywa usterki w istniejącym zachowaniu."
+    },
+    {
+      "id": "inf04-q23",
+      "topic": "Testowanie",
+      "question": "Co oznacza asercja w teście?",
+      "options": [
+        "Uruchomienie kompilatora",
+        "Zapis logu do pliku",
+        "Sprawdzenie oczekiwanego warunku"
+      ],
+      "correct": 2,
+      "explanation": "Asercja porównuje rzeczywisty stan z oczekiwaniem."
+    },
+    {
+      "id": "inf04-q24",
+      "topic": "Testowanie",
+      "question": "Czym jest mock?",
+      "options": [
+        "Kontrolowany zastępnik zależności",
+        "Kopia bazy produkcyjnej",
+        "Rodzaj pętli"
+      ],
+      "correct": 0,
+      "explanation": "Mock pozwala testować interakcje bez rzeczywistej zależności."
+    },
+    {
+      "id": "inf04-q25",
+      "topic": "Aplikacje",
+      "question": "Co oznacza zdarzenie click?",
+      "options": [
+        "Zamknięcie bazy danych",
+        "Aktywację elementu przez kliknięcie",
+        "Kompilację programu"
+      ],
+      "correct": 1,
+      "explanation": "Obsługa zdarzeń reaguje na działania użytkownika."
+    },
+    {
+      "id": "inf04-q26",
+      "topic": "Aplikacje",
+      "question": "Dlaczego walidujemy dane wejściowe?",
+      "options": [
+        "Aby zwiększyć rozmiar pliku",
+        "Aby ukrywać błędy",
+        "Aby odrzucać niepoprawne wartości"
+      ],
+      "correct": 2,
+      "explanation": "Walidacja chroni logikę przed niedozwolonymi danymi."
+    },
+    {
+      "id": "inf04-q27",
+      "topic": "Aplikacje",
+      "question": "Co oznacza tryb offline?",
+      "options": [
+        "Działanie bez połączenia sieciowego",
+        "Brak interfejsu",
+        "Brak pamięci urządzenia"
+      ],
+      "correct": 0,
+      "explanation": "Aplikacja może korzystać z lokalnych danych."
+    },
+    {
+      "id": "inf04-q28",
+      "topic": "Narzędzia",
+      "question": "Do czego służy Git commit?",
+      "options": [
+        "Usunięcia repozytorium",
+        "Zapisania migawki zmian",
+        "Uruchomienia serwera"
+      ],
+      "correct": 1,
+      "explanation": "Commit utrwala stan projektu wraz z metadanymi."
+    },
+    {
+      "id": "inf04-q29",
+      "topic": "Narzędzia",
+      "question": "Co oznacza konflikt scalania?",
+      "options": [
+        "Kod jest zawsze poprawny",
+        "Repozytorium nie istnieje",
+        "Zmiany wymagają uzgodnienia"
+      ],
+      "correct": 2,
+      "explanation": "Git nie potrafi automatycznie połączyć niektórych zmian."
+    },
+    {
+      "id": "inf04-q30",
+      "topic": "Narzędzia",
+      "question": "Do czego służy debugger?",
+      "options": [
+        "Analizy wykonania programu",
+        "Projektowania ikon",
+        "Szyfrowania dysku"
+      ],
+      "correct": 0,
+      "explanation": "Debugger pozwala śledzić stan i przebieg wykonania."
+    },
+    {
+      "id": "inf04-q31",
+      "topic": "Bezpieczeństwo",
+      "question": "Gdzie należy sprawdzać uprawnienia do danych serwera?",
+      "options": [
+        "Tylko w CSS",
+        "Po stronie serwera",
+        "Tylko w nazwie przycisku"
+      ],
+      "correct": 1,
+      "explanation": "Ukrycie elementu interfejsu nie stanowi kontroli dostępu."
+    },
+    {
+      "id": "inf04-q32",
+      "topic": "Bezpieczeństwo",
+      "question": "Jak ograniczyć ryzyko SQL injection?",
+      "options": [
+        "Ukrywać formularz",
+        "Sklejać tekst zapytania",
+        "Stosować zapytania parametryzowane"
+      ],
+      "correct": 2,
+      "explanation": "Parametry oddzielają dane od składni SQL."
     }
   ],
   "flashcards": [
@@ -219,6 +459,126 @@
       "topic": "Aplikacje",
       "front": "Dlaczego oddzielamy logikę od widoku?",
       "back": "Rozdzielenie odpowiedzialności ogranicza zależności."
+    },
+    {
+      "id": "inf04-f13",
+      "topic": "Algorytmy",
+      "front": "Ile porównań potrzeba do znalezienia maksimum w tablicy 8 elementów?",
+      "back": "7. Pierwszy element jest kandydatem, pozostałe siedem porównujemy."
+    },
+    {
+      "id": "inf04-f14",
+      "topic": "Algorytmy",
+      "front": "Jaka jest typowa złożoność wyszukiwania binarnego?",
+      "back": "O(log n). Każdy krok zmniejsza zakres mniej więcej o połowę."
+    },
+    {
+      "id": "inf04-f15",
+      "topic": "Algorytmy",
+      "front": "Co musi posiadać poprawna rekurencja?",
+      "back": "Warunek zakończenia. Warunek bazowy zatrzymuje kolejne wywołania."
+    },
+    {
+      "id": "inf04-f16",
+      "topic": "Algorytmy",
+      "front": "Co zwróci 17 % 5?",
+      "back": "2. Operator modulo zwraca resztę z dzielenia."
+    },
+    {
+      "id": "inf04-f17",
+      "topic": "Struktury danych",
+      "front": "Jaka struktura przechowuje pary klucz–wartość?",
+      "back": "Mapa. Mapa umożliwia odczyt wartości według klucza."
+    },
+    {
+      "id": "inf04-f18",
+      "topic": "Struktury danych",
+      "front": "Która struktura przechowuje unikalne wartości?",
+      "back": "Zbiór. Zbiór nie przechowuje duplikatów."
+    },
+    {
+      "id": "inf04-f19",
+      "topic": "OOP",
+      "front": "Do czego służy konstruktor?",
+      "back": "Inicjalizacji obiektu. Konstruktor przygotowuje stan nowej instancji."
+    },
+    {
+      "id": "inf04-f20",
+      "topic": "OOP",
+      "front": "Co opisuje interfejs?",
+      "back": "Kontrakt zachowania. Interfejs określa wymagane operacje."
+    },
+    {
+      "id": "inf04-f21",
+      "topic": "OOP",
+      "front": "Co oznacza kompozycja obiektów?",
+      "back": "Budowanie obiektu z innych obiektów. Kompozycja modeluje relację posiadania."
+    },
+    {
+      "id": "inf04-f22",
+      "topic": "Testowanie",
+      "front": "Co sprawdza test regresji?",
+      "back": "Czy wcześniejsze funkcje nadal działają. Test regresji wykrywa usterki w istniejącym zachowaniu."
+    },
+    {
+      "id": "inf04-f23",
+      "topic": "Testowanie",
+      "front": "Co oznacza asercja w teście?",
+      "back": "Sprawdzenie oczekiwanego warunku. Asercja porównuje rzeczywisty stan z oczekiwaniem."
+    },
+    {
+      "id": "inf04-f24",
+      "topic": "Testowanie",
+      "front": "Czym jest mock?",
+      "back": "Kontrolowany zastępnik zależności. Mock pozwala testować interakcje bez rzeczywistej zależności."
+    },
+    {
+      "id": "inf04-f25",
+      "topic": "Aplikacje",
+      "front": "Co oznacza zdarzenie click?",
+      "back": "Aktywację elementu przez kliknięcie. Obsługa zdarzeń reaguje na działania użytkownika."
+    },
+    {
+      "id": "inf04-f26",
+      "topic": "Aplikacje",
+      "front": "Dlaczego walidujemy dane wejściowe?",
+      "back": "Aby odrzucać niepoprawne wartości. Walidacja chroni logikę przed niedozwolonymi danymi."
+    },
+    {
+      "id": "inf04-f27",
+      "topic": "Aplikacje",
+      "front": "Co oznacza tryb offline?",
+      "back": "Działanie bez połączenia sieciowego. Aplikacja może korzystać z lokalnych danych."
+    },
+    {
+      "id": "inf04-f28",
+      "topic": "Narzędzia",
+      "front": "Do czego służy Git commit?",
+      "back": "Zapisania migawki zmian. Commit utrwala stan projektu wraz z metadanymi."
+    },
+    {
+      "id": "inf04-f29",
+      "topic": "Narzędzia",
+      "front": "Co oznacza konflikt scalania?",
+      "back": "Zmiany wymagają uzgodnienia. Git nie potrafi automatycznie połączyć niektórych zmian."
+    },
+    {
+      "id": "inf04-f30",
+      "topic": "Narzędzia",
+      "front": "Do czego służy debugger?",
+      "back": "Analizy wykonania programu. Debugger pozwala śledzić stan i przebieg wykonania."
+    },
+    {
+      "id": "inf04-f31",
+      "topic": "Bezpieczeństwo",
+      "front": "Gdzie należy sprawdzać uprawnienia do danych serwera?",
+      "back": "Po stronie serwera. Ukrycie elementu interfejsu nie stanowi kontroli dostępu."
+    },
+    {
+      "id": "inf04-f32",
+      "topic": "Bezpieczeństwo",
+      "front": "Jak ograniczyć ryzyko SQL injection?",
+      "back": "Stosować zapytania parametryzowane. Parametry oddzielają dane od składni SQL."
     }
   ],
   "exercises": [
@@ -267,6 +627,63 @@
         }
       ],
       "hint": "Sprawdź obie granice i wartości tuż poza nimi."
+    },
+    {
+      "id": "inf04-e3",
+      "topic": "Algorytmy",
+      "task": "Napisz funkcję liczącą wystąpienia wartości 0 w tablicy.",
+      "cases": [
+        {
+          "input": [
+            0,
+            1,
+            0
+          ],
+          "expected": 2
+        },
+        {
+          "input": [],
+          "expected": 0
+        }
+      ],
+      "hint": "Użyj licznika."
+    },
+    {
+      "id": "inf04-e4",
+      "topic": "Struktury danych",
+      "task": "Usuń duplikaty z listy, zachowując kolejność pierwszych wystąpień.",
+      "cases": [
+        {
+          "input": [
+            2,
+            1,
+            2,
+            3
+          ],
+          "expected": [
+            2,
+            1,
+            3
+          ]
+        }
+      ],
+      "hint": "Zapamiętuj napotkane wartości."
+    },
+    {
+      "id": "inf04-e5",
+      "topic": "Algorytmy",
+      "task": "Sprawdź, czy napis jest palindromem z uwzględnieniem wielkości liter.",
+      "cases": [
+        {
+          "input": "kajak",
+          "expected": true
+        },
+        {
+          "input": "Kot",
+          "expected": false
+        }
+      ],
+      "hint": "Porównaj napis z odwróconym."
     }
   ]
 }
