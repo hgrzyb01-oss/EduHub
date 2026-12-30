@@ -1,0 +1,272 @@
+{
+  "qualification": "INF.04",
+  "status": "draft",
+  "questions": [
+    {
+      "id": "inf04-q1",
+      "topic": "Algorytmy",
+      "question": "Co oznacza złożoność O(n)?",
+      "options": [
+        "Czas jest zawsze stały",
+        "Czas rośnie liniowo z rozmiarem danych",
+        "Czas rośnie wykładniczo"
+      ],
+      "correct": 1,
+      "explanation": "Przejście po n elementach wykonuje proporcjonalną liczbę operacji."
+    },
+    {
+      "id": "inf04-q2",
+      "topic": "Algorytmy",
+      "question": "Jaki warunek wymaga wyszukiwanie binarne w tablicy?",
+      "options": [
+        "Nieparzysta długość",
+        "Wyłącznie liczby dodatnie",
+        "Uporządkowane dane"
+      ],
+      "correct": 2,
+      "explanation": "Algorytm odrzuca połowę zakresu na podstawie uporządkowania."
+    },
+    {
+      "id": "inf04-q3",
+      "topic": "Struktury danych",
+      "question": "Która struktura działa według LIFO?",
+      "options": [
+        "Stos",
+        "Kolejka FIFO",
+        "Zbiór"
+      ],
+      "correct": 0,
+      "explanation": "Ostatni dodany element stosu jest zdejmowany pierwszy."
+    },
+    {
+      "id": "inf04-q4",
+      "topic": "Struktury danych",
+      "question": "Która struktura obsługuje FIFO?",
+      "options": [
+        "Stos",
+        "Kolejka",
+        "Drzewo binarne"
+      ],
+      "correct": 1,
+      "explanation": "Pierwszy dodany element opuszcza kolejkę pierwszy."
+    },
+    {
+      "id": "inf04-q5",
+      "topic": "OOP",
+      "question": "Czym jest instancja klasy?",
+      "options": [
+        "Komentarzem",
+        "Interfejsem",
+        "Obiektem"
+      ],
+      "correct": 2,
+      "explanation": "Obiekt jest konkretnym egzemplarzem klasy."
+    },
+    {
+      "id": "inf04-q6",
+      "topic": "OOP",
+      "question": "Co zapewnia enkapsulacja?",
+      "options": [
+        "Kontrolowany dostęp do stanu",
+        "Automatyczne sortowanie danych",
+        "Usunięcie wszystkich metod"
+      ],
+      "correct": 0,
+      "explanation": "Stan obiektu można chronić i modyfikować przez określone metody."
+    },
+    {
+      "id": "inf04-q7",
+      "topic": "OOP",
+      "question": "Co umożliwia polimorfizm?",
+      "options": [
+        "Wyłącznie jedną klasę w projekcie",
+        "Różne implementacje wspólnego kontraktu",
+        "Brak metod w obiektach"
+      ],
+      "correct": 1,
+      "explanation": "Wspólny interfejs może mieć różne implementacje."
+    },
+    {
+      "id": "inf04-q8",
+      "topic": "Testowanie",
+      "question": "Co sprawdza test jednostkowy?",
+      "options": [
+        "Wyłącznie wygląd ekranu",
+        "Całą infrastrukturę produkcyjną",
+        "Mały fragment logiki"
+      ],
+      "correct": 2,
+      "explanation": "Test jednostkowy izoluje niewielką jednostkę kodu."
+    },
+    {
+      "id": "inf04-q9",
+      "topic": "Testowanie",
+      "question": "Co sprawdza test integracyjny?",
+      "options": [
+        "Współpracę komponentów",
+        "Wyłącznie nazwy zmiennych",
+        "Tylko składnię komentarzy"
+      ],
+      "correct": 0,
+      "explanation": "Test integracyjny wykrywa problemy na styku komponentów."
+    },
+    {
+      "id": "inf04-q10",
+      "topic": "Testowanie",
+      "question": "Co jest przykładem wartości brzegowej dla zakresu 1–100?",
+      "options": [
+        "45",
+        "100",
+        "67"
+      ],
+      "correct": 1,
+      "explanation": "Wartość 100 znajduje się na granicy dozwolonego zakresu."
+    },
+    {
+      "id": "inf04-q11",
+      "topic": "Aplikacje",
+      "question": "Co powinien robić interfejs podczas długiej operacji?",
+      "options": [
+        "Usuwać dane użytkownika",
+        "Blokować wszystkie zdarzenia",
+        "Pozostać responsywny"
+      ],
+      "correct": 2,
+      "explanation": "Operacje asynchroniczne pozwalają zachować responsywność."
+    },
+    {
+      "id": "inf04-q12",
+      "topic": "Aplikacje",
+      "question": "Dlaczego oddzielamy logikę od widoku?",
+      "options": [
+        "Aby ułatwić testowanie i utrzymanie",
+        "Aby uniemożliwić ponowne użycie kodu",
+        "Aby wymusić jedną rozdzielczość"
+      ],
+      "correct": 0,
+      "explanation": "Rozdzielenie odpowiedzialności ogranicza zależności."
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "inf04-f1",
+      "topic": "Algorytmy",
+      "front": "Co oznacza złożoność O(n)?",
+      "back": "Przejście po n elementach wykonuje proporcjonalną liczbę operacji."
+    },
+    {
+      "id": "inf04-f2",
+      "topic": "Algorytmy",
+      "front": "Jaki warunek wymaga wyszukiwanie binarne w tablicy?",
+      "back": "Algorytm odrzuca połowę zakresu na podstawie uporządkowania."
+    },
+    {
+      "id": "inf04-f3",
+      "topic": "Struktury danych",
+      "front": "Która struktura działa według LIFO?",
+      "back": "Ostatni dodany element stosu jest zdejmowany pierwszy."
+    },
+    {
+      "id": "inf04-f4",
+      "topic": "Struktury danych",
+      "front": "Która struktura obsługuje FIFO?",
+      "back": "Pierwszy dodany element opuszcza kolejkę pierwszy."
+    },
+    {
+      "id": "inf04-f5",
+      "topic": "OOP",
+      "front": "Czym jest instancja klasy?",
+      "back": "Obiekt jest konkretnym egzemplarzem klasy."
+    },
+    {
+      "id": "inf04-f6",
+      "topic": "OOP",
+      "front": "Co zapewnia enkapsulacja?",
+      "back": "Stan obiektu można chronić i modyfikować przez określone metody."
+    },
+    {
+      "id": "inf04-f7",
+      "topic": "OOP",
+      "front": "Co umożliwia polimorfizm?",
+      "back": "Wspólny interfejs może mieć różne implementacje."
+    },
+    {
+      "id": "inf04-f8",
+      "topic": "Testowanie",
+      "front": "Co sprawdza test jednostkowy?",
+      "back": "Test jednostkowy izoluje niewielką jednostkę kodu."
+    },
+    {
+      "id": "inf04-f9",
+      "topic": "Testowanie",
+      "front": "Co sprawdza test integracyjny?",
+      "back": "Test integracyjny wykrywa problemy na styku komponentów."
+    },
+    {
+      "id": "inf04-f10",
+      "topic": "Testowanie",
+      "front": "Co jest przykładem wartości brzegowej dla zakresu 1–100?",
+      "back": "Wartość 100 znajduje się na granicy dozwolonego zakresu."
+    },
+    {
+      "id": "inf04-f11",
+      "topic": "Aplikacje",
+      "front": "Co powinien robić interfejs podczas długiej operacji?",
+      "back": "Operacje asynchroniczne pozwalają zachować responsywność."
+    },
+    {
+      "id": "inf04-f12",
+      "topic": "Aplikacje",
+      "front": "Dlaczego oddzielamy logikę od widoku?",
+      "back": "Rozdzielenie odpowiedzialności ogranicza zależności."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "inf04-e1",
+      "topic": "Algorytmy",
+      "task": "Napisz funkcję zwracającą maksimum niepustej tablicy bez sortowania.",
+      "cases": [
+        {
+          "input": [
+            -8,
+            -2,
+            -5
+          ],
+          "expected": -2
+        },
+        {
+          "input": [
+            7
+          ],
+          "expected": 7
+        }
+      ],
+      "hint": "Zacznij od pierwszego elementu."
+    },
+    {
+      "id": "inf04-e2",
+      "topic": "Testowanie",
+      "task": "Zaprojektuj testy walidatora wieku akceptującego liczby całkowite od 18 do 65.",
+      "cases": [
+        {
+          "input": 17,
+          "expected": false
+        },
+        {
+          "input": 18,
+          "expected": true
+        },
+        {
+          "input": 65,
+          "expected": true
+        },
+        {
+          "input": 66,
+          "expected": false
+        }
+      ],
+      "hint": "Sprawdź obie granice i wartości tuż poza nimi."
+    }
+  ]
+}
