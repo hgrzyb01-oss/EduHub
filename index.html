@@ -17,22 +17,12 @@
   <link rel="manifest" href="./manifest.json">
   <link rel="stylesheet" href="./assets/styles/tokens.css" />
   <link rel="stylesheet" href="./assets/styles/layout.css?v=4" />
-<link rel="stylesheet" href="./assets/styles/catalog-b.css?v=13"><style>
-#opinion{margin:auto;width:min(92vw,470px);padding:22px;border:none;border-radius:20px;background:var(--surface);color:var(--text);max-height:88dvh;overflow:auto}
-#opinion::backdrop{background:#10274685}
-#opinion label{display:block;margin:14px 0;font-weight:600}
-#opinion :is(select,textarea){display:block;font:400 16px/1.45 system-ui;width:100%;margin-top:5px;border:1px solid var(--border);background:var(--bg);color:var(--text);border-radius:10px;padding:10px}
-#opinion p,#opinionList{line-height:1.55;font-size:14px;overflow-wrap:anywhere}
-#opinionList section{border-top:1px solid var(--border);padding:12px 0;white-space:pre-wrap}
-#opinion [hidden],#opinionAdmin[hidden]{display:none!important}
-/* Dobrowolne wsparcie – niezależne od dostępu do kursów. */
-.topbar .support-link{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 10px;border:1px solid var(--border);border-radius:12px;color:var(--primary);background:var(--surface);text-decoration:none;font-size:14px;font-weight:650;white-space:nowrap;flex-shrink:0}
-.topbar .support-link:hover{border-color:var(--primary);background:var(--primary-soft)}
-@media(max-width:420px){.topbar-inner{height:auto;min-height:64px;gap:6px;flex-wrap:wrap}.topbar .mark{font-size:19px;gap:4px;padding-inline:0;white-space:nowrap}.topbar .mark img{width:30px;height:30px}.topbar .actions{gap:4px;margin-left:auto}.topbar .support-link{padding-inline:6px;font-size:12px}.topbar #authBtn{padding-inline:8px;font-size:13px;white-space:nowrap}}
-</style></head><body>
+<link rel="stylesheet" href="./assets/styles/catalog-b.css?v=13">
+<link rel="stylesheet" href="./assets/styles/home.css">
+</head><body>
 <header class="topbar"><div class="topbar-inner">
 <button class="mark" onclick="switchView('catalog');document.getElementById('resetCatalog').click()"><img src="./assets/naukapro.svg" width="37" height="37" alt="">NaukaPRO</button>
-<nav aria-label="Menu główne"><button class="main-tab active" data-view="catalog" onclick="switchView('catalog')"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Kierunki</button><button class="main-tab " data-view="study" onclick="openRecentStudy()"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6Q7 3 2 5v15q5-2 10 1 5-3 10-1V5q-5-2-10 1v15"/></svg>Nauka</button><button class="main-tab " data-view="progress" onclick="switchView('progress')"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20v-6m8 6V4m8 16V9"/></svg>Postępy</button><button class="main-tab " data-view="tips" onclick="switchView('tips')"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18c0-4-4-4-4-9a7 7 0 1 1 14 0c0 5-4 5-4 9zM10 22h4"/></svg>Porady</button><button class="main-tab " data-view="profile" onclick="switchView('profile')"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0M4 21a8 7 0 0 1 16 0"/></svg>Profil</button></nav><div class="actions"><a href="https://buycoffee.to/allinny" target="_blank" rel="noopener noreferrer" class="support-link" aria-label="Wsparcie rozwoju NaukaPRO (otwiera się w nowej karcie)">Wsparcie</a><button id="themeToggle" onclick="toggleTheme()"></button><button type="button" class="live" id="authBtn" disabled onclick="handleAuthClick()">Zaloguj</button></div>
+<nav aria-label="Menu główne"><button class="main-tab active" data-view="catalog" aria-current="page" onclick="switchView('catalog')"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Kierunki</button><button class="main-tab " data-view="study" onclick="openRecentStudy()"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6Q7 3 2 5v15q5-2 10 1 5-3 10-1V5q-5-2-10 1v15"/></svg>Nauka</button><button class="main-tab " data-view="progress" onclick="switchView('progress')"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20v-6m8 6V4m8 16V9"/></svg>Postępy</button><button class="main-tab " data-view="tips" onclick="switchView('tips')"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18c0-4-4-4-4-9a7 7 0 1 1 14 0c0 5-4 5-4 9zM10 22h4"/></svg>Porady</button><button class="main-tab " data-view="profile" onclick="switchView('profile')"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0M4 21a8 7 0 0 1 16 0"/></svg>Profil</button></nav><div class="actions"><a href="https://buycoffee.to/allinny" target="_blank" rel="noopener noreferrer" class="support-link" aria-label="Wsparcie rozwoju NaukaPRO (otwiera się w nowej karcie)">Wsparcie</a><button id="themeToggle" onclick="toggleTheme()"></button><button type="button" class="live" id="authBtn" disabled onclick="handleAuthClick()">Zaloguj</button></div>
 </div></header>
 <div id="progressAccess" role="status" style="padding:8px 16px;text-align:center;"><span id="progressAccessText">Sprawdzam konto…</span> <button type="button" class="btn btn-soft" id="retryProgress" hidden>Ponów</button></div><div class="layout"><main inert>
       <!-- WIDOK 1: KATALOG KIERUNKÓW -->
@@ -88,7 +78,7 @@
             <h2 id="simTitle"></h2>
             <p class="sub" id="simDesc" style="white-space:pre-line;"></p>
             <div id="simOptions"></div>
-            <div id="simFeedback" class="feedback"></div>
+            <div role="status" id="simFeedback" class="feedback"></div>
             <div style="margin-top:16px;">
               <button type="button" class="btn btn-primary" id="simNextBtn" style="display:none;flex:0;" onclick="nextSim()">Następna sytuacja →</button>
             </div>
@@ -190,9 +180,9 @@
     <p class="footer-note">Copyright © by Bartosz Szkopiak</p>
   </footer>
 
-  <div class="toast-wrap" id="toastWrap"></div>
+  <div class="toast-wrap" aria-live="polite" id="toastWrap"></div>
 
-  <dialog id="opinion" aria-labelledby="opTitle">
+  <dialog id="opinion" aria-labelledby="opTitle" aria-describedby="opInfo">
 <form id="opForm">
 <div style="display:flex;align-items:center;justify-content:space-between"><h2 id="opTitle">Twoja opinia</h2><button class="btn btn-soft" type="button" id="closeOpinion" aria-label="Zamknij">✕</button></div>
 <p id="opInfo">Opinia jest powiązana z kontem i dostępna dla administratorów NaukaPRO. Kolejna zastąpi poprzednią.</p>
@@ -203,11 +193,24 @@
 <button class="btn btn-primary" type="submit" id="sendOpinion">Wyślij opinię</button>
 <button class="btn btn-primary" type="button" id="opLogin">Zaloguj się przez Google, aby wysłać</button>
 </form></dialog>
+<script>
+  window.addEventListener("load", () => {
+    setTimeout(() => {
+      const status = document.getElementById("progressAccessText");
+      if (status.textContent !== "Sprawdzam konto…") return;
+      status.textContent = "Nie udało się uruchomić aplikacji. Sprawdź połączenie.";
+      const reload = document.createElement("button");
+      reload.textContent = "Odśwież";
+      reload.onclick = () => location.reload();
+      status.after(reload);
+    }, 15000);
+  });
+</script>
 <script type="module">
     import { PLATFORM_CONFIG, FIREBASE_CONFIG } from "./src/core/config.js";
     import { $, todayStr, yesterdayStr, shuffle, showToast } from "./src/core/utils.js";
     import { ProgressSession, normalizeProgress, planProgressWrite, escapeText } from "./src/core/progress-session.mjs";
-    import { DEFAULT_PROFESSIONS, FLASHCARDS, QUIZ_QUESTIONS, SIM_STEPS, DEFAULT_PLAN } from "./src/brands/medical/data.js";
+    import { DEFAULT_PROFESSIONS, FLASHCARDS, QUIZ_QUESTIONS, SIM_STEPS } from "./src/brands/medical/data.js";
 
     import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
     import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
@@ -241,19 +244,26 @@
       if (btn) btn.innerHTML = theme === "dark" ? '<svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 12a5 5 0 1 1-10 0 5 5 0 0 1 10 0M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"/></svg>' : '<svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/></svg>';
       if (meta) meta.setAttribute("content", theme === "dark" ? "#0B1120" : "#FFFFFF");
     }
-    applyTheme(localStorage.getItem("eduhub_theme") || "light");
+    let theme = "light";
+    try {
+      if (localStorage.getItem("eduhub_theme") === "dark") theme = "dark";
+    } catch {}
+    applyTheme(theme);
 
     window.toggleTheme = () => {
       const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
-      localStorage.setItem("eduhub_theme", next);
+      try { localStorage.setItem("eduhub_theme", next); } catch { showToast("Motyw tylko na czas sesji"); }
       applyTheme(next);
     };
     window.showToast = showToast;
 
 
     window.switchView = (view) => {
+      const target = $("view-" + view);
+      if (!target?.classList.contains("view")) return false;
+      const changed = !target.classList.contains("active");
       if (view === "study" || view === "simulator") remember({id:"med14"});
-      if (view !== "study" && examTimer) { clearInterval(examTimer); examTimer = null; examQuestions = []; }
+      if (view !== "study") stopExam();
       document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
       $("view-" + view).classList.add("active");
       const current=view==="simulator"?"study":view;
@@ -262,10 +272,14 @@
       if (selected) selected.parentElement.scrollLeft = selected.getBoundingClientRect().left - selected.parentElement.getBoundingClientRect().left + selected.parentElement.scrollLeft - 12;
       if ($("pageHeroTitle") && PLATFORM_CONFIG.viewTitles[view]) $("pageHeroTitle").textContent = PLATFORM_CONFIG.viewTitles[view];
       if (view === "study") { if (studyTab === "flashcards" && !fcQueue.length) buildFlashcardQueue(); renderStudyPanel(); }
-      if (view === "progress") { updateUI(); renderDailyPlan(); }
+      if (view === "progress") { refreshDay(); updateUI(); renderDailyPlan(); }
       if (view === "profile") updateProfileUI();
       if (view === "catalog") renderGrid();
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      if (changed) {
+        const heading = target.querySelector("h1,h2");
+        if (heading) { heading.tabIndex = -1; heading.focus({preventScroll:true}); }
+      }
+      window.scrollTo({top:0, behavior:matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth"});
     };
 
     const schools = [
@@ -279,8 +293,8 @@
       "MED.01":["policealna"],"SPO.04":["policealna"],"SPO.02":["policealna","kkz"],
       "INF.02/03/04":["technikum","kkz"]
     };
-    const routesFor = p => Array.isArray(p.paths) ? p.paths : paths[p.code] || [];
-    const branchFor = p => p.industry || (p.id==="it" ? "Informatyka" : p.cat) || "Inne";
+    const routesFor = p => Array.isArray(p.paths) ? p.paths : (Object.hasOwn(paths,p.code) ? paths[p.code] : []);
+    const branchFor = p => (typeof p.industry==="string" && p.industry) || (p.id==="it" ? "Informatyka" : typeof p.cat==="string" && p.cat) || "Inne";
     const normalize = v => String(v).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/ł/g,"l").replace(/[^a-z0-9]/g,"");
     const courses = () => PROFESSIONS.filter(p => p && [p.id,p.title,p.code,p.desc].every(v => typeof v==="string"));
     let school="", favoritesOnly=false, limit=9;
@@ -360,7 +374,7 @@
 
 
     function getMed14Progress() {
-      const uniqueSims = new Set(Object.keys(state.completedSims).map(k => k.split("_")[1]).filter(Boolean)).size;
+      const uniqueSims = SIM_STEPS.filter(step => ["easy","standard","hard"].some(level => state.completedSims[level+"_"+step.id] === true)).length;
       const knownCards = FLASHCARDS.filter(c => state.cardMastery[c.id] === "known").length;
       const total = SIM_STEPS.length + FLASHCARDS.length;
       return { uniqueSims, knownCards, pct: total ? Math.round(((uniqueSims + knownCards) / total) * 100) : 0 };
@@ -383,7 +397,12 @@
     function courseURL(raw) {
       try {
         if (raw === "https://hgrzyb01-oss.github.io/EduHub/spo02.html") return new URL("./spo02.html",location.href).href;
-        const u = new URL(raw);
+        if (typeof raw !== "string" || !raw.trim()) return "";
+        const u = new URL(raw, location.href);
+        if (u.username || u.password) return "";
+        if (u.origin === location.origin && ["http:", "https:"].includes(u.protocol)) return u.href;
+        if (!["https://naukapro.edu.pl", "https://www.naukapro.edu.pl"].includes(u.origin)
+            && !DEFAULT_PROFESSIONS.some(p => p.url === u.href)) return "";
         if (u.protocol === "https:" && !u.username && !u.password) return u.href;
       } catch {}
       return "";
@@ -456,6 +475,7 @@
     };
 
     function addXP(val, reason) {
+      if (!Number.isSafeInteger(val) || val <= 0) return;
       if (!progressSession.ready) return;
       const day = todayStr();
       if (state.dailyXP.date !== day) state.dailyXP = { date: day, amount: 0 };
@@ -476,7 +496,7 @@
 
     function updateUI() {
       const lvl = Math.floor(state.xp / PLATFORM_CONFIG.xpPerLevel) + 1;
-      const pct = state.xp % PLATFORM_CONFIG.xpPerLevel;
+      const pct = Math.floor(100 * (state.xp % PLATFORM_CONFIG.xpPerLevel) / PLATFORM_CONFIG.xpPerLevel);
       $("statLevel").textContent = `Poz. ${lvl}`;
       $("statXP").textContent = `${state.xp} XP zebranych`;
       $("statStreak").textContent = `${state.streakData.count} dni`;
@@ -496,7 +516,7 @@
       $("profLevel").textContent = `Poz. ${lvl}`;
       $("profXP").textContent = `${state.xp} XP`;
       $("profStreak").textContent = `${state.streakData.count} dni`;
-      $("profSims").textContent = Object.keys(state.completedSims).length;
+      $("profSims").textContent = getMed14Progress().uniqueSims;
       $("profWrong").textContent = state.wrongAnswers.length;
     }
 
@@ -507,32 +527,99 @@
       const context=progressSession.context;
       document.querySelector("main").inert=true;
       cancelLearning();
-      const ok=await progressSession.reset();
+      let ok = false;
+      try { ok = await progressSession.reset(); }
+      finally {
+        if (progressSession.context === context) document.querySelector("main").inert = !progressSession.ready;
+      }
       if(progressSession.context!==context)return;
-      document.querySelector("main").inert=!progressSession.ready;
       showToast(ok?"Postępy MED.14 wyzerowane":"Nie potwierdzono resetu. Sprawdź połączenie i spróbuj ponownie.",ok?"ok":"err");
     };
 
-    function renderDailyPlan() {
-      const tasks = Array.isArray(state.dailyPlan.tasks) ? state.dailyPlan.tasks : [];
-      if ($("planCounter")) $("planCounter").textContent = `${tasks.filter(t => t.done).length}/${tasks.length} zrobione`;
-      $("dailyPlanList").innerHTML = tasks.map((t, i) => `<li class="list-item ${t.done ? "done" : ""}" style="justify-content:flex-start;cursor:pointer;" onclick="togglePlanTask(${i})"><input type="checkbox" ${t.done ? "checked" : ""} onclick="event.stopPropagation();togglePlanTask(${i})" aria-label="${escapeText(t.text)}" /><span>${escapeText(t.text)}</span></li>`).join("");
+    function refreshDay() {
+      if (!progressSession.ready) return;
+      const day = todayStr();
+      if (state.dailyXP.date === day && state.dailyPlan.date === day) return;
+      const fresh = normalizeProgress(state, day);
+      state.dailyXP = fresh.dailyXP;
+      state.dailyPlan = fresh.dailyPlan;
+      progressSession.changed();
+      renderDailyPlan();
+      updateUI();
     }
-    window.togglePlanTask = (i) => { if (!progressSession.ready) return; state.dailyPlan.tasks[i].done = !state.dailyPlan.tasks[i].done; progressSession.changed(); renderDailyPlan(); };
+    function scheduleDay() {
+      const midnight = new Date();
+      midnight.setHours(24,0,0,100);
+      setTimeout(() => { refreshDay(); scheduleDay(); }, midnight - Date.now());
+    }
+    scheduleDay();
+    let statsRequest = 0;
+    document.addEventListener("visibilitychange", async () => {
+      if (document.hidden) return;
+      refreshDay();
+      const user = auth.currentUser, context = progressSession.context;
+      if (!user || !progressSession.ready || !$("view-catalog").classList.contains("active")) return;
+      const request = ++statsRequest;
+      try {
+        const snap = await getDocFromServer(doc(db,"users",user.uid));
+        if (request !== statsRequest || context !== progressSession.context || auth.currentUser !== user) return;
+        courseStats = snap.data()?.courses ?? {};
+        window.renderGrid();
+      } catch (error) { console.warn("Nie odświeżono statystyk",error.code); }
+    });
+
+    function renderDailyPlan() {
+      const tasks = state.dailyPlan.tasks;
+      const list = $("dailyPlanList");
+      const focused = [...list.querySelectorAll("input")].indexOf(document.activeElement);
+      const count = () => {
+        $("planCounter").textContent = tasks.filter(t=>t.done).length + "/" + tasks.length + " zrobione";
+      };
+      count();
+      list.replaceChildren(...tasks.map((task,i) => {
+        const item = document.createElement("li");
+        item.className = "list-item";
+        item.classList.toggle("done",task.done);
+        const label = document.createElement("label");
+        const box = document.createElement("input");
+        box.type = "checkbox";
+        box.checked = task.done;
+        box.onchange = () => {
+          if (!progressSession.ready || state.dailyPlan.tasks !== tasks) { box.checked = task.done; return; }
+          task.done = box.checked;
+          item.classList.toggle("done",task.done);
+          count();
+          progressSession.changed();
+        };
+        label.append(box,task.text);
+        item.append(label);
+        return item;
+      }));
+      if (focused >= 0) list.querySelectorAll("input")[focused]?.focus({preventScroll:true});
+    }
 
     function buildFlashcardQueue() {
       const rank = id => state.cardMastery[id] === "repeat" ? 0 : !state.cardMastery[id] ? 1 : 2;
       fcQueue = [...FLASHCARDS].sort((a, b) => rank(a.id) - rank(b.id));
       fcIdx = 0; fcFlipped = false;
     }
+    function setChoice(id,active) {
+      $(id).classList.toggle("active",active);
+      $(id).setAttribute("aria-pressed",String(active));
+    }
+    document.querySelectorAll('[id^="stab-"],[id^="diff-"]').forEach(button => {
+      setChoice(button.id,button.classList.contains("active"));
+    });
     window.switchStudyTab = (tab) => {
+      if (!["flashcards","quiz","exam","mistakes"].includes(tab)) return;
+      if (tab === studyTab && examTimer !== null) return;
       studyTab = tab;
-      if (examTimer) { clearInterval(examTimer); examTimer = null; }
-      ["flashcards","quiz","exam","mistakes"].forEach(k => $("stab-" + k).classList.toggle("active", k === tab));
+      stopExam();
+      ["flashcards","quiz","exam","mistakes"].forEach(k => setChoice("stab-" + k, k === tab));
       if (tab === "flashcards") buildFlashcardQueue();
       renderStudyPanel();
     };
-    window.flipFc = () => { fcFlipped = !fcFlipped; renderStudyPanel(); };
+
     window.rateFc = (id, r) => { if (!progressSession.ready) return;
       state.cardMastery[id] = r;
       progressSession.changed();
@@ -551,6 +638,38 @@
       if (!isCorrect && !state.wrongAnswers.some(w => w.q === q.text)) { state.wrongAnswers.unshift({ q: q.text, exp: q.exp }); progressSession.changed(); updateUI(); }
       $("quizNext").style.display = "inline-flex";
     };
+    let deadline = 0;
+    function stopExam() {
+      clearInterval(examTimer);
+      examTimer = null;
+      examQuestions = [];
+      examScore = examIdx = deadline = 0;
+    }
+    function tickExam() {
+      if (examTimer === null) return;
+      examSeconds = Math.max(0, Math.ceil((deadline - Date.now()) / 1000));
+      const timer = $("examTimerEl");
+      if (timer) timer.textContent = "⏱️ " + formatTime();
+      if (!examSeconds) {
+        examIdx = examQuestions.length;
+        renderExamStep();
+      }
+    }
+    function formatTime() {
+      return [Math.floor(examSeconds/60),examSeconds%60].map(n=>String(n).padStart(2,"0")).join(":");
+    }
+    function renderOptions(host, options, select) {
+      host.replaceChildren(...options.map(option => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "opt-btn";
+        button.textContent = option.text;
+        button.addEventListener("click", () => {
+          if (button.isConnected && !button.disabled) select(button,option);
+        });
+        return button;
+      }));
+    }
     function renderExamStep() {
       const q = examQuestions[examIdx];
       if (!q) {
@@ -560,29 +679,60 @@
         return;
       }
       const shuffledOpts = shuffle(q.opts.map((text, idx) => ({ text, isCorrect: idx === q.ans })));
-      $("studyPanel").innerHTML = `<div style="display:flex;justify-content:space-between;margin-bottom:10px;font-weight:700;"><span>Pytanie ${examIdx + 1} / ${examQuestions.length}</span><span id="examTimerEl" style="color:var(--red);">⏱️ ${String(Math.floor(examSeconds/60)).padStart(2,"0")}:${String(examSeconds%60).padStart(2,"0")}</span></div><h2>${q.text}</h2><div>${shuffledOpts.map(o => `<button type="button" class="opt-btn" onclick="examAnswer(${o.isCorrect})">${o.text}</button>`).join("")}</div>`;
+      $("studyPanel").innerHTML = `<div class="exam-header"><span>Pytanie ${examIdx+1} / ${examQuestions.length}</span><span id="examTimerEl" role="timer">⏱️ ${formatTime()}</span></div><h2 id="examQuestion" tabindex="-1"></h2><div id="examOptions"></div>`;
+      $("examQuestion").textContent = q.text;
+      renderOptions($("examOptions"), shuffledOpts, (_, option) => {
+        if (!progressSession.ready || examTimer === null) return;
+        tickExam();
+        if (examTimer === null) return;
+        if (option.isCorrect) examScore++;
+        examIdx++;
+        renderExamStep();
+      });
+      $("examQuestion").focus();
     }
-    window.examAnswer = (isCorrect) => { if (!progressSession.ready) return; if (!examTimer || !examQuestions[examIdx]) return; if (isCorrect) examScore++; examIdx++; renderExamStep(); };
-    window.startExam = () => { if (!progressSession.ready) return;
-      if (examTimer) { clearInterval(examTimer); examTimer = null; }
-      examSeconds = 120; examIdx = 0; examScore = 0; examQuestions = shuffle(QUIZ_QUESTIONS); renderExamStep();
-      examTimer = setInterval(() => {
-        examSeconds--;
-        const t = $("examTimerEl");
-        if (t) t.textContent = `⏱️ ${String(Math.floor(examSeconds/60)).padStart(2,"0")}:${String(examSeconds%60).padStart(2,"0")}`;
-        if (examSeconds <= 0) { clearInterval(examTimer); examTimer = null; examIdx = examQuestions.length; renderExamStep(); }
-      }, 1000);
+    window.startExam = () => {
+      if (!progressSession.ready || studyTab !== "exam") return;
+      if (!QUIZ_QUESTIONS.length) return showToast("Brak pytań.");
+      stopExam();
+      examSeconds = 120;
+      deadline = Date.now() + examSeconds * 1000;
+      examQuestions = shuffle(QUIZ_QUESTIONS);
+      examTimer = setInterval(tickExam,1000);
+      renderExamStep();
     };
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden) tickExam();
+    });
     function renderStudyPanel() {
       const p = $("studyPanel");
+      if (examTimer !== null) return;
       if (studyTab === "flashcards") {
         if (!fcQueue.length) buildFlashcardQueue();
         const c = fcQueue[fcIdx];
-        p.innerHTML = `<div style="display:flex;justify-content:space-between;margin-bottom:12px;font-size:0.84rem;color:var(--muted);font-weight:700;"><span>Fiszka ${fcIdx + 1} / ${fcQueue.length}</span><span>${state.cardMastery[c.id] === "repeat" ? "🔁 Do powtórki" : state.cardMastery[c.id] === "known" ? "✓ Opanowane" : "Nowa"}</span></div><div class="flashcard ${fcFlipped ? "flipped" : ""}" onclick="flipFc()"><p style="font-size:1.15rem;font-weight:700;">${fcFlipped ? c.a : c.q}</p><small style="color:var(--muted);margin-top:10px;">Dotknij, aby obrócić</small></div><div style="display:flex;gap:10px;margin-top:16px;"><button type="button" class="btn btn-amber" onclick="rateFc('${c.id}','repeat')">🔁 Powtórz</button><button type="button" class="btn btn-primary" onclick="rateFc('${c.id}','known')">✓ Umiem</button></div>`;
+        if (!c) { p.textContent = "Brak fiszek."; return; }
+        p.innerHTML = `<div style="display:flex;justify-content:space-between;margin-bottom:12px;font-size:0.84rem;color:var(--muted);font-weight:700;"><span>Fiszka ${fcIdx + 1} / ${fcQueue.length}</span><span>${state.cardMastery[c.id] === "repeat" ? "🔁 Do powtórki" : state.cardMastery[c.id] === "known" ? "✓ Opanowane" : "Nowa"}</span></div><button type="button" class="flashcard" aria-pressed="false"><span></span><small>Naciśnij, aby obrócić</small></button><div class="fc-actions"><button class="btn btn-amber">🔁 Powtórz</button><button class="btn btn-primary">✓ Umiem</button></div>`;
+        const card = p.querySelector(".flashcard");
+        function draw() {
+          card.firstElementChild.textContent = fcFlipped ? c.a : c.q;
+          card.classList.toggle("flipped",fcFlipped);
+          card.setAttribute("aria-pressed",String(fcFlipped));
+        }
+        draw();
+        card.onclick = () => { fcFlipped = !fcFlipped; draw(); };
+        p.querySelectorAll(".fc-actions button").forEach((button,i) => {
+          button.onclick = () => {
+            window.rateFc(c.id,i ? "known" : "repeat");
+            p.querySelector(".flashcard")?.focus();
+          };
+        });
       } else if (studyTab === "quiz") {
+        if (!QUIZ_QUESTIONS.length) { p.textContent = "Brak pytań."; return; }
         const q = QUIZ_QUESTIONS[quizIdx % QUIZ_QUESTIONS.length];
         const shuffledOpts = shuffle(q.opts.map((text, idx) => ({ text, isCorrect: idx === q.ans })));
-        p.innerHTML = `<h2 style="margin-bottom:10px;">${q.text}</h2><div id="quizOpts">${shuffledOpts.map(o => `<button type="button" class="opt-btn" onclick="answerQuiz(this, ${o.isCorrect}, '${q.id}')">${o.text}</button>`).join("")}</div><div id="quizFb" class="feedback"></div><button type="button" class="btn btn-primary" id="quizNext" style="display:none;margin-top:14px;flex:0;" onclick="nextQuiz()">Następne pytanie →</button>`;
+        p.innerHTML = `<h2 style="margin-bottom:10px;">${escapeText(q.text)}</h2><div id="quizOpts"></div><div id="quizFb" role="status" class="feedback"></div><button type="button" class="btn btn-primary" id="quizNext" style="display:none">Następne pytanie →</button>`;
+        renderOptions($("quizOpts"),shuffledOpts,(button,o)=>window.answerQuiz(button,o.isCorrect,q.id));
+        $("quizNext").onclick = window.nextQuiz;
       } else if (studyTab === "exam") {
         p.innerHTML = `<h2>⏱️ Egzamin próbny (MED.14)</h2><p class="sub">${QUIZ_QUESTIONS.length} pytania z limitem 2 minut. Zdobywaj XP za poprawne odpowiedzi.</p><button type="button" class="btn btn-primary" style="flex:0;" onclick="startExam()">Rozpocznij egzamin</button>`;
       } else {
@@ -592,7 +742,7 @@
       }
     }
 
-    window.setDifficulty = (d) => { difficulty = d; ["easy","standard","hard"].forEach(k => $("diff-" + k).classList.toggle("active", k === d)); window.startSim(); };
+    window.setDifficulty = (d) => { if (!["easy","standard","hard"].includes(d)) return; difficulty = d; ["easy","standard","hard"].forEach(k => setChoice("diff-" + k, k === d)); window.startSim(); };
     window.startSim = () => { if (!progressSession.ready) return; simIdx = 0; simMistakes = 0; $("simIntro").style.display = "none"; $("simSummary").style.display = "none"; $("simActive").style.display = "block"; renderSim(); };
     window.restartSim = window.startSim;
     function renderSim() {
@@ -602,18 +752,20 @@
       $("simTitle").textContent = s.title; $("simDesc").textContent = s.desc;
       $("simFeedback").className = "feedback"; $("simNextBtn").style.display = "none";
       const shuffledOpts = shuffle(s.opts.map((o, origIdx) => ({ ...o, origIdx })));
-      $("simOptions").innerHTML = shuffledOpts.map(o => `<button type="button" class="opt-btn" onclick="answerSim(this, ${o.origIdx})">${o.text}</button>`).join("");
+      $("simFeedback").textContent = "";
+      renderOptions($("simOptions"),shuffledOpts,(button,o)=>window.answerSim(button,o.origIdx));
     }
     window.answerSim = (btnEl, origIdx) => { if (!progressSession.ready) return;
       if (simAnswered) return;
-      const s = SIM_STEPS[simIdx], opt = s.opts[origIdx];
+      const opt = SIM_STEPS[simIdx]?.opts[origIdx], s = SIM_STEPS[simIdx];
+      if (!opt || btnEl.disabled) return;
       simAnswered = true;
       document.querySelectorAll("#simOptions .opt-btn").forEach(b => b.disabled = true);
       btnEl.classList.add(opt.ok ? "ok" : "err");
       const fb = $("simFeedback");
       if (opt.ok) {
         const key = `${difficulty}_${s.id}`;
-        if (!state.completedSims[key]) { state.completedSims[key] = true; progressSession.changed(); addXP(PLATFORM_CONFIG.difficultyXp[difficulty], "Symulator MED.14"); }
+        if (!state.completedSims[key]) { state.completedSims[key] = true; addXP(PLATFORM_CONFIG.difficultyXp[difficulty], "Symulator MED.14"); }
         fb.className = "feedback ok"; fb.textContent = opt.msg;
         $("simNextBtn").style.display = "inline-flex";
       } else {
@@ -622,7 +774,7 @@
         simAnswered = false;
       }
     };
-    window.nextSim = () => { if (!progressSession.ready) return;
+    window.nextSim = () => { if (!progressSession.ready || !simAnswered) return;
       if (simIdx + 1 < SIM_STEPS.length) { simIdx++; renderSim(); }
       else if (simAnswered) { $("simActive").style.display = "none"; $("simSummaryText").textContent = `Liczba błędów: ${simMistakes}. Łącznie masz ${state.xp} XP.`; $("simSummary").style.display = "block"; }
     };
@@ -635,7 +787,7 @@
 
     getDocs(collection(db, "professions")).then(snap => {
       if (!snap.empty) {
-        PROFESSIONS = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+        PROFESSIONS = snap.docs.map(d => ({ ...d.data(), id: d.id }));
         const senior = DEFAULT_PROFESSIONS.find(p => p.id === "spo02");
         if (senior && !PROFESSIONS.some(p => p.id === senior.id || p.code === senior.code)) PROFESSIONS.push(senior);
         for(const c of additionalCourses) if(!PROFESSIONS.some(p=>p.id===c.id||p.code===c.code)) PROFESSIONS.push(c);
@@ -644,7 +796,7 @@
     }).catch(() => {});
 
     function cancelLearning() {
-      clearInterval(examTimer); examTimer=null;examQuestions=[];examIdx=0;examScore=0;
+      stopExam();
       fcQueue=[];fcIdx=0;fcFlipped=false;quizIdx=0;
       simIdx=0;simMistakes=0;simAnswered=false;
       $("simIntro").style.display="block";$("simActive").style.display="none";$("simSummary").style.display="none";
@@ -652,7 +804,10 @@
       $("simFeedback").textContent="";
     }
     const progressSession=new ProgressSession({
-      storage:localStorage,
+      storage: {
+        getItem: key => localStorage.getItem(key),
+        setItem: (key,value) => localStorage.setItem(key,value)
+      },
       activeUid:()=>auth.currentUser?.uid??null,
       read:async uid=>(await getDocFromServer(doc(db,"users",uid))).data()??{},
       commit:(uid,request,isCurrent)=>runTransaction(db,async tx=>{
@@ -694,15 +849,19 @@
     };
     window.addEventListener("online",()=>{if(progressSession.ready)void progressSession.flush();});
     window.addEventListener("beforeunload",e=>{if(progressSession.dirty){e.preventDefault();e.returnValue="";}});
-    let authKnown=false,authBusy=false;
+    let authKnown=false,authBusy=false,authEpoch=0;
     onAuthStateChanged(auth, async (user) => {
+      const epoch = ++authEpoch;
+      $("sendOpinion").disabled = false;
+      $("opText").readOnly = false;
+      $("opTopic").disabled = false;
       authKnown=true;currentUser=user;courseStats={};
       $("opinionAdmin").hidden=true;$("opinionList").replaceChildren();
       $("opText").value="";$("opResult").textContent="";
       $("sendOpinion").hidden=!user;$("opLogin").hidden=!!user;
       if($("opinion").open)$("opinion").close();
       if(user?.getIdTokenResult)user.getIdTokenResult().then(token=>{
-        if(currentUser===user && token.claims.role==="superadmin")$("opinionAdmin").hidden=false;
+        if(epoch===authEpoch && currentUser===user && token.claims.role==="superadmin")$("opinionAdmin").hidden=false;
       }).catch(()=>{});
       const btn=$("authBtn"), badge=$("syncBadge"),pName=$("profileName"),pEmail=$("profileEmail"),pAvatar=$("profileAvatar"),pAuthBtn=$("profileAuthBtn");
       btn.disabled=authBusy;btn.textContent=user?"Wyloguj":"Zaloguj";
@@ -713,8 +872,8 @@
       pAvatar.textContent=(user?.displayName||user?.email||"G").charAt(0).toUpperCase();
       try{
         const url=new URL(user?.photoURL||"");
-        if(url.protocol==="https:"){
-          const img=document.createElement("img");img.src=url.href;img.alt="Avatar";img.referrerPolicy="no-referrer";
+        if(url.origin==="https://lh3.googleusercontent.com" && !url.username && !url.password){
+          const img=document.createElement("img");img.src=url.href;img.alt="";const initial=pAvatar.textContent;img.onerror=()=>{if(img.parentNode===pAvatar)pAvatar.textContent=initial};img.referrerPolicy="no-referrer";
           img.style.cssText="width:100%;height:100%;object-fit:cover";pAvatar.replaceChildren(img);
         }
       }catch{}
@@ -726,8 +885,10 @@
       authBusy=true;$("authBtn").disabled=true;
       try {
         if (currentUser) {
-          document.querySelector("main").inert=true;cancelLearning();renderStudyPanel();
+          document.querySelector("main").inert=true;
+          const user = currentUser;
           if(progressSession.dirty && !(await progressSession.flush()) && !confirm("Zapis nie został potwierdzony. Wylogować się mimo ryzyka utraty niezapisanych zmian?"))return;
+          if (auth.currentUser !== user) return;
           await signOut(auth);showToast("Wylogowano");
         } else { await signInWithPopup(auth, provider); showToast("Zalogowano", "ok"); }
       } catch { showToast("Logowanie lub wylogowanie nie powiodło się", "err"); }
@@ -737,14 +898,16 @@
     $("openOpinion").onclick=()=>{
       $("sendOpinion").hidden=!currentUser;
       $("opLogin").hidden=!!currentUser;
+      $("opText").disabled = !currentUser;
       $("opinion").showModal();
+      $(currentUser ? "opText" : "opLogin").focus();
     };
     $("closeOpinion").onclick=()=>$("opinion").close();
     $("opLogin").onclick=async()=>{if(!currentUser)await window.handleAuthClick()};
     $("opText").oninput=()=>$("opResult").textContent="";
     $("opForm").onsubmit=async e=>{
       e.preventDefault();
-      const user=currentUser, text=$("opText").value.trim(), button=$("sendOpinion");
+      const epoch=authEpoch, user=currentUser, text=$("opText").value.trim(), button=$("sendOpinion");
       if(!user||button.disabled)return;
       if(!text||text.length>1000){$("opResult").textContent="Wpisz treść opinii.";return}
       if(navigator.onLine===false){$("opResult").textContent="Brak internetu. Spróbuj po połączeniu.";return}
@@ -752,17 +915,17 @@
       $("opResult").textContent="Czekam na potwierdzenie zapisu…";
       try{
         await setDoc(doc(db,"users",user.uid),{pilotOpinion:{topic:$("opTopic").value,text,at:serverTimestamp()}},{mergeFields:["pilotOpinion"]});
-        if(currentUser===user){$("opText").value="";$("opResult").textContent="Dziękujemy! Opinia została zapisana."}
-      }catch{if(currentUser===user)$("opResult").textContent="Nie udało się zapisać opinii. Spróbuj ponownie."}
-      finally{button.disabled=false;$("opText").readOnly=false;$("opTopic").disabled=false}
+        if(epoch===authEpoch && currentUser===user){$("opText").value="";$("opResult").textContent="Dziękujemy! Opinia została zapisana."}
+      }catch{if(epoch===authEpoch && currentUser===user)$("opResult").textContent="Nie udało się zapisać opinii. Spróbuj ponownie."}
+      finally{if(epoch===authEpoch){button.disabled=false;$("opText").readOnly=false;$("opTopic").disabled=false}}
     };
     $("loadOpinions").onclick=async()=>{
-      const user=currentUser, box=$("opinionList");
+      const epoch=authEpoch, user=currentUser, box=$("opinionList");
       if(!user||$("opinionAdmin").hidden)return;
       box.textContent="Wczytuję…";
       try{
         const result=await getDocsFromServer(query(collection(db,"users"),orderBy("pilotOpinion.at","desc"),feedbackLimit(50)));
-        if(currentUser!==user)return;
+        if(epoch!==authEpoch || currentUser!==user)return;
         box.replaceChildren();
         for(const row of result.docs){
           const o=row.data().pilotOpinion;
@@ -772,7 +935,7 @@
           body.textContent=o.text.slice(0,1000);item.append(title,body);box.append(item);
         }
         if(!box.childElementCount)box.textContent="Nie ma jeszcze opinii.";
-      }catch{if(currentUser===user)box.textContent="Nie udało się pobrać opinii."}
+      }catch{if(epoch===authEpoch && currentUser===user)box.textContent="Nie udało się pobrać opinii."}
     };
     if(typeof ResizeObserver!=="undefined"){
       const bar=document.querySelector(".topbar nav");
@@ -780,60 +943,6 @@
     }
     buildFlashcardQueue(); renderPills(); renderDailyPlan(); updateUI();
   </script>
-  <script>
-    // PWA niezależne od inicjalizacji Firebase, również gdy CDN jest niedostępny.
-    (() => {
-      const button = document.getElementById("installNaukaPRO");
-      const help = document.getElementById("appInstallHelp");
-      let installPrompt = null;
-      const isStandalone = () => window.matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
-      const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
-      function updateInstallState() {
-        if (!button || !help) return;
-        if (isStandalone()) {
-          button.hidden = true;
-          help.textContent = "NaukaPRO jest już uruchomiona jako aplikacja.";
-        } else if (installPrompt) {
-          button.hidden = false;
-          help.textContent = "Możesz dodać NaukaPRO bezpośrednio do ekranu głównego.";
-        } else if (isIOS) {
-          button.hidden = false;
-          help.textContent = "Na iPhonie i iPadzie użyj Udostępnij → Dodaj do ekranu początkowego.";
-        } else {
-          button.hidden = false;
-          help.textContent = "Jeśli przeglądarka obsługuje instalację, znajdziesz ją również w menu przeglądarki.";
-        }
-      }
-      window.addEventListener("beforeinstallprompt", (event) => {
-        event.preventDefault();
-        installPrompt = event;
-        updateInstallState();
-      });
-      window.addEventListener("appinstalled", () => { installPrompt = null; updateInstallState(); });
-      button?.addEventListener("click", async () => {
-        if (isStandalone()) return;
-        if (installPrompt) {
-          const prompt = installPrompt;
-          installPrompt = null;
-          try { await prompt.prompt(); await prompt.userChoice; } catch (_) {}
-          updateInstallState();
-          return;
-        }
-        help.textContent = isIOS
-          ? "Safari: stuknij Udostępnij → Dodaj do ekranu początkowego."
-          : "Otwórz menu przeglądarki (⋮) i wybierz Zainstaluj aplikację lub Dodaj do ekranu głównego. Jeśli nie ma takiej opcji, spróbuj w Chrome.";
-      });
-      updateInstallState();
-      if ("serviceWorker" in navigator && location.protocol === "https:") {
-        window.addEventListener("load", () => {
-          navigator.serviceWorker.register("./sw.js", { scope: "./" })
-            .catch((error) => console.warn("NaukaPRO: rejestracja Service Workera nie powiodła się", error));
-        });
-      }
-    })();
-  </script>
+  <script src="./src/pwa.js"></script>
 </body>
 </html>
-
-
-

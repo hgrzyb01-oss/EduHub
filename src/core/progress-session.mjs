@@ -1,3 +1,4 @@
+import { PLATFORM_CONFIG } from "./config.js";
 import { DEFAULT_PLAN, FLASHCARDS, SIM_STEPS } from "../brands/medical/data.js";
 import { todayStr } from "./utils.js";
 
@@ -49,8 +50,15 @@ function diffRows(base,local,remote,key) {
 export function reconcileProgress(base,local,remote,day=todayStr()) {
   const b=normalizeProgress(base,day),l=normalizeProgress(local,day),r=normalizeProgress(remote,day);
   // Preserve changes from both devices; XP is a monotonic cumulative counter, not a balance.
-  r.xp=count(r.xp+Math.max(0,l.xp-b.xp));
-  r.dailyXP.amount=count(r.dailyXP.amount+Math.max(0,l.dailyXP.amount-b.dailyXP.amount));
+  // A concurrent device may already have earned the same one-time reward.
+  let duplicateXP = 0;
+  for (const key of Object.keys(l.completedSims)) {
+    if (!b.completedSims[key] && r.completedSims[key]) {
+      duplicateXP += PLATFORM_CONFIG.difficultyXp[key.split("_")[0]];
+    }
+  }
+  r.xp=count(r.xp+Math.max(0,l.xp-b.xp-duplicateXP));
+  r.dailyXP.amount=count(r.dailyXP.amount+Math.max(0,l.dailyXP.amount-b.dailyXP.amount-duplicateXP));
   if(l.streakData.lastDate>r.streakData.lastDate || (l.streakData.lastDate===r.streakData.lastDate&&l.streakData.count>r.streakData.count))r.streakData=l.streakData;
   r.completedSims=diffMap(b.completedSims,l.completedSims,r.completedSims);
   r.cardMastery=diffMap(b.cardMastery,l.cardMastery,r.cardMastery);

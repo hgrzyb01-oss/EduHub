@@ -107,3 +107,11 @@ test("malformed fields normalized, canonical plan, injected content escaped",()=
  assert.ok(!s.dailyPlan.tasks[0].text.includes("<"));assert.ok(escapeText(s.historyLog[0].time).includes("&lt;"));
  assert.ok(!escapeText(s.wrongAnswers[0].q).includes("<"));
 });
+test("two devices earn a simulation once while independent exam XP survives",()=>{
+ const base=fresh({xp:100});
+ const result=planProgressWrite({expected:0,base,day:day(),
+   local:fresh({xp:150,completedSims:{standard_s1:true},dailyXP:{date:day(),amount:50}}),
+   remote:fresh({xp:130,completedSims:{standard_s1:true},dailyXP:{date:day(),amount:30}})});
+ assert.equal(result.state.xp,150);
+ assert.equal(result.state.dailyXP.amount,50);
+});
