@@ -1,12 +1,13 @@
 // NaukaPRO PWA: tylko zasoby z tej samej domeny, nigdy Firebase Auth / API.
-const CACHE_NAME = "naukapro-shell-v3";
+const CACHE_NAME = "naukapro-shell-v4";
 const OFFLINE_PAGE = "./offline.html";
 const STATIC_ASSETS = [
   "./", "./index.html", OFFLINE_PAGE, "./manifest.json",
   "./assets/naukapro.svg", "./assets/icon-192.png",
   "./assets/icon-512.png", "./assets/icon-maskable-512.png",
   "./assets/apple-touch-icon.png", "./assets/styles/tokens.css",
-  "./assets/styles/layout.css", "./assets/styles/catalog-b.css",
+  "./assets/styles/layout.css?v=5", "./assets/styles/catalog-b.css?v=13",
+  "./src/app.js", "./assets/books.svg",
   "./src/core/config.js", "./src/core/utils.js",
   "./src/core/store.js", "./src/core/progress-session.mjs", "./src/core/logger.js",
   "./src/core/auth.js", "./src/brands/medical/data.js"
@@ -36,7 +37,7 @@ self.addEventListener("fetch", (event) => {
   if (request.method !== "GET") return;
   const url = new URL(request.url);
   // Nie przechwytuj zewnętrznych usług, logowania ani Firebase.
-  if (url.origin !== self.location.origin || url.pathname.endsWith("/sw.js")) return;
+  if (url.origin !== self.location.origin || url.pathname.endsWith("/sw.js") || url.pathname.startsWith("/__/")) return;
 
   if (request.mode === "navigate") {
     event.respondWith(
