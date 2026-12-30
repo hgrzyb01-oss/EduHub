@@ -1,0 +1,2202 @@
+{
+  "qualification": "INF.04",
+  "status": "draft",
+  "questions": [
+    {
+      "id": "inf04-q1",
+      "topic": "Algorytmy",
+      "question": "Co oznacza złożoność O(n)?",
+      "options": [
+        "Czas jest zawsze stały",
+        "Czas rośnie liniowo z rozmiarem danych",
+        "Czas rośnie wykładniczo"
+      ],
+      "correct": 1,
+      "explanation": "Przejście po n elementach wykonuje proporcjonalną liczbę operacji."
+    },
+    {
+      "id": "inf04-q2",
+      "topic": "Algorytmy",
+      "question": "Jaki warunek wymaga wyszukiwanie binarne w tablicy?",
+      "options": [
+        "Nieparzysta długość",
+        "Wyłącznie liczby dodatnie",
+        "Uporządkowane dane"
+      ],
+      "correct": 2,
+      "explanation": "Algorytm odrzuca połowę zakresu na podstawie uporządkowania."
+    },
+    {
+      "id": "inf04-q3",
+      "topic": "Struktury danych",
+      "question": "Która struktura działa według LIFO?",
+      "options": [
+        "Stos",
+        "Kolejka FIFO",
+        "Zbiór"
+      ],
+      "correct": 0,
+      "explanation": "Ostatni dodany element stosu jest zdejmowany pierwszy."
+    },
+    {
+      "id": "inf04-q4",
+      "topic": "Struktury danych",
+      "question": "Która struktura obsługuje FIFO?",
+      "options": [
+        "Stos",
+        "Kolejka",
+        "Drzewo binarne"
+      ],
+      "correct": 1,
+      "explanation": "Pierwszy dodany element opuszcza kolejkę pierwszy."
+    },
+    {
+      "id": "inf04-q5",
+      "topic": "OOP",
+      "question": "Czym jest instancja klasy?",
+      "options": [
+        "Komentarzem",
+        "Interfejsem",
+        "Obiektem"
+      ],
+      "correct": 2,
+      "explanation": "Obiekt jest konkretnym egzemplarzem klasy."
+    },
+    {
+      "id": "inf04-q6",
+      "topic": "OOP",
+      "question": "Co zapewnia enkapsulacja?",
+      "options": [
+        "Kontrolowany dostęp do stanu",
+        "Automatyczne sortowanie danych",
+        "Usunięcie wszystkich metod"
+      ],
+      "correct": 0,
+      "explanation": "Stan obiektu można chronić i modyfikować przez określone metody."
+    },
+    {
+      "id": "inf04-q7",
+      "topic": "OOP",
+      "question": "Co umożliwia polimorfizm?",
+      "options": [
+        "Wyłącznie jedną klasę w projekcie",
+        "Różne implementacje wspólnego kontraktu",
+        "Brak metod w obiektach"
+      ],
+      "correct": 1,
+      "explanation": "Wspólny interfejs może mieć różne implementacje."
+    },
+    {
+      "id": "inf04-q8",
+      "topic": "Testowanie",
+      "question": "Co sprawdza test jednostkowy?",
+      "options": [
+        "Wyłącznie wygląd ekranu",
+        "Całą infrastrukturę produkcyjną",
+        "Mały fragment logiki"
+      ],
+      "correct": 2,
+      "explanation": "Test jednostkowy izoluje niewielką jednostkę kodu."
+    },
+    {
+      "id": "inf04-q9",
+      "topic": "Testowanie",
+      "question": "Co sprawdza test integracyjny?",
+      "options": [
+        "Współpracę komponentów",
+        "Wyłącznie nazwy zmiennych",
+        "Tylko składnię komentarzy"
+      ],
+      "correct": 0,
+      "explanation": "Test integracyjny wykrywa problemy na styku komponentów."
+    },
+    {
+      "id": "inf04-q10",
+      "topic": "Testowanie",
+      "question": "Co jest przykładem wartości brzegowej dla zakresu 1–100?",
+      "options": [
+        "45",
+        "100",
+        "67"
+      ],
+      "correct": 1,
+      "explanation": "Wartość 100 znajduje się na granicy dozwolonego zakresu."
+    },
+    {
+      "id": "inf04-q11",
+      "topic": "Aplikacje",
+      "question": "Co powinien robić interfejs podczas długiej operacji?",
+      "options": [
+        "Usuwać dane użytkownika",
+        "Blokować wszystkie zdarzenia",
+        "Pozostać responsywny"
+      ],
+      "correct": 2,
+      "explanation": "Operacje asynchroniczne pozwalają zachować responsywność."
+    },
+    {
+      "id": "inf04-q12",
+      "topic": "Aplikacje",
+      "question": "Dlaczego oddzielamy logikę od widoku?",
+      "options": [
+        "Aby ułatwić testowanie i utrzymanie",
+        "Aby uniemożliwić ponowne użycie kodu",
+        "Aby wymusić jedną rozdzielczość"
+      ],
+      "correct": 0,
+      "explanation": "Rozdzielenie odpowiedzialności ogranicza zależności."
+    },
+    {
+      "id": "inf04-q13",
+      "topic": "Algorytmy",
+      "question": "Ile porównań potrzeba do znalezienia maksimum w tablicy 8 elementów?",
+      "options": [
+        "8",
+        "7",
+        "16"
+      ],
+      "correct": 1,
+      "explanation": "Pierwszy element jest kandydatem, pozostałe siedem porównujemy."
+    },
+    {
+      "id": "inf04-q14",
+      "topic": "Algorytmy",
+      "question": "Jaka jest typowa złożoność wyszukiwania binarnego?",
+      "options": [
+        "O(n)",
+        "O(n²)",
+        "O(log n)"
+      ],
+      "correct": 2,
+      "explanation": "Każdy krok zmniejsza zakres mniej więcej o połowę."
+    },
+    {
+      "id": "inf04-q15",
+      "topic": "Algorytmy",
+      "question": "Co musi posiadać poprawna rekurencja?",
+      "options": [
+        "Warunek zakończenia",
+        "Globalną tablicę",
+        "Dwie pętle"
+      ],
+      "correct": 0,
+      "explanation": "Warunek bazowy zatrzymuje kolejne wywołania."
+    },
+    {
+      "id": "inf04-q16",
+      "topic": "Algorytmy",
+      "question": "Co zwróci 17 % 5?",
+      "options": [
+        "3",
+        "2",
+        "5"
+      ],
+      "correct": 1,
+      "explanation": "Operator modulo zwraca resztę z dzielenia."
+    },
+    {
+      "id": "inf04-q17",
+      "topic": "Struktury danych",
+      "question": "Jaka struktura przechowuje pary klucz–wartość?",
+      "options": [
+        "Kolejka",
+        "Stos",
+        "Mapa"
+      ],
+      "correct": 2,
+      "explanation": "Mapa umożliwia odczyt wartości według klucza."
+    },
+    {
+      "id": "inf04-q18",
+      "topic": "Struktury danych",
+      "question": "Która struktura przechowuje unikalne wartości?",
+      "options": [
+        "Zbiór",
+        "Lista",
+        "Kolejka"
+      ],
+      "correct": 0,
+      "explanation": "Zbiór nie przechowuje duplikatów."
+    },
+    {
+      "id": "inf04-q19",
+      "topic": "OOP",
+      "question": "Do czego służy konstruktor?",
+      "options": [
+        "Usuwania klasy",
+        "Inicjalizacji obiektu",
+        "Sortowania metod"
+      ],
+      "correct": 1,
+      "explanation": "Konstruktor przygotowuje stan nowej instancji."
+    },
+    {
+      "id": "inf04-q20",
+      "topic": "OOP",
+      "question": "Co opisuje interfejs?",
+      "options": [
+        "Wartość zmiennej",
+        "Adres pliku",
+        "Kontrakt zachowania"
+      ],
+      "correct": 2,
+      "explanation": "Interfejs określa wymagane operacje."
+    },
+    {
+      "id": "inf04-q21",
+      "topic": "OOP",
+      "question": "Co oznacza kompozycja obiektów?",
+      "options": [
+        "Budowanie obiektu z innych obiektów",
+        "Kopiowanie kodu metod",
+        "Usuwanie zależności"
+      ],
+      "correct": 0,
+      "explanation": "Kompozycja modeluje relację posiadania."
+    },
+    {
+      "id": "inf04-q22",
+      "topic": "Testowanie",
+      "question": "Co sprawdza test regresji?",
+      "options": [
+        "Wyłącznie szybkość sieci",
+        "Czy wcześniejsze funkcje nadal działają",
+        "Tylko nowe komentarze"
+      ],
+      "correct": 1,
+      "explanation": "Test regresji wykrywa usterki w istniejącym zachowaniu."
+    },
+    {
+      "id": "inf04-q23",
+      "topic": "Testowanie",
+      "question": "Co oznacza asercja w teście?",
+      "options": [
+        "Uruchomienie kompilatora",
+        "Zapis logu do pliku",
+        "Sprawdzenie oczekiwanego warunku"
+      ],
+      "correct": 2,
+      "explanation": "Asercja porównuje rzeczywisty stan z oczekiwaniem."
+    },
+    {
+      "id": "inf04-q24",
+      "topic": "Testowanie",
+      "question": "Czym jest mock?",
+      "options": [
+        "Kontrolowany zastępnik zależności",
+        "Kopia bazy produkcyjnej",
+        "Rodzaj pętli"
+      ],
+      "correct": 0,
+      "explanation": "Mock pozwala testować interakcje bez rzeczywistej zależności."
+    },
+    {
+      "id": "inf04-q25",
+      "topic": "Aplikacje",
+      "question": "Co oznacza zdarzenie click?",
+      "options": [
+        "Zamknięcie bazy danych",
+        "Aktywację elementu przez kliknięcie",
+        "Kompilację programu"
+      ],
+      "correct": 1,
+      "explanation": "Obsługa zdarzeń reaguje na działania użytkownika."
+    },
+    {
+      "id": "inf04-q26",
+      "topic": "Aplikacje",
+      "question": "Dlaczego walidujemy dane wejściowe?",
+      "options": [
+        "Aby zwiększyć rozmiar pliku",
+        "Aby ukrywać błędy",
+        "Aby odrzucać niepoprawne wartości"
+      ],
+      "correct": 2,
+      "explanation": "Walidacja chroni logikę przed niedozwolonymi danymi."
+    },
+    {
+      "id": "inf04-q27",
+      "topic": "Aplikacje",
+      "question": "Co oznacza tryb offline?",
+      "options": [
+        "Działanie bez połączenia sieciowego",
+        "Brak interfejsu",
+        "Brak pamięci urządzenia"
+      ],
+      "correct": 0,
+      "explanation": "Aplikacja może korzystać z lokalnych danych."
+    },
+    {
+      "id": "inf04-q28",
+      "topic": "Narzędzia",
+      "question": "Do czego służy Git commit?",
+      "options": [
+        "Usunięcia repozytorium",
+        "Zapisania migawki zmian",
+        "Uruchomienia serwera"
+      ],
+      "correct": 1,
+      "explanation": "Commit utrwala stan projektu wraz z metadanymi."
+    },
+    {
+      "id": "inf04-q29",
+      "topic": "Narzędzia",
+      "question": "Co oznacza konflikt scalania?",
+      "options": [
+        "Kod jest zawsze poprawny",
+        "Repozytorium nie istnieje",
+        "Zmiany wymagają uzgodnienia"
+      ],
+      "correct": 2,
+      "explanation": "Git nie potrafi automatycznie połączyć niektórych zmian."
+    },
+    {
+      "id": "inf04-q30",
+      "topic": "Narzędzia",
+      "question": "Do czego służy debugger?",
+      "options": [
+        "Analizy wykonania programu",
+        "Projektowania ikon",
+        "Szyfrowania dysku"
+      ],
+      "correct": 0,
+      "explanation": "Debugger pozwala śledzić stan i przebieg wykonania."
+    },
+    {
+      "id": "inf04-q31",
+      "topic": "Bezpieczeństwo",
+      "question": "Gdzie należy sprawdzać uprawnienia do danych serwera?",
+      "options": [
+        "Tylko w CSS",
+        "Po stronie serwera",
+        "Tylko w nazwie przycisku"
+      ],
+      "correct": 1,
+      "explanation": "Ukrycie elementu interfejsu nie stanowi kontroli dostępu."
+    },
+    {
+      "id": "inf04-q32",
+      "topic": "Bezpieczeństwo",
+      "question": "Jak ograniczyć ryzyko SQL injection?",
+      "options": [
+        "Ukrywać formularz",
+        "Sklejać tekst zapytania",
+        "Stosować zapytania parametryzowane"
+      ],
+      "correct": 2,
+      "explanation": "Parametry oddzielają dane od składni SQL."
+    },
+    {
+      "id": "inf04-q33",
+      "topic": "Algorytmy",
+      "question": "Co zwraca funkcja silnia dla argumentu 0?",
+      "options": [
+        "1",
+        "0",
+        "-1"
+      ],
+      "correct": 0,
+      "explanation": "Z definicji 0! = 1."
+    },
+    {
+      "id": "inf04-q34",
+      "topic": "Algorytmy",
+      "question": "Ile elementów ma tablica o indeksach od 0 do 9?",
+      "options": [
+        "9",
+        "10",
+        "11"
+      ],
+      "correct": 1,
+      "explanation": "Liczba indeksów wynosi 9−0+1."
+    },
+    {
+      "id": "inf04-q35",
+      "topic": "Algorytmy",
+      "question": "Jaki jest najgorszy przypadek sortowania bąbelkowego?",
+      "options": [
+        "O(1)",
+        "O(log n)",
+        "O(n²)"
+      ],
+      "correct": 2,
+      "explanation": "Zagnieżdżone przebiegi wykonują kwadratową liczbę porównań."
+    },
+    {
+      "id": "inf04-q36",
+      "topic": "Algorytmy",
+      "question": "Co oznacza stabilne sortowanie?",
+      "options": [
+        "Zachowuje kolejność elementów o równych kluczach",
+        "Nie używa pamięci",
+        "Zawsze działa liniowo"
+      ],
+      "correct": 0,
+      "explanation": "Stabilność dotyczy względnej kolejności równych kluczy."
+    },
+    {
+      "id": "inf04-q37",
+      "topic": "Algorytmy",
+      "question": "Co robi instrukcja break w pętli?",
+      "options": [
+        "Restartuje program",
+        "Kończy najbliższą pętlę",
+        "Pomija tylko bieżącą iterację"
+      ],
+      "correct": 1,
+      "explanation": "Break opuszcza pętlę; continue pomija iterację."
+    },
+    {
+      "id": "inf04-q38",
+      "topic": "Struktury danych",
+      "question": "Która operacja stosu dodaje element?",
+      "options": [
+        "peek",
+        "pop",
+        "push"
+      ],
+      "correct": 2,
+      "explanation": "Push dodaje, pop usuwa, peek odczytuje wierzchołek."
+    },
+    {
+      "id": "inf04-q39",
+      "topic": "OOP",
+      "question": "Czym jest przeciążanie metod w C#?",
+      "options": [
+        "Metody o tej samej nazwie i różnych parametrach",
+        "Usuwanie metod bazowych",
+        "Zmiana nazwy klasy"
+      ],
+      "correct": 0,
+      "explanation": "Kompilator wybiera przeciążenie na podstawie argumentów."
+    },
+    {
+      "id": "inf04-q40",
+      "topic": "OOP",
+      "question": "Co oznacza klasa abstrakcyjna w C#?",
+      "options": [
+        "Nie może zawierać metod",
+        "Nie można bezpośrednio utworzyć jej instancji",
+        "Musi być klasą statyczną"
+      ],
+      "correct": 1,
+      "explanation": "Klasa abstrakcyjna może stanowić podstawę klas pochodnych."
+    },
+    {
+      "id": "inf04-q41",
+      "topic": "OOP",
+      "question": "Co oznacza private w C#?",
+      "options": [
+        "Automatyczne szyfrowanie",
+        "Dostęp z każdego projektu",
+        "Dostęp ograniczony do typu deklarującego"
+      ],
+      "correct": 2,
+      "explanation": "Modyfikator ogranicza dostęp do członka typu."
+    },
+    {
+      "id": "inf04-q42",
+      "topic": "Testowanie",
+      "question": "Co oznacza test negatywny?",
+      "options": [
+        "Sprawdza reakcję na niepoprawne dane",
+        "Zawsze kończy się niepowodzeniem",
+        "Pomija walidację"
+      ],
+      "correct": 0,
+      "explanation": "Oczekiwanym wynikiem może być prawidłowe odrzucenie danych."
+    },
+    {
+      "id": "inf04-q43",
+      "topic": "Testowanie",
+      "question": "Co powinien zawierać raport błędu?",
+      "options": [
+        "Tylko nazwisko autora",
+        "Kroki odtworzenia i oczekiwany oraz rzeczywisty wynik",
+        "Wyłącznie numer wersji"
+      ],
+      "correct": 1,
+      "explanation": "Opis umożliwia odtworzenie i diagnozę problemu."
+    },
+    {
+      "id": "inf04-q44",
+      "topic": "Aplikacje",
+      "question": "Do czego służy format JSON?",
+      "options": [
+        "Szyfrowania haseł",
+        "Kompilowania kodu maszynowego",
+        "Wymiany danych strukturalnych"
+      ],
+      "correct": 2,
+      "explanation": "JSON reprezentuje między innymi obiekty i tablice."
+    },
+    {
+      "id": "inf04-q45",
+      "topic": "Aplikacje",
+      "question": "Co oznacza wyjątek w programie?",
+      "options": [
+        "Zdarzenie zakłócające normalny przebieg wykonania",
+        "Każdy komentarz",
+        "Prawidłowy wynik każdej funkcji"
+      ],
+      "correct": 0,
+      "explanation": "Wyjątki mogą być obsługiwane przez mechanizmy try/catch."
+    },
+    {
+      "id": "inf04-q46",
+      "topic": "Aplikacje",
+      "question": "Co oznacza dostępność interfejsu?",
+      "options": [
+        "Wyłącznie dostęp przez Wi-Fi",
+        "Możliwość korzystania przez osoby o różnych potrzebach",
+        "Brak tekstu na ekranie"
+      ],
+      "correct": 1,
+      "explanation": "Dostępność obejmuje m.in. czytelność i obsługę klawiaturą."
+    },
+    {
+      "id": "inf04-q47",
+      "topic": "Aplikacje",
+      "question": "Co powinno nastąpić po błędzie zapisu danych?",
+      "options": [
+        "Bezwarunkowe usunięcie danych",
+        "Fałszywe potwierdzenie sukcesu",
+        "Informacja o błędzie i możliwość ponowienia"
+      ],
+      "correct": 2,
+      "explanation": "Interfejs nie powinien informować o sukcesie bez potwierdzenia."
+    },
+    {
+      "id": "inf04-q48",
+      "topic": "Narzędzia",
+      "question": "Do czego służy git diff?",
+      "options": [
+        "Wyświetlania różnic między wersjami",
+        "Tworzenia konta GitHub",
+        "Kompilowania aplikacji"
+      ],
+      "correct": 0,
+      "explanation": "Diff pokazuje zmiany w treści plików."
+    },
+    {
+      "id": "inf04-q49",
+      "topic": "Narzędzia",
+      "question": "Co oznacza refaktoryzacja?",
+      "options": [
+        "Dodanie dowolnej funkcji",
+        "Zmiana struktury kodu bez zmiany oczekiwanego zachowania",
+        "Usunięcie wszystkich testów"
+      ],
+      "correct": 1,
+      "explanation": "Refaktoryzacja poprawia jakość wewnętrzną kodu."
+    },
+    {
+      "id": "inf04-q50",
+      "topic": "Bezpieczeństwo",
+      "question": "Jak przechowywać hasła użytkowników?",
+      "options": [
+        "W publicznym pliku JSON",
+        "Jako zwykły tekst",
+        "Z użyciem odpowiedniej funkcji haszującej z solą"
+      ],
+      "correct": 2,
+      "explanation": "Dedykowane funkcje takie jak Argon2id utrudniają odzyskanie haseł."
+    },
+    {
+      "id": "inf04-q51",
+      "topic": "Bezpieczeństwo",
+      "question": "Co oznacza zasada najmniejszych uprawnień?",
+      "options": [
+        "Przyznawanie tylko potrzebnych uprawnień",
+        "Każdy jest administratorem",
+        "Brak kontroli dostępu"
+      ],
+      "correct": 0,
+      "explanation": "Ograniczenie uprawnień zmniejsza skutki błędów i nadużyć."
+    },
+    {
+      "id": "inf04-q52",
+      "topic": "Bezpieczeństwo",
+      "question": "Dlaczego nie umieszcza się tajnych kluczy serwera w kodzie klienta?",
+      "options": [
+        "Klucze blokują CSS",
+        "Użytkownik może odczytać kod klienta",
+        "Przeglądarka nie obsługuje tekstu"
+      ],
+      "correct": 1,
+      "explanation": "Sekrety serwerowe muszą pozostać poza publicznym kodem."
+    },
+    {
+      "id": "inf04-q53",
+      "topic": "Algorytmy",
+      "question": "Co zwraca 9 / 2 przy dzieleniu dwóch int w C#?",
+      "options": [
+        "5",
+        "4.5",
+        "4"
+      ],
+      "correct": 2,
+      "explanation": "Dzielenie całkowite odrzuca część ułamkową."
+    },
+    {
+      "id": "inf04-q54",
+      "topic": "Algorytmy",
+      "question": "Co oznacza operator && w C#?",
+      "options": [
+        "Koniunkcję logiczną",
+        "Alternatywę logiczną",
+        "Negację"
+      ],
+      "correct": 0,
+      "explanation": "Wynik jest prawdziwy, gdy oba warunki są prawdziwe."
+    },
+    {
+      "id": "inf04-q55",
+      "topic": "Algorytmy",
+      "question": "Ile razy wykona się for(int i=0;i<5;i++)?",
+      "options": [
+        "4",
+        "5",
+        "6"
+      ],
+      "correct": 1,
+      "explanation": "Indeksy przebiegu to 0,1,2,3,4."
+    },
+    {
+      "id": "inf04-q56",
+      "topic": "Algorytmy",
+      "question": "Co oznacza O(1)?",
+      "options": [
+        "Jedną zmienną",
+        "Jedną sekundę",
+        "Stały koszt względem rozmiaru wejścia"
+      ],
+      "correct": 2,
+      "explanation": "Koszt asymptotyczny nie zależy od n."
+    },
+    {
+      "id": "inf04-q57",
+      "topic": "Algorytmy",
+      "question": "Jaki jest wynik 2 + 3 * 4?",
+      "options": [
+        "14",
+        "20",
+        "24"
+      ],
+      "correct": 0,
+      "explanation": "Mnożenie ma wyższy priorytet niż dodawanie."
+    },
+    {
+      "id": "inf04-q58",
+      "topic": "Struktury danych",
+      "question": "Co reprezentuje węzeł listy jednokierunkowej?",
+      "options": [
+        "Wyłącznie indeks tablicy",
+        "Dane i odwołanie do następnego węzła",
+        "Całą bazę danych"
+      ],
+      "correct": 1,
+      "explanation": "Odwołania łączą kolejne węzły."
+    },
+    {
+      "id": "inf04-q59",
+      "topic": "Struktury danych",
+      "question": "Co oznacza korzeń drzewa?",
+      "options": [
+        "Ostatni element kolejki",
+        "Każdy liść",
+        "Węzeł bez rodzica"
+      ],
+      "correct": 2,
+      "explanation": "Korzeń jest punktem początkowym drzewa."
+    },
+    {
+      "id": "inf04-q60",
+      "topic": "Struktury danych",
+      "question": "Co oznacza liść drzewa?",
+      "options": [
+        "Węzeł bez dzieci",
+        "Węzeł bez danych",
+        "Każdy korzeń"
+      ],
+      "correct": 0,
+      "explanation": "Liść nie ma potomków bezpośrednich."
+    },
+    {
+      "id": "inf04-q61",
+      "topic": "OOP",
+      "question": "Co oznacza static dla metody C#?",
+      "options": [
+        "Metoda jest prywatna",
+        "Metoda należy do typu",
+        "Metoda zawsze zwraca zero"
+      ],
+      "correct": 1,
+      "explanation": "Nie wymaga instancji typu."
+    },
+    {
+      "id": "inf04-q62",
+      "topic": "OOP",
+      "question": "Co oznacza override w C#?",
+      "options": [
+        "Deklarację stałej",
+        "Przeciążenie konstruktora",
+        "Nadpisanie odziedziczonej metody wirtualnej"
+      ],
+      "correct": 2,
+      "explanation": "Override dostarcza implementację metody bazowej."
+    },
+    {
+      "id": "inf04-q63",
+      "topic": "OOP",
+      "question": "Do czego służy get we właściwości C#?",
+      "options": [
+        "Odczytu wartości",
+        "Usuwania obiektu",
+        "Deklaracji pętli"
+      ],
+      "correct": 0,
+      "explanation": "Accessor get zwraca wartość właściwości."
+    },
+    {
+      "id": "inf04-q64",
+      "topic": "OOP",
+      "question": "Co oznacza dziedziczenie?",
+      "options": [
+        "Kopiowanie pliku projektu",
+        "Tworzenie typu na podstawie typu bazowego",
+        "Sortowanie obiektów"
+      ],
+      "correct": 1,
+      "explanation": "Typ pochodny może rozszerzać zachowanie bazowego."
+    },
+    {
+      "id": "inf04-q65",
+      "topic": "Testowanie",
+      "question": "Co oznacza pokrycie instrukcji?",
+      "options": [
+        "Odsetek poprawnych komentarzy",
+        "Liczbę plików projektu",
+        "Odsetek instrukcji wykonanych przez testy"
+      ],
+      "correct": 2,
+      "explanation": "Pokrycie nie gwarantuje braku błędów."
+    },
+    {
+      "id": "inf04-q66",
+      "topic": "Testowanie",
+      "question": "Co sprawdza test akceptacyjny?",
+      "options": [
+        "Zgodność z wymaganiami użytkownika",
+        "Wyłącznie składnię",
+        "Tylko rozmiar pliku"
+      ],
+      "correct": 0,
+      "explanation": "Test ocenia spełnienie kryteriów akceptacji."
+    },
+    {
+      "id": "inf04-q67",
+      "topic": "Testowanie",
+      "question": "Co oznacza test parametryzowany?",
+      "options": [
+        "Test bez oczekiwań",
+        "Ten sam test z różnymi danymi",
+        "Test wyłącznie ręczny"
+      ],
+      "correct": 1,
+      "explanation": "Zestawy danych pozwalają sprawdzić wiele przypadków."
+    },
+    {
+      "id": "inf04-q68",
+      "topic": "Aplikacje",
+      "question": "Co oznacza MVC?",
+      "options": [
+        "Mapa, wartość, cykl",
+        "Moduł, wersja, kompilator",
+        "Model, widok, kontroler"
+      ],
+      "correct": 2,
+      "explanation": "Wzorzec rozdziela dane, prezentację i sterowanie."
+    },
+    {
+      "id": "inf04-q69",
+      "topic": "Aplikacje",
+      "question": "Do czego służy SQLite?",
+      "options": [
+        "Lokalnej relacyjnej bazy danych",
+        "Renderowania grafiki 3D",
+        "Kompilacji C#"
+      ],
+      "correct": 0,
+      "explanation": "SQLite działa jako osadzony silnik bazodanowy."
+    },
+    {
+      "id": "inf04-q70",
+      "topic": "Aplikacje",
+      "question": "Co oznacza responsywny układ?",
+      "options": [
+        "Stałą szerokość 1920 px",
+        "Dostosowanie do rozmiaru ekranu",
+        "Brak przewijania zawsze"
+      ],
+      "correct": 1,
+      "explanation": "Układ reaguje na dostępną przestrzeń."
+    },
+    {
+      "id": "inf04-q71",
+      "topic": "Aplikacje",
+      "question": "Co oznacza serializacja?",
+      "options": [
+        "Zmiana hasła",
+        "Usunięcie danych",
+        "Przekształcenie danych do formatu zapisu lub przesłania"
+      ],
+      "correct": 2,
+      "explanation": "Serializacja umożliwia zapis i odtworzenie struktury."
+    },
+    {
+      "id": "inf04-q72",
+      "topic": "Narzędzia",
+      "question": "Co robi git status?",
+      "options": [
+        "Pokazuje stan katalogu roboczego",
+        "Publikuje stronę",
+        "Usuwa gałąź"
+      ],
+      "correct": 0,
+      "explanation": "Informuje o zmianach i plikach oczekujących na commit."
+    },
+    {
+      "id": "inf04-q73",
+      "topic": "Narzędzia",
+      "question": "Do czego służy breakpoint?",
+      "options": [
+        "Usunięcia wyjątku",
+        "Zatrzymania wykonania w wybranym miejscu",
+        "Zmiany języka kodu"
+      ],
+      "correct": 1,
+      "explanation": "Punkt przerwania umożliwia analizę stanu programu."
+    },
+    {
+      "id": "inf04-q74",
+      "topic": "Bezpieczeństwo",
+      "question": "Co zapewnia HTTPS w typowym połączeniu?",
+      "options": [
+        "Automatyczne kopie zapasowe",
+        "Brak wszystkich błędów aplikacji",
+        "Szyfrowanie transmisji i uwierzytelnienie serwera"
+      ],
+      "correct": 2,
+      "explanation": "TLS chroni transmisję, ale nie zastępuje zabezpieczeń aplikacji."
+    },
+    {
+      "id": "inf04-q75",
+      "topic": "Bezpieczeństwo",
+      "question": "Co oznacza uwierzytelnianie?",
+      "options": [
+        "Weryfikację tożsamości",
+        "Przydzielanie wszystkich uprawnień",
+        "Kompresję danych"
+      ],
+      "correct": 0,
+      "explanation": "Autoryzacja jest osobnym sprawdzeniem uprawnień."
+    },
+    {
+      "id": "inf04-q76",
+      "topic": "Bezpieczeństwo",
+      "question": "Co należy zrobić z danymi z niezaufanego źródła?",
+      "options": [
+        "Zawsze wykonywać jako kod",
+        "Walidować przed użyciem",
+        "Zapisywać bez sprawdzania"
+      ],
+      "correct": 1,
+      "explanation": "Dane wejściowe mogą być błędne lub złośliwe."
+    },
+    {
+      "id": "inf04-q77",
+      "topic": "Algorytmy",
+      "question": "Co zwraca Math.Abs(-7) w C#?",
+      "options": [
+        "0",
+        "-7",
+        "7"
+      ],
+      "correct": 2,
+      "explanation": "Wartość bezwzględna liczby -7 wynosi 7."
+    },
+    {
+      "id": "inf04-q78",
+      "topic": "Algorytmy",
+      "question": "Co oznacza operator !=?",
+      "options": [
+        "Nierówność",
+        "Przypisanie",
+        "Koniunkcję"
+      ],
+      "correct": 0,
+      "explanation": "Porównuje, czy operandy są różne."
+    },
+    {
+      "id": "inf04-q79",
+      "topic": "Algorytmy",
+      "question": "Jaki wynik daje 5 % 2?",
+      "options": [
+        "2",
+        "1",
+        "0"
+      ],
+      "correct": 1,
+      "explanation": "Reszta z dzielenia 5 przez 2 wynosi 1."
+    },
+    {
+      "id": "inf04-q80",
+      "topic": "Algorytmy",
+      "question": "Który algorytm dzieli tablicę i scala uporządkowane części?",
+      "options": [
+        "Bubble sort",
+        "Linear search",
+        "Merge sort"
+      ],
+      "correct": 2,
+      "explanation": "Sortowanie przez scalanie stosuje podział i scalanie."
+    },
+    {
+      "id": "inf04-q81",
+      "topic": "Struktury danych",
+      "question": "Jaki indeks ma pierwszy element tablicy C#?",
+      "options": [
+        "0",
+        "1",
+        "-1"
+      ],
+      "correct": 0,
+      "explanation": "Tablice C# są indeksowane od zera."
+    },
+    {
+      "id": "inf04-q82",
+      "topic": "Struktury danych",
+      "question": "Co umożliwia List<T> w C#?",
+      "options": [
+        "Wyłącznie jeden element",
+        "Dynamiczną zmianę liczby elementów",
+        "Wyłącznie stałą długość"
+      ],
+      "correct": 1,
+      "explanation": "Lista może rosnąć i maleć podczas działania programu."
+    },
+    {
+      "id": "inf04-q83",
+      "topic": "OOP",
+      "question": "Co oznacza this w metodzie instancji C#?",
+      "options": [
+        "Ostatni argument",
+        "Typ bazowy",
+        "Bieżący obiekt"
+      ],
+      "correct": 2,
+      "explanation": "This odnosi się do aktualnej instancji."
+    },
+    {
+      "id": "inf04-q84",
+      "topic": "OOP",
+      "question": "Co oznacza sealed dla klasy C#?",
+      "options": [
+        "Zakaz dziedziczenia po klasie",
+        "Zakaz tworzenia instancji",
+        "Obowiązek dziedziczenia"
+      ],
+      "correct": 0,
+      "explanation": "Klasa sealed nie może mieć klas pochodnych."
+    },
+    {
+      "id": "inf04-q85",
+      "topic": "OOP",
+      "question": "Co oznacza null dla referencji?",
+      "options": [
+        "Pusty napis",
+        "Brak odwołania do obiektu",
+        "Liczbę zero"
+      ],
+      "correct": 1,
+      "explanation": "Null nie wskazuje na żadną instancję."
+    },
+    {
+      "id": "inf04-q86",
+      "topic": "OOP",
+      "question": "Co oznacza public dla metody publicznej klasy C#?",
+      "options": [
+        "Dostęp tylko w podklasie",
+        "Dostęp tylko w klasie",
+        "Dostęp bez ograniczenia przez ten modyfikator"
+      ],
+      "correct": 2,
+      "explanation": "Public nie nakłada ograniczenia dostępu na członek."
+    },
+    {
+      "id": "inf04-q87",
+      "topic": "Testowanie",
+      "question": "Co oznacza oczekiwany wynik testu?",
+      "options": [
+        "Wynik określony przed wykonaniem",
+        "Dowolny wynik rzeczywisty",
+        "Numer wersji programu"
+      ],
+      "correct": 0,
+      "explanation": "Porównujemy wynik rzeczywisty z oczekiwanym."
+    },
+    {
+      "id": "inf04-q88",
+      "topic": "Testowanie",
+      "question": "Co sprawdza test wydajności?",
+      "options": [
+        "Wyłącznie pisownię etykiet",
+        "Czas reakcji i wykorzystanie zasobów",
+        "Nazwy klas"
+      ],
+      "correct": 1,
+      "explanation": "Test ocenia zachowanie systemu pod określonym obciążeniem."
+    },
+    {
+      "id": "inf04-q89",
+      "topic": "Testowanie",
+      "question": "Co oznacza przypadek testowy?",
+      "options": [
+        "Dowolny komentarz",
+        "Wyłącznie nazwę funkcji",
+        "Dane, warunki i oczekiwany wynik"
+      ],
+      "correct": 2,
+      "explanation": "Przypadek opisuje warunki i kryterium oceny."
+    },
+    {
+      "id": "inf04-q90",
+      "topic": "Aplikacje",
+      "question": "Do czego służy binding danych w interfejsie?",
+      "options": [
+        "Powiązania widoku ze źródłem danych",
+        "Kompresowania obrazów",
+        "Szyfrowania plików"
+      ],
+      "correct": 0,
+      "explanation": "Wiązanie pozwala prezentować i aktualizować dane."
+    },
+    {
+      "id": "inf04-q91",
+      "topic": "Aplikacje",
+      "question": "Co oznacza kod HTTP 404?",
+      "options": [
+        "Żądanie zakończone sukcesem",
+        "Nie znaleziono zasobu",
+        "Brak uprawnień"
+      ],
+      "correct": 1,
+      "explanation": "404 informuje o braku żądanego zasobu."
+    },
+    {
+      "id": "inf04-q92",
+      "topic": "Aplikacje",
+      "question": "Co oznacza kod HTTP 200?",
+      "options": [
+        "Nie znaleziono zasobu",
+        "Błąd serwera",
+        "Powodzenie żądania"
+      ],
+      "correct": 2,
+      "explanation": "200 oznacza pomyślne przetworzenie żądania."
+    },
+    {
+      "id": "inf04-q93",
+      "topic": "Aplikacje",
+      "question": "Do czego służy async/await w C#?",
+      "options": [
+        "Obsługi operacji asynchronicznych",
+        "Deklarowania stałych",
+        "Sortowania tablic"
+      ],
+      "correct": 0,
+      "explanation": "Await umożliwia oczekiwanie na zadanie bez synchronicznego blokowania wątku."
+    },
+    {
+      "id": "inf04-q94",
+      "topic": "Aplikacje",
+      "question": "Co oznacza cykl życia aplikacji mobilnej?",
+      "options": [
+        "Wyłącznie instalację",
+        "Przejścia między stanami uruchomienia i działania",
+        "Wyłącznie zmianę orientacji"
+      ],
+      "correct": 1,
+      "explanation": "System może wstrzymywać, wznawiać i kończyć aplikację."
+    },
+    {
+      "id": "inf04-q95",
+      "topic": "Narzędzia",
+      "question": "Co robi git clone?",
+      "options": [
+        "Scala wszystkie gałęzie",
+        "Usuwa zdalne repozytorium",
+        "Tworzy lokalną kopię repozytorium"
+      ],
+      "correct": 2,
+      "explanation": "Clone pobiera repozytorium i tworzy katalog roboczy."
+    },
+    {
+      "id": "inf04-q96",
+      "topic": "Narzędzia",
+      "question": "Do czego służy plik README?",
+      "options": [
+        "Opisania projektu i sposobu użycia",
+        "Przechowywania haseł",
+        "Zastępowania kompilatora"
+      ],
+      "correct": 0,
+      "explanation": "README dokumentuje cel, instalację i uruchomienie."
+    },
+    {
+      "id": "inf04-q97",
+      "topic": "Narzędzia",
+      "question": "Co oznacza kompilacja?",
+      "options": [
+        "Usuwanie komentarzy ręcznie",
+        "Tłumaczenie kodu do innej reprezentacji wykonywalnej lub pośredniej",
+        "Testowanie interfejsu przez użytkownika"
+      ],
+      "correct": 1,
+      "explanation": "Kompilator przekształca kod źródłowy."
+    },
+    {
+      "id": "inf04-q98",
+      "topic": "Bezpieczeństwo",
+      "question": "Co oznacza autoryzacja?",
+      "options": [
+        "Kompresję odpowiedzi",
+        "Sprawdzenie pisowni",
+        "Sprawdzenie uprawnień do operacji"
+      ],
+      "correct": 2,
+      "explanation": "Autoryzacja decyduje, czy podmiot może wykonać operację."
+    },
+    {
+      "id": "inf04-q99",
+      "topic": "Bezpieczeństwo",
+      "question": "Jak bezpiecznie wyświetlić niezaufany tekst w DOM?",
+      "options": [
+        "Użyć textContent",
+        "Przypisać go bezpośrednio do innerHTML",
+        "Wykonać go przez eval"
+      ],
+      "correct": 0,
+      "explanation": "TextContent traktuje dane jako tekst, a nie znaczniki HTML."
+    },
+    {
+      "id": "inf04-q100",
+      "topic": "Bezpieczeństwo",
+      "question": "Po co wykonywać kopie zapasowe?",
+      "options": [
+        "Aby zastąpić kontrolę dostępu",
+        "Aby umożliwić odzyskanie danych",
+        "Aby wyłączyć testy"
+      ],
+      "correct": 1,
+      "explanation": "Kopie pomagają odtworzyć dane po awarii lub utracie."
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "inf04-f1",
+      "topic": "Algorytmy",
+      "front": "Co oznacza złożoność O(n)?",
+      "back": "Przejście po n elementach wykonuje proporcjonalną liczbę operacji."
+    },
+    {
+      "id": "inf04-f2",
+      "topic": "Algorytmy",
+      "front": "Jaki warunek wymaga wyszukiwanie binarne w tablicy?",
+      "back": "Algorytm odrzuca połowę zakresu na podstawie uporządkowania."
+    },
+    {
+      "id": "inf04-f3",
+      "topic": "Struktury danych",
+      "front": "Która struktura działa według LIFO?",
+      "back": "Ostatni dodany element stosu jest zdejmowany pierwszy."
+    },
+    {
+      "id": "inf04-f4",
+      "topic": "Struktury danych",
+      "front": "Która struktura obsługuje FIFO?",
+      "back": "Pierwszy dodany element opuszcza kolejkę pierwszy."
+    },
+    {
+      "id": "inf04-f5",
+      "topic": "OOP",
+      "front": "Czym jest instancja klasy?",
+      "back": "Obiekt jest konkretnym egzemplarzem klasy."
+    },
+    {
+      "id": "inf04-f6",
+      "topic": "OOP",
+      "front": "Co zapewnia enkapsulacja?",
+      "back": "Stan obiektu można chronić i modyfikować przez określone metody."
+    },
+    {
+      "id": "inf04-f7",
+      "topic": "OOP",
+      "front": "Co umożliwia polimorfizm?",
+      "back": "Wspólny interfejs może mieć różne implementacje."
+    },
+    {
+      "id": "inf04-f8",
+      "topic": "Testowanie",
+      "front": "Co sprawdza test jednostkowy?",
+      "back": "Test jednostkowy izoluje niewielką jednostkę kodu."
+    },
+    {
+      "id": "inf04-f9",
+      "topic": "Testowanie",
+      "front": "Co sprawdza test integracyjny?",
+      "back": "Test integracyjny wykrywa problemy na styku komponentów."
+    },
+    {
+      "id": "inf04-f10",
+      "topic": "Testowanie",
+      "front": "Co jest przykładem wartości brzegowej dla zakresu 1–100?",
+      "back": "Wartość 100 znajduje się na granicy dozwolonego zakresu."
+    },
+    {
+      "id": "inf04-f11",
+      "topic": "Aplikacje",
+      "front": "Co powinien robić interfejs podczas długiej operacji?",
+      "back": "Operacje asynchroniczne pozwalają zachować responsywność."
+    },
+    {
+      "id": "inf04-f12",
+      "topic": "Aplikacje",
+      "front": "Dlaczego oddzielamy logikę od widoku?",
+      "back": "Rozdzielenie odpowiedzialności ogranicza zależności."
+    },
+    {
+      "id": "inf04-f13",
+      "topic": "Algorytmy",
+      "front": "Ile porównań potrzeba do znalezienia maksimum w tablicy 8 elementów?",
+      "back": "7. Pierwszy element jest kandydatem, pozostałe siedem porównujemy."
+    },
+    {
+      "id": "inf04-f14",
+      "topic": "Algorytmy",
+      "front": "Jaka jest typowa złożoność wyszukiwania binarnego?",
+      "back": "O(log n). Każdy krok zmniejsza zakres mniej więcej o połowę."
+    },
+    {
+      "id": "inf04-f15",
+      "topic": "Algorytmy",
+      "front": "Co musi posiadać poprawna rekurencja?",
+      "back": "Warunek zakończenia. Warunek bazowy zatrzymuje kolejne wywołania."
+    },
+    {
+      "id": "inf04-f16",
+      "topic": "Algorytmy",
+      "front": "Co zwróci 17 % 5?",
+      "back": "2. Operator modulo zwraca resztę z dzielenia."
+    },
+    {
+      "id": "inf04-f17",
+      "topic": "Struktury danych",
+      "front": "Jaka struktura przechowuje pary klucz–wartość?",
+      "back": "Mapa. Mapa umożliwia odczyt wartości według klucza."
+    },
+    {
+      "id": "inf04-f18",
+      "topic": "Struktury danych",
+      "front": "Która struktura przechowuje unikalne wartości?",
+      "back": "Zbiór. Zbiór nie przechowuje duplikatów."
+    },
+    {
+      "id": "inf04-f19",
+      "topic": "OOP",
+      "front": "Do czego służy konstruktor?",
+      "back": "Inicjalizacji obiektu. Konstruktor przygotowuje stan nowej instancji."
+    },
+    {
+      "id": "inf04-f20",
+      "topic": "OOP",
+      "front": "Co opisuje interfejs?",
+      "back": "Kontrakt zachowania. Interfejs określa wymagane operacje."
+    },
+    {
+      "id": "inf04-f21",
+      "topic": "OOP",
+      "front": "Co oznacza kompozycja obiektów?",
+      "back": "Budowanie obiektu z innych obiektów. Kompozycja modeluje relację posiadania."
+    },
+    {
+      "id": "inf04-f22",
+      "topic": "Testowanie",
+      "front": "Co sprawdza test regresji?",
+      "back": "Czy wcześniejsze funkcje nadal działają. Test regresji wykrywa usterki w istniejącym zachowaniu."
+    },
+    {
+      "id": "inf04-f23",
+      "topic": "Testowanie",
+      "front": "Co oznacza asercja w teście?",
+      "back": "Sprawdzenie oczekiwanego warunku. Asercja porównuje rzeczywisty stan z oczekiwaniem."
+    },
+    {
+      "id": "inf04-f24",
+      "topic": "Testowanie",
+      "front": "Czym jest mock?",
+      "back": "Kontrolowany zastępnik zależności. Mock pozwala testować interakcje bez rzeczywistej zależności."
+    },
+    {
+      "id": "inf04-f25",
+      "topic": "Aplikacje",
+      "front": "Co oznacza zdarzenie click?",
+      "back": "Aktywację elementu przez kliknięcie. Obsługa zdarzeń reaguje na działania użytkownika."
+    },
+    {
+      "id": "inf04-f26",
+      "topic": "Aplikacje",
+      "front": "Dlaczego walidujemy dane wejściowe?",
+      "back": "Aby odrzucać niepoprawne wartości. Walidacja chroni logikę przed niedozwolonymi danymi."
+    },
+    {
+      "id": "inf04-f27",
+      "topic": "Aplikacje",
+      "front": "Co oznacza tryb offline?",
+      "back": "Działanie bez połączenia sieciowego. Aplikacja może korzystać z lokalnych danych."
+    },
+    {
+      "id": "inf04-f28",
+      "topic": "Narzędzia",
+      "front": "Do czego służy Git commit?",
+      "back": "Zapisania migawki zmian. Commit utrwala stan projektu wraz z metadanymi."
+    },
+    {
+      "id": "inf04-f29",
+      "topic": "Narzędzia",
+      "front": "Co oznacza konflikt scalania?",
+      "back": "Zmiany wymagają uzgodnienia. Git nie potrafi automatycznie połączyć niektórych zmian."
+    },
+    {
+      "id": "inf04-f30",
+      "topic": "Narzędzia",
+      "front": "Do czego służy debugger?",
+      "back": "Analizy wykonania programu. Debugger pozwala śledzić stan i przebieg wykonania."
+    },
+    {
+      "id": "inf04-f31",
+      "topic": "Bezpieczeństwo",
+      "front": "Gdzie należy sprawdzać uprawnienia do danych serwera?",
+      "back": "Po stronie serwera. Ukrycie elementu interfejsu nie stanowi kontroli dostępu."
+    },
+    {
+      "id": "inf04-f32",
+      "topic": "Bezpieczeństwo",
+      "front": "Jak ograniczyć ryzyko SQL injection?",
+      "back": "Stosować zapytania parametryzowane. Parametry oddzielają dane od składni SQL."
+    },
+    {
+      "id": "inf04-f33",
+      "topic": "Algorytmy",
+      "front": "Co zwraca funkcja silnia dla argumentu 0?",
+      "back": "1. Z definicji 0! = 1."
+    },
+    {
+      "id": "inf04-f34",
+      "topic": "Algorytmy",
+      "front": "Ile elementów ma tablica o indeksach od 0 do 9?",
+      "back": "10. Liczba indeksów wynosi 9−0+1."
+    },
+    {
+      "id": "inf04-f35",
+      "topic": "Algorytmy",
+      "front": "Jaki jest najgorszy przypadek sortowania bąbelkowego?",
+      "back": "O(n²). Zagnieżdżone przebiegi wykonują kwadratową liczbę porównań."
+    },
+    {
+      "id": "inf04-f36",
+      "topic": "Algorytmy",
+      "front": "Co oznacza stabilne sortowanie?",
+      "back": "Zachowuje kolejność elementów o równych kluczach. Stabilność dotyczy względnej kolejności równych kluczy."
+    },
+    {
+      "id": "inf04-f37",
+      "topic": "Algorytmy",
+      "front": "Co robi instrukcja break w pętli?",
+      "back": "Kończy najbliższą pętlę. Break opuszcza pętlę; continue pomija iterację."
+    },
+    {
+      "id": "inf04-f38",
+      "topic": "Struktury danych",
+      "front": "Która operacja stosu dodaje element?",
+      "back": "push. Push dodaje, pop usuwa, peek odczytuje wierzchołek."
+    },
+    {
+      "id": "inf04-f39",
+      "topic": "OOP",
+      "front": "Czym jest przeciążanie metod w C#?",
+      "back": "Metody o tej samej nazwie i różnych parametrach. Kompilator wybiera przeciążenie na podstawie argumentów."
+    },
+    {
+      "id": "inf04-f40",
+      "topic": "OOP",
+      "front": "Co oznacza klasa abstrakcyjna w C#?",
+      "back": "Nie można bezpośrednio utworzyć jej instancji. Klasa abstrakcyjna może stanowić podstawę klas pochodnych."
+    },
+    {
+      "id": "inf04-f41",
+      "topic": "OOP",
+      "front": "Co oznacza private w C#?",
+      "back": "Dostęp ograniczony do typu deklarującego. Modyfikator ogranicza dostęp do członka typu."
+    },
+    {
+      "id": "inf04-f42",
+      "topic": "Testowanie",
+      "front": "Co oznacza test negatywny?",
+      "back": "Sprawdza reakcję na niepoprawne dane. Oczekiwanym wynikiem może być prawidłowe odrzucenie danych."
+    },
+    {
+      "id": "inf04-f43",
+      "topic": "Testowanie",
+      "front": "Co powinien zawierać raport błędu?",
+      "back": "Kroki odtworzenia i oczekiwany oraz rzeczywisty wynik. Opis umożliwia odtworzenie i diagnozę problemu."
+    },
+    {
+      "id": "inf04-f44",
+      "topic": "Aplikacje",
+      "front": "Do czego służy format JSON?",
+      "back": "Wymiany danych strukturalnych. JSON reprezentuje między innymi obiekty i tablice."
+    },
+    {
+      "id": "inf04-f45",
+      "topic": "Aplikacje",
+      "front": "Co oznacza wyjątek w programie?",
+      "back": "Zdarzenie zakłócające normalny przebieg wykonania. Wyjątki mogą być obsługiwane przez mechanizmy try/catch."
+    },
+    {
+      "id": "inf04-f46",
+      "topic": "Aplikacje",
+      "front": "Co oznacza dostępność interfejsu?",
+      "back": "Możliwość korzystania przez osoby o różnych potrzebach. Dostępność obejmuje m.in. czytelność i obsługę klawiaturą."
+    },
+    {
+      "id": "inf04-f47",
+      "topic": "Aplikacje",
+      "front": "Co powinno nastąpić po błędzie zapisu danych?",
+      "back": "Informacja o błędzie i możliwość ponowienia. Interfejs nie powinien informować o sukcesie bez potwierdzenia."
+    },
+    {
+      "id": "inf04-f48",
+      "topic": "Narzędzia",
+      "front": "Do czego służy git diff?",
+      "back": "Wyświetlania różnic między wersjami. Diff pokazuje zmiany w treści plików."
+    },
+    {
+      "id": "inf04-f49",
+      "topic": "Narzędzia",
+      "front": "Co oznacza refaktoryzacja?",
+      "back": "Zmiana struktury kodu bez zmiany oczekiwanego zachowania. Refaktoryzacja poprawia jakość wewnętrzną kodu."
+    },
+    {
+      "id": "inf04-f50",
+      "topic": "Bezpieczeństwo",
+      "front": "Jak przechowywać hasła użytkowników?",
+      "back": "Z użyciem odpowiedniej funkcji haszującej z solą. Dedykowane funkcje takie jak Argon2id utrudniają odzyskanie haseł."
+    },
+    {
+      "id": "inf04-f51",
+      "topic": "Bezpieczeństwo",
+      "front": "Co oznacza zasada najmniejszych uprawnień?",
+      "back": "Przyznawanie tylko potrzebnych uprawnień. Ograniczenie uprawnień zmniejsza skutki błędów i nadużyć."
+    },
+    {
+      "id": "inf04-f52",
+      "topic": "Bezpieczeństwo",
+      "front": "Dlaczego nie umieszcza się tajnych kluczy serwera w kodzie klienta?",
+      "back": "Użytkownik może odczytać kod klienta. Sekrety serwerowe muszą pozostać poza publicznym kodem."
+    },
+    {
+      "id": "inf04-f53",
+      "topic": "Algorytmy",
+      "front": "Co zwraca 9 / 2 przy dzieleniu dwóch int w C#?",
+      "back": "4. Dzielenie całkowite odrzuca część ułamkową."
+    },
+    {
+      "id": "inf04-f54",
+      "topic": "Algorytmy",
+      "front": "Co oznacza operator && w C#?",
+      "back": "Koniunkcję logiczną. Wynik jest prawdziwy, gdy oba warunki są prawdziwe."
+    },
+    {
+      "id": "inf04-f55",
+      "topic": "Algorytmy",
+      "front": "Ile razy wykona się for(int i=0;i<5;i++)?",
+      "back": "5. Indeksy przebiegu to 0,1,2,3,4."
+    },
+    {
+      "id": "inf04-f56",
+      "topic": "Algorytmy",
+      "front": "Co oznacza O(1)?",
+      "back": "Stały koszt względem rozmiaru wejścia. Koszt asymptotyczny nie zależy od n."
+    },
+    {
+      "id": "inf04-f57",
+      "topic": "Algorytmy",
+      "front": "Jaki jest wynik 2 + 3 * 4?",
+      "back": "14. Mnożenie ma wyższy priorytet niż dodawanie."
+    },
+    {
+      "id": "inf04-f58",
+      "topic": "Struktury danych",
+      "front": "Co reprezentuje węzeł listy jednokierunkowej?",
+      "back": "Dane i odwołanie do następnego węzła. Odwołania łączą kolejne węzły."
+    },
+    {
+      "id": "inf04-f59",
+      "topic": "Struktury danych",
+      "front": "Co oznacza korzeń drzewa?",
+      "back": "Węzeł bez rodzica. Korzeń jest punktem początkowym drzewa."
+    },
+    {
+      "id": "inf04-f60",
+      "topic": "Struktury danych",
+      "front": "Co oznacza liść drzewa?",
+      "back": "Węzeł bez dzieci. Liść nie ma potomków bezpośrednich."
+    },
+    {
+      "id": "inf04-f61",
+      "topic": "OOP",
+      "front": "Co oznacza static dla metody C#?",
+      "back": "Metoda należy do typu. Nie wymaga instancji typu."
+    },
+    {
+      "id": "inf04-f62",
+      "topic": "OOP",
+      "front": "Co oznacza override w C#?",
+      "back": "Nadpisanie odziedziczonej metody wirtualnej. Override dostarcza implementację metody bazowej."
+    },
+    {
+      "id": "inf04-f63",
+      "topic": "OOP",
+      "front": "Do czego służy get we właściwości C#?",
+      "back": "Odczytu wartości. Accessor get zwraca wartość właściwości."
+    },
+    {
+      "id": "inf04-f64",
+      "topic": "OOP",
+      "front": "Co oznacza dziedziczenie?",
+      "back": "Tworzenie typu na podstawie typu bazowego. Typ pochodny może rozszerzać zachowanie bazowego."
+    },
+    {
+      "id": "inf04-f65",
+      "topic": "Testowanie",
+      "front": "Co oznacza pokrycie instrukcji?",
+      "back": "Odsetek instrukcji wykonanych przez testy. Pokrycie nie gwarantuje braku błędów."
+    },
+    {
+      "id": "inf04-f66",
+      "topic": "Testowanie",
+      "front": "Co sprawdza test akceptacyjny?",
+      "back": "Zgodność z wymaganiami użytkownika. Test ocenia spełnienie kryteriów akceptacji."
+    },
+    {
+      "id": "inf04-f67",
+      "topic": "Testowanie",
+      "front": "Co oznacza test parametryzowany?",
+      "back": "Ten sam test z różnymi danymi. Zestawy danych pozwalają sprawdzić wiele przypadków."
+    },
+    {
+      "id": "inf04-f68",
+      "topic": "Aplikacje",
+      "front": "Co oznacza MVC?",
+      "back": "Model, widok, kontroler. Wzorzec rozdziela dane, prezentację i sterowanie."
+    },
+    {
+      "id": "inf04-f69",
+      "topic": "Aplikacje",
+      "front": "Do czego służy SQLite?",
+      "back": "Lokalnej relacyjnej bazy danych. SQLite działa jako osadzony silnik bazodanowy."
+    },
+    {
+      "id": "inf04-f70",
+      "topic": "Aplikacje",
+      "front": "Co oznacza responsywny układ?",
+      "back": "Dostosowanie do rozmiaru ekranu. Układ reaguje na dostępną przestrzeń."
+    },
+    {
+      "id": "inf04-f71",
+      "topic": "Aplikacje",
+      "front": "Co oznacza serializacja?",
+      "back": "Przekształcenie danych do formatu zapisu lub przesłania. Serializacja umożliwia zapis i odtworzenie struktury."
+    },
+    {
+      "id": "inf04-f72",
+      "topic": "Narzędzia",
+      "front": "Co robi git status?",
+      "back": "Pokazuje stan katalogu roboczego. Informuje o zmianach i plikach oczekujących na commit."
+    },
+    {
+      "id": "inf04-f73",
+      "topic": "Narzędzia",
+      "front": "Do czego służy breakpoint?",
+      "back": "Zatrzymania wykonania w wybranym miejscu. Punkt przerwania umożliwia analizę stanu programu."
+    },
+    {
+      "id": "inf04-f74",
+      "topic": "Bezpieczeństwo",
+      "front": "Co zapewnia HTTPS w typowym połączeniu?",
+      "back": "Szyfrowanie transmisji i uwierzytelnienie serwera. TLS chroni transmisję, ale nie zastępuje zabezpieczeń aplikacji."
+    },
+    {
+      "id": "inf04-f75",
+      "topic": "Bezpieczeństwo",
+      "front": "Co oznacza uwierzytelnianie?",
+      "back": "Weryfikację tożsamości. Autoryzacja jest osobnym sprawdzeniem uprawnień."
+    },
+    {
+      "id": "inf04-f76",
+      "topic": "Bezpieczeństwo",
+      "front": "Co należy zrobić z danymi z niezaufanego źródła?",
+      "back": "Walidować przed użyciem. Dane wejściowe mogą być błędne lub złośliwe."
+    },
+    {
+      "id": "inf04-f77",
+      "topic": "Algorytmy",
+      "front": "Co zwraca Math.Abs(-7) w C#?",
+      "back": "7. Wartość bezwzględna liczby -7 wynosi 7."
+    },
+    {
+      "id": "inf04-f78",
+      "topic": "Algorytmy",
+      "front": "Co oznacza operator !=?",
+      "back": "Nierówność. Porównuje, czy operandy są różne."
+    },
+    {
+      "id": "inf04-f79",
+      "topic": "Algorytmy",
+      "front": "Jaki wynik daje 5 % 2?",
+      "back": "1. Reszta z dzielenia 5 przez 2 wynosi 1."
+    },
+    {
+      "id": "inf04-f80",
+      "topic": "Algorytmy",
+      "front": "Który algorytm dzieli tablicę i scala uporządkowane części?",
+      "back": "Merge sort. Sortowanie przez scalanie stosuje podział i scalanie."
+    },
+    {
+      "id": "inf04-f81",
+      "topic": "Struktury danych",
+      "front": "Jaki indeks ma pierwszy element tablicy C#?",
+      "back": "0. Tablice C# są indeksowane od zera."
+    },
+    {
+      "id": "inf04-f82",
+      "topic": "Struktury danych",
+      "front": "Co umożliwia List<T> w C#?",
+      "back": "Dynamiczną zmianę liczby elementów. Lista może rosnąć i maleć podczas działania programu."
+    },
+    {
+      "id": "inf04-f83",
+      "topic": "OOP",
+      "front": "Co oznacza this w metodzie instancji C#?",
+      "back": "Bieżący obiekt. This odnosi się do aktualnej instancji."
+    },
+    {
+      "id": "inf04-f84",
+      "topic": "OOP",
+      "front": "Co oznacza sealed dla klasy C#?",
+      "back": "Zakaz dziedziczenia po klasie. Klasa sealed nie może mieć klas pochodnych."
+    },
+    {
+      "id": "inf04-f85",
+      "topic": "OOP",
+      "front": "Co oznacza null dla referencji?",
+      "back": "Brak odwołania do obiektu. Null nie wskazuje na żadną instancję."
+    },
+    {
+      "id": "inf04-f86",
+      "topic": "OOP",
+      "front": "Co oznacza public dla metody publicznej klasy C#?",
+      "back": "Dostęp bez ograniczenia przez ten modyfikator. Public nie nakłada ograniczenia dostępu na członek."
+    },
+    {
+      "id": "inf04-f87",
+      "topic": "Testowanie",
+      "front": "Co oznacza oczekiwany wynik testu?",
+      "back": "Wynik określony przed wykonaniem. Porównujemy wynik rzeczywisty z oczekiwanym."
+    },
+    {
+      "id": "inf04-f88",
+      "topic": "Testowanie",
+      "front": "Co sprawdza test wydajności?",
+      "back": "Czas reakcji i wykorzystanie zasobów. Test ocenia zachowanie systemu pod określonym obciążeniem."
+    },
+    {
+      "id": "inf04-f89",
+      "topic": "Testowanie",
+      "front": "Co oznacza przypadek testowy?",
+      "back": "Dane, warunki i oczekiwany wynik. Przypadek opisuje warunki i kryterium oceny."
+    },
+    {
+      "id": "inf04-f90",
+      "topic": "Aplikacje",
+      "front": "Do czego służy binding danych w interfejsie?",
+      "back": "Powiązania widoku ze źródłem danych. Wiązanie pozwala prezentować i aktualizować dane."
+    },
+    {
+      "id": "inf04-f91",
+      "topic": "Aplikacje",
+      "front": "Co oznacza kod HTTP 404?",
+      "back": "Nie znaleziono zasobu. 404 informuje o braku żądanego zasobu."
+    },
+    {
+      "id": "inf04-f92",
+      "topic": "Aplikacje",
+      "front": "Co oznacza kod HTTP 200?",
+      "back": "Powodzenie żądania. 200 oznacza pomyślne przetworzenie żądania."
+    },
+    {
+      "id": "inf04-f93",
+      "topic": "Aplikacje",
+      "front": "Do czego służy async/await w C#?",
+      "back": "Obsługi operacji asynchronicznych. Await umożliwia oczekiwanie na zadanie bez synchronicznego blokowania wątku."
+    },
+    {
+      "id": "inf04-f94",
+      "topic": "Aplikacje",
+      "front": "Co oznacza cykl życia aplikacji mobilnej?",
+      "back": "Przejścia między stanami uruchomienia i działania. System może wstrzymywać, wznawiać i kończyć aplikację."
+    },
+    {
+      "id": "inf04-f95",
+      "topic": "Narzędzia",
+      "front": "Co robi git clone?",
+      "back": "Tworzy lokalną kopię repozytorium. Clone pobiera repozytorium i tworzy katalog roboczy."
+    },
+    {
+      "id": "inf04-f96",
+      "topic": "Narzędzia",
+      "front": "Do czego służy plik README?",
+      "back": "Opisania projektu i sposobu użycia. README dokumentuje cel, instalację i uruchomienie."
+    },
+    {
+      "id": "inf04-f97",
+      "topic": "Narzędzia",
+      "front": "Co oznacza kompilacja?",
+      "back": "Tłumaczenie kodu do innej reprezentacji wykonywalnej lub pośredniej. Kompilator przekształca kod źródłowy."
+    },
+    {
+      "id": "inf04-f98",
+      "topic": "Bezpieczeństwo",
+      "front": "Co oznacza autoryzacja?",
+      "back": "Sprawdzenie uprawnień do operacji. Autoryzacja decyduje, czy podmiot może wykonać operację."
+    },
+    {
+      "id": "inf04-f99",
+      "topic": "Bezpieczeństwo",
+      "front": "Jak bezpiecznie wyświetlić niezaufany tekst w DOM?",
+      "back": "Użyć textContent. TextContent traktuje dane jako tekst, a nie znaczniki HTML."
+    },
+    {
+      "id": "inf04-f100",
+      "topic": "Bezpieczeństwo",
+      "front": "Po co wykonywać kopie zapasowe?",
+      "back": "Aby umożliwić odzyskanie danych. Kopie pomagają odtworzyć dane po awarii lub utracie."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "inf04-e1",
+      "topic": "Algorytmy",
+      "task": "Napisz funkcję zwracającą maksimum niepustej tablicy bez sortowania.",
+      "cases": [
+        {
+          "input": [
+            -8,
+            -2,
+            -5
+          ],
+          "expected": -2
+        },
+        {
+          "input": [
+            7
+          ],
+          "expected": 7
+        }
+      ],
+      "hint": "Zacznij od pierwszego elementu."
+    },
+    {
+      "id": "inf04-e2",
+      "topic": "Testowanie",
+      "task": "Zaprojektuj testy walidatora wieku akceptującego liczby całkowite od 18 do 65.",
+      "cases": [
+        {
+          "input": 17,
+          "expected": false
+        },
+        {
+          "input": 18,
+          "expected": true
+        },
+        {
+          "input": 65,
+          "expected": true
+        },
+        {
+          "input": 66,
+          "expected": false
+        }
+      ],
+      "hint": "Sprawdź obie granice i wartości tuż poza nimi."
+    },
+    {
+      "id": "inf04-e3",
+      "topic": "Algorytmy",
+      "task": "Napisz funkcję liczącą wystąpienia wartości 0 w tablicy.",
+      "cases": [
+        {
+          "input": [
+            0,
+            1,
+            0
+          ],
+          "expected": 2
+        },
+        {
+          "input": [],
+          "expected": 0
+        }
+      ],
+      "hint": "Użyj licznika."
+    },
+    {
+      "id": "inf04-e4",
+      "topic": "Struktury danych",
+      "task": "Usuń duplikaty z listy, zachowując kolejność pierwszych wystąpień.",
+      "cases": [
+        {
+          "input": [
+            2,
+            1,
+            2,
+            3
+          ],
+          "expected": [
+            2,
+            1,
+            3
+          ]
+        }
+      ],
+      "hint": "Zapamiętuj napotkane wartości."
+    },
+    {
+      "id": "inf04-e5",
+      "topic": "Algorytmy",
+      "task": "Sprawdź, czy napis jest palindromem z uwzględnieniem wielkości liter.",
+      "cases": [
+        {
+          "input": "kajak",
+          "expected": true
+        },
+        {
+          "input": "Kot",
+          "expected": false
+        }
+      ],
+      "hint": "Porównaj napis z odwróconym."
+    },
+    {
+      "id": "inf04-e6",
+      "topic": "Algorytmy",
+      "task": "Oblicz sumę liczb parzystych w tablicy.",
+      "cases": [
+        {
+          "input": [
+            1,
+            2,
+            4,
+            5
+          ],
+          "expected": 6
+        },
+        {
+          "input": [],
+          "expected": 0
+        }
+      ],
+      "hint": "Sprawdź resztę z dzielenia przez 2."
+    },
+    {
+      "id": "inf04-e7",
+      "topic": "Algorytmy",
+      "task": "Zwróć indeks pierwszego wystąpienia wartości 5 lub -1.",
+      "cases": [
+        {
+          "input": [
+            2,
+            5,
+            5
+          ],
+          "expected": 1
+        },
+        {
+          "input": [
+            2
+          ],
+          "expected": -1
+        }
+      ],
+      "hint": "Przeglądaj od początku."
+    },
+    {
+      "id": "inf04-e8",
+      "topic": "Testowanie",
+      "task": "Przygotuj przypadki testowe funkcji dzielącej dwie liczby; dla dzielnika zero oczekuj błędu.",
+      "cases": [
+        {
+          "input": [
+            8,
+            2
+          ],
+          "expected": 4
+        },
+        {
+          "input": [
+            8,
+            0
+          ],
+          "expected": "błąd"
+        }
+      ],
+      "hint": "Uwzględnij przypadek niedozwolony."
+    },
+    {
+      "id": "inf04-e9",
+      "topic": "Struktury danych",
+      "task": "Odwróć kolejność elementów tablicy bez zmiany oryginału.",
+      "cases": [
+        {
+          "input": [
+            1,
+            2,
+            3
+          ],
+          "expected": [
+            3,
+            2,
+            1
+          ]
+        },
+        {
+          "input": [],
+          "expected": []
+        }
+      ],
+      "hint": "Utwórz nową tablicę."
+    },
+    {
+      "id": "inf04-e10",
+      "topic": "Algorytmy",
+      "task": "Policz liczbę samogłosek a,e,i,o,u,y w napisie zapisanym małymi literami.",
+      "cases": [
+        {
+          "input": "programista",
+          "expected": 4
+        },
+        {
+          "input": "xyz",
+          "expected": 1
+        }
+      ],
+      "hint": "Sprawdzaj każdy znak."
+    },
+    {
+      "id": "inf04-e11",
+      "topic": "Algorytmy",
+      "task": "Oblicz silnię nieujemnej liczby całkowitej.",
+      "cases": [
+        {
+          "input": 0,
+          "expected": 1
+        },
+        {
+          "input": 5,
+          "expected": 120
+        }
+      ],
+      "hint": "Zacznij od iloczynu 1."
+    },
+    {
+      "id": "inf04-e12",
+      "topic": "Algorytmy",
+      "task": "Zwróć najmniejszą wartość niepustej tablicy.",
+      "cases": [
+        {
+          "input": [
+            3,
+            -1,
+            8
+          ],
+          "expected": -1
+        }
+      ],
+      "hint": "Porównuj z bieżącym minimum."
+    },
+    {
+      "id": "inf04-e13",
+      "topic": "Struktury danych",
+      "task": "Zbuduj histogram wystąpień znaków.",
+      "cases": [
+        {
+          "input": "aba",
+          "expected": {
+            "a": 2,
+            "b": 1
+          }
+        }
+      ],
+      "hint": "Użyj mapy."
+    },
+    {
+      "id": "inf04-e14",
+      "topic": "Testowanie",
+      "task": "Sprawdź walidator długości hasła: minimum 8 znaków.",
+      "cases": [
+        {
+          "input": "1234567",
+          "expected": false
+        },
+        {
+          "input": "12345678",
+          "expected": true
+        }
+      ],
+      "hint": "Sprawdź granicę."
+    },
+    {
+      "id": "inf04-e15",
+      "topic": "Algorytmy",
+      "task": "Zwróć liczby większe od zera.",
+      "cases": [
+        {
+          "input": [
+            -1,
+            0,
+            2,
+            3
+          ],
+          "expected": [
+            2,
+            3
+          ]
+        }
+      ],
+      "hint": "Filtruj według warunku."
+    },
+    {
+      "id": "inf04-e16",
+      "topic": "Algorytmy",
+      "task": "Oblicz średnią niepustej tablicy liczb.",
+      "cases": [
+        {
+          "input": [
+            2,
+            4,
+            6
+          ],
+          "expected": 4
+        },
+        {
+          "input": [
+            1,
+            2
+          ],
+          "expected": 1.5
+        }
+      ],
+      "hint": "Podziel sumę przez liczbę elementów."
+    },
+    {
+      "id": "inf04-e17",
+      "topic": "Struktury danych",
+      "task": "Sprawdź poprawność zagnieżdżenia nawiasów okrągłych.",
+      "cases": [
+        {
+          "input": "(())",
+          "expected": true
+        },
+        {
+          "input": ")(",
+          "expected": false
+        },
+        {
+          "input": "(()",
+          "expected": false
+        }
+      ],
+      "hint": "Licz otwarte nawiasy; licznik nie może być ujemny."
+    },
+    {
+      "id": "inf04-e18",
+      "topic": "OOP",
+      "task": "Zaprojektuj klasę Prostokat z metodą Pole.",
+      "cases": [
+        {
+          "input": [
+            3,
+            4
+          ],
+          "expected": 12
+        },
+        {
+          "input": [
+            1,
+            5
+          ],
+          "expected": 5
+        }
+      ],
+      "hint": "Pole to iloczyn boków."
+    },
+    {
+      "id": "inf04-e19",
+      "topic": "Testowanie",
+      "task": "Przygotuj testy rabatu 10% dla kwot od 100 zł włącznie.",
+      "cases": [
+        {
+          "input": 99,
+          "expected": 99
+        },
+        {
+          "input": 100,
+          "expected": 90
+        },
+        {
+          "input": 200,
+          "expected": 180
+        }
+      ],
+      "hint": "Sprawdź granicę i wartości powyżej."
+    },
+    {
+      "id": "inf04-e20",
+      "topic": "Aplikacje",
+      "task": "Zaprojektuj walidator formularza: nazwa po usunięciu spacji nie może być pusta.",
+      "cases": [
+        {
+          "input": "  ",
+          "expected": false
+        },
+        {
+          "input": " Ada ",
+          "expected": true
+        }
+      ],
+      "hint": "Użyj trim przed sprawdzeniem długości."
+    }
+  ]
+}
