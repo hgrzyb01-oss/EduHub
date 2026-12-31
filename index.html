@@ -32,7 +32,7 @@
 </style></head><body>
 <header class="topbar"><div class="topbar-inner">
 <button class="mark" data-action="resetCatalogView"><img src="./assets/naukapro.svg" width="37" height="37" alt="">NaukaPRO</button>
-<nav aria-label="Menu główne"><button class="main-tab active" data-view="catalog" data-action="switchView" data-value="catalog"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Kierunki</button><button class="main-tab " data-view="study" data-action="openRecentStudy"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6Q7 3 2 5v15q5-2 10 1 5-3 10-1V5q-5-2-10 1v15"/></svg>Nauka</button><button class="main-tab " data-view="progress" data-action="switchView" data-value="progress"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20v-6m8 6V4m8 16V9"/></svg>Postępy</button><button class="main-tab " data-view="tips" data-action="switchView" data-value="tips"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18c0-4-4-4-4-9a7 7 0 1 1 14 0c0 5-4 5-4 9zM10 22h4"/></svg>Porady</button><button class="main-tab " data-view="profile" data-action="switchView" data-value="profile"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0M4 21a8 7 0 0 1 16 0"/></svg>Profil</button></nav><div class="actions"><a href="https://buycoffee.to/allinny" target="_blank" rel="noopener noreferrer" class="support-link" aria-label="Wsparcie rozwoju NaukaPRO (otwiera się w nowej karcie)">Wsparcie</a><button id="themeToggle" data-action="toggleTheme"></button><button type="button" class="live" id="authBtn" disabled data-action="handleAuthClick">Zaloguj</button></div>
+<nav aria-label="Menu główne"><button class="main-tab active" data-view="catalog" data-action="switchView" data-value="catalog"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Kierunki</button><button class="main-tab " data-view="study" data-action="openRecentStudy"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6Q7 3 2 5v15q5-2 10 1 5-3 10-1V5q-5-2-10 1v15"/></svg>Nauka</button><button class="main-tab " data-view="progress" data-action="switchView" data-value="progress"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20v-6m8 6V4m8 16V9"/></svg>Postępy</button><button class="main-tab " data-view="tips" data-action="switchView" data-value="tips"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18c0-4-4-4-4-9a7 7 0 1 1 14 0c0 5-4 5-4 9zM10 22h4"/></svg>Porady</button><button class="main-tab " data-view="profile" data-action="switchView" data-value="profile"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0M4 21a8 7 0 0 1 16 0"/></svg>Profil</button></nav><div class="actions"><a href="https://buycoffee.to/allinny" target="_blank" rel="noopener noreferrer" class="support-link" aria-label="Wsparcie rozwoju NaukaPRO (otwiera się w nowej karcie)">Wsparcie</a><button type="button" id="themeToggle" data-action="toggleTheme" aria-label="Przełącz motyw kolorystyczny"></button><button type="button" class="live" id="authBtn" disabled data-action="handleAuthClick">Zaloguj</button></div>
 </div></header>
 <div id="progressAccess" role="status" style="padding:8px 16px;text-align:center;"><span id="progressAccessText">Sprawdzam konto…</span> <button type="button" class="btn btn-soft" id="retryProgress" hidden>Ponów</button></div><div class="layout"><main inert>
       <!-- WIDOK 1: KATALOG KIERUNKÓW -->
@@ -46,7 +46,7 @@
 <div id="recentCourse"></div>
 
 <div class="catalog-tools"><div class="row heading"><h2>Katalog kierunków <span id="results" role="status"></span></h2>
-<button class="pill" id="favorites"></button></div>
+<button type="button" class="pill" id="favorites" aria-label="Zapisane kierunki"></button></div>
 <div class="row filters"><select id="mobileBranch" aria-label="Branża"></select><div class="pill-bar" id="pillBar" role="group" aria-label="Branża"></div>
 <select id="schools" aria-label="Typ szkoły"></select></div></div>
 <button id="resetCatalog" class="pill" hidden>Wyczyść filtry</button>
@@ -185,7 +185,7 @@
     <p class="footer-note">Materiały NaukaPRO służą do nauki. Nie zastępują wytycznych medycznych ani oficjalnych arkuszy egzaminacyjnych CKE.</p>
     <div class="footer-links">
       <a href="#katalog" data-action="notice" data-message="Regulamin korzystania: materiały edukacyjne udostępniane bezpłatnie.">Regulamin</a>
-      <a href="#katalog" data-action="notice" data-message="Prywatność: dane logowania Google służą wyłącznie do zapisu Twoich postępów.">Polityka prywatności</a>
+      <a href="#katalog" data-action="notice" data-message="Prywatność: konto Google służy do logowania, synchronizacji postępów i powiązania opinii z kontem. Administratorzy mają dostęp do danych w zakresie swoich uprawnień. Część danych pozostaje w przeglądarce. Pełna informacja o przetwarzaniu danych jest w przygotowaniu.">Polityka prywatności</a>
     </div>
     <p class="footer-note">Copyright © by Bartosz Szkopiak</p>
   </footer>
@@ -200,10 +200,22 @@
 <label>Co działa dobrze lub wymaga poprawy?<textarea id="opText" rows="5" required maxlength="1000" placeholder="Np. na telefonie trudno znaleźć…"></textarea></label>
 <p>Do 1000 znaków. Pomiń dane osobowe, informacje o zdrowiu i dane pacjentów.</p>
 <p role="status" id="opResult"></p>
-<button class="btn btn-primary" type="submit" id="sendOpinion">Wyślij opinię</button>
-<button class="btn btn-primary" type="button" id="opLogin">Zaloguj się przez Google, aby wysłać</button>
+<button class="btn btn-primary" type="submit" id="sendOpinion" hidden>Wyślij opinię</button>
+<button class="btn btn-primary" type="button" id="opLogin" hidden>Zaloguj się przez Google, aby wysłać</button>
 </form></dialog>
-<script type="module">import "./src/app.js";</script>
+<script type="module">
+  import("./src/app.js").catch(error => {
+    console.error("NaukaPRO: błąd inicjalizacji", error);
+    document.querySelector("main").inert = true;
+    document.getElementById("authBtn").disabled = true;
+    const status = document.getElementById("progressAccess");
+    status.hidden = false;
+    document.getElementById("progressAccessText").textContent = "Nie udało się uruchomić aplikacji. Sprawdź połączenie i ponów.";
+    const retry = document.getElementById("retryProgress");
+    retry.hidden = false;
+    retry.onclick = () => location.reload();
+  });
+</script>
   <script>
     // PWA niezależne od inicjalizacji Firebase, również gdy CDN jest niedostępny.
     (() => {
@@ -211,7 +223,7 @@
       const help = document.getElementById("appInstallHelp");
       let installPrompt = null;
       const isStandalone = () => window.matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
-      const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
+      const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
       function updateInstallState() {
         if (!button || !help) return;
         if (isStandalone()) {
@@ -239,8 +251,17 @@
         if (installPrompt) {
           const prompt = installPrompt;
           installPrompt = null;
-          try { await prompt.prompt(); await prompt.userChoice; } catch (_) {}
-          updateInstallState();
+          button.disabled = true;
+          try {
+            await prompt.prompt();
+            const choice = await prompt.userChoice;
+            updateInstallState();
+            if (!isStandalone()) help.textContent = choice.outcome === "accepted" ? "Zaakceptowano instalację." : "Instalacja anulowana. Możesz spróbować z menu przeglądarki.";
+          } catch (error) {
+            console.warn("NaukaPRO: błąd instalacji", error);
+            updateInstallState();
+            help.textContent = "Nie udało się rozpocząć instalacji. Spróbuj z menu przeglądarki.";
+          } finally { button.disabled = false; }
           return;
         }
         help.textContent = isIOS
