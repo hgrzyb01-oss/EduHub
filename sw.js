@@ -1,5 +1,5 @@
 // NaukaPRO PWA: tylko zasoby z tej samej domeny, nigdy Firebase Auth / API.
-const CACHE_NAME = "naukapro-shell-v4";
+const CACHE_NAME = "naukapro-shell-v5";
 const OFFLINE_PAGE = "./offline.html";
 const STATIC_ASSETS = [
   "./", "./index.html", OFFLINE_PAGE, "./manifest.json",
