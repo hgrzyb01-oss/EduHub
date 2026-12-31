@@ -684,15 +684,17 @@ $("opLogin").onclick=async()=>{if(!currentUser)await handleAuthClick()};
 $("opText").oninput=()=>$("opResult").textContent="";
 $("opForm").onsubmit=async e=>{
   e.preventDefault();
-  const user=currentUser, text=$("opText").value.trim(), button=$("sendOpinion");
+  const user=currentUser, text=$("opText").value.trim(), button=$("sendOpinion"), topic=$("opTopic").value;
+  const allowedTopics=["Materiały do nauki","Egzaminy i praktyka","Obsługa strony","Problem techniczny","Pomysł na zmianę","Inne"];
   if(!user||button.disabled)return;
+  if(!allowedTopics.includes(topic)){$("opResult").textContent="Wybierz prawidłowy temat.";return}
   if(!text||text.length>1000){$("opResult").textContent="Wpisz treść opinii.";return}
   if(navigator.onLine===false){$("opResult").textContent="Brak internetu. Spróbuj po połączeniu.";return}
   button.disabled=true;$("opText").readOnly=true;$("opTopic").disabled=true;
   $("opResult").textContent="Czekam na potwierdzenie zapisu…";
   try{
     const { setDoc, doc, serverTimestamp } = firestore;
-    await setDoc(doc(db,"users",user.uid),{pilotOpinion:{topic:$("opTopic").value,text,at:serverTimestamp()}},{mergeFields:["pilotOpinion"]});
+    await setDoc(doc(db,"users",user.uid),{pilotOpinion:{topic,text,at:serverTimestamp()}},{mergeFields:["pilotOpinion"]});
     if(currentUser===user){$("opText").value="";$("opResult").textContent="Dziękujemy! Opinia została zapisana."}
   }catch{if(currentUser===user)$("opResult").textContent="Nie udało się zapisać opinii. Spróbuj ponownie."}
   finally{button.disabled=false;$("opText").readOnly=false;$("opTopic").disabled=false}
