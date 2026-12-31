@@ -84,10 +84,10 @@ const paths = {
   "INF.02/03/04":["technikum","kkz"]
 };
 const routesFor = p => Array.isArray(p.paths) ? p.paths : Object.hasOwn(paths, p.code) ? paths[p.code] : [];
-const branchFor = p => p.industry || (p.id==="it" ? "Informatyka" : p.cat) || "Inne";
+const branchFor = p => ["Medyczne","Opiekuńcze"].includes(p.cat) ? "Medyczne i opiekuńcze" : p.industry || (p.id==="it" ? "Informatyka" : p.cat) || "Inne";
 const normalize = v => String(v).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/ł/g,"l").replace(/[^a-z0-9]/g,"");
 // Medical and care presentation mode; technical course files remain available for later restoration.
-const courses = () => PROFESSIONS.filter(p => p && ["Medyczne","Opiekuńcze"].includes(p.cat) && [p.id,p.title,p.code,p.desc].every(v => typeof v==="string"));
+const courses = () => PROFESSIONS.filter(p => p && ["Medyczne","Opiekuńcze"].includes(p.cat) && [p.id,p.title,p.code,p.desc].every(v => typeof v==="string")).sort((a,b) => Number(b.id==="med14") - Number(a.id==="med14"));
 let school="", favoritesOnly=false, limit=9;
 let saved=new Set(), last="";
 try {
